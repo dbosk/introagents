@@ -188,6 +188,19 @@
 % Citations to sources whose bibliography file a literature search has
 % not delivered yet.  When the file exists, this becomes \autocite.
 \newcommand{\pendingcite}[1]{\pending{sources: \detokenize{#1}}}
+% A source for a claim inside an example that is also a slide.  The
+% verbose citation style prints the whole entry, which a slide has no
+% room for: there the source is named by author and year, and the notes
+% carry the full citation as everywhere else.
+\DeclareCiteCommand{\shortcite}[\mkbibparens]
+  {\usebibmacro{prenote}}
+  {\printnames{labelname}\setunit{\addspace}\printfield{year}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+\newcommand{\excite}[1]{%
+  \only<presentation>{ {\scriptsize\shortcite{#1}}}%
+  \only<article>{\autocite{#1}}%
+}
 
 % Mentipy sets the poll's address under its QR code through this hook;
 % \url breaks the address so that it fits the narrow QR column.

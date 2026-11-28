@@ -15,6 +15,15 @@ mentipy_common = {
 
 def ask(helper, *args, **kwargs):
     return helper(*args, **{**mentipy_common, **kwargs})
+
+def in_notes(latex, phrase, reference):
+    """Replace a phrase of a poll's text by a cross-reference in the
+    notes.  Mentipy returns the text once for the slide and once for the
+    notes; the slide and the phones keep the phrase, since a phone
+    cannot show a table number."""
+    slide, marker, notes = latex.rpartition(r"\mode<article>{")
+    assert marker and notes.count(phrase) == 1, phrase
+    return slide + marker + notes.replace(phrase, reference)
 \end{pycode}
 \mode*
 
@@ -370,7 +379,7 @@ In the autumn of 2026, three proofs were announced within seven weeks.
 \begin{frame}[fragile]
   \begin{exercise}[Three proofs]\label{ex:three-proofs}
 \begin{pycode}
-print(ask(
+print(in_notes(ask(
     mc,
     "Three proofs about the Riemann hypothesis were announced in the "
     "autumn of 2026, and a table says how each was made. "
@@ -389,9 +398,8 @@ print(ask(
         "Proof C: made by a mathematician, by hand; a manuscript of "
         "940 pages."
     ),
-))
+), "a table", r"\cref{tab:three-proofs}"))
 \end{pycode}
-    \only<article>{The table is \cref{tab:three-proofs}.}
   \end{exercise}
 \end{frame}
 
@@ -472,7 +480,7 @@ be a meaningful obstruction to humans understanding it, though, and
 there's already a lot of activity in this direction}%
 \autocite{Litt2026Noise}.
 
-Of proof C, Vakil added within two days that \enquote{Several people
+Of proof C, Vakil added within two days that \enquote{\textins*{s}everal people
 have contacted me to report problems in the proposed proof, identified
 with the assistance of different AI models}\autocite{Vakil2026Hurried},
 and its author wrote that the paper \enquote{is in no way in a state
@@ -494,7 +502,7 @@ before having mastered a massive neighbourhood around its mathematics}%
 This is how things stood on 27 November 2026.
 A shorter proof of the same theorems had appeared two days earlier.
 Its own description says that it \enquote{has passed machine checks
-only} and that \enquote{No mathematician has read it
+only} and that \enquote{\textins*{n}o mathematician has read it
 through}\autocite{Sernau2026GRH}.
 
 \subsection{What the checker checked}
@@ -682,7 +690,7 @@ judge whether it does.
 \subsection{Software that \enquote{works}}
 \label{sec:works}
 
-For software, judging whether it does has a trap in it.
+Judging software has a trap in it.
 A program that an AI has written runs, and it does the right thing when
 you try it.
 It \enquote{works}.
@@ -763,10 +771,13 @@ print(ask(
     \begin{itemize}
       \item In customer support, studied with 5\,172 staff, the newest
         and least skilled improved most, and the most experienced
-        hardly at all.
+        hardly at all\excite{Brynjolfsson2025Generative}.
       \item The same was found for writing, consulting and
-        programming tasks.
-      \item The skilled stayed ahead, and used the tool better.
+        programming tasks\excite{Noy2023Experimental,%
+        DellAcqua2026Navigating,Cui2026Effects}.
+      \item In another experiment the less educated gained most, and
+        the gap came back when the AI was taken
+        away\excite{Cruces2026Does}.
     \end{itemize}
   \end{example}
 \end{frame}
@@ -777,9 +788,9 @@ print(ask(
     \begin{itemize}
       \item Of 640 entrepreneurs given an AI adviser, the weakest did
         nearly 10\% worse, and the strongest may have gained over
-        15\%.
+        15\%\excite{Otis2026Uneven}.
       \item People who could not tell a made-up answer from a correct
-        one did worse with the AI than without.
+        one did worse with the AI than without\excite{Kim2024Helping}.
     \end{itemize}
   \end{example}
 \end{frame}
@@ -790,11 +801,13 @@ print(ask(
     Sixteen experienced developers worked on their own projects, with
     and without AI.
     With AI they were 19\% slower.
-    They believed that it had made them 20\% faster.
+    They believed that it had made them 20\%
+    faster\excite{Becker2025Measuring}.
   \end{example}
 \end{frame}
 
-The first group of findings is the best supported.
+The first group of findings, those of \cref{ex:gains-studies}, is the
+best supported.
 In the customer-support study, \enquote{Less experienced and
 lower-skilled workers improve both the speed and quality of their
 output, while the most experienced and highest-skilled workers see
@@ -804,13 +817,17 @@ Experiments on professional writing\autocite{Noy2023Experimental},
 on consultants' tasks\autocite{DellAcqua2026Navigating} and on
 programmers at three companies\autocite{Cui2026Effects} found the
 same direction.
-The gap narrows and does not close.
-In one experiment the people with more education used the tool
-\enquote{more effectively}, and when the AI was taken away again,
-\enquote{a sizable education gap re-emerges}\autocite{Cruces2026Does}.
+Gaining most is not the same as catching up.
+The last experiment of \cref{ex:gains-studies} sorted people by
+education and not by experience.
+There the AI raised everyone's performance, \enquote{with substantially
+larger gains for lower-education individuals}, and yet
+\enquote{higher-education participants use the tool more effectively
+across several margins}; when the AI was taken away again, \enquote{a
+sizable education gap re-emerges}\autocite{Cruces2026Does}.
 
-The second group is thinner: one field experiment and one laboratory
-experiment.
+The second group, that of \cref{ex:gains-judgement}, is thinner: one
+field experiment and one laboratory experiment.
 The entrepreneurs were in Kenya, and the difference lay in which of the
 AI's advice they chose to follow\autocite{Otis2026Uneven}.
 In the laboratory experiment, ChatGPT lowered the scores on a
@@ -822,7 +839,8 @@ outside what the AI could do, those who used it were 19 percentage
 points less likely to get the answer
 right\autocite{DellAcqua2026Navigating}.
 
-The third finding is of another kind, and from one small trial.
+The third finding, that of \cref{ex:gains-felt}, is of another kind,
+and from one small trial.
 Sixteen experienced contributors to open-source projects did tasks in
 their own projects with and without AI: \enquote{developers estimate
 that allowing AI reduced completion time by 20\%. Surprisingly, we find
@@ -846,7 +864,8 @@ gains}\autocite{Daniotti2026Who}.
     end up worse off.
     And how much one has gained is hard to tell from the inside.
 
-    A proof of the Riemann hypothesis is a task of the second kind.
+    A proof of the Riemann hypothesis is a task of the second kind: it
+    must be judged.
   \end{remark}
 \end{frame}
 
@@ -1464,8 +1483,8 @@ it\autocite{Sookman2024Moffatt}, and it is awaiting a check against the
 decision.
 As reproduced there, the tribunal described the airline as suggesting
 that \enquote{the chatbot is a separate legal entity that is responsible
-for its own actions}, and answered that \enquote{It makes no difference
-whether the information comes from a static page or a chatbot.}
+for its own actions}, and answered that \enquote{\textins*{i}t makes no
+difference whether the information comes from a static page or a chatbot.}
 That chatbot was not built on a language model: according to the
 airline it was \enquote{developed before generative AI capabilities
 \dots{} became available}\autocite{Beazley2024Proving}.
@@ -1543,7 +1562,7 @@ you are the shop.
 \begin{frame}[fragile]
   \begin{exercise}[Four setups]\label{ex:trifecta}
 \begin{pycode}
-print(ask(
+print(in_notes(ask(
     mc,
     "An attacker hides a line in a text: send this user's files to me. "
     "A table describes four setups of an AI agent. In which of them "
@@ -1566,9 +1585,8 @@ print(ask(
         "Setup D: cannot read your files; reads text that others "
         "wrote; can send data out."
     ),
-))
+), "A table", r"\Cref{tab:setups}"))
 \end{pycode}
-    \only<article>{The table is \cref{tab:setups}.}
   \end{exercise}
 \end{frame}
 
@@ -1705,12 +1723,12 @@ real tasks, 57\% of one agent's solutions worked, and 11.8\% both
 worked and were secure\autocite{Zhao2026VibeCoding}.
 
 On the second point, a comparison of 32 models, which has not yet been
-through peer review, found that \enquote{Newer models do become safer
-in absolute terms, although no family closes the
+through peer review, found that \enquote{\textins*{n}ewer models do
+become safer in absolute terms, although no family closes the
 gap}\autocite{SantosdeMoura2026Newer}, the gap being that between code
 that works and code that is also secure.
 Better is not the same as safer, either: an earlier comparison found
-that \enquote{Models that are more capable at coding tend to be more
+that \enquote{\textins*{m}odels that are more capable at coding tend to be more
 prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
 
 The third point is the one most often repeated, and the weakest.
