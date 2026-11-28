@@ -771,13 +771,24 @@ print(ask(
     \begin{itemize}
       \item In customer support, studied with 5\,172 staff, the newest
         and least skilled improved most, and the most experienced
-        hardly at all\excite{Brynjolfsson2025Generative}.
+        hardly at all.\footfullcite{Brynjolfsson2025Generative}
       \item The same was found for writing, consulting and
-        programming tasks\excite{Noy2023Experimental,%
-        DellAcqua2026Navigating,Cui2026Effects}.
-      \item In another experiment the less educated gained most, and
-        the gap came back when the AI was taken
-        away\excite{Cruces2026Does}.
+        programming tasks.\footfullcite{Noy2023Experimental,%
+        DellAcqua2026Navigating,Cui2026Effects}
+    \end{itemize}
+  \end{example}
+\end{frame}
+
+\begin{frame}
+  \begin{example}[Gaining most is not catching up]
+    \label{ex:gains-gap}
+    In an experiment that sorted people by education:
+    \begin{itemize}
+      \item With AI everyone did better, and the less educated gained
+        most.
+      \item The more educated used the tool more effectively.
+      \item When the AI was taken away, the gap came
+        back.\footfullcite{Cruces2026Does}
     \end{itemize}
   \end{example}
 \end{frame}
@@ -788,9 +799,9 @@ print(ask(
     \begin{itemize}
       \item Of 640 entrepreneurs given an AI adviser, the weakest did
         nearly 10\% worse, and the strongest may have gained over
-        15\%\excite{Otis2026Uneven}.
+        15\%.\footfullcite{Otis2026Uneven}
       \item People who could not tell a made-up answer from a correct
-        one did worse with the AI than without\excite{Kim2024Helping}.
+        one did worse with the AI than without.\footfullcite{Kim2024Helping}
     \end{itemize}
   \end{example}
 \end{frame}
@@ -802,7 +813,7 @@ print(ask(
     and without AI.
     With AI they were 19\% slower.
     They believed that it had made them 20\%
-    faster\excite{Becker2025Measuring}.
+    faster.\footfullcite{Becker2025Measuring}
   \end{example}
 \end{frame}
 
@@ -818,8 +829,8 @@ on consultants' tasks\autocite{DellAcqua2026Navigating} and on
 programmers at three companies\autocite{Cui2026Effects} found the
 same direction.
 Gaining most is not the same as catching up.
-The last experiment of \cref{ex:gains-studies} sorted people by
-education and not by experience.
+The experiment of \cref{ex:gains-gap} sorted people by education and
+not by experience.
 There the AI raised everyone's performance, \enquote{with substantially
 larger gains for lower-education individuals}, and yet
 \enquote{higher-education participants use the tool more effectively
