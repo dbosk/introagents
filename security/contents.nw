@@ -95,7 +95,7 @@ goal reached: it reads files, runs commands and looks at what came out,
 without asking you about each step.
 In
 \href{https://simonwillison.net/2025/Sep/18/agents/}{Simon Willison's
-definition}, \enquote{An LLM agent runs tools in a loop to achieve a
+definition}, \enquote{\textins*{a}n LLM agent runs tools in a loop to achieve a
 goal}\autocite{Willison2025Agents}, an LLM being a large language
 model.
 A program of your own that calls a model is what a company builds when
@@ -427,7 +427,7 @@ Proof C was posted the same day by the mathematician Ravi Vakil for
 its author, Alessandro Maria Masullo.
 It is a manuscript of 940 pages\autocite{Masullo2026Music} and, in
 \href{\vakilurl}{Vakil's
-words, \enquote{It is all human, with no AI}}%
+words, \enquote{\textins*{i}t is all human, with no AI}}%
 \autocite{Vakil2026Hurried}.
 It claims a stronger statement, the generalised Riemann hypothesis.
 Alpöge claims that one too; what the proof checkers have confirmed of
@@ -454,7 +454,7 @@ What \cref{tab:three-proofs} leaves out is how each proof was checked.
           & mathematicians and AI models, who read it \\
         Outcome
           & experts largely agree that it is correct
-          & certified; \enquote{No human understands it yet}
+          & certified; \enquote{\textins*{n}o human understands it yet}
           & problems reported; its author calls it unfit to circulate \\
         \bottomrule
       \end{tabular}
@@ -621,7 +621,7 @@ part of the argument lies in a field of which he says that he has
 The statement that the proof checker was given was not his either.
 It was written into Lean's library of mathematics in 2023 by
 \href{\loefflerurl}{the mathematician David Loeffler, with the remark
-\enquote{Just for fun, we also add a formal statement of the Riemann
+\enquote{\textins*{j}ust for fun, we also add a formal statement of the Riemann
 hypothesis}}\autocite{Mathlib3Def2023}.
 The next year
 \href{\buzzardurl}{the mathematician Kevin Buzzard amended it}, after
@@ -808,7 +808,7 @@ print(ask(
 
 The first group of findings, those of \cref{ex:gains-studies}, is the
 best supported.
-In the customer-support study, \enquote{Less experienced and
+In the customer-support study, \enquote{\textins*{l}ess experienced and
 lower-skilled workers improve both the speed and quality of their
 output, while the most experienced and highest-skilled workers see
 small gains in speed and small declines in
