@@ -55,7 +55,8 @@
 % The address of the live support bot, as a QR code on the slides.  The
 % bot's launcher writes bot-url.tex when it starts, so the slides are
 % built after the bot is up (as with Mentipy's own QR codes).  Without
-% that file the slides say that the address is given in the room.
+% that file the slides say that the address is given in the room.  The
+% notes print neither: their reader runs the bot at home (appendix B).
 \usepackage{qrcode}
 
 \usepackage[strict]{csquotes}
@@ -234,14 +235,18 @@
 
 \InputIfFileExists{bot-url.tex}{}{}
 \providecommand{\boturl}{}
-\newcommand{\botaccess}{%
-  \ifdefempty{\boturl}%
-    {\emph{\mode<presentation>{The address is on the board.}%
-      \mode<article>{At the lecture, the bot's address is shown
-        here.}}}%
-    {\qrcode[height=28mm]{\boturl}\par\smallskip
-     {\tiny\url{\boturl}}}%
+\makeatletter
+\@ifclassloaded{beamer}{%
+  \newcommand{\botaccess}{%
+    \ifdefempty{\boturl}%
+      {\emph{The address is on the board.}}%
+      {\qrcode[height=28mm]{\boturl}\par\smallskip
+       {\tiny\url{\boturl}}}%
+  }%
+}{%
+  \newcommand{\botaccess}{}%
 }
+\makeatother
 
 % Paper titles in the generated hit-list tables can carry Greek letters;
 % scholar's table export sets them in math mode itself, and this mapping

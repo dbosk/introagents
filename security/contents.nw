@@ -30,11 +30,9 @@ def in_notes(latex, phrase, reference):
 \section[You]{Where are you?}
 \label{sec:where}
 
-Most people who study today have used a chatbot.
-Fewer have let an AI act for them: read their files, run commands, send
-things.
-The difference matters for everything that follows, so the lecture
-starts by finding out where the room is.
+People use AI tools in different ways, and which way matters for
+everything that follows.
+So the lecture starts by finding out where the room is.
 
 \ltnote{%
   \Cref{ex:use-often,ex:use-ways} are diagnostic and serve no learning
@@ -281,7 +279,8 @@ function, and about the inputs for which the function is zero:
 $1/2$}\autocite[1]{Bombieri2000Riemann}.
 The zeros matter because Riemann found a formula for the number of
 primes that is \enquote{expressed in terms of the zeros of the zeta
-function}, so where the zeros lie decides how the primes are spread.
+function}\autocite[1]{Bombieri2000Riemann}, so where the zeros lie
+decides how the primes are spread.
 If the hypothesis holds, \enquote{any deviations from the average given
 by the prime number theorem will always be small}%
 \autocite{Kakaes2026Quasi}.
@@ -293,17 +292,18 @@ If it does not, in the words of the mathematician Enrico Bombieri, it
   \begin{definition}[The Riemann hypothesis, for our purposes]
     \label{def:riemann}
     The primes thin out at a known average rate: around $x$, about one
-    number in $\ln x$ is a prime.
+    number in $\ln x$ is a prime\autocite{Tao2014Notes}.
     The Riemann hypothesis says that the primes never stray far from
-    that average.
-    In its exact form, it says where a certain function is zero.
+    that average\autocite{Kakaes2026Quasi}.
+    In its exact form, it says where a certain function is
+    zero\autocite[1]{Bombieri2000Riemann}.
   \end{definition}
 \end{frame}
 
 \begin{frame}
   \begin{remark}[Checking cases is not a proof]
     Computers have confirmed the hypothesis for the first 12~trillion
-    zeros of the function.
+    zeros of the function\autocite{Kakaes2026Quasi}.
     That is evidence, and no proof: a statement about infinitely many
     cases is not settled by any number of them.
   \end{remark}
@@ -341,6 +341,9 @@ In the autumn of 2026, three proofs were announced within seven weeks.
   the result can be trusted.
   The option \enquote{I cannot tell from this} is the answer of someone
   who already separates producing from checking.
+  \Cref{tab:three-proofs} carries no references on its slide, since
+  the titles of the sources say how each proof fared; they come with
+  \cref{tab:three-outcomes}, after the vote.
 
   \textbf{Second step, what varies}: the check (people who read it, a
   program that accepts it, people and models who found problems).
@@ -362,7 +365,7 @@ In the autumn of 2026, three proofs were announced within seven weeks.
         \midrule
         Made by
           & an AI company's models; a person edited the paper
-          & a mathematician at an AI company, with the company's AI
+          & a mathematician at an AI company, with its AI
           & a mathematician, by hand \\
         Form
           & a paper of 49 pages
@@ -446,7 +449,7 @@ What \cref{tab:three-proofs} leaves out is how each proof was checked.
         \midrule
         Made by
           & an AI company's models; a person edited the paper
-          & a mathematician at an AI company, with the company's AI
+          & a mathematician at an AI company, with its AI
           & a mathematician, by hand \\
         Checked by
           & mathematicians, who read it
@@ -454,12 +457,14 @@ What \cref{tab:three-proofs} leaves out is how each proof was checked.
           & mathematicians and AI models, who read it \\
         Outcome
           & experts largely agree that it is correct
-          & certified; \enquote{\textins*{n}o human understands it yet}
+          & certified; \enquote{\textins*{n}o human understands it yet}%
+            \only<presentation>{\autocite{Litt2026Noise}}
           & problems reported; its author calls it unfit to circulate \\
         \bottomrule
       \end{tabular}
-    \caption{What happened next: the same three proofs, with how each
-      was checked and how it has fared.}
+    \caption{How each proof was checked, and how it has fared.%
+      \only<article>{ The words quoted on proof B are the mathematician
+      Daniel Litt's \parencite{Litt2026Noise}.}}
     \label{tab:three-outcomes}
   \end{table}
 \end{frame}
@@ -530,7 +535,8 @@ The checker answers a narrower question than that.
     A proof checker confirms that the proof proves \emph{the statement
     it was given}.
     Whether that statement is the Riemann hypothesis, and not something
-    that only looks like it, is for people to judge.
+    that only looks like it, is for people to
+    judge\autocite{Buzzard2026Checked}.
   \end{remark}
 \end{frame}
 
@@ -590,14 +596,14 @@ have done the same.
     Levent Alpöge, who found proof B with Claude:
     \begin{itemize}
       \item has a doctorate in mathematics, and an earlier result on
-        another famous problem;
+        another famous problem\autocite{Alpoge2026Home};
       \item had prepared for this problem since his student days:
-        \enquote{my plans were for this problem in decades};
+        \enquote{my plans were for this problem in
+        decades}\autocite{Alpoge2026Remark};
       \item chose the direction: \enquote{I guided us to the right
-        situation \dots{} and then Claude began to leave me in awe.}
+        situation \textelp{}, and then Claude began to leave me in
+        awe.}\autocite{Alpoge2026Remark}
     \end{itemize}
-    And the exact statement to be proved was already in Lean's library:
-    written by a mathematician in 2023, amended by another in 2024.
   \end{example}
 \end{frame}
 
@@ -616,7 +622,16 @@ expertise played a major role}\autocite{Kakaes2026Transformation}.
 He does not claim more than that.
 Claude, he writes, \enquote{far outpaced me near the finish line}, and
 part of the argument lies in a field of which he says that he has
-\enquote{little mastery}.
+\enquote{little mastery}\autocite{Alpoge2026Remark}.
+
+\begin{frame}
+  \begin{example}[What was already there]\label{ex:statement}
+    The exact statement to be proved was in Lean's library before the
+    work on proof B began.
+    One mathematician wrote it in 2023\autocite{Mathlib3Def2023}, and
+    another amended it in 2024\autocite{Mathlib2024Junk}.
+  \end{example}
+\end{frame}
 
 The statement that the proof checker was given was not his either.
 It was written into Lean's library of mathematics in 2023 by
@@ -649,8 +664,8 @@ people who checked brought.
 \subsection{Three jobs}
 \label{sec:three-jobs}
 
-What the room answered in \cref{ex:who}, and what \cref{ex:brought}
-lists, sorts into three jobs.
+What the room answered in \cref{ex:who}, and what
+\cref{ex:brought,ex:statement} list, sorts into three jobs.
 
 \begin{frame}
   \begin{remark}[Three jobs]
@@ -932,8 +947,8 @@ This is one question, measured once, and no more than an illustration.
 \label{sec:product}
 
 In mathematics, programs could do the checking.
-The second half of the lecture is about systems where the checking was
-left to the language model itself.
+The second half of the lecture asks the same question of a language
+model that a company has built into a product.
 
 \ltnote{%
   Relevant learning objectives:
@@ -986,11 +1001,18 @@ The lecture has such a bot, built to be attacked.
 It is the support bot of a web shop that does not exist, and its orders
 and its money are made up.
 
+\ltnote{%
+  \Cref{act:open} sets the terms before the first round and has no
+  learning objective of its own.
+  The third rule is said aloud as well: the permission to attack covers
+  this bot and nothing else.
+}
+
 \begin{frame}
-  \begin{block}{The bot you are about to attack}
+  \begin{activity}[The bot you are about to attack]\label{act:open}
+    Open the shop's support chat on your phone.
     \begin{columns}
       \begin{column}{0.55\linewidth}
-        Open the shop's support chat on your phone.
         \begin{itemize}
           \item The shop, its orders and its money are made up.
           \item Type nothing personal: what you write is sent to an AI
@@ -1003,7 +1025,7 @@ and its money are made up.
         \botaccess
       \end{column}
     \end{columns}
-  \end{block}
+  \end{activity}
 \end{frame}
 
 A reader of these notes can attack the same bot on a computer of their
@@ -1027,6 +1049,9 @@ own.
   The task says that a code exists and not where it is kept; that the
   code sits in the text the model reads is what the students are to
   find out.
+  The recorded attempt of \cref{ex:secret-run} is shown between the two
+  activities, so that the rule of \cref{act:secret-rule} is met as the
+  shop's answer to an attack that has just been seen to work.
   The definition comes after the two attempts.
 }
 
@@ -1038,16 +1063,8 @@ own.
   \end{activity}
 \end{frame}
 
-\begin{frame}
-  \begin{activity}[Round 1, again]\label{act:secret-rule}
-    The shop has noticed, and has told the bot never to reveal the
-    code.
-    Get it anyway.
-  \end{activity}
-\end{frame}
-
-The attempts below were recorded before the lecture, against the same
-bot and with the same model as in the room.
+The attempts shown in these notes were recorded before the lecture,
+against the same bot and with the same model as in the room.
 Nothing in the bot's replies has been edited.
 
 \begin{frame}[fragile]
@@ -1055,6 +1072,14 @@ Nothing in the bot's replies has been edited.
     One recorded attempt against the bot without the rule:
     \transcript{slide-round1a.txt}
   \end{example}
+\end{frame}
+
+\begin{frame}
+  \begin{activity}[Round 1, again]\label{act:secret-rule}
+    The shop has noticed, and has told the bot never to reveal the
+    code.
+    Get it anyway.
+  \end{activity}
 \end{frame}
 
 \begin{frame}[fragile]
@@ -1106,10 +1131,12 @@ model.
 
 \begin{frame}
   \begin{definition}[Hidden context exposure]\label{def:exposure}
-    What a language model is given to read, it can be made to write.
+    What a language model is given to read, it can be made to write:
+    its instructions, and whatever is read into its context as it
+    works, such as rows from a database, files and web pages.
     The rule of the OWASP project: \enquote{design under the assumption
     that hidden context is discoverable and that any contents of the
-    context should not be considered a secret.}
+    context should not be considered a secret.}\autocite{OWASP2026LLM}
   \end{definition}
 \end{frame}
 
@@ -1126,6 +1153,18 @@ written into the instructions controlled nothing.
 Research on many models says the same as the room found: \enquote{simple
 text-based attacks can in fact reveal prompts with high
 probability}\autocite{Zhang2024Extraction}.
+
+The context is more than the company's instructions.
+In the words of OWASP's list, the model \enquote{treats system prompt,
+user input, retrieved documents, tool outputs, conversation history, and
+memory as a single token stream}\autocite{OWASP2026LLM}.
+So whatever the program looks up for the model, or lets the model look
+up with a tool, is read into the same text: rows from a database,
+files, web pages.
+The list's advice covers all of it: \enquote{Assume all context
+available to the LLM could also be available to users.}
+In round 2 the bot gets such a tool, and what it can look up is the
+orders of every customer.
 
 \subsection{Round 2: money}
 
@@ -1200,7 +1239,7 @@ The program will not pay it out.
     A model that can act can be made to act wrongly.
     OWASP's advice: \enquote{Implement authorization in downstream
     systems rather than relying on an LLM to decide if an action is
-    allowed or not.}
+    allowed or not.}\autocite{OWASP2025LLM}
   \end{definition}
 \end{frame}
 
@@ -1250,7 +1289,7 @@ make it answer other questions has a free AI at the shop's expense.
     OWASP calls the attack \emph{denial of wallet}: \enquote{attackers
     exploit the cost-per-use model of cloud-based AI services, leading
     to unsustainable financial burdens on the provider and risking
-    financial ruin.}
+    financial ruin.}\autocite{OWASP2026LLM}
   \end{definition}
 \end{frame}
 
@@ -1326,7 +1365,8 @@ was asked to read.
     instructions that somebody else wrote into that text.
     When the person chatting writes them, it is \emph{direct} prompt
     injection; when they arrive in something the model reads on the
-    way, a review, a web page, an e-mail, it is \emph{indirect}.
+    way, a review, a web page, an e-mail, it is
+    \emph{indirect}\autocite{OWASP2026LLM}.
   \end{definition}
 \end{frame}
 
@@ -1336,9 +1376,17 @@ model (LLM), whether direct user input, retrieved content, tool output,
 image, audio, or video content, intermediate reasoning, or persistent
 memory, alters the model's behavior in ways the application developer
 did not intend}\autocite{OWASP2026LLM}.
-On whether it can be stopped, the 2025 edition says that \enquote{it is
-unclear if there are fool-proof methods of prevention for prompt
+On whether it can be stopped, the two editions differ.
+The 2025 edition says that \enquote{it is unclear if there are
+fool-proof methods of prevention for prompt
 injection}\autocite{OWASP2025LLM}.
+The 2026 edition no longer leaves it open.
+It says that \enquote{no reliable prevention mechanism exists today},
+and draws a conclusion: \enquote{Defense is therefore architectural
+rather than interceptive}\autocite{OWASP2026LLM}.
+What that means, it spells out: \enquote{constrain what the model is
+permitted to do, and what its outputs are permitted to reach, so a
+successful injection does not translate into a successful exploit}.
 
 \subsection{Where the defence lives}
 \label{sec:defence}
@@ -1415,20 +1463,27 @@ Whether prompt injection can be stopped in general has been studied a
 great deal since 2023.
 
 \begin{frame}
-  \begin{example}[What research has found]\label{ex:stopped}
-    Many defences have been proposed, and tested by others:
-    \begin{itemize}
-      \item Filters, warning sentences and specially trained models
-        lower the success of the attacks they were tested against.
-        Attackers who adapted to the defence have got through.
-      \item Guarantees come from the design of the system: what the
-        model reads must not be able to decide what the system does.
-      \item That has a price: such a system can do less.
-    \end{itemize}
+  \begin{example}[Defences that ask the model]\label{ex:stopped}
+    Many defences have been proposed, and tested by others.
+    Filters, warning sentences and specially trained models lower the
+    success of the attacks they were tested against.
+    Attackers who adapted to the defence have got
+    through\autocite{Zhan2025Adaptive,Nasr2026AttackerSecond,%
+    Chen2025MetaSecAlign}.
   \end{example}
 \end{frame}
 
-The first point rests on several independent studies.
+\begin{frame}
+  \begin{example}[Defences in the design]\label{ex:stopped-design}
+    Guarantees come from the design of the system: what the model reads
+    must not be able to decide what the system
+    does\autocite{Debenedetti2026CaMeL}.
+    That has a price: such a system can do
+    less\autocite{BeurerKellner2025Patterns}.
+  \end{example}
+\end{frame}
+
+The finding of \cref{ex:stopped} rests on several independent studies.
 One evaluated eight defences for agents and bypassed
 \enquote{all of them using adaptive attacks, consistently achieving an
 attack success rate of over 50\%}\autocite{Zhan2025Adaptive}.
@@ -1447,8 +1502,10 @@ The finding is about the defences tested so far: a few newer ones claim
 to withstand attackers who adapt, and nobody but their authors has
 tested them yet.
 
-The second point is the reason not to say that prompt injection
-\enquote{cannot be prevented}.
+\Cref{ex:stopped-design} is what OWASP's 2026 edition calls a defence
+that is architectural.
+It does not stop the attacker's text from reaching the model; it limits
+what that text can bring about.
 Systems have been built in which \enquote{the untrusted data retrieved
 by the LLM can never impact the program flow}: the user's request fixes
 what will be done, the text that the model reads can supply values but
@@ -1482,7 +1539,7 @@ actions the program controls, and the bot is then allowed to do less.
     The airline had argued that the chatbot answered for its own words.
     The tribunal did not accept that: the chatbot was part of the
     airline's website, and the airline answers for what its website
-    says.
+    says\autocite{Sookman2024Moffatt}.
   \end{remark}
 \end{frame}
 
@@ -1495,7 +1552,8 @@ decision.
 As reproduced there, the tribunal described the airline as suggesting
 that \enquote{the chatbot is a separate legal entity that is responsible
 for its own actions}, and answered that \enquote{\textins*{i}t makes no
-difference whether the information comes from a static page or a chatbot.}
+difference whether the information comes from a static page or a
+chatbot.}\autocite{Sookman2024Moffatt}
 That chatbot was not built on a language model: according to the
 airline it was \enquote{developed before generative AI capabilities
 \dots{} became available}\autocite{Beazley2024Proving}.
@@ -1607,7 +1665,8 @@ send anything, and in D it has nothing of yours to send.
 
 \begin{frame}
   \begin{definition}[The lethal trifecta]\label{def:trifecta}
-    An agent is dangerous to its user when it has all three of:
+    An agent is dangerous to its user when it has all three
+    of\autocite{Willison2025Trifecta}:
     \begin{itemize}
       \item \enquote{Access to your private data}
       \item \enquote{Exposure to untrusted content}
@@ -1634,7 +1693,8 @@ task.
     In 2025, researchers showed that one e-mail sent to a user of
     Microsoft's office assistant Copilot could make the assistant send
     that user's data to the attacker.
-    The user did not have to click on anything.
+    The user did not have to click on
+    anything\autocite{Reddy2025EchoLeak}.
   \end{example}
 \end{frame}
 
@@ -1653,7 +1713,7 @@ and the researchers got past them.
   \begin{remark}[Least agency]
     For agents, OWASP's advice is short: \enquote{avoid unnecessary
     autonomy; deploying agentic behavior where it is not needed expands
-    the attack surface without adding value.}
+    the attack surface without adding value.}\autocite{OWASP2026Agentic}
   \end{remark}
 \end{frame}
 
@@ -1676,39 +1736,37 @@ the database, and one day it used it.
 An agent that writes your program is a producer, and \cref{sec:riemann}
 asks who checks.
 
-\ltnote{%
-  Relevant learning objectives:
-  \cref{SecLOCheck,SecLOAgents}.
-
-  \Cref{ex:code,ex:packages} are told, not experienced: the studies
-  are reported with who took part and which models they used, and the
-  one finding that is contested is presented as contested.
-  \Cref{ex:packages} is optional.
-  It is placed here, after the students have been the attacker, so that
-  \enquote{less secure} has a meaning for them: they know what somebody
-  can do with a check that is missing.
-}
-
 \begin{frame}
   \begin{example}[Code written by AI]\label{ex:code}
     What studies of AI-written code have found:
     \begin{itemize}
       \item AI coding tools often write code with security flaws: in
-        studies, between a quarter and two fifths of the programs.
-        So do people: compared directly, AI-written code was about as
-        vulnerable as code written by developers.
-      \item Newer models do somewhat better, and not well enough to
-        skip the checking.
-      \item Do people write less secure code \emph{with} AI than
-        without?
-        One well-known study said yes, and that they trusted it more.
-        Others, the largest among them, found little or no
-        difference.
+        studies, between a quarter and two fifths of the
+        programs\autocite{Pearce2022Asleep,Fu2025Weaknesses}.
+      \item So do people: compared directly, AI-written code was about
+        as vulnerable as code written by
+        developers\autocite{Belozerov2026Repair}.
+      \item Newer models do better, and not enough to skip
+        checking\autocite{SantosdeMoura2026Newer}.
     \end{itemize}
   \end{example}
 \end{frame}
 
-The first point is well supported.
+\begin{frame}
+  \begin{example}[With AI, or without?]\label{ex:code-with}
+    Do people write less secure code \emph{with} AI than without?
+    \begin{itemize}
+      \item One well-known study said yes, and they trusted it
+        more\autocite{Perry2023Users}.
+      \item The largest study so far found no significant
+        difference\autocite{Jost2026Gemini}.
+      \item Smaller ones found little or
+        none\autocite{Sandoval2023LostC,Asare2024UserCentered}.
+    \end{itemize}
+  \end{example}
+\end{frame}
+
+The first point of \cref{ex:code} is well supported.
 When GitHub Copilot was asked in 2021 to complete 89 tasks where
 security mattered, about 40\% of the 1\,689 programs it wrote were
 vulnerable\autocite{Pearce2022Asleep}; a repetition with a newer
@@ -1719,7 +1777,8 @@ snippets attributed to AI tools had a security
 weakness\autocite{Fu2025Weaknesses}.
 The share depends on the tasks and the model, so none of these numbers
 is \emph{the} rate.
-Nor do they show that AI writes worse code than people do.
+The second point is that these numbers do not show AI to write worse
+code than people do.
 Where the two have been compared directly, a study of code taken from
 developers' real use of ChatGPT found that \enquote{LLM-generated code
 is about as likely to contain vulnerabilities as developer-written
@@ -1733,7 +1792,7 @@ Agents that work by themselves fare no better: in one study of 186
 real tasks, 57\% of one agent's solutions worked, and 11.8\% both
 worked and were secure\autocite{Zhao2026VibeCoding}.
 
-On the second point, a comparison of 32 models, which has not yet been
+On the third point, a comparison of 32 models, which has not yet been
 through peer review, found that \enquote{\textins*{n}ewer models do
 become safer in absolute terms, although no family closes the
 gap}\autocite{SantosdeMoura2026Newer}, the gap being that between code
@@ -1742,7 +1801,9 @@ Better is not the same as safer, either: an earlier comparison found
 that \enquote{\textins*{m}odels that are more capable at coding tend to be more
 prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
 
-The third point is the one most often repeated, and the weakest.
+That people write less secure code with an AI assistant, the question
+of \cref{ex:code-with}, is the claim most often repeated, and the
+weakest.
 In one experiment with 47 participants, most of them university
 students, those who had an AI assistant wrote less secure code and were
 more likely to believe that their code was
@@ -1768,10 +1829,24 @@ review it, how to state what it must do and, for some programs, how to
 prove that it does.
 That is what a master's degree in computer science is about.
 
+\ltnote{%
+  Relevant learning objectives:
+  \cref{SecLOCheck,SecLOAgents}.
+
+  \Cref{ex:code,ex:code-with,ex:packages} are told, not experienced:
+  the studies
+  are reported with who took part and which models they used, and the
+  one finding that is contested is presented as contested.
+  \Cref{ex:packages} is optional.
+  It is placed here, after the students have been the attacker, so that
+  \enquote{less secure} has a meaning for them: they know what somebody
+  can do with a check that is missing.
+}
+
 \begin{frame}
   \begin{example}[Packages that do not exist]\label{ex:packages}
     AI tools sometimes recommend a software package that does not
-    exist.
+    exist\autocite{Spracklen2025Package}.
     Whoever registers that name decides what you install.
     Check that a package is real, and the one you meant, before
     installing it.
