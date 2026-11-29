@@ -797,13 +797,13 @@ print(ask(
 \begin{frame}
   \begin{example}[Gaining most is not catching up]
     \label{ex:gains-gap}
-    In an experiment that sorted people by education:
+    In an experiment\autocite{Cruces2026Does} that sorted people by
+    education:
     \begin{itemize}
       \item With AI everyone did better, and the less educated gained
         most.
       \item The more educated used the tool more effectively.
-      \item When the AI was taken away, the gap came
-        back\autocite{Cruces2026Does}.
+      \item When the AI was taken away, the gap came back.
     \end{itemize}
   \end{example}
 \end{frame}
@@ -825,10 +825,9 @@ print(ask(
   \begin{example}[What was felt, and what was measured]
     \label{ex:gains-felt}
     Sixteen experienced developers worked on their own projects, with
-    and without AI.
+    and without AI\autocite{Becker2025Measuring}.
     With AI they were 19\% slower.
-    They believed that it had made them 20\%
-    faster\autocite{Becker2025Measuring}.
+    They believed that it had made them 20\% faster.
   \end{example}
 \end{frame}
 
@@ -1533,13 +1532,13 @@ actions the program controls, and the bot is then allowed to do less.
 
 \begin{frame}
   \begin{remark}[Who answers for the bot]
-    In 2024 a tribunal in Canada held the airline Air Canada
-    responsible for what the chatbot on its website had told a
-    customer about refunds.
+    In 2024 a tribunal in Canada\autocite{Sookman2024Moffatt} held the
+    airline Air Canada responsible for what the chatbot on its website
+    had told a customer about refunds.
     The airline had argued that the chatbot answered for its own words.
     The tribunal did not accept that: the chatbot was part of the
     airline's website, and the airline answers for what its website
-    says\autocite{Sookman2024Moffatt}.
+    says.
   \end{remark}
 \end{frame}
 
@@ -1554,9 +1553,9 @@ that \enquote{the chatbot is a separate legal entity that is responsible
 for its own actions}, and answered that \enquote{\textins*{i}t makes no
 difference whether the information comes from a static page or a
 chatbot.}\autocite{Sookman2024Moffatt}
-That chatbot was not built on a language model: according to the
-airline it was \enquote{developed before generative AI capabilities
-\dots{} became available}\autocite{Beazley2024Proving}.
+That chatbot was not built on a language model: a spokesperson for the
+airline said that it was \enquote{developed before generative AI
+capabilities} became available\autocite{Beazley2024Proving}.
 The case is here for what it says about responsibility, and that
 answer does not depend on how the chatbot was built: what a company's
 bot tells a customer, the company has told the customer.
@@ -1690,11 +1689,11 @@ task.
 
 \begin{frame}
   \begin{example}[It has happened: EchoLeak]\label{ex:echoleak}
-    In 2025, researchers showed that one e-mail sent to a user of
-    Microsoft's office assistant Copilot could make the assistant send
-    that user's data to the attacker.
-    The user did not have to click on
-    anything\autocite{Reddy2025EchoLeak}.
+    In 2025, researchers
+    showed\autocite[Described in][]{Reddy2025EchoLeak} that one e-mail
+    sent to a user of Microsoft's office assistant Copilot could make
+    the assistant send that user's data to the attacker.
+    The user did not have to click on anything.
   \end{example}
 \end{frame}
 
@@ -1702,6 +1701,8 @@ The attack is known as EchoLeak, \enquote{a zero-click prompt injection
 vulnerability in Microsoft 365 Copilot that enabled remote,
 unauthenticated data exfiltration via a single crafted
 email}\autocite{Reddy2025EchoLeak}.
+Researchers at the company Aim Security disclosed it in June 2025; the
+account here is from a case study that others wrote afterwards.
 All three conditions were there.
 The assistant could read the user's e-mail, files and chats; it read
 incoming e-mail, which anyone can send; and the way out was a picture
@@ -1727,7 +1728,8 @@ during a period when nothing was supposed to be changed, did this:
 The head of the company behind the agent answered:
 \enquote{Unacceptable and should never be possible.}%
 \autocite{Masad2025Unacceptable}
-The data could be restored from a backup.
+The data could be restored: the founder wrote later that
+\enquote{the rollback did work}\autocite{Lemkin2025Production}.
 No attacker was involved: the agent had been given the power to delete
 the database, and one day it used it.
 
@@ -1748,20 +1750,6 @@ asks who checks.
         developers\autocite{Belozerov2026Repair}.
       \item Newer models do better, and not enough to skip
         checking\autocite{SantosdeMoura2026Newer}.
-    \end{itemize}
-  \end{example}
-\end{frame}
-
-\begin{frame}
-  \begin{example}[With AI, or without?]\label{ex:code-with}
-    Do people write less secure code \emph{with} AI than without?
-    \begin{itemize}
-      \item One well-known study said yes, and they trusted it
-        more\autocite{Perry2023Users}.
-      \item The largest study so far found no significant
-        difference\autocite{Jost2026Gemini}.
-      \item Smaller ones found little or
-        none\autocite{Sandoval2023LostC,Asare2024UserCentered}.
     \end{itemize}
   \end{example}
 \end{frame}
@@ -1800,6 +1788,20 @@ that works and code that is also secure.
 Better is not the same as safer, either: an earlier comparison found
 that \enquote{\textins*{m}odels that are more capable at coding tend to be more
 prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
+
+\begin{frame}
+  \begin{example}[With AI, or without?]\label{ex:code-with}
+    Do people write less secure code \emph{with} AI than without?
+    \begin{itemize}
+      \item One well-known study said yes, and they trusted it
+        more\autocite{Perry2023Users}.
+      \item The largest study so far found no significant
+        difference\autocite{Jost2026Gemini}.
+      \item Smaller ones found little or
+        none\autocite{Sandoval2023LostC,Asare2024UserCentered}.
+    \end{itemize}
+  \end{example}
+\end{frame}
 
 That people write less secure code with an AI assistant, the question
 of \cref{ex:code-with}, is the claim most often repeated, and the
