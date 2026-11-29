@@ -233,7 +233,11 @@
 }
 \makeatother
 
-\InputIfFileExists{bot-url.tex}{}{}
+% latexmk reads a line ``No file X.'' in the log as a source file that
+% is missing, and runs LaTeX again when the file has appeared.  Without
+% the line it would find slides built before the bot started up to
+% date, and they would keep saying that the address is on the board.
+\InputIfFileExists{bot-url.tex}{}{\typeout{No file bot-url.tex.}}
 \providecommand{\boturl}{}
 \makeatletter
 \@ifclassloaded{beamer}{%
