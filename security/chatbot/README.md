@@ -21,7 +21,39 @@ that the key store, which exists outside the sandbox, cannot be seen
 inside it, and fails if there is no key store at all. No test calls
 the model or reaches the network.
 
-## Starting the bot
+## Starting everything with one command
+
+On the lecture's wifi, in the deck's directory:
+
+```
+cd security
+make present                 # about 40 students (the default)
+make present STUDENTS=80     # the whole class of 80
+```
+
+It starts the bot in the background, then `mentipy present`, which
+starts the polls, builds the slides with both servers' addresses as QR
+codes (a few minutes) and opens them in `pdfpc`. The bot's dashboard
+opens in the browser, and what the bot prints goes to
+`security/bot.log`. Control-C in that terminal stops the polls and the
+bot, which then reports what it spent; the slides stay open. The slides
+as they were before the build are kept as
+`security/slides-before-present.pdf`.
+
+The polls are served on port 8082, since Mentipy's own default, 8080,
+is the bot's. For the same reason, a `mentipy present` started by hand
+beside the bot needs `--port 8082`: without it, the one started last
+stops with "Address already in use".
+
+Other options for the bot go in `BOTFLAGS`
+(`make present BOTFLAGS=--hardened`), options for `mentipy present` in
+`MENTIPYFLAGS`. To restart the polls during the lecture without losing
+the bot's meter and reviews, start the bot in a terminal of its own, as
+below, before `make present`: a bot that is already running is used and
+left running. Then `make present MENTIPYFLAGS=--no-slides` restarts
+only the polls, without a second `pdfpc`.
+
+## Starting the bot alone
 
 On the lecture's wifi:
 

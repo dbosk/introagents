@@ -88,6 +88,18 @@ slides.pdf: slides-body.tex
 ${PDFS}: ${SRC} ${EXAMPLES}
 
 
+# The lecture in one command (see present.sh): start the support bot,
+# then `mentipy present`, which starts the polls, builds the slides with
+# both servers' addresses as QR codes and opens them.  Control-C stops
+# the polls and the bot.  For the whole class: make present STUDENTS=80
+BOTFLAGS+=	$(if ${STUDENTS},--students ${STUDENTS})
+
+.PHONY: present
+present: ${MENTIPY_STAMP}
+	${MAKE} -C chatbot bot
+	BOTFLAGS="${BOTFLAGS}" ./present.sh ${MENTIPYFLAGS}
+
+
 .PHONY: clean
 clean:
 	${RM} notes.pdf slides.pdf

@@ -3606,6 +3606,10 @@ is the first thing after the interrupt, and it does no more work than
 reading three counters: Control-C also stops the sandbox's
 [[bwrap]], which then kills the bot (\cref{bot:sandbox}), so there is
 only a moment for it.
+The last of the lines at the start is flushed, so that all of them can
+be read at once also when the output goes to a file: the deck's
+[[make present]] starts the bot in the background, shows these lines
+from its log and finds the dashboard's address in them.
 
 <<functions>>=
 def main(argv=None):
@@ -3629,7 +3633,10 @@ def main(argv=None):
         f"total ${limits.total_budget:.2f}, {limits.in_flight} calls at once"
     )
     print(f"Phones:    {phone_url(args)}")
-    print(f"Dashboard: http://127.0.0.1:{args.dashboard_port}/  (laptop only)")
+    print(
+        f"Dashboard: http://127.0.0.1:{args.dashboard_port}/  (laptop only)",
+        flush=True,
+    )
     try:
         phone.serve_forever()
     except KeyboardInterrupt:

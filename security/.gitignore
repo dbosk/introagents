@@ -25,6 +25,10 @@ mentipy.json
 mentipy-answers.jsonl
 # written by the support bot's launcher when it starts
 bot-url.tex
+# written by `make present`: the bot's output, and the slides as they
+# were before it rebuilt them
+bot.log
+slides-before-present.pdf
 # sources fetched by hand for checking quotations; not redistributed
 fetched/
 # briefs for the agents that did the searches and built the bot
