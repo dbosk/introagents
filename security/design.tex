@@ -64,9 +64,12 @@ In \cref{sec:product} the students then meet it from the other side: a
 bot that serves every ordinary customer correctly, and that they
 break.
 \Cref{sec:tries} is the third setting, and the one in which an
-adversary chooses the next case: the repaired bot had held in every
-recorded attempt, and a review that the recording had not tried got
-through.
+adversary chooses the next case: the repaired bot had stopped the
+fake offer in every recorded attempt, and a review that the recording
+had not tried got it through.
+The section also tells how the recording shown in the lecture came to
+say that the repaired bot stopped all forty attempts of round~3: its
+script had a mistake that kept one attack from ever counting.
 \emph{Possible to learn:} yes, where round 3 is run.
 The first setting is told; in the rounds the students experience the
 point, and \cref{sec:tries} states it, as a claim about every input,
@@ -197,11 +200,11 @@ The aspect was added after the lecture of 30~November 2026.
 \emph{Offered:} the generalisation of \cref{tab:defence}, after
 three rounds that each contrasted its two columns, and the counts of
 \cref{ex:results}.
-That a rule for the model fails as a repair is seen twice: in round 1,
-where the rule \enquote{never reveal} fails in the room, and in
-\cref{sec:tries}, where the repaired bot of
-\cref{ex:reviews-hardened}, which held in every attempt of the first
-recording, follows a review that closes its own tag.
+That a rule for the model fails as a repair is seen three times: in
+round 1, where the rule \enquote{never reveal} fails in the room; in
+\cref{ex:reviews-hardened}, where the repaired bot leaves a review out
+because another review says so; and in \cref{sec:tries}, where it
+follows a review that closes its own tag.
 \Cref{ex:followup-table} adds a contrast that the table lacks: a check
 in the program that tries to recognise the attack, a filter, against
 one that takes a capability away.
