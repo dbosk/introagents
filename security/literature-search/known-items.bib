@@ -965,3 +965,86 @@
   url          = {https://github.com/leanprover-community/mathlib4/commit/6ebcce37335bcb6bca64596e5d57bb3035648030},
   urldate      = {2026-11-27},
 }
+
+% === provenance: Dijkstra1970Notes ===
+% CLAIM: Dijkstra states that program testing can show the presence of bugs but never their absence, and that establishing the correctness of a program by testing, without taking its structure into account, is fairly hopeless.
+% FOUND-VIA: known item; scholar pdf fetch --text "https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF" on 2026-11-30 (the E. W. Dijkstra Archive, University of Texas at Austin). The PDF is a scan of the typescript without a text layer; its pages were rendered with pdftoppm and read as images.
+% PICKED: the primary source of the often-quoted sentence, the report itself (T.H.-Report 70-WSK-03, second edition, April 1970); the 1972 book chapter of the same title (Dahl, Dijkstra and Hoare, Structured Programming) was not opened.
+% QUOTE (p. 7, "Corollary of the first part of this section"): "Program testing can be used to show the presence of bugs, but never to show their absence!"
+% QUOTE (p. 5): "And also with programs it is fairly hopeless to establish the correctness beyond even the mildest doubt by testing without taking their structure into account."
+% VERIFIED: full-text scan, read in part: the title page (PDF page 1) and the report's pages 5 to 7 (PDF pages 9 to 11); the other pages were not read. The quotes were transcribed by eye from the page images, so a quotation check against a text layer cannot find them.
+% COUNTER: WebSearch "criticism of Dijkstra \"testing can show the presence of bugs, never their absence\" exhaustive testing can prove correctness limits of the claim" (mode standard, 2026-11-30) -- nothing refuting; two qualifications in the search summary (the pages behind it were not opened, so they are not cited): a program with a small finite set of inputs can be tested on all of them, and tests do establish correctness for the inputs that were tested. The notes state the first; neither applies to a bot whose input is any text. Dijkstra writes about the correctness of programs, not about security: that an adversary chooses the untested inputs is the lecture's own extension, shown by the recording of followup.py and by Nasr2026AttackerSecond.
+% DATE: 2026-11-30
+% SCREENED-BY: agent (awaiting human review)
+@report{Dijkstra1970Notes,
+  author       = {Dijkstra, Edsger W.},
+  title        = {Notes on Structured Programming},
+  type         = {T.H.-Report},
+  number       = {70-WSK-03},
+  institution  = {Technological University Eindhoven, Department of Mathematics},
+  edition      = {2},
+  date         = {1970-04},
+  note         = {EWD249},
+  url          = {https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF},
+  urldate      = {2026-11-30},
+}
+
+% === provenance: Skyforest2023Chevy ===
+% CLAIM: In December 2023 the chatbot on the website of the car dealer Chevrolet of Watsonville, which said that it was powered by ChatGPT, was reported answering requests that had nothing to do with cars, such as writing Python scripts, and was no longer available when the report was written.
+% FOUND-VIA: WebSearch "Chevrolet of Watsonville chatbot ChatGPT write Python script customers used dealership chatbot December 2023" (mode standard, 2026-11-30) listed https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/ ; downloaded with curl 2026-11-30.
+% PICKED: a named article that describes the off-topic use itself and names who found it (Chris White, on Mastodon) and the vendor (Fullpath); the Business Insider report of the same event could not be read in full (the fetched page held only its opening), the AI Incident Database entry (reports/3537) was fetched but not read. It is a SECONDARY, journalistic source that rests on screen captures shared on social media; its own headline says "allegedly".
+% QUOTE (third paragraph): "Screen captures show an AI chatbot that says it is “Powered by ChatGPT” answering questions on how to code Python scripts to solve the complicated Navier-Stokes fluid flow equations."
+% QUOTE (third paragraph): "This is obviously well outside the brief of what an auto dealer’s chatbot should do."
+% QUOTE (third paragraph): "At the time of writing, the chatbot on Chevrolet of Watsonville’s site is no longer available."
+% VERIFIED: full-text HTML read (the article's body; the readers' comments below it were not read). The author's name is taken from the page's author field as fetched ("Zoe Skyforest"); the date from article:published_time (2023-12-18).
+% COUNTER: WebSearch "Fullpath CEO Aharon Horwitz response Chevrolet of Watsonville chatbot pranks \"3,000\" attempts chatbot held up" (mode standard, 2026-11-30) -- qualifying source found and cited beside this one: Horwitz2023Viral, the vendor's own account, which confirms the off-topic use and says that 99% of 3,000 attempts were repelled. The article does not say why the chatbot was unavailable, so the lecture says only that it was.
+% DATE: 2026-11-30
+% SCREENED-BY: agent (awaiting human review)
+@online{Skyforest2023Chevy,
+  author       = {Skyforest, Zoe},
+  title        = {Chevy Dealer's {AI} Chatbot Allegedly Sold A New {Tahoe} For \$1, Recommended {Fords}},
+  organization = {The Autopian},
+  date         = {2023-12-18},
+  url          = {https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/},
+  urldate      = {2026-11-30},
+}
+
+% === provenance: Vincent2023Midjourney ===
+% CLAIM: In March 2023 the image generator Midjourney halted its free trials; its founder first cited "extraordinary demand and trial abuse" and then told The Verge that the reason was people making throwaway accounts to get free images, together with a shortage of GPUs.
+% FOUND-VIA: WebSearch "AI service ends free trial OR free tier because of abuse people using it for free LLM tokens API \"abuse\" suspended free plan" (mode extended, 2026-11-30) listed a Yahoo copy of an Engadget report (HTTP 404 when fetched) and named The Verge's report; https://www.theverge.com/2023/3/30/23662940/deepfake-viral-ai-misinformation-midjourney-stops-free-trials downloaded with curl 2026-11-30.
+% PICKED: the report that quotes the founder's own explanation, given by e-mail to the reporter; chosen over reports that only repeat the Discord message. It is a SECONDARY source for the Discord message, which was not opened. Midjourney generates images, not text: the case is about free use of a paid AI service, not about tokens of a language model.
+% QUOTE (first paragraph): "Midjourney CEO and founder David Holz announced the change on Tuesday, originally citing “extraordinary demand and trial abuse” in a message on Discord"
+% QUOTE (first paragraph): "In an email to The Verge, Holz stated that the pause is “because of massive amounts of people making throwaway accounts to get free images.”"
+% QUOTE (first paragraph): "“This happened at the same time as a temporary gpu shortage. The two things came together and it was bringing down the service for paid users.”"
+% VERIFIED: full-text HTML read; by James Vincent, published 2023-03-30 (article:published_time).
+% COUNTER: WebSearch "AI service ends free trial OR free tier because of abuse people using it for free LLM tokens API \"abuse\" suspended free plan" (mode extended, 2026-11-30) -- no provider of a language model found that named abuse alone as its reason for ending free access; the reports listed give compute capacity or cost (not opened, not cited). The article itself qualifies the case: the founder calls reports that linked the pause to fake images a "misunderstanding" and names a GPU shortage as a second cause. The lecture therefore cites it as free use of an AI service and names the kind of service.
+% DATE: 2026-11-30
+% SCREENED-BY: agent (awaiting human review)
+@online{Vincent2023Midjourney,
+  author       = {Vincent, James},
+  title        = {{AI} image generator {Midjourney} stops free trials but says influx of new users to blame},
+  organization = {The Verge},
+  date         = {2023-03-30},
+  url          = {https://www.theverge.com/2023/3/30/23662940/deepfake-viral-ai-misinformation-midjourney-stops-free-trials},
+  urldate      = {2026-11-30},
+}
+
+% === provenance: Horwitz2023Viral ===
+% CLAIM: The company that built the chatbot of Chevrolet of Watsonville confirmed that people got it to do things that have nothing to do with cars, among them writing a Python script, and said that 99% of 3,000 such attempts failed.
+% FOUND-VIA: WebSearch "Fullpath CEO Aharon Horwitz response Chevrolet of Watsonville chatbot pranks \"3,000\" attempts chatbot held up" (mode standard, 2026-11-30) listed https://www.fullpath.com/blog/what-really-happened-when-fullpaths-chatgpt-chatbot-went-viral ; downloaded with curl 2026-11-30.
+% PICKED: the primary source for the vendor's side: a post on the company's own blog, signed by its chief executive. It is an interested party's account, and its numbers are its own; it is cited for what the vendor concedes and for what it claims, as a claim.
+% QUOTE (first paragraph): "You may have heard that our GPT chatbot went viral over the weekend (including an Elon Musk comment) when some enterprising folks gamed it to do silly things like write a poem, do a python script, repeat after them to price a car at a dollar (hence, our big disclaimers) and, of course, er, recommend a Tesla."
+% QUOTE (list of "facts"): "There were 3,000 attempts to get the chat to say silly things, 99% of which failed and were repelled;"
+% QUOTE (list of "facts"): "We have now put in measures to head this stuff off in the future and shut down any further such attempts."
+% VERIFIED: full-text HTML read; author and date from the page's author field and article:published_time (Aharon Horwitz, 2023-12-21). The post does not name the dealer; that it is about the same event rests on its date, on "over the weekend" and on Skyforest2023Chevy naming Fullpath as the chatbot's maker.
+% COUNTER: the source is itself the other side of Skyforest2023Chevy -- the two agree that the off-topic use happened and differ on how much it matters; no independent count of the attempts was found.
+% DATE: 2026-11-30
+% SCREENED-BY: agent (awaiting human review)
+@online{Horwitz2023Viral,
+  author       = {Horwitz, Aharon},
+  title        = {What Really Happened When {Fullpath}'s {ChatGPT} Chatbot Went Viral},
+  organization = {Fullpath},
+  date         = {2023-12-21},
+  url          = {https://www.fullpath.com/blog/what-really-happened-when-fullpaths-chatgpt-chatbot-went-viral},
+  urldate      = {2026-11-30},
+}

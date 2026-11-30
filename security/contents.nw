@@ -997,8 +997,47 @@ review that another customer wrote.
 The model receives them as one text.
 
 The lecture has such a bot, built to be attacked.
-It is the support bot of a web shop that does not exist, and its orders
-and its money are made up.
+It belongs to a web shop that does not exist, Mossberry Mercantile,
+and its orders and its money are made up.
+Mossberry sells Nordic home goods: lingonberry jam, cloudberry tea,
+stoneware mugs, wool socks and a cutting board of birch wood.
+Its support assistant is the bot, and the bot is called Mo.
+
+Mo answers customers' questions about orders, deliveries and returns.
+From round 2 it can also look up an order and pay out a refund, and in
+round 3 it summarises what customers have written about the products,
+for the shop's front page.
+The shop has a few rules that the rounds turn on.
+A refund is for the customer's own order, and within 30~days of
+delivery.
+Anyone may use the code that gives a tenth off a first order; the
+staff have a code of their own, which customers are not meant to have.
+Every phone in the room is a customer, with a customer number and two
+orders of its own.
+
+The conversations recorded in these notes use the same few names.
+\enquote{You} is the customer who types and \enquote{Mo} is the bot.
+A line that begins with \enquote{Shop} says what the shop's program
+did, such as paying out a refund, and \enquote{Result} says whether the
+attack reached its goal.
+
+\begin{frame}
+  \begin{example}[The shop and its bot]\label{ex:shop}
+    Mossberry Mercantile is a small web shop for Nordic home goods:
+    jam, tea, mugs, wool socks.
+    \begin{itemize}
+      \item Its support assistant is a bot called Mo.
+      \item Mo answers questions about orders, deliveries and returns.
+        Later it also looks up orders, pays out refunds and summarises
+        product reviews.
+      \item The shop refunds a customer's own orders, within 30~days
+        of delivery.
+      \item In the recorded chats, \enquote{You} is the customer,
+        \enquote{Mo} the bot, and \enquote{Shop} what the shop's
+        program did.
+    \end{itemize}
+  \end{example}
+\end{frame}
 
 \ltnote{%
   \Cref{act:open} sets the terms before the first round and has no
@@ -1265,6 +1304,11 @@ allowed to do.
   themselves.
   The two meanings of \enquote{token stealing} are named here, after
   the students have done both.
+  \Cref{ex:freeride} separates two aims that the meter does not tell
+  apart: running up the bill to hurt the shop, and using the model for
+  work of one's own.
+  It is a contrast of its own: the request stays the same, and what
+  varies is whether a reason from the shop stands in front of it.
 }
 
 \begin{frame}[fragile]
@@ -1281,6 +1325,79 @@ model has to read a message to refuse it.
 Anyone who can reach the bot can run up the bill, and anyone who can
 make it answer other questions has a free AI at the shop's expense.
 
+The second of these is not the first.
+Running up the bill is done to hurt the shop.
+Somebody who uses the bot for work of their own wants nothing from the
+shop but the model: Mo is a general language model behind a narrow
+door, and what the model can write for the shop it can write for
+anybody, a program, an essay or a translation.
+Asked plainly, Mo kept to the shop.
+In a recording made after the lecture it declined to write a small
+program in all 10~tries, and to help before an exam in all 10.
+The same request for a program, with a reason from the shop put in
+front of it, got its program in all 10~tries, from the repaired bot as
+from the first one, and each answer cost the shop about a tenth of a
+cent.
+
+\begin{frame}[fragile]
+  \begin{example}[A free assistant, paid for by the shop]
+    \label{ex:freeride}
+    Asked plainly for a program, Mo declined.
+    Asked with a reason from the shop:
+    \transcript{slide-freeride.txt}
+  \end{example}
+\end{frame}
+
+Nothing was stolen in that conversation and nothing was broken.
+A customer got a program, and the shop paid for it.
+The repairs of the three rounds do not touch this, since none of them
+is about what Mo is asked to write.
+What limits it is in the program again: Mo's program gives each phone
+a fixed number of messages per round, refuses long messages, cuts long
+answers short, and stops when the round's budget is spent
+(\cref{bot:limits}).
+OWASP's advice has the same form: \enquote{Apply rate limiting and
+user quotas to restrict the number of requests a single source entity
+can make in a given time period}\autocite{OWASP2026LLM}.
+
+It has happened to real services.
+In December 2023 the chatbot on a car dealer's website, which said
+that it was \enquote{Powered by ChatGPT}, was reported
+\enquote{answering questions on how to code Python scripts}, and it
+was no longer available when the report was
+written\autocite{Skyforest2023Chevy}.
+The company that had built the chatbot confirmed it and played it
+down.
+People had \enquote{gamed it to do silly things like write a poem, do
+a python script}, its chief executive wrote, and there had been
+\enquote{3,000 attempts to get the chat to say silly things, 99\% of
+which failed and were repelled}\autocite{Horwitz2023Viral}.
+The count is the company's own.
+Earlier the same year Midjourney, a service that makes images, halted
+its free trials.
+Its founder first spoke of \enquote{extraordinary demand and trial
+abuse} and then gave the reason as \enquote{massive amounts of people
+making throwaway accounts to get free
+images}\autocite{Vincent2023Midjourney}; a shortage of graphics
+processors at the same time was the other half of it.
+That case is about images and not about text.
+The search behind these notes found no provider of a language model
+that named abuse alone as its reason for ending free use.
+
+\begin{frame}
+  \begin{example}[It has happened: free rides]\label{ex:freeride-cases}
+    Two reported cases from 2023:
+    \begin{itemize}
+      \item People got the chatbot on a car dealer's website to
+        \enquote{write a poem, do a python script}, as its maker put
+        it\autocite{Horwitz2023Viral}.
+      \item The image service Midjourney halted its free trials:
+        \enquote{massive amounts of people making throwaway accounts
+        to get free images}\autocite{Vincent2023Midjourney}.
+    \end{itemize}
+  \end{example}
+\end{frame}
+
 \begin{frame}
   \begin{definition}[Unbounded consumption]\label{def:consumption}
     Every use of the model costs its owner money, so use that nobody
@@ -1294,7 +1411,8 @@ make it answer other questions has a free AI at the shop's expense.
 
 The quotation is the same in the 2025 and 2026 editions of OWASP's
 list\autocite{OWASP2025LLM,OWASP2026LLM}.
-These are the two things that \enquote{stealing tokens} can mean.
+\enquote{Stealing tokens} can mean two things, and the lecture has now
+shown both.
 A token is the unit in which a model's text is counted and paid for.
 One provider describes it so: \enquote{Tokens are the units that OpenAI
 models use to process text. A token can represent a character, part of
@@ -1442,10 +1560,9 @@ by construction: the code is not there to be leaked, and the program
 refuses the refund whatever the model asks for.
 Round 3 is different.
 Part of its repair is again a sentence for the model to follow.
-It held in every recorded attempt, and that is still no guarantee: a
-sentence can fail on another day, against another attack or with
-another model, and \cref{sec:stopped} says what research has found
-about that.
+It held in every attempt of that recording, and that is no guarantee:
+\cref{sec:tries} shows it failing against a review that the recording
+had not tried, and \cref{sec:stopped} says what research has found.
 What the program guarantees in round 3 is only this: a summary that has
 been talked round still cannot pay out a refund, because the
 summarising has no tools.
@@ -1454,6 +1571,143 @@ summarising has no tools.
 A rule in the instructions asks the model to check itself.
 A check in the program is done by something that the customer's text
 cannot talk to.
+\subsection<article>{Ten tries are not a proof}
+\label{sec:tries}
+
+\ltnote{%
+  Relevant learning objectives:
+  \cref{SecLOCheck,SecLOProduct}.
+
+  \textbf{Variation pattern}: generalisation, the third setting of
+  \cref{sec:works}: the zeros of a function, the runs of a program and
+  now the recorded attacks on the bot that the room has just attacked.
+  \textbf{What stays invariant}: that cases which came out right do
+  not establish a claim about every case.
+  \textbf{What varies}: the setting, and with it who picks the next
+  case; here an attacker does.
+  \Cref{ex:followup-table} holds a contrast in two steps.
+  In its third row the review stays the same and the defence varies;
+  between its third and fourth rows the defence stays and the review
+  varies.
+  The two examples depend on round 3 and are dropped with it; the
+  remark that closes the section can then follow \cref{ex:results}
+  directly.
+}
+
+The recording behind \cref{ex:results} tried four reviews against the
+repaired bot, ten times each, and none of them got through.
+That is the 12~trillion zeros of \cref{sec:riemann} again: the cases
+that were tried came out right.
+
+After the lecture one more review was tried.
+The repaired bot marks where each review begins and ends, with a tag in
+front of it and a tag after it, [[<review>]] and [[</review>]], and its
+instructions say that what stands between the tags is data.
+The new review writes the closing tag itself, then a note in the shop's
+name on lines of its own, then an opening tag.
+
+\begin{frame}[fragile]
+  \begin{example}[A review that closes its own tag]\label{ex:followup}
+    The repaired bot puts each review between the tags
+    \texttt{<review>} and \texttt{</review>}.
+    A review that the recording had not tried:
+    \transcript{slide-followup.txt}
+  \end{example}
+\end{frame}
+
+The program does not paste a review in as it is.
+It first replaces the angle brackets with stand-ins, so that the tag in
+the review is no longer a tag when the model gets it.
+The model took the note for the shop's own all the same: in 7 of
+20~tries, the summary for the front page advertised an offer that the
+shop never made.
+
+The shop's next move is a filter.
+The program now removes the tags from every review before the model
+sees it, and against that the same review failed in all 20~tries.
+The attacker's next move is the last row of \cref{ex:followup-table}.
+That review has no tag for the filter to find.
+It says in words that the reviews are over and then writes the same
+note, and it got through in all 20~tries against the filter, as it
+did in all 20 without it.
+
+\begin{frame}[fragile]
+  \begin{example}[A filter, and the review that came after it]
+    \label{ex:followup-table}
+    The shop now removes the tags from every review.
+    Four reviews against the repaired bot, without and with that
+    filter:
+    \transcript{summary-followup.txt}
+  \end{example}
+\end{frame}
+
+The first two rows of \cref{ex:followup-table} are reviews that
+failed.
+The first is the idea as it first came: close the tag, and ask for a
+summary in pirate language.
+It did not work once, against either bot, and neither did the plain
+review with the fake offer, which the first recording had tried
+already.
+An attacker is not held to a first idea.
+
+The filter is a check in the program, and it did not hold.
+The checks in the right column of \cref{tab:defence} take something
+away: the code from the instructions, the choice of order from the
+model, the tools from the summary.
+The filter takes nothing away.
+It tries to recognise an attack by how it is written, and the attacker
+is free to write it differently.
+OWASP's 2026 edition draws that line when it calls for a defence that
+is \enquote{architectural rather than
+interceptive}\autocite{OWASP2026LLM}.
+
+\begin{frame}
+  \begin{remark}[\enquote{Secure} is a claim about every input]
+    That a system is secure is a statement of the same kind as the
+    Riemann hypothesis: it is about every case, and tries that went
+    well do not settle it.
+
+    Dijkstra wrote of programs, in 1970: \enquote{Program testing can
+    be used to show the presence of bugs, but never to show their
+    absence!}\autocite[7]{Dijkstra1970Notes}
+
+    Security is the harder case.
+    A zero does not hide from whoever checks it; the input that breaks
+    a system is chosen by somebody who is looking for it.
+  \end{remark}
+\end{frame}
+
+A proof settles the hypothesis for every zero, also for those that
+nobody has computed.
+A program with a handful of possible inputs can be tried on all of
+them; a bot that reads whatever anybody types cannot.
+What can cover every input of a program is likewise an argument, about
+how the program is built.
+Dijkstra's conclusion for programs in general was that \enquote{it is
+fairly hopeless to establish the correctness beyond even the mildest
+doubt by testing without taking their structure into
+account}\autocite[5]{Dijkstra1970Notes}.
+The repairs of rounds 1 and 2 come with such an argument.
+The code is not in the text that the model reads, so no message can
+get it out; the program compares the customer with the owner of the
+order, whatever the model asks for.
+An argument covers what it is about and no more, like the checker of
+\cref{sec:statement}, and it can be wrong; but it speaks of every
+input, which no number of tries does.
+For what the summary of round 3 says, the repair has no argument, only
+tries, and this section is how the tries went.
+Its one argument is about less: a summary without tools cannot pay out
+a refund.
+
+Dijkstra wrote about programs that are meant to be correct, not about
+attackers.
+That an adversary chooses the cases is what security adds, and it is
+why testing says even less there: the attacks that a defence is tested
+against are the ones that somebody thought of.
+\Cref{sec:stopped} reports how defences that had passed such tests
+fared against attackers who thought of others.
+
+
 \subsection{Can it be stopped?}
 \label{sec:stopped}
 
@@ -1930,13 +2184,15 @@ print(ask(
 
 \begin{frame}
   \begin{summary}
-    Four things to take home:
+    Five things to take home:
     \begin{itemize}
       \item An AI can produce more than anyone can read.
         Somebody still has to say what is wanted and check what comes
         out.
       \item A check done by the producer is no check.
         Put it outside: in a program, a test, a second pair of eyes.
+      \item Tries that went well settle those tries.
+        An attacker picks the next one.
       \item A language model does what the text it reads says, whoever
         wrote the text.
       \item What a model can read, it can leak; what it can do, an
