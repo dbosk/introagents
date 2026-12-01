@@ -536,8 +536,14 @@ The checker answers a narrower question than that.
   check the proof against the Lean, and holding the Lean against the
   sentence is left to people.
   \textbf{What stays invariant}: the proof.
+  The example has a second purpose, which is the lecturer's reason for
+  showing the source and not only describing it: the students get a
+  feeling for what Lean looks like, and for how it differs from the
+  Python that they have written themselves, such as [[primes.py]] in
+  \cref{ex:primes}.
+  The comparison is left to them; the text does not spell it out.
   The students are not expected to follow the Lean.
-  They should see how little is left to people, two lines beside
+  They should also see how little is left to people, two lines beside
   17~million, and that this little is what the checker does not do.
   The example was added after the lecture and has not been taught.
 }
