@@ -700,6 +700,19 @@ Claude, he writes, \enquote{far outpaced me near the finish line}, and
 part of the argument lies in a field of which he says that he has
 \enquote{little mastery}\autocite{Alpoge2026Remark}.
 
+The note also says something about time.
+It ends with \enquote{a rough timeline Claude provided after a thorough
+search}: 20 steps of the argument, each with a
+date\autocite{Alpoge2026Remark}.
+The earliest date is 6 October 2026, and the last, beside the result
+itself, is 16 November, so the steps span about six weeks.
+Eleven steps are dated in October, eight on the single day of 15
+November, and none in between.
+How many hours of work that was, and whether anything came before the
+first date, the note does not say.
+By his own account he had prepared for the problem since his student
+days; the steps themselves took six weeks.
+
 \begin{frame}
   \begin{example}[What was already there]\label{ex:statement}
     The exact statement to be proved was in Lean's library before the
@@ -906,6 +919,11 @@ print(ask(
     and without AI\autocite{Becker2025Measuring}.
     With AI they were 19\% slower.
     They believed that it had made them 20\% faster.
+
+    That was in early 2025.
+    When the authors repeated the trial with later tools, they no
+    longer found the slowdown, and they call the new data
+    unreliable\autocite{Becker2026Changing}.
   \end{example}
 \end{frame}
 
@@ -951,12 +969,124 @@ that allowing AI actually increases completion time by
 19\%}\autocite{Becker2025Measuring}.
 These were people well able to judge what the AI produced.
 What they misjudged was how much it had helped them.
+The data are from February to June 2025.
+It is the one study here that its authors have done again with later
+tools, and the slowdown did not come back; \cref{sec:gains-today} says
+what they found and why they do not trust it.
 
 Experiments are not the whole picture.
 A study of the work of 170\,000 programmers on GitHub, which observed
 and did not experiment, found that \enquote{experienced programmers
 capture nearly all of these productivity and exploration
 gains}\autocite{Daniotti2026Who}.
+
+All of these studies were made with the AI of their year, and
+\cref{tab:gains-when} says which year and which AI.
+
+\ltnote{%
+  Relevant learning objectives: \cref{SecLOEvidence}.
+
+  \Cref{tab:gains-when} opens a dimension that the examples before it
+  hold fixed without saying so: the AI.
+  \textbf{What varies}: the year of the data and the AI used.
+  \textbf{What stays invariant}: the studies, which are the ones that
+  the students have just met.
+  The table cannot show a result changing with the AI, since no row is
+  the same study done again with a newer model.
+  It shows that the question is open, and \cref{sec:gains-today} says
+  what a search for such repeats found.
+  The slides set the table as two, four studies on each, so that each
+  slide has room for its sources.
+  The table was added after the lecture and has not been taught.
+}
+
+% The rows are written once.  The notes set them as one table; a slide
+% holds four of them with their sources at its foot, so the slides set
+% them as two.
+% Beamer skips what stands between frames, definitions included, hence
+% the mode switch.
+\mode<all>{%
+\newcommand{\whenstudy}[2]{#1\only<presentation>{\autocite{#2}}}
+\newcommand{\whenrowsearly}{%
+  \whenstudy{Customer support}{Brynjolfsson2025Generative}
+    & 2020--21 & a GPT model from OpenAI \\
+  \whenstudy{Programmers, three companies}{Cui2026Effects}
+    & from Sept.\ 2022 & GitHub Copilot \\
+  \whenstudy{Professional writing}{Noy2023Experimental}
+    & by March 2023 & ChatGPT \\
+  \whenstudy{Consultants}{DellAcqua2026Navigating}
+    & spring 2023 & GPT-4 \\}
+\newcommand{\whenrowslate}{%
+  \whenstudy{Entrepreneurs}{Otis2026Uneven}
+    & May--Nov.\ 2023 & GPT-4 \\
+  \whenstudy{Mathematics task}{Kim2024Helping}
+    & Sept.--Oct.\ 2023 & ChatGPT \\
+  \whenstudy{Developers, own projects}{Becker2025Measuring}
+    & Feb.--June 2025 & Claude 3.5 and 3.7 Sonnet \\
+  \whenstudy{Sorted by education}{Cruces2026Does}
+    & Sept.--Nov.\ 2025 & GPT-4.1 \\}
+}
+
+% Notes only, and skipped whole by the slides: a frame for the article
+% alone is still read by beamer, which then warns about the section
+% labels in its caption.
+\mode<article>{%
+  \begin{table}
+    \centering\footnotesize
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      Study & Data from & AI used \\
+      \midrule
+      \whenrowsearly
+      \whenrowslate
+      \bottomrule
+    \end{tabular}
+    \caption{When the studies of \cref{sec:gains} collected their data
+      and which AI their participants used, as far as each study says.
+      \Cref{sec:gains-today} gives the sources row by row.}
+    \label{tab:gains-when}
+  \end{table}
+}
+
+\begin{frame}<presentation>
+  \begin{table}
+    \centering\footnotesize
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      Study & Data from & AI used \\
+      \midrule
+      \whenrowsearly
+      \bottomrule
+    \end{tabular}
+    \caption{The four oldest studies: when they collected their data
+      and which AI their participants used, as far as each study says.}
+  \end{table}
+\end{frame}
+
+\begin{frame}<presentation>
+  \begin{table}
+    \centering\footnotesize
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      Study & Data from & AI used \\
+      \midrule
+      \whenrowslate
+      \bottomrule
+    \end{tabular}
+    \caption{The four most recent studies, in the same way.}
+  \end{table}
+\end{frame}
+
+The oldest data are older than ChatGPT.
+The customer-support study followed a tool \enquote{built on a recent
+version of the Generative Pre-trained Transformer (GPT) family of large
+language models developed by OpenAI}, in a roll-out \enquote{which
+primarily took place during the Fall of 2020 and Winter of
+2021}\autocite{Brynjolfsson2025Generative}.
+ChatGPT opened to the public on 30 November
+2022\autocite{OpenAI2022ChatGPT}.
+The most recent data in the table are from the autumn of
+2025\autocite{Cruces2026Does}.
 
 \begin{frame}
   \begin{remark}[It depends on who can judge the result]
@@ -969,6 +1099,9 @@ gains}\autocite{Daniotti2026Who}.
 
     A proof of the Riemann hypothesis is a task of the second kind: it
     must be judged.
+
+    Which tasks are of which kind depends on the AI, and the studies
+    used the AI of 2020 to 2025.
   \end{remark}
 \end{frame}
 
@@ -979,6 +1112,202 @@ What they do show is that, where the output has to be judged, being
 unable to judge it can turn the help into harm.
 The mathematician of \cref{sec:who} is a case from the other side:
 someone who could say what was wanted and judge what came back.
+Two things are left out of this summary: how old the studies are, and
+how badly proof B fits among them.
+\Cref{sec:gains-today,sec:gains-far} take them up.
+
+\subsection<article>{Would it come out the same today?}
+\label{sec:gains-today}
+
+\Cref{tab:gains-when} takes its dates and its models from the studies
+themselves.
+Four of the studies name the model.
+The consultants worked with \enquote{GPT-4 as available at the end of
+April, 2023}\autocite{DellAcqua2026Navigating}.
+The entrepreneurs had \enquote{a GPT-4-powered AI business mentor via
+WhatsApp}, in an experiment that \enquote{took place from May to
+November 2023}\autocite{Otis2026Uneven}.
+The developers of \cref{ex:gains-felt} \enquote{primarily use Cursor
+Pro, a popular code editor, and Claude 3.5/3.7
+Sonnet}\autocite{Becker2025Measuring}.
+And the experiment of \cref{ex:gains-gap} gave its participants
+\enquote{an embedded GPT-4.1 assistant}, \enquote{between September and
+November 2025}\autocite{Cruces2026Does}.
+
+The other four name a product and no model, and there the dates have to
+do the work.
+The customer-support data are from before ChatGPT.
+The writing experiment used ChatGPT, and the version read here, a
+working paper dated 10 March 2023, gives no dates for the
+experiment\autocite{Noy2023Experimental}.
+GPT-4 came to ChatGPT four days after that date, on 14 March 2023, and
+then for paying subscribers\autocite{OpenAI2026ChatGPTNotes}, so the
+writers cannot have had it there.
+The mathematics experiment \enquote{was conducted in September--October
+2023}, with one group \enquote{instructed to utilize ChatGPT
+actively}\autocite{Kim2024Helping}.
+GPT-4 had by then been in ChatGPT for paying subscribers since March,
+and the study does not say whether its students had it.
+The programmers' study began \enquote{in the first week of September
+2022} and gave its programmers GitHub
+Copilot\autocite{Cui2026Effects}, which had been generally available
+since 21 June 2022\autocite{Dohmke2022Copilot}.
+Which model answered behind Copilot, the study does not say.
+
+How far back is that?
+In November 2026, the month of this lecture, the most recent launch in
+Anthropic's release notes was Claude Fable 5.2, on the
+9th\autocite{Anthropic2026ReleaseNotes}, and OpenAI introduced GPT-6.2
+on the 17th\autocite{OpenAI2026ModelNotes}.
+Claude 3.7 Sonnet, the newer of the two models in the developers'
+trial, had been launched on 24 February
+2025\autocite{Anthropic2026ReleaseNotes}, 21 months earlier.
+The authors of that trial say of their own data that
+\enquote{\textins*{m}ost issues were completed in February and March
+2025, before models like Claude 4 Opus or Gemini 2.5 Pro were
+released}\autocite{Becker2025Measuring}.
+
+Has anybody done the studies again with newer AI, or compared one AI
+with another in the same study?
+\Cref{newer-models:chapter} reports a search for that.
+It found little, and what it found does not all point the same way.
+
+Of the eight studies in \cref{tab:gains-when}, one has been done again
+by its authors: the developers' trial.
+From August 2025 they ran it \enquote{with a larger pool of developers
+using the latest AI tools}, and the slowdown did not come back.
+For the developers who took part both times they \enquote{now estimate
+a speedup of -18\% with a confidence interval between -38\% and
++9\%}\autocite{Becker2026Changing}.
+Read on the scale of the first trial, where tasks took 19\% longer
+with AI, that is 18\% less time with AI, and the interval still
+includes no difference at all.
+The authors do not trust the number.
+Developers who did not want to work without AI stayed away, so that the
+trial \enquote{is thus systematically missing developers who have the
+most optimistic expectations about AI's value}, and the authors call
+their new data \enquote{an unreliable signal}.
+
+Two experiments did what the table cannot do: they gave people AI of
+different strength within one study.
+Three hundred professional translators each worked with one of thirteen
+models, and \enquote{\textins*{g}ains were four times larger for
+lower-skilled workers}\autocite{Merali2024Scaling}.
+For every tenfold increase in the computing used to train the model,
+the slower half of the translators cut their time by 21.1\% and the
+faster half by 4.9\%.
+In the other experiment people made images with an older or a newer
+model, and the \enquote{performance gains from upgrading from DALL-E 2
+to DALL-E 3 are larger at lower points in the outcome
+distribution}\autocite{Jahani2026Prompt}.
+So where the question has been put to an experiment, the better AI
+helped the weakest most, which is the finding of
+\cref{ex:gains-studies} once more.
+Both experiments are far from the lecture's subject.
+The first is one author's preprint on translation, and its strongest
+model is from 2024; the second is about images, and sorts people by
+their result and not by their skill.
+
+Where the output has to be judged, no study has been repeated in a way
+that changes the AI and nothing else.
+The nearest is an experiment on research work, with the AI of 2025 and
+2026 and with participants from undergraduates to senior researchers.
+Its authors write: \enquote{These results contrast with our 2024
+experiment, when AI-assisted teams performed similarly to human-only
+teams on most outcomes}.
+They also write that the two experiments differed in more than the AI,
+so that \enquote{their contrast does not isolate improvements in AI
+capability}\autocite{Aparicio2026Generative}.
+
+A better AI is also not the same as better work.
+In an experiment with more than 500 consultants, data analysts and
+managers and thirteen models, the newer the model, the faster the
+work, and yet \enquote{the quality of human-assisted output remains
+stagnant across model} generations\autocite{Merali2025Scaling}.
+
+No study was found in which newer AI turned the result round, so that
+the most experienced now gained most.
+The search has limits, and \cref{newer-models:chapter} states them.
+Its records were screened by a language model and an AI agent, about
+10\,000 of the records that it returned were counted and not read, and
+most of what it found are preprints.
+
+So the findings about who gains have not been overturned, the
+slowdown of the developers is in doubt, and most of the studies have
+not been done again.
+There is a reason to expect movement, and it lies in how the findings
+are worded: the least experienced gain most on tasks \emph{that the AI
+does well}.
+Which tasks those are is not fixed.
+The consultants' study calls the border between the two kinds of task a
+frontier, and says that \enquote{this frontier is expanding and
+changing}\autocite{DellAcqua2026Navigating}.
+A task whose output had to be judged with the AI of 2023 may be one
+whose output can be used as it comes with the AI of 2026.
+Whether the people who gain most change with it has not been measured:
+the search found no study that follows a task across that border.
+
+\subsection<article>{The far end: a task that a program can check}
+\label{sec:gains-far}
+
+Proof B fits badly among these studies.
+They report averages over many people on everyday tasks, and count
+gains and losses in per cent.
+Proof B is one result, on what the Clay problem description called
+\enquote{probably today the most important open problem in pure
+mathematics}\autocite[1]{Bombieri2000Riemann}.
+It shows what an average cannot: how large the gain can be for one
+person who knows the subject.
+It cannot show how often that happens.
+
+One way to hold the studies and the proof together is the lecture's
+own question, who checks.
+\begin{description}
+  \item[Nobody needs to check.]
+    Where the output can be used as it comes, the least experienced
+    gain most (\cref{ex:gains-studies}).
+  \item[A person who knows the subject must check.]
+    Those who cannot judge the output gain less, or lose
+    (\cref{ex:gains-judgement}).
+  \item[A program can check.]
+    This is proof B.
+    Its 17 million lines were accepted because proof checkers accepted
+    them, and what was left to people was two lines
+    (\cref{ex:lean-statement}).
+    The AI could produce more than anybody has read through, and it
+    still counted.
+\end{description}
+
+The third line is a reading of one case.
+It is not a finding, and three things speak against leaning on it.
+The case is known because it succeeded.
+The same autumn saw OpenAI release \enquote{722 mathematics papers,
+around 45\% of which came with some Lean
+code}\autocite{Buzzard2026Checked}, and \cref{sec:statement} told what
+a count of them found.
+The case says nothing about beginners: no source says whether somebody
+without Alpöge's training could have done what he did (\cref{sec:who}).
+And a program that checks does not promise a gain.
+Software is checked by programs too, by its tests, and yet the one
+trial with experienced developers found them slower with the AI of
+early 2025 (\cref{ex:gains-felt}); a test also covers only the inputs
+that were tried (\cref{sec:works}).
+
+Nor can proof B be given a row in \cref{tab:gains-when}.
+The sources say that Alpöge worked with Claude, and none of them says
+with which model.
+The dates narrow it a little.
+The steps in his note run from 6 October to 16 November 2026
+(\cref{sec:who}), and he published on 20 November.
+Claude Fable 5.2 was launched on 9
+November\autocite{Anthropic2026ReleaseNotes}: a week before the result
+and eleven days before he published it, and a month after the first
+steps.
+So that model was available to the public for the last steps and not
+for the first.
+Alpöge works at Anthropic, and may well have had it, or a model that
+was never available to the public, before the public did.
+That is a guess: no source says so.
 
 \subsection{Competence makes the conversation shorter}
 

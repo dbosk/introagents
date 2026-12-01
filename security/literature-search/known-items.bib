@@ -18,6 +18,7 @@
 % PICKED: the official Millennium Problem statement, written by the Clay-appointed author; the only candidate asked for.
 % QUOTE (p.1): "The nontrivial zeros of ζ(s) have real part equal to 1/2."
 % QUOTE (p.1): "The function ζ(s) has zeros at the negative even integers −2, −4,... and one refers to them as the trivial zeros."
+% QUOTE (p.1): "In the opinion of many mathematicians the Riemann hypothesis, and its extension to general classes of L-functions, is probably today the most important open problem in pure mathematics."
 % QUOTE (p.1): "Riemann [Ri] obtained an analytic formula for the number of primes up to a preassigned limit. This formula is expressed in terms of the zeros of the zeta function"
 % QUOTE (p.4): "The failure of the Riemann hypothesis would create havoc in the distribution of prime numbers."
 % QUOTE (p.2): "the number π(x) of primes up to x is well approximated by the function"
@@ -218,7 +219,10 @@
 % QUOTE (p.3): "I was also, so to speak, out of my element, in that I personally have little mastery of automorphic forms on higher rank groups (youthful foolish stubbornness)."
 % QUOTE (p.3): "I also emphasize that I may have baked lots of strange suboptimal choices into the argument, and expect short arguments to follow fairly quickly"
 % QUOTE (p.3): "So here is a rough timeline Claude provided after a thorough search."
-% VERIFIED: full-text PDF read (4 pages); the "..." in the first quote stands for the footnote marker 1 (links to lean.tar.gz.part01 to part14). The note says "Riemann Hypothesis", then "Generalized Riemann Hypothesis" by name and expects the "Extended Riemann Hypothesis"; it gives no line count (the 17 million lines come from LeanFRO2026Verification; the note links only 14 archive parts) and mentions no page count except the footnote joke.
+% QUOTE (p.3, first item of the timeline): "1. 10/6/26: Stepanov determinant."
+% QUOTE (p.4, an item of the timeline): "8. 11/15/26: Iterated theta lifts"
+% QUOTE (p.4, last item of the timeline): "20. 11/16/26: GRH."
+% VERIFIED: full-text PDF read (4 pages); the "..." in the first quote stands for the footnote marker 1 (links to lean.tar.gz.part01 to part14). The note says "Riemann Hypothesis", then "Generalized Riemann Hypothesis" by name and expects the "Extended Riemann Hypothesis"; it gives no line count (the 17 million lines come from LeanFRO2026Verification; the note links only 14 archive parts) and mentions no page count except the footnote joke. Read again on 2026-12-01 (pdftotext of a new download) for the timeline on pp. 3-4: 20 numbered items, each with a date written month/day/year (an item dated "10/19/26" rules out day/month). Eleven items are dated in October 2026 (10/6 four times, 10/8, 10/9, 10/14 twice, 10/19 twice, 10/20), eight on 11/15/26, and the last, "GRH", on 11/16/26; none between 20 October and 15 November. The items are not in date order. The note says the timeline was provided by Claude; it states no hours and no starting date of the work.
 % COUNTER: searched for later corrections of the note: the PDF served on 2026-11-27 has creation date 20 Nov 2026 13:52 and is byte-identical to the earlier copy -- no revision. Footnote 2 ("hit 250, 000+ pages") was later said by Alpöge to be a joke per Quanta (Kakaes2026Transformation, 24 Nov); the claim is not used here. Litt2026Noise and Rubinstein2026Alpoge describe the claim as RH plus GRH for Dirichlet L-functions, narrower than the note's "Generalized ... and Extended" language.
 % DATE: 2026-11-27
 % SCREENED-BY: agent (awaiting human review)
@@ -1051,4 +1055,144 @@
   date         = {2023-12-21},
   url          = {https://www.fullpath.com/blog/what-really-happened-when-fullpaths-chatgpt-chatbot-went-viral},
   urldate      = {2026-11-30},
+}
+
+% === provenance: OpenAI2022ChatGPT ===
+% CLAIM: OpenAI introduced ChatGPT as a free research preview on 30 November 2022.
+% FOUND-VIA: known item: the vendor's own announcement, URL tried directly: https://openai.com/index/chatgpt/ ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted.
+% PICKED: primary source (vendor's announcement post); the only page of the vendor with this date (the ChatGPT release notes start in December 2022).
+% QUOTE (header): "OpenAI November 30, 2022 Product Introducing ChatGPT"
+% QUOTE (body): "During the research preview, usage of ChatGPT is free. Try it now at chatgpt.com"
+% QUOTE (body): "Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment"
+% VERIFIED: full-text HTML read; the post bears the date 30 November 2022, says ChatGPT is available at chatgpt.com, and calls the launch a research release. A banner on the page says that the post introduced ChatGPT in 2022 and that ChatGPT has evolved since.
+% COUNTER: read the oldest entries of OpenAI2026ChatGPTNotes (curl 2026-12-01) for another launch date -- its oldest entries are "Dec 15, 2022" and "Jan 9, 2023"; no contradicting date found. No further search run.
+% DATE: 2026-12-01
+%% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2022ChatGPT,
+  author       = {{OpenAI}},
+  title        = {Introducing {ChatGPT}},
+  date         = {2022-11-30},
+  url          = {https://openai.com/index/chatgpt/},
+  urldate      = {2026-12-01},
+}
+
+% === provenance: OpenAI2026ChatGPTNotes ===
+% CLAIM: The dates on which OpenAI's main models reached ChatGPT: GPT-4 (14 March 2023), GPT-4o (13 May 2024), o3 and o4-mini (16 April 2025), GPT-4.1 (14 May 2025), GPT-5 (7 August 2025), GPT-5.1 (12 November 2025), GPT-5.2 (11 December 2025), GPT-5.4 Thinking (5 March 2026), GPT-5.5 Instant (5 May 2026), GPT-6 Astra (3 September 2026, limited access), GPT-6 in Chat (7 October 2026) and GPT-6.2 Astra and Sol in Work and Codex (17 November 2026).
+% FOUND-VIA: known item: the vendor's release-notes page, URL tried directly: https://help.openai.com/en/articles/6825453-chatgpt-release-notes ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. The page shows "Updated: 3 hours ago" and its newest entry is dated 30 November 2026.
+% PICKED: primary source, one page that lists all main ChatGPT models with dates; chosen over one announcement post per model. The dates are those of the entry in ChatGPT, not of the API.
+% QUOTE (14 Mar 2023): "March 14, 2023 Announcing GPT-4 in ChatGPT We’re excited to bring GPT-4, our latest model, to our ChatGPT Plus subscribers."
+% QUOTE (13 May 2024): "May 13, 2024 Introducing GPT-4o GPT-4o is our newest flagship model"
+% QUOTE (16 Apr 2025): "April 16, 2025 o3 and o4-mini in ChatGPT Today, we’re releasing OpenAI o3 and o4-mini"
+% QUOTE (14 May 2025): "May 14, 2025 Releasing GPT-4.1 in ChatGPT for all paid users Since its launch in the API in April, GPT-4.1 has become a favorite among developers"
+% QUOTE (7 Aug 2025): "August 7, 2025 GPT-5 GPT-5 is slowly rolling out to all users on ChatGPT Plus, Pro, Team, and Free plans worldwide"
+% QUOTE (15 Sep 2025 heading): "September 15, 2025"
+% QUOTE (15 Sep 2025): "Updates to Codex (Plus/Pro) - Introducing GPT-5-Codex We’re adding GPT-5-codex, a GPT-5 variant optimized for agentic coding in Codex."
+% QUOTE (15 Sep 2025): "Note: GPT-5-Codex is not currently supported in ChatGPT or the API."
+% QUOTE (12 Nov 2025): "November 12, 2025 GPT-5.1 in ChatGPT We’re updating GPT-5 to GPT-5.1 Instant and GPT-5.1 Thinking"
+% QUOTE (11 Dec 2025): "Today, we’re releasing GPT-5.2"
+% QUOTE (11 Dec 2025 heading): "December 11, 2025 Voice on macOS desktop app is retiring"
+% QUOTE (5 Mar 2026): "March 5, 2026 GPT-5.4 Thinking in ChatGPT GPT‑5.4 brings together"
+% QUOTE (5 May 2026): "We’re rolling out GPT-5.5 Instant as ChatGPT’s new default model."
+% QUOTE (5 May 2026 heading): "May 5, 2026"
+% QUOTE (3 Sep 2026): "September 3, 2026 Introducing GPT-6 Astra Today we’re introducing GPT-6 Astra"
+% QUOTE (3 Sep 2026): "Access is rolling out to a limited set of organizations. Astra is not yet generally available."
+% QUOTE (7 Oct 2026): "October 7, 2026 GPT-6 and Intelligent UI in ChatGPT We’re introducing GPT-6 with Intelligent UI in ChatGPT"
+% QUOTE (7 Oct 2026): "Plus, Pro, Business, and Enterprise use GPT-6 Sol; Free and Go use GPT-6 Luna."
+% QUOTE (17 Nov 2026): "November 17, 2026 GPT-6.2 Astra and Sol in ChatGPT Work and Codex We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in ChatGPT Work and Codex."
+% QUOTE (17 Nov 2026): "Regular Chat keeps its existing model choices"
+% VERIFIED: full-text HTML read; each quoted entry is under a date heading, and the entry's own sentence says what was released or rolled out.
+% COUNTER: compared every date with OpenAI2026ModelNotes (same day, curl 2026-12-01) -- the entries both pages carry (GPT-5, GPT-4.1, GPT-5.4 Thinking) have the same dates; no contradicting date found. The page does not say when GPT-5.3 Instant, GPT-5.4 and GPT-5.5 Thinking first appeared: those are left out.
+% DATE: 2026-12-01
+%% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2026ChatGPTNotes,
+  author       = {{OpenAI}},
+  title        = {{ChatGPT} release notes},
+  organization = {OpenAI Help Center},
+  date         = {2026-11-30},
+  url          = {https://help.openai.com/en/articles/6825453-chatgpt-release-notes},
+  urldate      = {2026-12-01},
+}
+
+% === provenance: OpenAI2026ModelNotes ===
+% CLAIM: OpenAI released o1-preview and o1-mini (12 September 2024), o3-mini (31 January 2025), a research preview of GPT-4.5 (27 February 2025), GPT-5.6 Sol in ChatGPT (9 July 2026) and GPT-6.2 Astra and Sol in the API (17 November 2026).
+% FOUND-VIA: known item: the vendor's model release-notes page, URL tried directly: https://help.openai.com/en/articles/9624314-model-release-notes ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. The page shows "Updated: 11 hours ago" and its newest entry is dated 24 November 2026.
+% PICKED: primary source, one page of model releases (the companion of the ChatGPT release notes); it has the o-series, GPT-4.5, GPT-5.6 and the API date of GPT-6.2 that the ChatGPT page lacks.
+% QUOTE (12 Sep 2024): "September 12, 2024 Introducing OpenAI o1-preview and o1-mini We've developed a new series of AI models"
+% QUOTE (31 Jan 2025): "January 31, 2025 Introducing OpenAI o3-mini We’re excited to release o3-mini"
+% QUOTE (27 Feb 2025): "February 27, 2025 Introducing GPT-4.5 We’re releasing a research preview of GPT-4.5"
+% QUOTE (9 Jul 2026): "July 9, 2026 Introducing GPT-5.6 Sol in ChatGPT We’re beginning the rollout of GPT-5.6 Sol in ChatGPT"
+% QUOTE (17 Nov 2026): "November 17, 2026 GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API."
+% VERIFIED: full-text HTML read; each quoted entry is under a date heading and says "introducing", "releasing" or "rolling out". The page's oldest entry is 18 July 2024.
+% COUNTER: compared every date with OpenAI2026ChatGPTNotes (same day, curl 2026-12-01) -- same dates for GPT-5, GPT-4.1 and GPT-5.4; no contradicting date found. The page has no entry for o1 (full release), GPT-5.5 or GPT-6 Astra: left out where it is the only candidate.
+% DATE: 2026-12-01
+%% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2026ModelNotes,
+  author       = {{OpenAI}},
+  title        = {Model release notes},
+  organization = {OpenAI Help Center},
+  date         = {2026-11-24},
+  url          = {https://help.openai.com/en/articles/9624314-model-release-notes},
+  urldate      = {2026-12-01},
+}
+
+% === provenance: Dohmke2022Copilot ===
+% CLAIM: GitHub made Copilot generally available to individual developers on 21 June 2022.
+% FOUND-VIA: known item: the vendor's blog post, URL tried directly: https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/ ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted.
+% PICKED: primary source (vendor's announcement, by the then CEO).
+% QUOTE (date): "June 21, 2022 | Updated May 21, 2024"
+% QUOTE (body): "We’re making GitHub Copilot, an AI pair programmer that suggests code in your editor, generally available to all developers"
+% QUOTE (body): "Today, I am thrilled to announce that we are making GitHub Copilot generally available to individual developers."
+% VERIFIED: full-text HTML read; dated 21 June 2022 (page footer says "Updated May 21, 2024"); the post says Copilot is made generally available to individual developers.
+% COUNTER: read Friedman2021Copilot for the earlier stage -- consistent. The page was updated on 21 May 2024, so its text may differ from the 2022 original; the date is unchanged.
+% DATE: 2026-12-01
+%% SCREENED-BY: agent (awaiting human review)
+@online{Dohmke2022Copilot,
+  author       = {Dohmke, Thomas},
+  title        = {{GitHub} {Copilot} is generally available to all developers},
+  organization = {The GitHub Blog},
+  date         = {2022-06-21},
+  url          = {https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/},
+  urldate      = {2026-12-01},
+}
+
+% === provenance: Anthropic2026ReleaseNotes ===
+% CLAIM: The dates on which Anthropic launched its Claude models on the Claude API, from Claude 3.5 Sonnet (20 June 2024) to Claude Fable 5.2 (9 November 2026).
+% FOUND-VIA: known item: the vendor's API release-notes page, URL tried directly: https://docs.anthropic.com/en/release-notes/api (redirects to https://platform.claude.com/docs/en/release-notes/overview) ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. Newest entry: 30 November 2026; oldest dated entry read: 20 June 2024 (the page runs to mid-2024).
+% PICKED: primary source, one page that lists every model launch with its date; chosen over one news post per model. The dates are those of the Claude API (the notes also name Bedrock, Vertex AI, Foundry where a model came there the same day); the consumer apps may differ.
+% QUOTE (20 Jun 2024): "June 20, 2024"
+% QUOTE (20 Jun 2024): "is now available across the Claude API, Amazon Bedrock, and Vertex AI"
+% QUOTE (22 Oct 2024): "October 22, 2024"
+% QUOTE (22 Oct 2024): "just got an upgrade and is now available on the Claude API"
+% QUOTE (4 Nov 2024): "November 4, 2024 Claude Haiku 3.5 is now available on the Claude API as a text-only model."
+% QUOTE (24 Feb 2025): "February 24, 2025 We’ve launched Claude Sonnet 3.7"
+% QUOTE (22 May 2025): "May 22, 2025 We’ve launched Claude Opus 4 and Claude Sonnet 4"
+% QUOTE (5 Aug 2025): "August 5, 2025 We’ve launched Claude Opus 4.1"
+% QUOTE (29 Sep 2025): "September 29, 2025 We’ve launched Claude Sonnet 4.5"
+% QUOTE (15 Oct 2025): "October 15, 2025 We’ve launched Claude Haiku 4.5"
+% QUOTE (24 Nov 2025): "November 24, 2025 We’ve launched Claude Opus 4.5"
+% QUOTE (5 Feb 2026): "February 5, 2026 We’ve launched Claude Opus 4.6"
+% QUOTE (17 Feb 2026): "February 17, 2026 We’ve launched Claude Sonnet 4.6"
+% QUOTE (7 Apr 2026): "April 7, 2026 We announced Claude Mythos Preview is available as a gated research preview"
+% QUOTE (16 Apr 2026): "April 16, 2026 We’ve launched Claude Opus 4.7"
+% QUOTE (28 May 2026): "May 28, 2026 We’ve launched Claude Opus 4.8"
+% QUOTE (9 Jun 2026): "June 9, 2026 We’ve launched Claude Fable 5"
+% QUOTE (30 Jun 2026): "June 30, 2026 We’ve launched Claude Sonnet 5"
+% QUOTE (24 Jul 2026): "July 24, 2026 We’ve launched Claude Opus 5"
+% QUOTE (1 Sep 2026): "September 1, 2026 We’ve launched Claude Fable 5.1"
+% QUOTE (22 Sep 2026): "September 22, 2026 We’ve launched Claude Opus 5.5"
+% QUOTE (28 Sep 2026): "September 28, 2026 We’ve launched Claude Sonnet 5.5"
+% QUOTE (7 Oct 2026): "October 7, 2026"
+% QUOTE (7 Oct 2026): "We’ve launched Claude Haiku 5.5"
+% QUOTE (9 Nov 2026): "November 9, 2026 We’ve launched Claude Fable 5.2"
+% VERIFIED: full-text HTML read; each quoted entry is under a date heading and begins "We’ve launched" (or says "is now available" for 2024). Fable 5 and Mythos 5 are one entry (Mythos 5 only for Project Glasswing participants); Mythos Preview is invitation-only.
+% COUNTER: compared with the vendor's models overview (https://platform.claude.com/docs/en/models/overview, curl 2026-12-01) -- its "Retirement" row for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 reads "Not sooner than November 9, 2027 ... September 22, 2027 ... September 28, 2027 ... October 7, 2027", exactly one year after the launch dates here: consistent, though not independent proof. For Claude 3.5 Sonnet the release notes give 20 June 2024 and the news post (Anthropic2024Claude35) 21 June 2024.
+% DATE: 2026-12-01
+%% SCREENED-BY: agent (awaiting human review)
+@online{Anthropic2026ReleaseNotes,
+  author       = {{Anthropic}},
+  title        = {Claude Developer Platform release notes},
+  organization = {Claude Platform documentation},
+  date         = {2026-11-30},
+  url          = {https://platform.claude.com/docs/en/release-notes/overview},
+  urldate      = {2026-12-01},
 }
