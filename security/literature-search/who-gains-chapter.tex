@@ -171,16 +171,17 @@ verbatim.
 \label{who-gains:results}
 
 \paragraph{The screen.}
-Of the 1,694 tier-1 records, 103 bore on the question and were kept.
-Of these, 23 point towards amplification and 80 towards levelling or a
-moderator. Some works appear as several records (a preprint, a working
+Of the 1,694 tier-1 records, 106 bore on the question and were kept.
+Of these, 23 point towards amplification and 83 towards levelling or a
+moderator. Three of the 106 were first discarded and were corrected on
+1 December 2026 (\cref{who-gains:missed}). Some works appear as several records (a preprint, a working
 paper and a journal version), so the hit list, which counts works,
 shows fewer rows. Another 74 bore on the question but were excluded: for
 example opinion pieces without data, records without abstracts, and
-non-generative AI such as image detectors in endoscopy. Further, 1,334
+non-generative AI such as image detectors in endoscopy. Further, 1,331
 records were in the same field but did not compare skill levels, and 183
 were off topic. Among the kept records, levelling was the most common
-theme (56), then amplification (17), task-dependence (9), verification
+theme (59), then amplification (17), task-dependence (9), verification
 (7), syntheses (7), no difference (5) and perceived versus measured
 gains (2). The random sample of the 13,340 records outside tier 1 before the
 repair queries held no record that bore on the question: 0 of 60. The
@@ -296,6 +297,79 @@ study of 276 researchers found gains \enquote{across much of the
 expertise ladder}. Its point estimates were larger for graduate students
 and seniors, but imprecise \autocite{Aparicio2026Generative}.
 
+\section{Studies that the search missed}
+\label{who-gains:missed}
+
+On 1 December 2026 a later search, on whether these findings hold for
+newer models (\cref{newer-models:chapter}), returned five studies that
+bear on the question of this chapter and are not among its results. This
+section is a deviation from the method of \cref{who-gains:method}: it
+says what the five report, why the search did not give them, and what
+was and was not repaired.
+
+\paragraph{What they report.}
+Four of the five found levelling, on tasks of the well-defined kind.
+\begin{itemize}
+\item In a preregistered experiment with 300 professional translators,
+  more capable models raised productivity, and \enquote{\textins*{g}ains
+  were four times larger for lower-skilled workers}
+  \autocite{Merali2024Scaling}.
+\item In a randomised trial with law students, GPT-4 improved the
+  quality of legal analysis only slightly, and where it helped,
+  \enquote{the lowest-skilled participants saw the largest improvements}
+  \autocite{Choi2024Lawyering}. Only the abstract could be read.
+\item In a field experiment at a consumer-goods company, employees for
+  whom product development was not a core task, working alone with AI,
+  reached the performance of teams that had a member with that
+  experience \autocite{DellAcqua2026Cybernetic}.
+\item Among clinicians who repeated tasks after reading a model's
+  answer, juniors' scores rose by 15.9 to 20.8\,\% across four stages
+  of a specialty case, and seniors' by 1.3 to 7.5\,\%
+  \autocite{Tao2026Augmenting}. Only the abstract could be read, and the
+  design compares before with after.
+\end{itemize}
+The fifth found no difference. In a software company that adopted AI
+coding tools in 2025 and 2026, the gain in merged work was
+\enquote{statistically indistinguishable across seniority}
+\autocite{He2026AI}. Adoption was not randomised.
+
+\paragraph{Why the search did not give them.}
+There were three causes, found by reading the record of the search and
+by asking OpenAlex, facet by facet, whether each study matches.
+\begin{itemize}
+\item \emph{The queries required the finding.} Each query of
+  \cref{who-gains:queries} adds its own facet to the shared ones, and a
+  study came back only if its abstract held a word of that facet. The
+  translation experiment matches all four shared facets and none of the
+  seven own facets: its abstract tells the result in other words. The
+  two repair queries required words for the study design and for skill
+  that it also lacks (it says \enquote{preregistered online experiment}
+  and \enquote{lower-skilled}, the queries \enquote{randomized
+  experiment} and \enquote{low-skilled}). The software study says
+  \enquote{AI coding tools} and \enquote{seniority}, and the clinical
+  study \enquote{clinicians}: the shared facets had none of these
+  words, and each study lacks a word that the repair queries required.
+\item \emph{A record without an abstract was judged on its title.} The
+  legal trial came back from Scopus with a title and no abstract or
+  identifier, since the searches ran without the university network. The
+  screening agent discarded it as probably not empirical. Of the 1,854
+  decisions, 114 were made on a record without an abstract.
+\item \emph{A criterion about the paper was applied to the abstract.}
+  The field experiment came back twice, as a working paper and as an
+  article, and was discarded twice because its abstract names no split
+  by skill. The split is in the text. In all, 383 discards rest on that
+  criterion.
+\end{itemize}
+
+\paragraph{What was repaired.}
+The legal trial and the two records of the field experiment were
+corrected in the record of the search: the abstract of the first was
+looked up, the three decisions were reversed with their reasons, and the
+hit list of \cref{who-gains:hits} includes them. The other three studies
+were never returned by this search and are cited here as found by the
+later one. The queries have not been rewritten and run again, so the
+fault that hid these studies may hide others, in either direction.
+
 \section{Discussion and limitations}
 \label{who-gains:discussion}
 
@@ -320,12 +394,22 @@ The limits of the evidence:
   expected.
 \item \enquote{Skill} is measured as tenure, baseline performance,
   education or self-rating, which are not the same thing.
-\item Seven cited sources could be read only in their abstracts, and
+\item Seven sources cited from the search, and two of the studies of
+  \cref{who-gains:missed}, could be read only in their abstracts, and
   four only in an earlier working-paper version beside the published
   abstract: the searches ran without the university network, and two
   publishers answered the later full-text requests with a bot check.
 \item DBLP could not be searched. IEEE missed three queries, and two
   answers stopped early.
+\item Every query required a word for the direction of the finding, for
+  the study design or for a listed kind of worker
+  (\cref{who-gains:missed}). Five studies are known to have been lost
+  to this or to the screen. Four of them agree with the levelling result
+  and one finds no difference, so they do not change the conclusion, but
+  how many more are missing is not known.
+\item The criterion that a study must report a split by skill was
+  applied from abstracts in 383 discards. One of them was wrong; the
+  others have not been checked against the full texts.
 \item The tier-2 sample was drawn before the repair queries added about
   12,900 records, so it says nothing about those.
 \item The screening decisions were made by AI agents and a language
@@ -366,7 +450,11 @@ returned have no indexed abstract and were not obtained:
 \item an experiment on why experts miss AI errors.
 \end{itemize}
 DBLP, the IEEE queries that hit the quota, and the two incomplete
-answers should be rerun. Twenty excluded records without abstracts may
+answers should be rerun. The search should be run again with a query
+that requires only the subject (generative AI, skill, and a measured
+outcome), without a facet for the direction of the finding, and the 383
+records discarded for lack of a skill split should be checked against
+their full texts (\cref{who-gains:missed}). Twenty excluded records without abstracts may
 bear on the question. A human should review a random sample of the
 machine's decisions, and the tier-2 sample should be redrawn over the
 records added by the repair queries.

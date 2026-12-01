@@ -462,3 +462,45 @@ and one has an arXiv copy to read (SSRN 5521379 = arXiv 2510.10165).
   paper has Lifshitz-Assaf).
 - `scripts/check_provenance.py --quotes --text KEY=FILE who-gains.bib`:
   OK, complete provenance.
+
+## Added on 1 December 2026 (post-mortem of this search)
+
+The later search `newer-models` returned five studies that bear on this
+question and that this search did not give (Merali2024Scaling,
+Choi2024Lawyering, DellAcqua2026Cybernetic, He2026AI, Tao2026Augmenting;
+entries and provenance in `newer-models.bib`). The chapter reports them in
+its section "Studies that the search missed".
+
+Causes, as found:
+
+- Query structure. Each of S1 to C5 requires its own facet of direction
+  words, and C6 and C7 a study-design facet. Tested on OpenAlex on
+  1 December (each facet AND a phrase of the title, `--in title-abstract`):
+  Merali 2024 matches the AI, skill, worker and outcome facets and none of
+  the seven own facets; it fails the skill facet of C6 and C7 and the design
+  facet of C6. He 2026 fails the AI and skill facets of S1 to C5 and the
+  skill and design or experiment facets of C6 and C7. Tao 2026 fails the
+  worker facet and the design or experiment facets.
+- Choi 2024 was in the session (`hash:043169aefa0fefe5`, from Scopus,
+  no abstract, no DOI) and was discarded as adjacent-subtopic and
+  no-abstract on its title, so it was not among the 20 looked up by hand.
+- The Cybernetic Teammate was in the session twice (`doi:10.3386/w33641`,
+  `doi:10.1287/orsc.2025.20702`) and discarded twice as no-skill-split
+  from the abstract; the split is in section 5.2 of the working paper.
+  383 of the 1,750 discards carry that criterion.
+- 12 of the 54 query-provider cells had failed and two were incomplete;
+  none was run again. `enrich` was not run.
+
+Corrected in the session on 1 December (by claude-fable-5-2; each step
+keeps a `.bak` and the reset history): the abstract of Choi 2024 stored
+with `sessions set-abstract` (from OpenAlex W4388530369, found by title);
+the three decisions reset with a note and decided again as kept,
+qualifies-claim, levelling, with reasons. Kept is now 107 (106 in tier 1),
+discarded 1,747. The hit table was exported again with the command in
+`who-gains-screen/classify_loop.sh` and `fix_caption.py`; before the
+correction the same command reproduced the committed table exactly.
+
+Not done: the queries have not been rewritten without the direction facet
+and run again; the other 382 no-skill-split discards have not been checked
+against full texts; the failed cells have not been run again.
+
