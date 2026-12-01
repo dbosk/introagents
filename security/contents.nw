@@ -528,6 +528,18 @@ The checker answers a narrower question than that.
   The point is told with one example and is not experienced; it returns
   in \cref{sec:product}, where the students see a bot follow its
   instructions exactly and still do the wrong thing.
+
+  \Cref{ex:lean-statement} then shows the statement of proof B beside
+  the sentence it is meant to say.
+  \textbf{What varies}: the form of the hypothesis, a mathematician's
+  sentence or two lines of Lean, and with it who checks: programs
+  check the proof against the Lean, and holding the Lean against the
+  sentence is left to people.
+  \textbf{What stays invariant}: the proof.
+  The students are not expected to follow the Lean.
+  They should see how little is left to people, two lines beside
+  17~million, and that this little is what the checker does not do.
+  The example was added after the lecture and has not been taught.
 }
 
 \begin{frame}
@@ -557,6 +569,60 @@ Two independent tools confirmed \enquote{that the theorem proved in
 Alpöge's library is exactly Mathlib's statement of the Riemann
 Hypothesis}\autocite{LeanFRO2026Verification}, Mathlib being Lean's
 library of mathematics.
+That leaves Mathlib's statement itself, and \cref{ex:lean-statement}
+shows it.
+
+\begin{frame}[fragile]
+  \begin{example}[The statement that people had to judge]
+    \label{ex:lean-statement}
+    The hypothesis as mathematicians write it: \enquote{The nontrivial
+    zeros of $\zeta(s)$ have real part equal to
+    $1/2$}\autocite[1]{Bombieri2000Riemann}.
+    The statement that proof B proves is two lines of Mathlib, set here
+    on four\autocite{Loeffler2023Zeta}:
+    \begin{minted}[fontsize=\codesize]{lean4}
+    def RiemannHypothesis : Prop :=
+      ∀ (s : ℂ) (_ : riemannZeta s = 0)
+        (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1),
+        s.re = 1 / 2
+    \end{minted}
+    The proof has 17 million lines, and the proof checkers checked
+    those.
+    Whether the two lines say what the sentence says is for people to
+    judge.
+  \end{example}
+\end{frame}
+
+Nobody had to read the 17 million lines.
+The two lines are another matter, since the proof checkers take them as
+given.
+The organisations behind Lean answer for them by pointing to people:
+the statement \enquote{has been carefully vetted by experts in Lean and
+number theory}\autocite{LeanFRO2026Verification}.
+
+The Lean can be read from left to right.
+It speaks of every complex number [[s]] that meets three conditions,
+one in each bracket that begins with an underscore.
+The function [[riemannZeta]] is zero at [[s]]; [[s]] is not one of
+$-2$, $-4$, $-6$ and so on; and [[s]] is not $1$.
+For every such [[s]], the last line says, the real part is $1/2$.
+
+Judging whether this is the mathematicians' sentence means going
+through such details one at a time.
+The sentence says \enquote{nontrivial} where the Lean has its second
+condition: the zeta function \enquote{has zeros at the negative even
+integers $-2$, $-4$,\dots{} and one refers to them as the trivial
+zeros}\autocite[1]{Bombieri2000Riemann}.
+The condition is written with [[n + 1]], and Lean's natural numbers
+begin at $0$, so the list begins at $-2$; that $0$ is a natural number
+in Lean is also what makes the look-alike of Fermat's Last Theorem
+false\autocite{Buzzard2026Checked}.
+The third condition has no word in the sentence at all, and
+\cref{sec:who} tells where it came from.
+And the two lines do not say what [[riemannZeta]] is.
+Mathlib defines it in the same file, as a case of a more general
+function\autocite{Loeffler2023Zeta}, so whoever judges the two lines
+relies on that definition as well.
 
 \subsection{Who could have done it?}
 \label{sec:who}
@@ -643,6 +709,8 @@ The next year
 a colleague had pointed out that it used the value of the function at a
 point where, to a mathematician, the function has
 none\autocite{Mathlib2024Junk}.
+The amendment is the condition that [[s]] is not $1$ in
+\cref{ex:lean-statement}.
 So even the question took two specialists and an amendment to state.
 
 The papers that OpenAI released on 6 October are a different story,

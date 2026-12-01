@@ -17,6 +17,7 @@
 % FOUND-VIA: known item, handed over by the lecture lead (Clay Mathematics Institute problem description by E. Bombieri); https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf downloaded with curl 2026-11-27, text by pdftotext.
 % PICKED: the official Millennium Problem statement, written by the Clay-appointed author; the only candidate asked for.
 % QUOTE (p.1): "The nontrivial zeros of ζ(s) have real part equal to 1/2."
+% QUOTE (p.1): "The function ζ(s) has zeros at the negative even integers −2, −4,... and one refers to them as the trivial zeros."
 % QUOTE (p.1): "Riemann [Ri] obtained an analytic formula for the number of primes up to a preassigned limit. This formula is expressed in terms of the zeros of the zeta function"
 % QUOTE (p.4): "The failure of the Riemann hypothesis would create havoc in the distribution of prime numbers."
 % QUOTE (p.2): "the number π(x) of primes up to x is well approximated by the function"
@@ -872,8 +873,11 @@
 % PICKED: the statement itself, in the library's own source; the header names the file's author.
 % QUOTE (file header): "Copyright (c) 2023 David Loeffler. All rights reserved."
 % QUOTE (docstring): "A formal statement of the **Riemann hypothesis**."
-% QUOTE (definition): "def RiemannHypothesis : Prop := ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2"
-% VERIFIED: full-text source file read (current master as served on 2026-11-27). The file header names David Loeffler as author; who wrote the definition RiemannHypothesis itself, and when, was not traced (the file's history shows many later edits by others).
+% QUOTE (definition, lines 185-186): "def RiemannHypothesis : Prop := ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2"
+% QUOTE (line 120): "def riemannZeta := hurwitzZetaEven 0"
+% QUOTE (file introduction, lines 23-25): "Note that mathematically `ζ(s)` is undefined at `s = 1`, while `Λ(s)` is undefined at both `s = 0` and `s = 1`. Our construction assigns some values at these points; exact formulae involving the Euler-Mascheroni constant will follow in a subsequent PR."
+% QUOTE (line 172): "theorem riemannZeta_neg_two_mul_nat_add_one (n : ℕ) : riemannZeta (-2 * (n + 1)) = 0 :="
+% VERIFIED: full-text source file read (current master as served on 2026-11-27). The file header names David Loeffler as author; who wrote the definition RiemannHypothesis itself, and when, was not traced (the file's history shows many later edits by others). Read again on 2026-12-01 with the same `gh api` call: the definition is unchanged and stands on two lines (185 and 186: the `def` line and its body; the deck sets it on four, with line breaks added); the file served is byte-identical (cmp) to the file at commit 1934affe74c11fd32995ca6d53948958ea409c75 (2026-11-30), which the url now names. That the definition is in Mathlib and not in Lean's own standard library is read from the repository (leanprover-community/mathlib4) and from LeanFRO2026Verification ("This statement is part of Mathlib").
 % COUNTER: none found, searched: the file for a comment or issue noting a mis-statement -- none; Buzzard2026Checked explains why such statements must be checked, and the Lean statement (LeanFRO2026Verification) says the statement "has been carefully vetted by experts in Lean and number theory" without naming them.
 % DATE: 2026-11-27
 % SCREENED-BY: agent (awaiting human review)
@@ -882,8 +886,8 @@
   title        = {Definition of the {R}iemann zeta function ({M}athlib, {RiemannZeta}.lean)},
   organization = {Mathlib, leanprover-community/mathlib4},
   year         = {2023},
-  url          = {https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/LSeries/RiemannZeta.lean},
-  urldate      = {2026-11-27},
+  url          = {https://github.com/leanprover-community/mathlib4/blob/1934affe74c11fd32995ca6d53948958ea409c75/Mathlib/NumberTheory/LSeries/RiemannZeta.lean},
+  urldate      = {2026-12-01},
 }
 
 % === provenance: Sutherland2026Short ===
