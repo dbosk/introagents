@@ -541,6 +541,10 @@ The checker answers a narrower question than that.
   feeling for what Lean looks like, and for how it differs from the
   Python that they have written themselves, such as [[primes.py]] in
   \cref{ex:primes}.
+  Without the source, \enquote{two lines for people to judge} could
+  sound like two lines that anyone checks at a glance; the students
+  should not leave thinking that the statement reads as smoothly as
+  their Python does.
   The comparison is left to them; the text does not spell it out.
   The students are not expected to follow the Lean.
   They should also see how little is left to people, two lines beside
