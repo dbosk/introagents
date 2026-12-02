@@ -44,6 +44,7 @@ py_default_default_*.stderr
 literature-search/*-screen/
 literature-search/*-check/
 literature-search/*-runs/
+literature-search/*-redo/
 literature-search/*-progress.md
 literature-search/*.log
 # cited by a provenance block in ltnotes.bib
