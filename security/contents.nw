@@ -1041,24 +1041,30 @@ All of these studies were made with the AI of their year, and
 % the mode switch.
 \mode<all>{%
 \newcommand{\whenstudy}[2]{#1\only<presentation>{\autocite{#2}}}
+% Wrapping columns of fixed width: tabularx would typeset each row
+% several times, and the slides' citations do not survive that.
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\whenrowsearly}{%
   \whenstudy{Customer support}{Brynjolfsson2025Generative}
-    & 2020--21 & a GPT model from OpenAI \\
+    & 2020--21 & a GPT model from OpenAI
+    & GPT-3 (closed beta) \\
   \whenstudy{Programmers, three companies}{Cui2026Effects}
-    & from Sept.\ 2022 & GitHub Copilot \\
+    & from Sept.\ 2022 & GitHub Copilot & OpenAI Codex \\
   \whenstudy{Professional writing}{Noy2023Experimental}
-    & by March 2023 & ChatGPT \\
+    & by March 2023 & ChatGPT & GPT-3.5 \\
   \whenstudy{Consultants}{DellAcqua2026Navigating}
-    & spring 2023 & GPT-4 \\}
+    & spring 2023 & GPT-4 & GPT-4 (paid plans) \\}
 \newcommand{\whenrowslate}{%
   \whenstudy{Entrepreneurs}{Otis2026Uneven}
-    & May--Nov.\ 2023 & GPT-4 \\
+    & May--Nov.\ 2023 & GPT-4
+    & GPT-4; Turbo from 6 Nov. \\
   \whenstudy{Mathematics task}{Kim2024Helping}
-    & Sept.--Oct.\ 2023 & ChatGPT \\
+    & Sept.--Oct.\ 2023 & ChatGPT & GPT-4 (paid plans) \\
   \whenstudy{Developers, own projects}{Becker2025Measuring}
-    & Feb.--June 2025 & Claude 3.5 and 3.7 Sonnet \\
+    & Feb.--June 2025 & Claude 3.5 and 3.7 Sonnet
+    & 3.7 Sonnet; 4 from 22 May \\
   \whenstudy{Sorted by education}{Cruces2026Does}
-    & Sept.--Nov.\ 2025 & GPT-4.1 \\}
+    & Sept.--Nov.\ 2025 & GPT-4.1 & GPT-5; 5.1 from 12 Nov. \\}
 }
 
 % Notes only, and skipped whole by the slides: a frame for the article
@@ -1067,9 +1073,9 @@ All of these studies were made with the AI of their year, and
 \mode<article>{%
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}lll@{}}
+    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
       \toprule
-      Study & Data from & AI used \\
+      Study & Data from & AI used & Newest then \\
       \midrule
       \whenrowsearly
       \whenrowslate
@@ -1077,6 +1083,11 @@ All of these studies were made with the AI of their year, and
     \end{tabular}
     \caption{When the studies of \cref{sec:gains} collected their data
       and which AI their participants used, as far as each study says.
+      The last column gives the newest model of the AI's maker that was
+      available while the data were collected, or for Copilot the model
+      behind it (after a semicolon, a newer one released before the
+      collection ended): what the participants could have had, not
+      what they had.
       \Cref{sec:gains-today} gives the sources row by row.}
     \label{tab:gains-when}
   \end{table}
@@ -1085,24 +1096,25 @@ All of these studies were made with the AI of their year, and
 \begin{frame}<presentation>
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}lll@{}}
+    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
       \toprule
-      Study & Data from & AI used \\
+      Study & Data from & AI used & Newest then \\
       \midrule
       \whenrowsearly
       \bottomrule
     \end{tabular}
-    \caption{The four oldest studies: when they collected their data
-      and which AI their participants used, as far as each study says.}
+    \caption{The four oldest studies: when they collected their data,
+      which AI their participants used, as far as each study says, and
+      the newest model its maker then had.}
   \end{table}
 \end{frame}
 
 \begin{frame}<presentation>
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}lll@{}}
+    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
       \toprule
-      Study & Data from & AI used \\
+      Study & Data from & AI used & Newest then \\
       \midrule
       \whenrowslate
       \bottomrule
@@ -1187,6 +1199,32 @@ The programmers' study began \enquote{in the first week of September
 Copilot\autocite{Cui2026Effects}, which had been generally available
 since 21 June 2022\autocite{Dohmke2022Copilot}.
 Which model answered behind Copilot, the study does not say.
+
+The last column of \cref{tab:gains-when} bounds what the participants
+could have had: the newest model that the maker of their AI had made
+available at the time.
+For the customer-support tool that was GPT-3, which OpenAI opened in
+June 2020 \enquote{in a private beta rather than general
+availability}\autocite{OpenAI2020API}; the waitlist went only in
+November 2021\autocite{OpenAI2021NoWaitlist}.
+Copilot ran on a model of OpenAI's: \enquote{Codex is the model that
+powers GitHub Copilot}\autocite{OpenAI2021Codex}, and in February 2023
+GitHub \enquote{upgraded GitHub Copilot to a new OpenAI Codex
+model}\autocite{Zhao2023Copilot}.
+ChatGPT itself was \enquote{fine-tuned from a model in the GPT-3.5
+series}\autocite{OpenAI2022ChatGPT}, and when GPT-4 came, ChatGPT gave
+it to its paying Plus subscribers only, \enquote{with a usage
+cap}\autocite{OpenAI2023GPT4}.
+On 6 November 2023, at the end of the entrepreneurs' experiment, OpenAI
+launched \enquote{a preview of the next generation of this model,
+GPT-4 Turbo}\autocite{OpenAI2023DevDay}.
+The developers' trial lasted into the launch of Claude Opus~4 and
+Claude Sonnet~4 on 22 May 2025\autocite{Anthropic2025Claude4}.
+And the experiment sorted by education, from September 2025, gave its
+participants GPT-4.1, although on 7 August OpenAI had begun to roll out
+GPT-5 to ChatGPT as \enquote{the new default for all logged-in
+users}\autocite{OpenAI2026ChatGPTNotes}: the participants worked with
+an older model than ChatGPT's own default.
 
 How far back is that?
 In November 2026, the month of this lecture, the most recent launch in

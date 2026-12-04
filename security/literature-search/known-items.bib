@@ -1063,11 +1063,12 @@
 
 % === provenance: OpenAI2022ChatGPT ===
 % CLAIM: OpenAI introduced ChatGPT as a free research preview on 30 November 2022.
-% FOUND-VIA: known item: the vendor's own announcement, URL tried directly: https://openai.com/index/chatgpt/ ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted.
+% FOUND-VIA: known item: the vendor's own announcement, URL tried directly: https://openai.com/index/chatgpt/ ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. Re-opened with curl (default user agent) on 2026-12-04 for the QUOTEs dated 2026-12-04; all earlier QUOTEs still on the page.
 % PICKED: primary source (vendor's announcement post); the only page of the vendor with this date (the ChatGPT release notes start in December 2022).
 % QUOTE (header): "OpenAI November 30, 2022 Product Introducing ChatGPT"
 % QUOTE (body): "During the research preview, usage of ChatGPT is free. Try it now at chatgpt.com"
 % QUOTE (body): "Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment"
+% QUOTE (body, model): "ChatGPT is fine-tuned from a model in the GPT‑3.5 series, which finished training in early 2022."
 % VERIFIED: full-text HTML read; the post bears the date 30 November 2022, says ChatGPT is available at chatgpt.com, and calls the launch a research release. A banner on the page says that the post introduced ChatGPT in 2022 and that ChatGPT has evolved since.
 % COUNTER: read the oldest entries of OpenAI2026ChatGPTNotes (curl 2026-12-01) for another launch date -- its oldest entries are "Dec 15, 2022" and "Jan 9, 2023"; no contradicting date found. No further search run.
 % DATE: 2026-12-01
@@ -1082,7 +1083,7 @@
 
 % === provenance: OpenAI2026ChatGPTNotes ===
 % CLAIM: The dates on which OpenAI's main models reached ChatGPT: GPT-4 (14 March 2023), GPT-4o (13 May 2024), o3 and o4-mini (16 April 2025), GPT-4.1 (14 May 2025), GPT-5 (7 August 2025), GPT-5.1 (12 November 2025), GPT-5.2 (11 December 2025), GPT-5.4 Thinking (5 March 2026), GPT-5.5 Instant (5 May 2026), GPT-6 Astra (3 September 2026, limited access), GPT-6 in Chat (7 October 2026) and GPT-6.2 Astra and Sol in Work and Codex (17 November 2026).
-% FOUND-VIA: known item: the vendor's release-notes page, URL tried directly: https://help.openai.com/en/articles/6825453-chatgpt-release-notes ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. The page shows "Updated: 3 hours ago" and its newest entry is dated 30 November 2026.
+% FOUND-VIA: known item: the vendor's release-notes page, URL tried directly: https://help.openai.com/en/articles/6825453-chatgpt-release-notes ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. The page shows "Updated: 3 hours ago" and its newest entry is dated 30 November 2026. Re-opened with curl (default user agent) on 2026-12-04 for the QUOTEs dated 2026-12-04; all earlier QUOTEs still on the page.
 % PICKED: primary source, one page that lists all main ChatGPT models with dates; chosen over one announcement post per model. The dates are those of the entry in ChatGPT, not of the API.
 % QUOTE (14 Mar 2023): "March 14, 2023 Announcing GPT-4 in ChatGPT We’re excited to bring GPT-4, our latest model, to our ChatGPT Plus subscribers."
 % QUOTE (13 May 2024): "May 13, 2024 Introducing GPT-4o GPT-4o is our newest flagship model"
@@ -1104,6 +1105,17 @@
 % QUOTE (7 Oct 2026): "Plus, Pro, Business, and Enterprise use GPT-6 Sol; Free and Go use GPT-6 Luna."
 % QUOTE (17 Nov 2026): "November 17, 2026 GPT-6.2 Astra and Sol in ChatGPT Work and Codex We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in ChatGPT Work and Codex."
 % QUOTE (17 Nov 2026): "Regular Chat keeps its existing model choices"
+% QUOTE (9 Feb 2023): "Feb 9 2023 Introducing ChatGPT Plus As we recently announced, our Plus plan comes with early access to new, experimental features."
+% QUOTE (13 Feb 2023): "We’ve updated performance of the ChatGPT model on our free plan in order to serve more users. Based on user feedback, we are now defaulting Plus users to a faster version of ChatGPT, formerly known as “Turbo”."
+% QUOTE (13 Feb 2023, 2): "We rolled out the ability to purchase ChatGPT Plus internationally"
+% QUOTE (3 Aug 2023 heading): "August 3, 2023 Updates to ChatGPT"
+% QUOTE (3 Aug 2023): "When starting a new chat as a Plus user, ChatGPT will remember your previously selected model — no more defaulting back to GPT-3.5."
+% QUOTE (28 Aug 2023): "August 28, 2023 Introducing ChatGPT Enterprise Today we’re launching ChatGPT Enterprise, which offers enterprise-grade security and privacy, unlimited higher-speed GPT-4 access"
+% QUOTE (25 Sep 2023): "September 25, 2023 New voice and image capabilities in ChatGPT"
+% QUOTE (25 Sep 2023, 2): "Image input will be generally available to Plus users on all platforms"
+% QUOTE (7 Aug 2025, 2): "GPT-5 in ChatGPT is our next flagship model and the new default for all logged-in users."
+% QUOTE (7 Aug 2025, 3): "GPT-5 is available to all ChatGPT Tiers."
+% QUOTE (12 Nov 2025, 2): "GPT-5.1 Instant and Thinking are rolling out first to paid (Pro, Plus, Go, Business) users, then to free and logged-out users"
 % VERIFIED: full-text HTML read; each quoted entry is under a date heading, and the entry's own sentence says what was released or rolled out.
 % COUNTER: compared every date with OpenAI2026ModelNotes (same day, curl 2026-12-01) -- the entries both pages carry (GPT-5, GPT-4.1, GPT-5.4 Thinking) have the same dates; no contradicting date found. The page does not say when GPT-5.3 Instant, GPT-5.4 and GPT-5.5 Thinking first appeared: those are left out.
 % DATE: 2026-12-01
@@ -1119,13 +1131,19 @@
 
 % === provenance: OpenAI2026ModelNotes ===
 % CLAIM: OpenAI released o1-preview and o1-mini (12 September 2024), o3-mini (31 January 2025), a research preview of GPT-4.5 (27 February 2025), GPT-5.6 Sol in ChatGPT (9 July 2026) and GPT-6.2 Astra and Sol in the API (17 November 2026).
-% FOUND-VIA: known item: the vendor's model release-notes page, URL tried directly: https://help.openai.com/en/articles/9624314-model-release-notes ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. The page shows "Updated: 11 hours ago" and its newest entry is dated 24 November 2026.
+% FOUND-VIA: known item: the vendor's model release-notes page, URL tried directly: https://help.openai.com/en/articles/9624314-model-release-notes ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. The page shows "Updated: 11 hours ago" and its newest entry is dated 24 November 2026. Re-opened with curl (default user agent) on 2026-12-04 for the QUOTEs dated 2026-12-04; all earlier QUOTEs still on the page.
 % PICKED: primary source, one page of model releases (the companion of the ChatGPT release notes); it has the o-series, GPT-4.5, GPT-5.6 and the API date of GPT-6.2 that the ChatGPT page lacks.
 % QUOTE (12 Sep 2024): "September 12, 2024 Introducing OpenAI o1-preview and o1-mini We've developed a new series of AI models"
 % QUOTE (31 Jan 2025): "January 31, 2025 Introducing OpenAI o3-mini We’re excited to release o3-mini"
 % QUOTE (27 Feb 2025): "February 27, 2025 Introducing GPT-4.5 We’re releasing a research preview of GPT-4.5"
 % QUOTE (9 Jul 2026): "July 9, 2026 Introducing GPT-5.6 Sol in ChatGPT We’re beginning the rollout of GPT-5.6 Sol in ChatGPT"
 % QUOTE (17 Nov 2026): "November 17, 2026 GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API."
+% QUOTE (5 Aug 2025): "August 5, 2025 Introducing two open-weight models: gpt-oss-120b and gpt-oss-20b We’re releasing two open-weight reasoning models"
+% QUOTE (7 Aug 2025): "August 7, 2025 GPT-5 GPT-5 is slowly rolling out to all users on ChatGPT Plus, Pro, Team, and Free plans worldwide"
+% QUOTE (15 Sep 2025): "September 15, 2025 Introducing GPT-5-codex We’re adding GPT-5-codex, a GPT-5 variant optimized for agentic coding in Codex."
+% QUOTE (23 Sep 2025): "September 23, 2025 GPT-5-codex now available in Responses API"
+% QUOTE (7 Nov 2025): "November 7, 2025 Introducing GPT-5-Codex-Mini Today we are introducing a new GPT-5-Codex-Mini model option to Codex CLI and the IDE Extension."
+% QUOTE (19 Nov 2025): "November 19, 2025 Introducing GPT-5-Codex-Max GPT-5.1-Codex-Max is our new frontier agentic coding model"
 % VERIFIED: full-text HTML read; each quoted entry is under a date heading and says "introducing", "releasing" or "rolling out". The page's oldest entry is 18 July 2024.
 % COUNTER: compared every date with OpenAI2026ChatGPTNotes (same day, curl 2026-12-01) -- same dates for GPT-5, GPT-4.1 and GPT-5.4; no contradicting date found. The page has no entry for o1 (full release), GPT-5.5 or GPT-6 Astra: left out where it is the only candidate.
 % DATE: 2026-12-01
@@ -1141,11 +1159,12 @@
 
 % === provenance: Dohmke2022Copilot ===
 % CLAIM: GitHub made Copilot generally available to individual developers on 21 June 2022.
-% FOUND-VIA: known item: the vendor's blog post, URL tried directly: https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/ ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted.
+% FOUND-VIA: known item: the vendor's blog post, URL tried directly: https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/ ; downloaded with curl (User-Agent Mozilla/5.0) on 2026-12-01, tags stripped with a script (python3 -I, regex), text read in full for the entries quoted. Re-opened with curl (default user agent) on 2026-12-04 for the QUOTEs dated 2026-12-04; all earlier QUOTEs still on the page.
 % PICKED: primary source (vendor's announcement, by the then CEO).
 % QUOTE (date): "June 21, 2022 | Updated May 21, 2024"
 % QUOTE (body): "We’re making GitHub Copilot, an AI pair programmer that suggests code in your editor, generally available to all developers"
 % QUOTE (body): "Today, I am thrilled to announce that we are making GitHub Copilot generally available to individual developers."
+% QUOTE (subtitle, price): "generally available to all developers for $10 USD/month or $100 USD/year. It will also be free to use for verified students and maintainers of popular open source projects."
 % VERIFIED: full-text HTML read; dated 21 June 2022 (page footer says "Updated May 21, 2024"); the post says Copilot is made generally available to individual developers.
 % COUNTER: read Friedman2021Copilot for the earlier stage -- consistent. The page was updated on 21 May 2024, so its text may differ from the 2022 original; the date is unchanged.
 % DATE: 2026-12-01
