@@ -150,8 +150,11 @@ to `preamble.tex` and, in `search-appendices.tex`:
   quota exceeded (HTTP 429) for most of the day, four retries, last at
   15:47 still 429; arXiv failed on every long query (a short test query
   returned 14; C3 sent alone failed with HTTP 500), so its zeros are
-  failures; OpenAlex split by year at its 10,000 ceiling (S1 2026 still
-  9,958 of 10,428).
+  failures (of the 11 arXiv cells counted as failed, the session records
+  3 with an HTTP error, 6 with 0 hits and 2 without a count); OpenAlex
+  split by year at its 10,000 ceiling, and every year-split cell is
+  incomplete, 16 to 470 records short of the total OpenAlex reported
+  (S1 2026: 9,958 of 10,428).
 
 Hits per query and database (also table `insecure-code-newer:queries`):
 
@@ -209,7 +212,9 @@ Hits per query and database (also table `insecure-code-newer:queries`):
   generations or testing 2026 models, and the full texts of the cited
   ones. Recorded agent decisions for 18 cited records (tags
   `cited-generations`, `cited-newest`, `cited-vendor`) and Sethi2026SOC2
-  (outside tier 1); corrected 3 tags (the model copied theme tags onto
+  (first recorded as outside tier 1; it is inside, arXiv S3 place 81, see
+  "Later corrections"; the one cited keep outside tier 1 is Meta's Muse
+  Spark report, returned only by repair query R1); corrected 3 tags (the model copied theme tags onto
   two uncited records; one Zenodo copy kept without an abstract, copy of
   the arXiv record whose abstract was read). No verdict overturned.
 - Rest sample: 60 of 39,786 pending records outside tier 1 (seed
