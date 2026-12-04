@@ -347,4 +347,92 @@ from this chapter.
 
 ## Why the broad run did not surface the named-model papers
 
-(To follow from the agent's miss analysis.)
+Asked by Daniel on 4 December ("we want to investigate why these didn't
+turn up on our earlier searches"). Done by the search agent, read-only
+on both sessions; written here by the orchestrator from its message.
+Scripts and data: `insecure-code-recent-runs/miss/` (miss.py, blocks.py,
+miss-rows.json, d-blocks.json, explain-miss outputs).
+
+**Diagnosis.** No database fault hid a kept paper. The broad run missed
+the named-model papers through its tiering, its sample of the rest, its
+query design and language.
+
+Every record of `insecure-code-recent` was traced to `insecure-code-newer`,
+with copies of one work under different ids (hash and DOI) merged first;
+a first pass without the merge misclassified two kept studies. Tier
+membership agrees with scholar's own `--top 100` screen sheet (2,354
+records).
+
+| Class | Records | Kept here (studies) | Status in the broad run |
+|---|---|---|---|
+| A: in tier 1 (place at most 100 in a relevance-ordered answer) | 14 | 4: Sethi (SOC2), Wu (LSCBench), Surikov, Sharma (YUL) | same verdict in both runs (4 kept, 10 discarded) |
+| B: in the broad session, outside tier 1 | 115 | 4: Xing, Annadurai, Slesarev, Beknazarov | 113 never screened; 2 drawn into the rest sample and discarded |
+| C: only in answers not ordered by relevance | 0 | 0 | |
+| D: not in the broad session | 107 | 1 (and its data record): Nascimento | |
+
+**Class B.** Best places 116 to 7,271, median 765. The four kept studies
+stood at places 116, 295, 374 and 525 in the broad OpenAlex answers (S3
+for three, C3 for Slesarev), in answers of 2,801 records and more; in
+N1, which requires the model names, they stand at 34, 26, 97 and 23. The
+expected number of class-B records in the rest sample of 60 of 39,786 is
+60 x 115 / 39,786 = 0.17; of the four kept ones, 0.006. The sample's
+"0 of 59 bearing, at most 6.1 %" was true and said nothing about them.
+Why the ranking scored them as it did cannot be shown; only the places.
+
+**Class D, causes** (plain word match of the stored title and abstract
+against each block of the broad queries; a record may have several; the
+databases match more than the stored text, so this approximates):
+
+| Cause | Records |
+|---|---|
+| no security word (SEC block) | 97 |
+| no agent word (S4) | 71 |
+| no verb of writing (GEN, required by S1 and S3) | 70 |
+| no object (OBJ) | 50 |
+| no model or tool word (A) | 4 |
+| abstract in Portuguese or Spanish | 6 |
+| year 2027, outside the broad filter | 1 |
+| no abstract | 1 |
+| database fault (OpenAlex cap or dropped records, S2 429, arXiv) | 0 |
+
+None of the 107 passes every block of any broad query. By the narrowed
+query that found them: 84 only by N3 (vendor-document words, almost all
+off-topic), 17 by N1, NU1 or NC1, 6 by NR1. `scholar sessions
+explain-miss` on OpenAlex confirmed the exclusion by blocks for the two
+kept class-D records: Nascimento is excluded by more than one block in
+17 of 19 OpenAlex searches and by the SEC block (once with the year
+filter) in the other two; VeriHarm by the SEC block in 5 searches, other
+blocks in 2, several at once in 9.
+
+**Examples.**
+1. Xing (Opus 5.5): B. S3 OpenAlex place 116, S1-2026 place 873; N1 place 34.
+2. Beknazarov (Opus 4.8): B. S3 place 525; N1 place 23. Points the other way (few weaknesses).
+3. Sharma (YUL, Opus 5.5): A. Kept in the broad tier (S4 arXiv 25, S4-2026 OpenAlex 68) but not cited; the broad chapter then said that no paper tests Opus 5.5, which was wrong.
+4. Nascimento (Opus 5.5, GPT-6.1 Sol): D, language. SEC and GEN fail on the Portuguese abstract; the check by meaning caught it and the NR1 repair returns it.
+5. VeriHarm: D, no security word ("harm", "safety"); now discarded as agent-harm.
+
+**General lessons** (turned into the backing-claims skill):
+- A top-K tier of a broad query cuts at a place, not at relevance to a
+  narrower sub-question. Works whose distinctive feature (here the model
+  names) weighs little in the ranking land just below the cut. A
+  sub-question with its own vocabulary needs its own query that requires
+  that vocabulary.
+- A random sample of the rest estimates a share; it cannot find rare
+  records (expected 0.006 hits for 4 relevant studies among 39,786).
+- Every AND block is a filter: extra blocks (a verb of writing,
+  comparison or agent words) drop works that state their subject in
+  other words.
+- Blocks of English words miss non-English abstracts; the check by
+  meaning caught the one here.
+- A miss analysis merges copies of one work under different ids before
+  counting.
+
+**Specific to this question or to providers.** The 84 N3-only records;
+the one 2027 record; IEEE combining the long name list incorrectly and
+its quota running out (per-model rewrite untested, IEEE recorded as
+failed). S2 429s and the OpenAlex cap played no part in these misses.
+
+**Later corrections by the agent.** Sethi's FOUND-VIA said "outside tier
+1"; it was in tier 1 (arXiv S3 place 81). VeriHarm and V3AST (Feng2026V3AST,
+new entry) both discarded as agent-harm after reading their full texts,
+and named with their figures in one paragraph of the results.
