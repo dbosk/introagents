@@ -253,7 +253,7 @@ fewer security smells than human code), and every tool-vendor series.
 ## Limitations
 
 - No independent measurement of the late-2026 models; nothing on GPT-6.2.
-- S2 cells failed or incomplete for 9 queries; arXiv failed on all long
+- S2 cells failed or incomplete for 10 queries (5 failed: S3, S5, S6, R2, CR1; 5 incomplete: S2, S4, U1, C2, CR2); arXiv failed on all long
   queries; DBLP not searched; S1-2026 on OpenAlex lost ~470 records to the
   ceiling; English only.
 - Records outside tier 1 counted and sampled, not screened.
@@ -409,8 +409,9 @@ off-topic), 17 by N1, NU1 or NC1, 6 by NR1. `scholar sessions
 explain-miss` on OpenAlex confirmed the exclusion by blocks for the two
 kept class-D records: Nascimento is excluded by more than one block in
 17 of 19 OpenAlex searches and by the SEC block (once with the year
-filter) in the other two; VeriHarm by the SEC block in 5 searches, other
-blocks in 2, several at once in 9.
+filter) in the other two; VeriHarm, in the tool's own tally of 19
+OpenAlex searches, by a single group in 7, by a group and the year filter
+in 3, and by more than one group in 9.
 
 **Examples.**
 1. Xing (Opus 5.5): B. S3 OpenAlex place 116, S1-2026 place 873; N1 place 34.
