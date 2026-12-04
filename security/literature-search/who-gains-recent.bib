@@ -1,0 +1,174 @@
+% Bibliography of the chapter who-gains-recent-chapter.tex: what work
+% published in 2026 reports about who gains from AI assistance at work
+% (the less or the more skilled) with the models of late 2026.
+% Session: who-gains-recent (scholar), 4 Dec 2026.  Queries in
+% who-gains-recent-queries.sh; screening context in
+% who-gains-recent-screen/context.txt; runs, check by meaning, trace and
+% web texts in who-gains-recent-runs/.
+%
+% Keys cited from other files: Anthropic2026ReleaseNotes,
+% OpenAI2026ModelNotes and OpenAI2026ChatGPTNotes (the list RECENT and its
+% dates) are in known-items.bib, with the quotes for each date added in
+% insecure-code-newer.bib; the who-gains studies are in who-gains.bib.
+%
+% COUNTER (shared): the search is two-sided by design.  G1 (RECENT AND a
+% level of skill) and G2 (RECENT AND human task performance) require only
+% the subject; GL1 adds the levelling words of who-gains C1 and GA1 the
+% amplification words of who-gains S1, so that a study reporting either
+% direction would be found.  All four ran on OpenAlex, Semantic Scholar,
+% Scopus and WoS; G1 (in three parts) and G2 on arXiv; IEEE failed (daily
+% quota spent).  GL1 returned 99 + 44 + 0 + 3 records and GA1 13 + 5 + 1 + 1;
+% none of them bears on the question.
+
+% === provenance: Welsch2026Synergy ===
+% CLAIM: In a between-subjects online study (N = 535; 61 assisted by Claude Opus 4.8; sessions 22 July to 12 August 2026) on a 40-item reasoning battery, gains from access to a model were largest for the participants in the lowest third of observed scores and smallest in the highest third on items the model answers reliably; on items it answers unreliably the middle third lost; for the Opus 4.8 group alone no third's difference on unreliable items was resolved. The thirds are observed scores, not pretreatment ability, and the groups were separate postings, not randomised.
+% FOUND-VIA: scholar search G2 -n who-gains-recent -l 0 -y 2026- --in title-abstract (who-gains-recent-queries.sh): arxiv #56, openalex #292, s2 #32; not in session who-gains (class D: fails the skill and outcome groups of B1 and the work-output group of B2 by word match).
+% PICKED: the only record of the 885 whose humans used a model of the list RECENT and whose results are split by a measure of the participants' ability; kept although the task is a reasoning battery rather than work and the split is by observed score.
+% QUOTE (abstract, a): "participants (N=535) solved a 40-item battery of matrix reasoning, mental rotation, syllogisms, and letter-string analogies, unaided or with GPT-5.6-Luna, Claude Opus 4.8, Gemini 3.6 Flash, or Kimi K3"
+% QUOTE (abstract, b): "assisted–unaided accuracy difference increased with item-level LLM competence"
+% QUOTE (sect. 3.1, a): "Each group was a separate Prolific posting, so assignment was by posting rather than randomized within one."
+% QUOTE (sect. 3.1, b): "The groups are broadly comparable on age, education, and AI-use frequency"
+% QUOTE (sect. 3.1, c): "61 claude-opus-4-8, 56 kimi-k3"
+% QUOTE (sect. 4.1, a): "we split participants into thirds by battery accuracy within each group"
+% QUOTE (sect. 4.1, b): "On reliable items, assisted–unaided differences were largest in the lowest score stratum. Gains fall steadily as scores rise, from +.451 [.409, .492] in the lowest third to +.163 [.121, .207] in the highest."
+% QUOTE (sect. 4.1, c): "It is the middle third that pays, −.137 [−.206, −.071], while the lowest does not resolve and the highest comes out ahead"
+% QUOTE (sect. 4.1, d): "No third resolves for claude-opus-4-8."
+% QUOTE (Fig. 7 note): "Tertiles use observed scores within each group, not pretreatment ability."
+% QUOTE (appendix): "after all participant sessions (22 July–12 August)"
+% VERIFIED: full-text (arXiv PDF v1 of 15 Sep 2026 via scholar pdf fetch; sect. 3.1, 4.1, Fig. 7 and the appendix on the benchmark campaign read). The group size 61 for claude-opus-4-8 is from sect. 3.1. The stratum figures pool the four assistants; only the statement on unreliable items is given per assistant.
+% COUNTER: scholar search GL1 and GA1 (G1 AND the levelling words; G1 AND the amplification words) -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no record bearing on the question in either direction; the claim is stated with its limits (observed-score split, reasoning battery, pooled assistants).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Welsch2026Synergy,
+  author        = {Welsch, Robin and Rausch, Michelle and Knierim, Pascal and Kosch, Thomas and Kuhn, Jochen and Schmidt, Albrecht and Fernandes, Daniela},
+  title         = {Available but Unclaimed: An Empirical Study of Human-{AI} Synergy},
+  year          = {2026},
+  eprint        = {2609.16793},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.HC},
+  doi           = {10.48550/arXiv.2609.16793},
+}
+
+% === provenance: Hua2026HigherScoring ===
+% CLAIM: A natural experiment on 297 developers who lost Claude Fable 5 for 19 days from 12 June 2026 (control: 8,908 developers on Claude Opus 4.8) found no significant change in the merge rate of their pull requests, and it reports average effects only, with no comparison by skill or experience.
+% FOUND-VIA: scholar search G2 -n who-gains-recent -l 0 -y 2026- --in title-abstract (who-gains-recent-queries.sh): arxiv #10, openalex #53, s2 #13 (a copy without DOI); not in session who-gains (class D).
+% PICKED: kept by the language model with the theme full-text-needed; excluded after reading the full text (no-skill-split). Cited because it is the one study found of developers' own work with a model of the list RECENT.
+% QUOTE (abstract, a): "We tracked GitHub pull requests of 297 Fable 5 users before, during, and after the suspension."
+% QUOTE (abstract, b): "having access to Fable 5 increased the 7-day merge rate of pull requests by only 1.4 percentage points"
+% QUOTE (sect. 3.3): "The control group contains 8,908 developers who opened PRs naming Opus 4.8 between May 26 and July 15, 2026"
+% QUOTE (sect. 3.2): "We collected PRs created in the weeks around the Fable 5 suspension and around each model upgrade, between November 20, 2025 and October 5, 2026"
+% QUOTE (sect. 1): "People who use new models first may be more experienced"
+% VERIFIED: full-text (arXiv PDF via scholar pdf fetch; whole text searched for experience, skill, seniority, tenure, subgroup and heterogeneity). Experience appears only as a confounder of comparisons across developers, never as a split of the effect.
+% COUNTER: scholar search G1 (RECENT AND a level of skill) -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no study of developers' work with these models split by skill found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Hua2026HigherScoring,
+  author        = {Hua, Yining},
+  title         = {Higher-Scoring Coding Models Did Not Get More Work Done},
+  year          = {2026},
+  eprint        = {2611.23216},
+  archiveprefix = {arXiv},
+  doi           = {10.48550/arXiv.2611.23216},
+}
+
+% === provenance: Thuong2026Prompt ===
+% CLAIM: A case study of one senior developer building a system with Claude Code on Claude Opus 4.8 compares AI configurations, not people; a study of developers of varying experience is named as future work.
+% FOUND-VIA: scholar search G2 -n who-gains-recent -l 0 -y 2026- --in title-abstract (who-gains-recent-queries.sh): openalex #133; in session who-gains, class B (best place 3,784, B2 on OpenAlex 2026), pending there.
+% PICKED: kept by the language model with the theme full-text-needed; excluded after reading the full text (no-skill-split).
+% QUOTE (sect. 3): "Claude Code (powered by Claude Opus 4.8, an LLM with a 1M-token context window)"
+% QUOTE (future work FW2): "Conduct a controlled study with 20-30 developers of varying experience levels performing identical tasks with AI assistance"
+% VERIFIED: full-text (Research Square PDF v1, posted 7 Jul 2026, via scholar pdf fetch). The developer is the first author, described in sect. 3 as a senior software engineering researcher.
+% COUNTER: scholar search G1 (RECENT AND a level of skill) -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no case study of this kind with a skill comparison found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Thuong2026Prompt,
+  author       = {Thuong, Pham Thi and Quang, Nguyen Dang and Phuong, Ngo Thi Lan},
+  title        = {From Prompt to Production: A Case Study of Human-{AI} Collaborative Software Development Using {Claude Code} Multi-Agent Orchestration},
+  year         = {2026},
+  howpublished = {Research Square preprint},
+  doi          = {10.21203/rs.3.rs-10253296/v1},
+}
+
+% === provenance: Braga2026Claude ===
+% CLAIM: A bachelor's thesis in which the author developed an mHealth interface with Claude Code on Claude Opus 4.8 and analysed the interactions qualitatively; one developer, so no comparison of assisted workers by skill.
+% FOUND-VIA: scholar search G2 -n who-gains-recent -l 0 -y 2026- --in title-abstract (who-gains-recent-queries.sh): openalex #400; not in session who-gains (class D).
+% PICKED: kept by the language model with the theme full-text-needed; excluded after reading the full text (no-skill-split).
+% QUOTE (abstract, English, a): "Code assistant, based on the Claude Opus 4.8 model, developed by Anthropic"
+% QUOTE (abstract, English, b): "The interactions with the model were recorded and analyzed in a qualitative-descriptive way"
+% QUOTE (sect. 5.3): "e já integrava a experiência prévia da autora"
+% VERIFIED: full-text (PDF from the UFRGS repository Lume, downloaded with curl, default user agent, and imported with scholar pdf import after scholar pdf fetch was refused by the handle server; text searched for experience and skill). The participants evaluated the usability of the interface, not their own work with the model.
+% COUNTER: scholar search G1 (RECENT AND a level of skill) -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no study of developers' work with Claude Code on these models split by skill found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@thesis{Braga2026Claude,
+  author      = {Braga, Sofia de Moraes Sauter},
+  title       = {Um estudo exploratório do uso do {Claude} no desenvolvimento e avaliação de uma interface {mHealth}},
+  type        = {Bachelor's thesis},
+  institution = {Universidade Federal do Rio Grande do Sul},
+  location    = {Porto Alegre},
+  year        = {2026},
+  url         = {http://hdl.handle.net/10183/312211},
+  langid      = {portuguese},
+}
+
+% === provenance: Wachter2026EBTHub ===
+% CLAIM: An OSF project describes a planned 20-week pre-registered field study of 192 senior practitioners with Claude Opus 4.8 and three other models; as of 4 December 2026 it holds only a proposal and an abstract, no results.
+% FOUND-VIA: scholar search G1 and GL1 -n who-gains-recent -l 0 -y 2026- --in title-abstract (who-gains-recent-queries.sh): openalex #130 and #52; not in session who-gains (class D).
+% PICKED: kept by the language model with the themes full-text-needed and verification; excluded after reading the project's files (no-evidence).
+% QUOTE (OSF description, a): "EBTHub Lab 01 is a 20-R&D-week pre-registered, double-blind field study"
+% QUOTE (OSF description, b): "Lab 01 produces a working paper, a practitioner-facing article"
+% QUOTE (OSF file list): "EBTHub_Lab01_RnD_Proposal_v3 Final.pdf"
+% VERIFIED: full-text of the OSF project metadata and file lists (OSF API v2, read 2026-12-04, stored in who-gains-recent-runs/web/osf-tznf8.txt): top-level files are a proposal and an abstract (4 June 2026); the components hold pre-registration files and a temperature pre-test folder; no working paper or data of the field study.
+% COUNTER: scholar search G2 (RECENT AND human task performance) -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no report of this field study's results found; the OSF project itself was read.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Wachter2026EBTHub,
+  author       = {Wachter, Ruth Pauline and Mersmann, Verena and Allstadt, Christoph and Leroy, David and Walzer, Bernd and Puschacher, Markus and Jürgensen, Leif and Yildiz, Ferit},
+  title        = {{EBTHub} Lab 01 --- Verification \& Trust: Measuring the Verification Tax in Enterprise {GenAI} Adoption},
+  year         = {2026},
+  howpublished = {OSF project},
+  doi          = {10.17605/OSF.IO/TZNF8},
+}
+
+% === provenance: Aparicio2026Expertise ===
+% CLAIM: An experiment with 276 researchers from undergraduates to senior academics found gains from generative AI across the expertise ladder, but its sessions ran from October 2025 to May 2026 and fix no model version, so it does not use a model of the list RECENT (the first, Claude Opus 4.8, was released on 28 May 2026).
+% FOUND-VIA: scholar sessions check who-gains-recent -s "Do novices or less-skilled workers gain more than experts from using Claude Opus 5 or GPT-6 assistance on work tasks? ..." (OpenAlex semantic search, 4 Dec 2026, places 32 and 46 of 50; in no session searched); full text via scholar pdf fetch.
+% PICKED: the closest 2026 study by meaning that the named search did not return; read to test whether the search missed it.
+% QUOTE (abstract, a): "We studied access to 2025–2026 generative AI among 276 researchers, ranging from undergraduates to senior academics"
+% QUOTE (abstract, b): "Generative AI assistance now appears capable of raising productivity across much of the expertise ladder"
+% QUOTE (appendix, a): "Current events ran from October 2025 through May 2026, with ChatGPT Plus provisioned and broader tool use reported."
+% QUOTE (appendix, b): "Neither round fixes a universally used model version."
+% VERIFIED: full-text (CESifo Working Paper 13138, November 2026, via scholar pdf fetch; text searched for model names: GPT-4, GPT-4o, o1, ChatGPT, Claude, Claude Code, Gemini, no version of the list RECENT).
+% COUNTER: scholar search G1 and G2 -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no record of this study (correctly: it names no model of the list RECENT).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@techreport{Aparicio2026Expertise,
+  author      = {Aparicio, Juan P. and Valenta, David and Mikola, Derek and others},
+  title       = {Generative {AI} Boosts Productivity Across the Expertise Ladder},
+  type        = {CESifo Working Paper},
+  number      = {13138},
+  institution = {CESifo},
+  year        = {2026},
+  doi         = {10.65864/gvte3tr1ge},
+}
+
+% === provenance: Latif2026Johnny ===
+% CLAIM: A mixed-methods study of Bangladeshi developers (116 survey respondents, 14 in contextual inquiry and interviews), posted on 26 November 2026, names the assistants used only by product or family (Claude, Opus, Sonnet), not by version, so it cannot be placed inside or outside the list RECENT; it reports that comprehension tracked authorship or shared convention, not seniority.
+% FOUND-VIA: scholar sessions check who-gains-recent -s "Do experienced developers or experts gain more than novices from GPT-6 or Claude Opus 4.8 coding agents? ..." (OpenAlex semantic search, 4 Dec 2026, place 21 of 50; in no session searched); full text via scholar pdf fetch.
+% PICKED: the second 2026 study by meaning that the named search did not return; read to test whether the search missed it.
+% QUOTE (abstract): "comprehension tracked authorship or shared convention, not seniority"
+% QUOTE (sect. 3.1): "such as ChatGPT, Claude, GitHub Copilot, Cursor, or Windsurf"
+% QUOTE (sect. 4.2.3, participant P8): "If we need thorough verification of something, we go with Opus."
+% VERIFIED: full-text (arXiv PDF v1 of 26 Nov 2026 via scholar pdf fetch; text searched for GPT-, Opus, Fable, Sonnet, Gemini, Codex, Claude Code, Cursor and Copilot: no model version of the list RECENT is named).
+% COUNTER: scholar search G1 and G2 -n who-gains-recent -l 0 -y 2026- --in title-abstract -- no record of this study (it names no model version in title or abstract).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Latif2026Johnny,
+  author        = {Latif, Sabbir Bin Abdul and Raihan, Md and Ahsan, Md. Mahfuzul and Gazzali, Md. Fakhruddin and Noor, Jannatun},
+  title         = {Why {Johnny} Can't Vibe: The Competence Paradox of {AI}-Assisted Software Development},
+  year          = {2026},
+  eprint        = {2611.36449},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2611.36449},
+}
