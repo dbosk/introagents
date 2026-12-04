@@ -378,6 +378,14 @@ expected number of class-B records in the rest sample of 60 of 39,786 is
 60 x 115 / 39,786 = 0.17; of the four kept ones, 0.006. The sample's
 "0 of 59 bearing, at most 6.1 %" was true and said nothing about them.
 Why the ranking scored them as it did cannot be shown; only the places.
+A later read-only count by the agent shows the ranking did not penalise
+the model names: the broad session holds 148 records naming a RECENT
+model (plain word match; an earlier count said 134), 17 in tier 1 and
+131 outside it (129 never screened, 2 in the rest sample, expected
+60 x 131 / 39,786 = 0.20 there). Their median best place was 630
+against 1,571 for all broad records, and 11.5 % were in tier 1 against
+5.6 %; but the tier-1 keeps had a median best place of 23.5. The cut at
+place 100 missed them, not a penalty on model names.
 
 **Class D, causes** (plain word match of the stored title and abstract
 against each block of the broad queries; a record may have several; the
@@ -413,10 +421,9 @@ blocks in 2, several at once in 9.
 
 **General lessons** (turned into the backing-claims skill):
 - A top-K tier of a broad query cuts at a place, not at relevance to a
-  narrower sub-question. Works whose distinctive feature (here the model
-  names) weighs little in the ranking land just below the cut. A
-  sub-question with its own vocabulary needs its own query that requires
-  that vocabulary.
+  narrower sub-question. A small group of relevant works can rank above
+  the average record and still below the cut. A sub-question with its
+  own vocabulary needs its own query that requires that vocabulary.
 - A random sample of the rest estimates a share; it cannot find rare
   records (expected 0.006 hits for 4 relevant studies among 39,786).
 - Every AND block is a filter: extra blocks (a verb of writing,
