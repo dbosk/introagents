@@ -14,7 +14,27 @@ mentipy_common = {
 }
 
 def ask(helper, *args, **kwargs):
-    return helper(*args, **{**mentipy_common, **kwargs})
+    latex = helper(*args, **{**mentipy_common, **kwargs})
+    if helper is mc:
+        latex = with_options(latex, args[1])
+    return latex
+
+def with_options(latex, options):
+    """Print a multiple-choice poll's options in the notes as well.
+    Mentipy gives the notes the question alone; a reader of the notes
+    then cannot try the exercise, and a later sentence about the
+    options points at nothing.  The options are plain text, so they
+    are refused rather than escaped if they hold a LaTeX special."""
+    slide, marker, notes = latex.rpartition(r"\mode<article>{")
+    body, brace, rest = notes.rpartition("}")
+    assert marker and brace and not rest.strip(), "unexpected layout"
+    specials = set("\\{}$&#^_%~")
+    items = []
+    for option in options:
+        assert not specials & set(option), option
+        items.append(rf"\item {option}")
+    listing = "\n".join([r"\begin{itemize}", *items, r"\end{itemize}"])
+    return slide + marker + body + "\n" + listing + "\n" + brace + rest
 
 def in_notes(latex, phrase, reference):
     """Replace a phrase of a poll's text by a cross-reference in the
@@ -695,6 +715,19 @@ possibly recognize in the problem when it was time}%
 Quanta describes the work as \enquote{repeated, iterative attempts with
 Claude to move closer to the result}, in which his \enquote{mathematical
 expertise played a major role}\autocite{Kakaes2026Transformation}.
+His note gives one concrete instance, out of \enquote{tens of such}.
+Stepanov's older proof of the hypothesis's counterpart in a simpler
+setting, so-called function fields, uses multiplicity, and over the
+whole numbers multiplicity is hard to find: it corresponds to
+\enquote{something like differentiating whole numbers}.
+Alpöge had worked out ideas in what he calls \enquote{a toy setting},
+and he \enquote{guided us to the right situation analogous to that toy
+setting}; those ideas led to chaining a construction called theta
+lifts.
+How long that chain should be was Claude's contribution: \enquote{for
+the von Mangoldt sum of length X, Claude's suggested length of chain of
+theta lifts \textelp{} was $\sqrt{X}$}\autocite{Alpoge2026Remark}.
+The direction was his; the detail he singles out was the AI's.
 He does not claim more than that.
 Claude, he writes, \enquote{far outpaced me near the finish line}, and
 part of the argument lies in a field of which he says that he has
@@ -922,8 +955,9 @@ print(ask(
 
     That was in early 2025.
     When the authors repeated the trial with later tools, they no
-    longer found the slowdown, and they call the new data
-    unreliable\autocite{Becker2026Changing}.
+    longer found the slowdown, but they call the new data
+    unreliable: developers who did not want to work without AI had
+    stayed away\autocite{Becker2026Changing}.
   \end{example}
 \end{frame}
 
@@ -1183,10 +1217,12 @@ Read on the scale of the first trial, where tasks took 19\% longer
 with AI, that is 18\% less time with AI, and the interval still
 includes no difference at all.
 The authors do not trust the number.
-Developers who did not want to work without AI stayed away, so that the
-trial \enquote{is thus systematically missing developers who have the
-most optimistic expectations about AI's value}, and the authors call
-their new data \enquote{an unreliable signal}.
+They had seen \enquote{a significant increase in developers choosing not
+to participate in the study because they do not wish to work without
+AI}, so that the trial \enquote{is thus systematically missing
+developers who have the most optimistic expectations about AI's
+value}, and the authors call their new data \enquote{an unreliable
+signal}.
 
 Two experiments did what the table cannot do: they gave people AI of
 different strength within one study.
@@ -2044,7 +2080,11 @@ With the script repaired and round~3 recorded again, it got through in
 9 of 10~tries (\cref{ex:reviews-hardened,ex:results}).
 Ten of the forty tries that went well had been tries that could not go
 badly.
-A check is a program too, and \cref{sec:works} holds for it.
+The script that counted the tries was itself a program, and it
+\enquote{worked} in the sense of \cref{sec:works}: it ran and printed
+a result.
+That it ran showed nothing about whether it counted right, and only a
+look at the bot's actual answers revealed that it did not.
 
 The second was a new review.
 The repaired bot marks where each review begins and ends, with a tag in
