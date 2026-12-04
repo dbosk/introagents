@@ -18,7 +18,7 @@ PYTHONTEXFLAGS=	--interpreter python:${MENTIPY_VENV}/bin/python3 --rerun=always
 ${MENTIPY_VENV}/bin/python3:
 	mentipy init --venv ${MENTIPY_VENV}
 
-MENTIPY_VERSION=	1.0
+MENTIPY_VERSION=	1.1
 MENTIPY_STAMP=	${MENTIPY_VENV}/mentipy-${MENTIPY_VERSION}
 
 # Order-only: the venv must exist, but its timestamp must not trigger an
