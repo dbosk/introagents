@@ -151,7 +151,7 @@ to `preamble.tex` and, in `search-appendices.tex`:
   15:47 still 429; arXiv failed on every long query (a short test query
   returned 14; C3 sent alone failed with HTTP 500), so its zeros are
   failures (of the 11 arXiv cells counted as failed, the session records
-  3 with an HTTP error, 6 with 0 hits and 2 without a count); OpenAlex
+  4 with an HTTP error and 7 with 0 hits); OpenAlex
   split by year at its 10,000 ceiling, and every year-split cell is
   incomplete, 16 to 470 records short of the total OpenAlex reported
   (S1 2026: 9,958 of 10,428).
