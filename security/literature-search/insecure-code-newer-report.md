@@ -372,7 +372,7 @@ records).
 
 **Class B.** Best places 116 to 7,271, median 765. The four kept studies
 stood at places 116, 295, 374 and 525 in the broad OpenAlex answers (S3
-for three, C3 for Slesarev), in answers of 2,801 records and more; in
+for three, C3 for Slesarev), in answers of 740 (C3) to 2,801 (S3) records; in
 N1, which requires the model names, they stand at 34, 26, 97 and 23. The
 expected number of class-B records in the rest sample of 60 of 39,786 is
 60 x 115 / 39,786 = 0.17; of the four kept ones, 0.006. The sample's
