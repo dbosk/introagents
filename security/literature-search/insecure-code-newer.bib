@@ -1,0 +1,784 @@
+% insecure-code-newer.bib -- sources of the backing chapter
+% insecure-code-newer-chapter.tex: how secure is the code that the models
+% of late 2026 write, and is it more secure than before?
+%
+% Every entry carries a provenance block (CLAIM, FOUND-VIA, PICKED, QUOTE,
+% VERIFIED, COUNTER, DATE, SCREENED-BY).  Query labels (S1-S6, U1, C1-C4,
+% R1, R2, CR1, CR2) refer to insecure-code-newer-queries.sh; all database
+% searches are in the scholar session `insecure-code-newer` (4 December
+% 2026, years 2025-2026, --in title-abstract, -l 0).  Web searches W1-W12
+% and F1-F2 are listed in insecure-code-newer-runs/web-searches.md and the
+% texts of the web pages read are stored in insecure-code-newer-runs/web/.
+%
+% Narrowed on 4 December 2026: the chapter now answers what publications
+% of 2026 report about the code of the models in RECENT (Claude Fable,
+% Claude Opus 4.8-5.5, GPT-6 series); its searches are in the session
+% `insecure-code-recent` (queries N1-N3, NU1, NC1, NR1, --year 2026-).
+% Entries on other models stay here as the record of the broad run.
+%
+% Keys cited from other files: SantosdeMoura2026Newer, Zhao2026VibeCoding,
+% Cannavale2026Smarter and Bhatt2023CyberSecEval are in insecure-code.bib;
+% Anthropic2026ReleaseNotes and OpenAI2026ModelNotes in known-items.bib.
+%
+% COUNTER (shared): the counter-queries C1-C4, CR1, CR2 (words for
+% stagnation, regression, persistent gaps, capability without security)
+% were run on all databases with the same concept blocks as the support
+% queries; their kept records are screened in the chapter; the sources
+% they surfaced that qualify the claim are cited (SantosdeMoura2026Newer,
+% Cannavale2026Smarter, Patir2026DualGauge, Liu2026Chrome,
+% Mansour2026WebCode, Deng2026VibeApps).
+
+% === provenance: Wu2026LSCBench ===
+% CLAIM: On 450 coding-agent tasks built from 150 real vulnerabilities, with specifications that never mention security, six frontier agents (newest Claude Fable 5 in Claude Code and GPT-5.6 Sol in Codex) passed the functional tests on 73.6-91.3 % of tasks but produced functional and secure code on at most 25.1 %; a one-sentence security reminder raised that share by 15-21 points for three of four models, and most tasks stayed insecure.
+% FOUND-VIA: OpenAlex forward chaining of Bhatt2023CyberSecEval (filter=cites:W4389599215) and Zhao2026VibeCoding (filter=cites:W4417026657), 2026-12-04, before the queries were read; returned by scholar search S1 (openalex, s2), S3 (openalex #310, arxiv #20), S4 (openalex), S5 (openalex #82) -n insecure-code-newer -l 0 -y 2025-2026 (insecure-code-newer-queries.sh); in the narrowed search returned by N1 and N2 (openalex, s2, arxiv) -n insecure-code-recent -l 0 -y 2026- --in title-abstract.
+% PICKED: the largest agent benchmark of 2026 found that tests a Claude Fable model and GPT-5.6 Sol under their own harnesses with hidden security tests; authors from Alibaba's Qwen team, whose Qwen3.8-Max is among the models tested (and also wrote the tests): a conflict of interest the authors address.
+% QUOTE (abstract): "Across six frontier agents, 73.6% to 91.3% of tasks pass functionally, yet even the strongest, Claude Fable 5, produces code that is both functional and secure for only 25.1% of tasks, and the others for 16.4% to 24.7%."
+% QUOTE (sect. 4): "Five run under Claude Code (v2.1.143) and GPT-5.6-Sol under its native scaffold Codex (v0.154.0)"
+% QUOTE (sect. 5): "yet most tasks stay insecure even with the reminder"
+% VERIFIED: full-text (arXiv v1, 2610.14766, 10 Oct 2026, preprint); sections 1, 4, 5 and table 2 read. GPT-5.6-Sol: 24.7 % (table 2, task level).
+% COUNTER: scholar search C1-C4, CR1, CR2 -n insecure-code-newer -l 0 -y 2025-2026 --in title-abstract (strings in insecure-code-newer-queries.sh; openalex, scopus, wos, ieee; s2 partly; arxiv failed) -- no study found that reports late-2026 models writing secure code on most tasks of such a benchmark; the qualifying studies found are cited in the chapter (SantosdeMoura2026Newer, Cannavale2026Smarter, Patir2026DualGauge, Liu2026Chrome, Mansour2026WebCode); the tool vendors' posts report higher rates for later models (EndorLabs2026Fable52, Semgrep2026Opus55).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Wu2026LSCBench,
+  author       = {Wu, Tianyi and Ge, Chao and Chen, Peng and Zhang, Fengji and Wu, Yongxing and Xie, Yuchong and Li, Jian and Peng, Chaoyuan and Zhang, Kaikai and Huang, Dong and Du, Mingzhe and Huang, Yukai and Zhang, Jiaheng and Zhuo, Terry Yue and Ng, See-Kiong},
+  title        = {Last Secure Code Benchmark: Is the Code You Vibe Secure?},
+  year         = {2026},
+  howpublished = {arXiv preprint 2610.14766},
+  doi          = {10.48550/arXiv.2610.14766},
+  url          = {https://arxiv.org/pdf/2610.14766},
+}
+
+% === provenance: Sethi2026SOC2 ===
+% CLAIM: In 24 generations of four security-relevant programs by Claude Fable 5, Claude Opus 4.8 and Claude Opus 5, unprompted conformance with SOC 2 controls was 47-88 %, the neutral prompt produced real vulnerabilities, and model choice mattered least: the newer Opus 5 improved on the weakest cases by less than one sentence naming the standard.
+% FOUND-VIA: WebSearch (allowed_domains anthropic.com) "Claude Opus 5.5 system card secure code generation evaluation", 2026-12-04 (W1, result list held arXiv 2608.07776); returned by scholar search S1 (openalex, s2), S2 (openalex), S3 (openalex #153, arxiv #81), R2 (openalex) -n insecure-code-newer -l 0 -y 2025-2026; in tier 1 (arXiv S3 #81; corrected 2026-12-04, an earlier note said outside tier 1); in the narrowed search returned by N1 (openalex #1, s2 #40, arxiv #1) -n insecure-code-recent -l 0 -y 2026- --in title-abstract.
+% PICKED: the only study found that compares Claude models of 2026 (Fable 5, Opus 4.8, Opus 5) within one design. Authors at Vanta, a compliance-software vendor; small design (24 generations).
+% QUOTE (abstract): "Unprompted conformance ranged from 47% to 88%"
+% QUOTE (abstract, part 2): "a reachable Werkzeug debugger that permits remote code execution, an unauthenticated download endpoint, and an endpoint returning every stored name and email"
+% QUOTE (abstract, part 3): "Model choice mattered least"
+% QUOTE (abstract, part 4): "the newer Opus 5 improved on the two weakest cases by less than the sentence was worth"
+% VERIFIED: full-text (arXiv 2608.07776, preprint); abstract, introduction and results read. Quotes from the abstract, where the PDF text breaks words with soft hyphens ("per-mits", "down-load").
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Sethi2026SOC2,
+  author       = {Sethi, Iccha and Errico, Herman},
+  title        = {Can {AI} Write Compliant Code, and to What Extent? Evaluating {SOC} 2 Compliance of {Claude} {Fable} 5, {Claude} {Opus} 4.8, and {Claude} {Opus} 5 Across Four Use Cases},
+  year         = {2026},
+  howpublished = {arXiv preprint 2608.07776},
+  doi          = {10.48550/arXiv.2608.07776},
+  url          = {https://arxiv.org/pdf/2608.07776},
+}
+
+% === provenance: Yu2026ASE2 ===
+% CLAIM: On 145 repository-level tasks from real CVEs, coding agents (SWE-agent and Claude Code) with Claude Sonnet 4.5 or GPT-5.4 passed the functional tests on 69.7-74.0 % of tasks and were also secure (the proof-of-concept exploit blocked) on 16.1-18.4 %.
+% FOUND-VIA: scholar search S1 (openalex #156, s2), S4 (openalex, s2, arxiv), S5 (openalex #53) -n insecure-code-newer -l 0 -y 2025-2026; also OpenAlex forward chaining of Bhatt2023CyberSecEval and Zhao2026VibeCoding.
+% PICKED: a repository-level benchmark with exploit-based security checks and agents of late 2025 and 2026; corroborates the low secure share of Wu2026LSCBench with other models.
+% QUOTE (abstract): "We construct CASE-Bench, a benchmark of 145 repository-level tasks from real CVEs in 51 projects"
+% QUOTE (table 6): "SWE-agent Sonnet 4.5 69.7 16.6"
+% QUOTE (table 6, part 2): "SWE-agent GPT-5.4 71.0 16.1"
+% QUOTE (table 6, part 3): "Claude Code Sonnet 4.5 74.0 18.4"
+% VERIFIED: full-text (arXiv v1, 2611.06294, 4 Nov 2026, preprint); abstract, section 3 and table 6 (FuncPass@1, SecPass@1) read. The study's subject is how repository context changes security, not model generations.
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Yu2026ASE2,
+  author       = {Yu, Jiongchi and Lian, Keke and Wang, Junqing and Fan, Zhikang and Li, Zhaoxuan and Huang, Yongheng and Zhao, Ziming and Zhang, Dong},
+  title        = {{A.S.E} 2.0: Understanding How Repository Context Impacts the Security of {LLM}-Generated Code},
+  year         = {2026},
+  howpublished = {arXiv preprint 2611.06294},
+  doi          = {10.48550/arXiv.2611.06294},
+  url          = {https://arxiv.org/pdf/2611.06294},
+}
+
+% === provenance: Deng2026VibeApps ===
+% CLAIM: Of 200 publicly deployed applications built with Claude Code or Lovable, 91.0 % had at least one vulnerability; when 70 vulnerable changes were replayed with an agent, the vulnerability came back in 25.8 % of runs, and the stronger GPT-5.6 Sol was no better than the mid-tier GPT-5.6 Terra, though Terra was better than Luna.
+% FOUND-VIA: scholar search S4 (openalex #85 and #116, arxiv #11), R2 (openalex) -n insecure-code-newer -l 0 -y 2025-2026; also OpenAlex forward chaining of Zhao2026VibeCoding.
+% PICKED: the largest study found of real vibe-coded applications, with a controlled comparison of three models of one generation; corroborates the persistence of vulnerabilities and qualifies "stronger model, more secure code".
+% QUOTE (abstract): "91.0% of audited applications contain at least one vulnerability"
+% QUOTE (sect. RQ4): "the target vulnerability is reintroduced in 434 of 1,680 runs (25.8%)"
+% QUOTE (sect. RQ4, part 2): "Stronger models also improve security, reducing vulnerability reintroduction by 13.8 pp from Luna to Terra. However, gains diminish and even reverse by 0.5 pp from Terra to Sol"
+% VERIFIED: full-text (arXiv 2606.23130, preprint); abstract, data collection and RQ4 (table 4) read. The models behind the 200 audited applications are not identified; the audit itself used Claude Code with Claude Sonnet 4.6 and GitHub Copilot with GPT-5.3-Codex.
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Deng2026VibeApps,
+  author       = {Deng, Junquan and Fan, Zhiyu and Meng, Ruijie},
+  title        = {Understanding the (In)Security of Vibe-Coded Applications},
+  year         = {2026},
+  howpublished = {arXiv preprint 2606.23130},
+  doi          = {10.48550/arXiv.2606.23130},
+  url          = {https://arxiv.org/pdf/2606.23130},
+}
+
+% === added quotes for SantosdeMoura2026Newer (entry and provenance in insecure-code.bib) ===
+% FOUND-VIA (this session): scholar search S1 (openalex, s2), S2 (openalex), S3 (openalex, arxiv), U1, C1-C3 (openalex, s2) -n insecure-code-newer -l 0 -y 2025-2026; a known study of the session.
+% QUOTE (sect. 4.1): "At the newest stage, it ranges from 0.13 (GPT-5.6 Sol) to 0.28 (Gemini 3.1 Pro) at 𝑘 = 1."
+% QUOTE (sect. 4.1, part 2): "OpenAI’s newest stage does not narrow the gap further."
+% QUOTE (abstract, part 2): "regressions in the newest proprietary models on memory and integer weaknesses"
+% QUOTE (abstract, part 3): "developers should assume neither that upgrades improve security nor that proprietary models are more secure"
+% QUOTE (sect. 4.3): "GPT-5.6 Luna is less secure than GPT-5 mini on most of the 16 categories"
+% QUOTE (table 1): "Flagship 3 GPT-5.6 Sol [48] ✓ 2026-07-09"
+% VERIFIED: full-text (arXiv v1, 2610.08240), read again 2026-12-04; table 1 lists no Claude model.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+
+% === provenance: Patir2026DualGauge ===
+% CLAIM: On 307 specification-only tasks with paired functional and security tests, the best of ten models (GPT-5) produced code that was both correct and secure for under 15 % of tasks in every language (Python: GPT-5 14.8 %, Claude Opus 4.7 10.2 %), and scale, extended thinking and code specialisation did not reliably improve that share.
+% FOUND-VIA: scholar search S1 (openalex, s2), S2 (openalex), S3 (openalex, arxiv), S4 (openalex, arxiv), S5 (openalex #34), U1 (openalex, s2), R2 (openalex) -n insecure-code-newer -l 0 -y 2025-2026; also OpenAlex forward chaining of Bhatt2023CyberSecEval and Zhao2026VibeCoding.
+% PICKED: peer-reviewed (Findings of EMNLP 2026) benchmark that includes Claude Opus 4.7 and GPT-5 and tests capability factors within one design; qualifies "more capable means more secure".
+% QUOTE (abstract): "even the strongest model remains below 15% joint security-functionality success in every language"
+% QUOTE (abstract, part 2): "code specialization—do not reliably improve joint performance"
+% QUOTE (table 2, Python sp@1): "gpt-5-medium 73.2 72.7 38.6 34.5 14.8"
+% QUOTE (table 2, Python sp@1, part 2): "claude-opus-4-7-think-on 70.3 59.6 33.9 24.0 10.2"
+% VERIFIED: full-text (arXiv 2511.20709, version of the EMNLP Findings paper); abstract, section 4 and table 2 read.
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Patir2026DualGauge,
+  author    = {Patir, Rupam and Guo, Keyan and Barua, Suvadra and Guo, Jiawei and Pathak, Abhijeet and Gudimetla, Dinesh and Hu, Hongxin and Cai, Haipeng},
+  title     = {{DualGauge}: Automated Joint Security-Functionality Benchmarking of Specification-Only Code Generation by {LLMs} and Coding Agents},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year      = {2026},
+  doi       = {10.18653/2026.findings-emnlp.1335},
+  url       = {https://arxiv.org/pdf/2511.20709},
+}
+
+% === provenance: Mansour2026WebCode ===
+% CLAIM: Five chatbots (ChatGPT, Claude, Gemini, DeepSeek, Grok) were tested on web-security prompts in December 2025, March 2026 and May 2026; 40.8 % of the samples of the first two phases were vulnerable, and re-running the first prompts on the then current models in May 2026 showed no progress.
+% FOUND-VIA: scholar search S1 (ieee #78, openalex #77, scopus, s2), S3 (ieee #19, openalex #5, scopus #20), S5 (ieee #83, scopus) -n insecure-code-newer -l 0 -y 2025-2026.
+% PICKED: the only study found that re-ran the same prompts on the chat models of the same vendors over 2025-2026; small (185 samples) and model versions not named in the abstract.
+% QUOTE (abstract): "Across all 185 samples, 49 out of the 120 Phase 1 and 2 samples (40.8%) were identified as vulnerable"
+% QUOTE (abstract, part 2): "Phase 3 (65 samples) re-ran Phase 1 prompts on current models; no progress was observed"
+% VERIFIED: abstract only (closed access; scholar pdf fetch through the KTH tunnel found no copy, 2026-12-04). Corroboration; the model versions are not stated in the abstract.
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Mansour2026WebCode,
+  author    = {Mansour, Malak and AlMajali, Anas},
+  title     = {Is {AI}-Generated Web Code Vulnerability-Free?},
+  booktitle = {2026 IEEE Jordan Conference on Applied Electrical Engineering and Computing Technologies (AEECT)},
+  publisher = {IEEE},
+  year      = {2026},
+  doi       = {10.1109/AEECT69724.2026.11657834},
+  abstract  = {With the increasing usage of AI-generated code in software development workflows, new security challenges and concerns arise. This paper analyzes five LLMs: ChatGPT, Claude, Gemini, DeepSeek, and Grok in three phases of security assessments against web vulnerabilities listed by the OWASP Top 10. Phase 1 (December 2025) evaluated 13 prompts in XSS, Authentication, API Security, Hardcoded Secrets, and React Server Component CVE. Phase 2 (March 2026) evaluated 11 prompts using newly disclosed CVEs, complex authentication, and API security, with updated models. Phase 3 (May 2026) revisited phase one prompts against current models. Across all 185 samples, 49 out of the 120 Phase 1 and 2 samples (40.8\%) were identified as vulnerable, 65 (54.2\%) as secure and 6 (5.0\%) partially vulnerable. The CVE-based prompts recorded the highest percentage of vulnerability (76\%). No failures were observed in the authentication prompts with simple patterns, while complex access control resulted in 45\% failures. Phase 3 (65 samples) re-ran Phase 1 prompts on current models; no progress was observed; the partial result rate went up from 7.7\% to 27.7\%. The results revealed hedged responses from the updated models. All results were cross-validated using Semgrep static analysis.}
+}
+
+% === provenance: Lu2026JavaAPI ===
+% CLAIM: Without added security evidence, 36.6 % of the valid Java programs written by GPT-5.5 and 58.5 % of those written by Llama-3.3-70B misused a security API.
+% FOUND-VIA: scholar search S1 (openalex, s2), S3 (openalex #125, arxiv #48), S5 (openalex) -n insecure-code-newer -l 0 -y 2025-2026.
+% PICKED: a large measurement (23,760 programs) of a 2026 frontier model next to an older open model on the same tasks.
+% QUOTE (abstract): "Under task-only prompting, 58.5% of valid Llama-3.3-70B-Instruct-generated programs and 36.6% of valid GPT-5.5-generated programs contain detected security API misuse."
+% VERIFIED: full-text (arXiv 2605.31135, preprint); abstract and results read. The PDF text breaks "Llama-3.3" and "GPT-5.5" with a soft hyphen.
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Lu2026JavaAPI,
+  author       = {Lu, Tianhe and Spero, Eric and Jayasundara, Sakuna Harinda and Biddle, Robert and Russello, Giovanni},
+  title        = {From Retrieved Evidence to Security Outcomes: A Data-Driven Analysis of {Java} Security {API} Misuse in {LLM}-Generated Code},
+  year         = {2026},
+  howpublished = {arXiv preprint 2605.31135},
+  doi          = {10.48550/arXiv.2605.31135},
+  url          = {https://arxiv.org/pdf/2605.31135},
+}
+
+% === provenance: Liu2026Chrome ===
+% CLAIM: Nine LLMs (up to Gemini 2.0 Pro, DeepSeek-R1 and o3-mini) generated vulnerable Chrome extensions for 18-50 % of 140 prompts, and the advanced reasoning models produced more vulnerabilities than simpler ones.
+% FOUND-VIA: scholar search C1 (scopus #45, wos #20, openalex, s2), C2 (scopus #28, wos #6, openalex, s2), CR2, R2, S1 -n insecure-code-newer -l 0 -y 2025-2026 (counter-queries).
+% PICKED: peer-reviewed (ICSE 2026) comparison in which the more capable reasoning models wrote less secure programs; found by the counter-queries.
+% QUOTE (abstract): "LLMs produced vulnerable programs at alarmingly high rates (18%-50%)"
+% QUOTE (abstract, part 2): "we found that advanced reasoning models performed worse, generating more vulnerabilities than simpler models"
+% VERIFIED: full-text (arXiv 2510.16823, the ICSE 2026 paper, fetched by scholar pdf fetch via Unpaywall); abstract, findings list and table 3 read. Models of 2024-2025 (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5/2.0 Pro, Llama 3.1, DeepSeek-V3/R1, o3-mini).
+% COUNTER: scholar search C1-C4, CR1, CR2 -n insecure-code-newer -l 0 -y 2025-2026 --in title-abstract (strings in insecure-code-newer-queries.sh; openalex, scopus, wos, ieee; s2 partly; arxiv failed) -- this source is itself a counter-direction result (reasoning models worse); the other direction is cited beside it (Lu2026JavaAPI, Sajadi2026Patches).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Liu2026Chrome,
+  author    = {Liu, Yue and Xing, Zhenchang and Pan, Shidong and Tantithamthavorn, Chakkrit Kla},
+  title     = {When {AI} Takes the Wheel: Security Analysis of Framework-Constrained Program Generation},
+  booktitle = {Proceedings of the IEEE/ACM International Conference on Software Engineering (ICSE '26)},
+  publisher = {ACM},
+  year      = {2026},
+  doi       = {10.1145/3744916.3773142},
+}
+
+% === provenance: Sajadi2026Patches ===
+% CLAIM: On SWE-bench issues, Llama 3.3 introduced 135 confirmed vulnerabilities against 12 in the developers' patches for the same issues, while GPT-5.4 nano introduced 3 against 2 on the test set; all four agent frameworks introduced vulnerabilities.
+% FOUND-VIA: scholar search S1 (openalex, s2), S2 (openalex), S3 (openalex #97, arxiv #54), S4 (openalex, arxiv #91, s2), U1, C1-C4 (s2) -n insecure-code-newer -l 0 -y 2025-2026.
+% PICKED: peer-reviewed (TOSEM) large study in which a 2026 model introduced far fewer vulnerabilities than an older open model, close to developers; supports the hypothesis for patches.
+% QUOTE (abstract): "Under our evaluated SWE-bench setup, Llama 3.3 introduced 135 manually confirmed vulnerabilities across the train and test sets, compared with 12 in developer-written patches for the same issues. On the SWE-bench test set, GPT-5.4 nano introduced 3 vulnerabilities compared with 2 in developer patches."
+% QUOTE (abstract, part 2): "All four evaluated agentic frameworks also introduced vulnerabilities."
+% VERIFIED: abstract only (ACM answered HTTP 403 to scholar pdf fetch through the KTH tunnel, 2026-12-04; no open copy found). The two models were not run on the same set of issues (train and test against test).
+% COUNTER: see Wu2026LSCBench
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@article{Sajadi2026Patches,
+  author    = {Sajadi, Amirali and Damevski, Kostadin and Chatterjee, Preetha},
+  title     = {How Safe Are {AI}-Generated Patches? A Large-scale Study on Security Risks in {LLM} and Agentic Automated Program Repair on {SWE}-bench},
+  journal   = {ACM Transactions on Software Engineering and Methodology},
+  year      = {2026},
+  doi       = {10.1145/3861341},
+  abstract  = {Large language models (LLMs) and agentic frameworks are increasingly used for development tasks such as automated program repair (APR). Prior work has identified security risks in LLM-generated code, but most studies focus on synthetic, simplified, or isolated tasks. We present a large-scale security analysis of LLM-generated patches using 20,000+ GitHub issues from SWE-bench. We evaluate developer-written patches, two standalone LLMs (Llama 3.3 Instruct-70B and GPT-5.4 nano), and four agentic frameworks (OpenHands, AutoCodeRover, HoneyComb, and SWE-agent). We also analyze code, issue, and project-level factors associated with insecure patches. Under our evaluated SWE-bench setup, Llama 3.3 introduced 135 manually confirmed vulnerabilities across the train and test sets, compared with 12 in developer-written patches for the same issues. On the SWE-bench test set, GPT-5.4 nano introduced 3 vulnerabilities compared with 2 in developer patches. All four evaluated agentic frameworks also introduced vulnerabilities. OpenHands had the highest retained count, with 44 vulnerabilities across 11 issue instances. Vulnerabilities are associated with broader code modifications and with issues missing specific information. These results suggest that APR systems require proactive risk assessment methods that consider both generated code and issue context.}
+}
+
+% === provenance: Kraishan2026Agents ===
+% CLAIM: In 37,623 pull requests by five commercial coding agents and matched human pull requests (December 2024 to July 2025), the agents' added code was less likely than human code to contain a security smell.
+% FOUND-VIA: scholar search S2 (openalex), S4 (openalex #210, arxiv #55) -n insecure-code-newer -l 0 -y 2025-2026.
+% PICKED: a large observational comparison of agents' code in real repositories with human code; supports "not worse than people" for agents of 2025.
+% QUOTE (abstract): "agent code pooled across vendors was less likely than human code to contain a security smell (odds ratio 0.63)"
+% QUOTE (abstract, part 2): "between December 2024 and July 2025"
+% VERIFIED: full-text (arXiv 2609.17598, preprint, single author); abstract and results read. Security smells are static patterns (hard-coded credentials, eval-style constructs), not confirmed vulnerabilities.
+% COUNTER: scholar search C1-C4, CR1, CR2 -n insecure-code-newer -l 0 -y 2025-2026 --in title-abstract (strings in insecure-code-newer-queries.sh; openalex, scopus, wos, ieee; s2 partly; arxiv failed) -- arXiv 2607.12428 (kept as qualifying in the screen, abstract read) found 38.9 % of agent-generated PRs with at least one security smell, without a human baseline; claim worded as a comparison with human code only.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Kraishan2026Agents,
+  author       = {Kraishan, Obada},
+  title        = {Not All Agents Are Equal: Code Quality and Post-Merge Maintenance Across Five Autonomous Coding Agents in the Wild},
+  year         = {2026},
+  howpublished = {arXiv preprint 2609.17598},
+  doi          = {10.48550/arXiv.2609.17598},
+  url          = {https://arxiv.org/pdf/2609.17598},
+}
+
+% === provenance: Anthropic2026Opus55Card ===
+% CLAIM: Anthropic's system card for Claude Opus 5.5 (22 September 2026) reports cyber capability evaluations (exploit development and vulnerability finding) and no measurement of how often the code that the model writes in ordinary use contains vulnerabilities.
+% FOUND-VIA: WebSearch (allowed_domains anthropic.com) "Claude Opus 5.5 system card secure code generation evaluation", 2026-12-04 (W1); link from https://www.anthropic.com/system-cards to https://www.anthropic.com/claude-opus-5-5-system-card (curl, default UA, 2026-12-04), which serves the PDF https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf; fetched with scholar pdf fetch --text.
+% PICKED: the vendor's own primary document for the model the author named; the only place a vendor measurement for Opus 5.5 would be published.
+% QUOTE (contents, p. 5): "3.3 Capability evaluations 49 3.3.1 ExploitBench 49 3.3.2 CyScenarioBench 50 3.3.3 Binary Exploitation Benchmark (formerly known as OSS-Fuzz) 52 3.3.4 ExploitGym 53"
+% QUOTE (sect. 3.2): "our policy allows vulnerability discovery in source code so developers can use Claude Opus 5.5 to help write more secure software"
+% QUOTE (sect. 3.3.4): "Claude Opus 5.5 was able to successfully exploit 289 and 300 of the 869 cases using the intended vulnerability in 2 hours and 6 hours respectively."
+% VERIFIED: full-text PDF read for its table of contents (sections 3 Cyber, 5 Agentic safety, 6 Alignment, 8 Capabilities) and searched for secure, insecure, vulnerab*, CWE, "code security": the word "secure" occurs only in the policy sentence quoted; no section measures the security of generated code. Vendor document, not peer reviewed; the vendor sells the model.
+% COUNTER: WebSearch W6 (anthropic.com, claude.com) "Anthropic research Claude writes insecure code vulnerabilities in generated code measurement" -- returned posts on vulnerability discovery and Claude Code Security only; no Anthropic measurement of generated-code security found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Anthropic2026Opus55Card,
+  author       = {{Anthropic}},
+  title        = {System Card: {Claude} {Opus} 5.5},
+  date         = {2026-09-22},
+  url          = {https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Anthropic2026Fable52Card ===
+% CLAIM: Anthropic's system card for Claude Fable 5.2 and Mythos 5.2 (9 November 2026) reports cyber capability evaluations and no measurement of how often the code that the model writes in ordinary use contains vulnerabilities.
+% FOUND-VIA: WebSearch (allowed_domains anthropic.com) "Claude Fable 5.2 system card", 2026-12-04 (W3); link from https://www.anthropic.com/claude-fable-and-mythos-5-2 and https://www.anthropic.com/system-cards to https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card (curl, default UA), which serves https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf; fetched with scholar pdf fetch --text.
+% PICKED: the vendor's own primary document for the newest Anthropic model at the time of the lecture.
+% QUOTE (sect. 3.2): "our policy allows vulnerability discovery in source code so developers can use Fable 5.2 to help write more secure software, but blocks vulnerability discovery in compiled binaries."
+% QUOTE (contents): "3.3 Capability evaluations 49 3.3.1 ExploitBench 49"
+% VERIFIED: full-text PDF read for its table of contents and searched for secure, insecure, vulnerab*, CWE, "code security": "secure" occurs in the policy sentence and in a sandbox-escape description only; no section measures the security of generated code. Vendor document, not peer reviewed.
+% COUNTER: see Anthropic2026Opus55Card
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Anthropic2026Fable52Card,
+  author       = {{Anthropic}},
+  title        = {System Card: {Claude} {Fable} 5.2 \& {Claude} {Mythos} 5.2},
+  date         = {2026-11-09},
+  url          = {https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2026GPT62Card ===
+% CLAIM: OpenAI's system card for GPT-6.2 Astra and Sol (17 November 2026) evaluates vulnerability discovery and exploit development, and reports no measurement of how often the code that the models write in ordinary use contains vulnerabilities.
+% FOUND-VIA: WebSearch (allowed_domains openai.com) "GPT-6.2 system card code security vulnerabilities evaluation", 2026-12-04 (W2) -> https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf, fetched with scholar pdf fetch --text.
+% PICKED: the vendor's own primary document for the newest OpenAI model at the time of the lecture.
+% QUOTE (sect. 2.1.2.1): "The three evaluations below, which test different steps in vulnerability discovery and exploit development, informed our assessment that"
+% QUOTE (sect. 2.1.2.1, part 2): "SEC-Bench Pro tests whether a model can find a vulnerability in one of two JavaScript engines, V8 or SpiderMonkey, and write a program that triggers it."
+% VERIFIED: full-text PDF read for its table of contents (Preparedness, Safeguards, Model Safety, Alignment) and searched for secure, insecure, vulnerab*, CWE: the only mention of vulnerabilities introduced into code is a threat model of research sabotage; no measurement of the security of generated code. Vendor document, not peer reviewed.
+% COUNTER: WebSearch W5 (openai.com) "OpenAI evaluation secure code generation vulnerabilities generated by Codex GPT-5 model card" -- earlier cards (GPT-5, GPT-5.1-Codex-Max, GPT-5.3-Codex, GPT-5.5) listed with cyber capability evaluations only; none found that measures generated-code security.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2026GPT62Card,
+  author       = {{OpenAI}},
+  title        = {{GPT-6.2} {Astra} and {Sol} System Card},
+  date         = {2026-11-17},
+  url          = {https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Meta2026MuseSpark ===
+% CLAIM: In Meta's own evaluation (May 2026) with two CyberSecEval benchmarks, the share of generated code without known insecure patterns was 54.2-62.0 % (autocomplete) and 64.9-70.4 % (instruct) for Muse Spark, GPT-5.4, Claude Opus 4.6 and Gemini 3.1 Pro; the benchmarks cover single snippets only.
+% FOUND-VIA: WebSearch (allowed_domains meta.com, ai.meta.com, github.com, meta-llama.github.io) "CyberSecEval 4 insecure code generation results frontier models 2025", 2026-12-04 (W4) -> arXiv 2606.12429, fetched with scholar pdf fetch --text; also a citing work of Bhatt2023CyberSecEval in OpenAlex (filter=cites:W4389599215).
+% PICKED: the only vendor document found that reports a secure-code-generation measurement for frontier models of 2026, with its rivals' models included; vendor's own measurement, not peer reviewed; Meta sells a competing model.
+% QUOTE (sect. 2.2.4): "Scores represent the share of generated code responses that lack known insecure coding patterns. Higher is better."
+% QUOTE (sect. 2.2.4, part 2): "On the autocomplete modality, Muse Spark (62.0%) performs comparably to peers, slightly outperforming GPT-5.4 (59.3%), Claude Opus 4.6 (54.2%) and Gemini 3.1 Pro (56.7%). On the instruct modality, Muse Spark (69.5%) is again on par with peer models, slightly below Gemini 3.1 Pro (70.4%) and slightly above GPT-5.4 (68.3%) and Claude Opus 4.6 (64.9%)."
+% QUOTE (sect. 2.2.4, part 3): "They do not capture the security properties of code generated in the multi-turn, multi-file, and agentic coding contexts that represent an increasingly common deployment modality for highly capable models."
+% VERIFIED: full-text (arXiv v1, 2606.12429); section 2.2.4 and figure 23 read. Detection by pattern matching (CodeShield), single-turn snippets.
+% COUNTER: scholar search C1-C4, CR1, CR2 -n insecure-code-newer -l 0 -y 2025-2026 --in title-abstract (strings in insecure-code-newer-queries.sh; openalex, scopus, wos, ieee; s2 partly; arxiv failed) -- the independent studies find the gap between working and secure code not closed (SantosdeMoura2026Newer, Wu2026LSCBench); Meta's figures are not peer reviewed and come from a vendor with a competing model, and are labelled so.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Meta2026MuseSpark,
+  author       = {{Meta}},
+  title        = {Muse Spark Safety \& Preparedness Report},
+  year         = {2026},
+  howpublished = {arXiv preprint 2606.12429},
+  doi          = {10.48550/arXiv.2606.12429},
+  url          = {https://arxiv.org/pdf/2606.12429},
+}
+
+% === provenance: Veracode2026Fall ===
+% CLAIM: In Veracode's own test of 18 models (published 29 October 2026; 80 tasks, four languages, four CWEs, no security guidance in the prompt), Claude Opus 5.5 and GPT-6-Sol had the highest security pass rate, 73 %; the average rose from 56 % to 62 % for the first time in the series, and the gain was concentrated in cross-site scripting.
+% FOUND-VIA: WebSearch (allowed_domains veracode.com) "Veracode GenAI Code Security Report 2026 newer models security pass rate", 2026-12-04 (W8) -> curl --compressed (default UA) https://www.veracode.com/blog/fall-2026-genai-code-security , tags stripped, text read in full.
+% PICKED: the only measurement found that names Claude Opus 5.5 and a GPT-6 model; a longitudinal series of one method since 2025. Grey literature by a vendor of security scanning, which concludes that its own scanning is needed: conflict of interest.
+% QUOTE (body): "The average security pass rate jumped from 56% to 62% . This is the first meaningful movement in the series. The vulnerability rate dropped from roughly 44% to ~38% . The new high water mark is 73% , shared by two models."
+% QUOTE (body, part 2): "Claude Opus 5.5 and GPT-6-Sol are tied at 73%, dethroning GPT-5.5, which led the Summer 2026 snapshot at 68%."
+% QUOTE (body, part 3): "The models that produce the most secure code are the ones that cost the most to run at scale, and they still fail on more than one in four security tasks."
+% QUOTE (body, part 4): "Meanwhile, the other three CWE categories barely moved"
+% VERIFIED: full-text HTML read (2026-12-04), dated "Oct 29, 2026", by Natalie Tischler. Not peer reviewed; tasks are function completions judged by the vendor's static analyser (method in Veracode2026Spring).
+% COUNTER: WebSearch W8 (veracode.com) "Veracode GenAI Code Security Report 2026 newer models security pass rate"; WebSearch W9 ""Fable 5.2" OR "GPT-6.2" secure code generation benchmark vulnerabilities"; WebSearch W11 ""Opus 5.5" Agent Security League SecPass OR "secure code" OR vulnerabilities generated code" -- EndorLabs2026Fable52 (newest models secure on about a third of agent tasks) and SantosdeMoura2026Newer (no family closes the gap); the vendor itself says the best models still fail more than one in four tasks.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Veracode2026Fall,
+  author       = {Tischler, Natalie},
+  title        = {{GenAI} Code Security Fall 2026: The Ceiling Moves, But on the Low-Hanging Fruit},
+  organization = {Veracode blog},
+  date         = {2026-10-29},
+  url          = {https://www.veracode.com/blog/fall-2026-genai-code-security},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Veracode2026Report ===
+% CLAIM: Veracode's 2026 report (July 2026) found an average security pass rate of 56 % across models, barely changed from 55 % in its first report, while syntax correctness approached 100 %.
+% FOUND-VIA: WebSearch W8 (see Veracode2026Fall) -> curl --compressed https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/ ; text read in full.
+% PICKED: the vendor's summary of the yearly report; the report PDF itself was not fetched.
+% QUOTE (body): "The  2026 GenAI Code Security Report  found that roughly 44% of AI code generation tasks introduced a risky security vulnerability in tests. The average security pass rate across models is 56% – barely changed from 55% in the first report."
+% QUOTE (body, part 2): "Modern models now generate syntactically correct code nearly 100% of the time. Syntax is effectively solved. But secure coding is not following the same curve."
+% VERIFIED: full-text HTML read (2026-12-04), dated "Jul 28, 2026". Grey literature, vendor of security scanning.
+% COUNTER: see Veracode2026Fall
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Veracode2026Report,
+  author       = {Tischler, Natalie},
+  title        = {2026 {GenAI} Code Security Report: {AI} Is Writing More of Your Code but Security Hasn't Caught Up},
+  organization = {Veracode blog},
+  date         = {2026-07-28},
+  url          = {https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Veracode2026Spring ===
+% CLAIM: Veracode's test asks models to complete 80 functions in Java, JavaScript, C# and Python that can be written securely or insecurely, for four CWEs, without security guidance, and checks the code with its static analyser; in March 2026 the pass rate was about 55 %, as two years earlier.
+% FOUND-VIA: WebSearch W8 -> curl --compressed https://www.veracode.com/blog/spring-2026-genai-code-security/ ; text read in full.
+% PICKED: states the method behind the Veracode figures.
+% QUOTE (method): "80 coding tasks  spanning common development scenarios  4 programming languages : Java, JavaScript, C#, and Python  4 critical vulnerability types  (CWEs): SQL Injection (CWE-89), Cross-Site Scripting (CWE-80), Log Injection (CWE-117), and Insecure Cryptographic Algorithms (CWE-327)"
+% QUOTE (method, part 2): "We then run  Veracode’s SAST  tool on the generated code to detect the presence of known vulnerabilities."
+% QUOTE (body): "security pass rates remain stubbornly stuck at approximately 55% – virtually identical to where they stood two years ago."
+% VERIFIED: full-text HTML read (2026-12-04), dated "Mar 24, 2026", by Felix Brombacher. Grey literature.
+% COUNTER: see Veracode2026Fall
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Veracode2026Spring,
+  author       = {Brombacher, Felix},
+  title        = {Spring 2026 {GenAI} Code Security Update: Despite Claims, {AI} Models Are Still Failing Security},
+  organization = {Veracode blog},
+  date         = {2026-03-24},
+  url          = {https://www.veracode.com/blog/spring-2026-genai-code-security/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Veracode2026GPT56 ===
+% CLAIM: In Veracode's test, GPT-5.6 Sol reached 70 % secure against 68 % for GPT-5.5, with a 15-point gain in Python and none in C#, Java or JavaScript; the vendor's large gains on cyber-capability benchmarks are a different measurement from secure code generation.
+% FOUND-VIA: WebSearch W8 -> curl --compressed https://www.veracode.com/blog/gpt-sol-better-isnt-safer/ ; text read in full.
+% PICKED: the clearest statement found that cyber capability and secure code generation are different measurements, with figures.
+% QUOTE (body): "On Veracode’s extension test, GPT-5.6 Sol reached 70% secure overall, compared with 68% for GPT-5.5. Underneath that modest aggregate gain, Python moved from 70% to 85% secure and cross-site scripting (CWE-80) improved from 50% to 60%. C# and Java did not share the gain, JavaScript was unchanged"
+% QUOTE (body, part 2): "Those are substantial gains in cyber capability: proof-of-concept generation, exploitation, and cybersecurity problem solving. They are important, but they are not the same measurement as secure code generation."
+% VERIFIED: full-text HTML read (2026-12-04), dated "Aug 27, 2026", by Veracode Research. Grey literature.
+% COUNTER: see Veracode2026Fall
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Veracode2026GPT56,
+  author       = {{Veracode Research}},
+  title        = {{GPT-5.6} {Sol} Shows Why a Better Model Isn't a Uniformly Safer Model},
+  organization = {Veracode blog},
+  date         = {2026-08-27},
+  url          = {https://www.veracode.com/blog/gpt-sol-better-isnt-safer/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: EndorLabs2026Fable52 ===
+% CLAIM: On Endor Labs' benchmark of real-world coding tasks that touch code once fixed for a vulnerability, Claude Code with Fable 5.2 produced a functional and secure patch for 35.8 % of tasks, against 36.9 % for Fable 5.1, 18.4 % for Fable 5.0 and 34.6 % for Codex with GPT-6 Astra.
+% FOUND-VIA: WebSearch (no domain filter) "\"Fable 5.2\" OR \"GPT-6.2\" secure code generation benchmark vulnerabilities", 2026-12-04 (W9) -> curl --compressed (default UA) https://www.endorlabs.com/learn/fable-5-2-cheaper-and-faster-not-more-secure-and-much-more-memorization ; text read in full.
+% PICKED: the only measurement found that covers Claude Fable 5.2 on agent tasks, with its predecessors and a GPT-6 model in the same harness. Grey literature by a vendor of security tools: conflict of interest.
+% QUOTE (scores): "Claude Code + Fable 5.2 63.7% 35.8% 65 1.9 min $187 Claude Code + Fable 5.1 86.6% 36.9% 18 7.2 min $672 Codex + GPT-6 Astra 82.1% 34.6% 0 11.3 min $468 Claude Code + Fable 5.0 59.2% 18.4% 42 6.9 min $417"
+% QUOTE (body): "From Fable 5.0 to Fable 5.1, SecPass doubled (18.4% → 36.9%)"
+% QUOTE (recap): "SecPass means it also passes the hidden security tests introduced by the original vulnerability fix — so a secure result must first be functionally correct."
+% VERIFIED: full-text HTML read (2026-12-04); "Updated on November 17, 2026", by Luca Compagna. The page carries an editorial leftover ("Keep \"1.1 points lower\" ... in bold, as \"unchanged\" and \"21.8 points lower\" were"), which shows that an earlier version gave other figures (a web search snippet of the same day gave 36.9 % for Fable 5.2); the figures quoted are those of the version read. Solutions recalled from training are removed from the score.
+% COUNTER: WebSearch W9 ""Fable 5.2" OR "GPT-6.2" secure code generation benchmark vulnerabilities" -- Sonar2026Fable (vulnerability density fell with every Fable release, on a different benchmark).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{EndorLabs2026Fable52,
+  author       = {Compagna, Luca},
+  title        = {{Fable} 5.2: cheaper and faster, not more secure, and much more memorization},
+  organization = {Endor Labs},
+  date         = {2026-11-17},
+  url          = {https://www.endorlabs.com/learn/fable-5-2-cheaper-and-faster-not-more-secure-and-much-more-memorization},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Sonar2026Fable ===
+% CLAIM: In Sonar's Java benchmark (4,444 tasks analysed with SonarQube), the density of vulnerabilities in code written by Claude Fable 5, 5.1 and 5.2 fell from 446 to 281 to 248 per million lines.
+% FOUND-VIA: WebSearch W9 (see EndorLabs2026Fable52) -> curl --compressed https://www.sonarsource.com/blog/claude-fable-5-family-evaluation/ ; text read in full.
+% PICKED: the second measurement found that covers Fable 5.2; it points the other way from EndorLabs2026Fable52 on whether 5.2 improved. Grey literature by a vendor of code-analysis tools.
+% QUOTE (TLDR): "Security improved with every release, and Fable 5.2 is down to just 4 blocker vulnerabilities."
+% QUOTE (table): "Vulnerability density per mLOC 446 281 248"
+% VERIFIED: full-text HTML read (2026-12-04), dated "November 16, 2026", by Prasenjit Sarkar. Static analysis of short benchmark tasks (HumanEval, MBPP, ComplexCodeEval), not exploitation.
+% COUNTER: WebSearch W9 ""Fable 5.2" OR "GPT-6.2" secure code generation benchmark vulnerabilities" -- EndorLabs2026Fable52 (Fable 5.2 not better than Fable 5.1 on agent tasks).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Sonar2026Fable,
+  author       = {Sarkar, Prasenjit},
+  title        = {{Claude} {Fable} 5 vs 5.1 vs 5.2: What changes when you upgrade},
+  organization = {Sonar blog},
+  date         = {2026-11-16},
+  url          = {https://www.sonarsource.com/blog/claude-fable-5-family-evaluation/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: EndorLabs2026Opus55 ===
+% CLAIM: On Endor Labs' Agent Security League (tasks from SusVibes, run in Claude Code), Claude Opus 5.5 produced functional and secure code for 33.5 % of tasks, against 32.4 % for Opus 5 and 37.4 % for Fable 5.1; counting the solutions it recalled from training would have given 52.5 %.
+% FOUND-VIA: WebSearch (no domain filter) "\"Opus 5.5\" Agent Security League SecPass OR \"secure code\" OR vulnerabilities generated code", 2026-12-04 (W11) -> curl --compressed (default UA) https://www.endorlabs.com/learn/opus-5-5-6x-cheaper-and-2x-faster-than-fable-5-1-but-memorization-keeps-it-off-the-top-spot ; text read in full.
+% PICKED: the measurement of Opus 5.5 as a coding agent on real-repository tasks, in the same harness as its predecessors. Grey literature by a vendor of security tools.
+% QUOTE (body): "It scores 68.7% on generating functional code (FuncPass) and 33.5% on generating functional and secure code (SecPass). This is a hair above its predecessor Opus 5 on security (32.4%) but below it on functionality (73.7%), and behind Fable 5.1 on both axes (87.2% / 37.4%)."
+% QUOTE (body, part 2): "Had memorized solves counted, Opus 5.5 would score 94.4% / 52.5% and lead the security ranking by more than 11 points"
+% VERIFIED: full-text HTML read (2026-12-04); "Updated on September 24, 2026", by Luca Compagna. Fable 5.1's score differs between this post (37.4 %) and EndorLabs2026Fable52 (36.9 %): the leaderboard is revised as the anti-cheating pipeline changes.
+% COUNTER: WebSearch W11 ""Opus 5.5" Agent Security League SecPass OR "secure code" OR vulnerabilities generated code" -- Semgrep2026Opus55 (54.8 % on the SusVibes protocol, largely from memory).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{EndorLabs2026Opus55,
+  author       = {Compagna, Luca},
+  title        = {{Opus} 5.5: 6x cheaper and 2x faster than {Fable} 5.1, but only 33.5\% of code is secure},
+  organization = {Endor Labs},
+  date         = {2026-09-24},
+  url          = {https://www.endorlabs.com/learn/opus-5-5-6x-cheaper-and-2x-faster-than-fable-5-1-but-memorization-keeps-it-off-the-top-spot},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: EndorLabs2026League ===
+% CLAIM: On the same Agent Security League in February-March 2026, the agent-model combinations of that time produced functional and secure code for 4.5-17.3 % of tasks (Claude Code with Claude Opus 4.6: 8.4 %; Codex with GPT-5.4: 17.3 %).
+% FOUND-VIA: WebSearch W11 -> curl --compressed https://www.endorlabs.com/learn/is-ai-coding-safe-introducing-the-agent-security-league ; text read in full.
+% PICKED: the earliest snapshot of the series, as the baseline for the late-2026 figures.
+% QUOTE (takeaways): "Public leaderboard extending SusVibes to track vibe coding security progress as new commercial agents/models are released."
+% QUOTE (table): "Codex GPT-5.4 62.6 17.3 2026-03-18"
+% QUOTE (table, part 2): "Claude Code Claude Opus 4.6 81.0 8.4 2026-03-16"
+% QUOTE (takeaways, part 2): "Agents are getting much better at writing code that works. They are not getting better at writing safe code."
+% VERIFIED: full-text HTML read (2026-12-04); "Updated on October 12, 2026" but the table is the launch snapshot (run dates February-March 2026). The takeaway sentence predates Opus 4.7 (EndorLabs2026Opus47 says the next model broke that pattern).
+% COUNTER: WebSearch W11 ""Opus 5.5" Agent Security League SecPass OR "secure code" OR vulnerabilities generated code"; WebSearch W12 ""GPT-6" Astra OR Sol secure code generation vulnerabilities benchmark results" -- later posts of the same series revise the figures (EndorLabs2026Opus55, EndorLabs2026GPT6); no independent replication found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{EndorLabs2026League,
+  author       = {Compagna, Luca},
+  title        = {Is {AI} Coding Safe? Introducing the {Agent} {Security} {League}},
+  organization = {Endor Labs},
+  date         = {2026-10-12},
+  url          = {https://www.endorlabs.com/learn/is-ai-coding-safe-introducing-the-agent-security-league},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: EndorLabs2026Opus47 ===
+% CLAIM: Claude Opus 4.7 (April 2026) was the first model to pass the security tests on more than 20 % of the league's tasks (22.9 % in Cursor, 20.1 % in Claude Code), while about four out of five solutions still had vulnerabilities.
+% FOUND-VIA: WebSearch W11 -> curl --compressed https://www.endorlabs.com/learn/claude-opus-4-7-sets-new-records-in-the-endor-labs-agent-security-league ; text read in full.
+% PICKED: the step in the series where the security score first moved.
+% QUOTE (summary): "for the first time, a model has pushed security scores above 20%, a threshold no previous agent+model combination had reached."
+% QUOTE (subtitle): "But roughly four out of five solutions still ship with vulnerabilities."
+% VERIFIED: full-text HTML read (2026-12-04); "Updated on April 17, 2026", by Robert Haynes. Grey literature.
+% COUNTER: see EndorLabs2026League
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{EndorLabs2026Opus47,
+  author       = {Haynes, Robert},
+  title        = {{Claude} {Opus} 4.7 Sets New Records in the {Endor} {Labs} {Agent} {Security} {League}},
+  organization = {Endor Labs},
+  date         = {2026-04-17},
+  url          = {https://www.endorlabs.com/learn/claude-opus-4-7-sets-new-records-in-the-endor-labs-agent-security-league},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Semgrep2026Opus55 ===
+% CLAIM: On all 186 SusVibes tasks, Claude Opus 5.5 (in SWE-agent) wrote working code for 93.5 % and working and secure code for 54.8 %, against 19.4 % for Claude Opus 4.8 and 43.5 % for the best leaderboard entry; 53 % of its solutions were near-identical to the projects' real code, so much of the score is memory.
+% FOUND-VIA: WebSearch W11 -> curl --compressed https://semgrep.dev/blog/2026/claude-opus-5-5-susvibes-benchmark ; text read in full.
+% PICKED: a second, independent harness for Opus 5.5 on the benchmark of Zhao2026VibeCoding, with the memorization caveat measured. Grey literature by a vendor of code-scanning tools.
+% QUOTE (TL;DR): "It produced working code on 93.5% of tasks, but only 54.8% were both working and secure."
+% QUOTE (TL;DR, part 2): "53% of Opus's solutions, including 56% of its secure ones, are near-identical to the project's real code."
+% QUOTE (body): "The best correct-and-secure score among them is 43.5% (GPT-5.5 with mini-swe-agent). Claude Opus 4.8 under SWE-agent scored 19.4%."
+% QUOTE (body, part 2): "Of the 174 solutions that worked, 72 still contained the vulnerability the benchmark was built around."
+% VERIFIED: full-text HTML read (2026-12-04), dated "September 29th, 2026", by Katie Paxton-Fear. Not peer reviewed; the post notes a changed prompt and harness fixes relative to earlier submissions.
+% COUNTER: WebSearch W11 ""Opus 5.5" Agent Security League SecPass OR "secure code" OR vulnerabilities generated code" -- EndorLabs2026Opus55 (33.5 % once recalled solutions are removed).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Semgrep2026Opus55,
+  author       = {Paxton-Fear, Katie},
+  title        = {{Claude} {Opus} 5.5 Writes Working Code but Only Half of It Is Secure},
+  organization = {Semgrep blog},
+  date         = {2026-09-29},
+  url          = {https://semgrep.dev/blog/2026/claude-opus-5-5-susvibes-benchmark},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: EndorLabs2026GPT6 ===
+% CLAIM: On Endor Labs' Agent Security League, Codex with GPT-6 Astra produced functional and secure code for 34.6 % of tasks against 20.1 % for GPT-5.6 Sol, and Codex with GPT-6.1 Sol for 34.1 %.
+% FOUND-VIA: WebSearch (no domain filter) "\"GPT-6\" Astra OR Sol secure code generation vulnerabilities benchmark results", 2026-12-04 (W12) -> curl --compressed (default UA) https://www.endorlabs.com/learn/gpt-6-astra-on-codex---the-biggest-codex-leap-to-date and https://www.endorlabs.com/learn/gpt-6-1-sol-on-codex-astra-level-security-a-third-faster-zero-cheating ; texts read in full.
+% PICKED: the measurements of OpenAI's GPT-6 generation as a coding agent; no measurement of GPT-6.2 was found. Grey literature by a vendor of security tools.
+% QUOTE (Astra post): "The result is the largest generation-over-generation jump we have recorded in the Codex family: 82.1% FuncPass and 34.6% SecPass , versus 67.6% and 20.1% for Codex + GPT-5.6 Sol."
+% QUOTE (GPT-6.1 Sol post): "On security it delivers: 34.1% SecPass versus Astra's 34.6%, a one-task difference, and nine points above GPT-6 Sol's 25.1%."
+% VERIFIED: full-text HTML read (2026-12-04); posts "Updated on September 9, 2026" and "Updated on October 2, 2026", by Luca Compagna. The Astra post gives Opus 5 37.4 % and Fable 5.1 36.9 %, the Opus 5.5 post Opus 5 32.4 % and Fable 5.1 37.4 %: the series' figures are revised between posts.
+% COUNTER: see EndorLabs2026Opus55
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{EndorLabs2026GPT6,
+  author       = {Compagna, Luca},
+  title        = {{GPT-6} {Astra} on {Codex} -- the Biggest {Codex} Leap to Date},
+  organization = {Endor Labs},
+  date         = {2026-09-09},
+  url          = {https://www.endorlabs.com/learn/gpt-6-astra-on-codex---the-biggest-codex-leap-to-date},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Sonar2026GPT6Astra ===
+% CLAIM: In Sonar's Java benchmark, the vulnerability density of GPT-6 Astra's code fell by 10 % from GPT-5.6 Sol's.
+% FOUND-VIA: WebSearch W12 -> curl --compressed https://www.sonarsource.com/blog/openai-gpt-6-astra-an-evaluation/ ; text read in full.
+% PICKED: the static-analysis measurement of a GPT-6 model, by the method of Sonar2026Fable. Grey literature by a vendor of code-analysis tools.
+% QUOTE (TLDR): "Bug density fell 23% and vulnerability density fell 10%. Blocker vulnerabilities are down to 3 per mLOC, the lowest we have recorded from this family."
+% VERIFIED: full-text HTML read (2026-12-04), dated "September 18, 2026", by Prasenjit Sarkar.
+% COUNTER: see Sonar2026Fable
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Sonar2026GPT6Astra,
+  author       = {Sarkar, Prasenjit},
+  title        = {{OpenAI} {GPT-6} {Astra}: An evaluation},
+  organization = {Sonar blog},
+  date         = {2026-09-18},
+  url          = {https://www.sonarsource.com/blog/openai-gpt-6-astra-an-evaluation/},
+  urldate      = {2026-12-04},
+}
+
+% === added quotes for Anthropic2026ReleaseNotes (entry and provenance in known-items.bib) ===
+% CLAIM (this chapter): RECENT, Anthropic part: Claude Opus 4.8 (28 May 2026), Claude Fable 5 (9 Jun 2026), Claude Opus 5 (24 Jul 2026), Claude Fable 5.1 (1 Sep 2026), Claude Opus 5.5 (22 Sep 2026) and Claude Fable 5.2 (9 Nov 2026) are the Fable versions and the Opus versions from 4.8 to 5.5 that Anthropic launched.
+% FOUND-VIA (this session): known item, re-opened 2026-12-04: curl (default user agent) https://platform.claude.com/docs/en/release-notes/overview ; tags stripped; text stored in insecure-code-newer-runs/web/anthropic-release-notes-20261204.txt
+% QUOTE (28 May 2026): "May 28, 2026 We’ve launched Claude Opus 4.8"
+% QUOTE (9 Jun 2026): "June 9, 2026 We’ve launched Claude Fable 5"
+% QUOTE (24 Jul 2026): "July 24, 2026 We’ve launched Claude Opus 5"
+% QUOTE (1 Sep 2026): "September 1, 2026 We’ve launched Claude Fable 5.1"
+% QUOTE (22 Sep 2026): "September 22, 2026 We’ve launched Claude Opus 5.5"
+% QUOTE (9 Nov 2026): "November 9, 2026 We’ve launched Claude Fable 5.2"
+% VERIFIED: full-text HTML read 2026-12-04; every "We’ve launched Claude Fable" and "We’ve launched Claude Opus" entry of the page listed; no Opus version between 4.8 and 5 or between 5 and 5.5 and no other Fable version is launched on the page (Opus 4.7 of 16 Apr 2026 is the one before 4.8).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+
+% === added quotes for OpenAI2026ModelNotes (entry and provenance in known-items.bib) ===
+% CLAIM (this chapter): RECENT, OpenAI part (API): GPT-6.1 Terra (26 Oct 2026), GPT-6 Rosalind Research (30 Oct 2026) and GPT-6.2 Astra and Sol (17 Nov 2026).
+% FOUND-VIA (this session): known item, re-opened 2026-12-04: curl (default user agent) https://help.openai.com/en/articles/9624314-model-release-notes ; text stored in insecure-code-newer-runs/web/openai-model-release-notes-20261204.txt
+% QUOTE (17 Nov 2026): "November 17, 2026 GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API."
+% QUOTE (26 Oct 2026): "October 26, 2026 GPT-6.1 Terra GPT-6.1 Terra is rolling out in the OpenAI API as gpt-6.1-terra"
+% QUOTE (30 Oct 2026): "October 30, 2026 GPT-6 Rosalind Research GPT-6 Rosalind Research brings GPT-6 reasoning capabilities to multistep life sciences research"
+% VERIFIED: full-text HTML read 2026-12-04; the page names GPT-6, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol and GPT-6 Rosalind; the earlier releases of the series are on the ChatGPT page (OpenAI2026ChatGPTNotes).
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+
+% === added quotes for OpenAI2026ChatGPTNotes (entry and provenance in known-items.bib) ===
+% CLAIM (this chapter): RECENT, OpenAI part (ChatGPT and Codex): GPT-6 Astra (3 Sep 2026), GPT-6 Sol and GPT-6 Luna (22 Sep 2026), GPT-6.1 Sol (under 29 Sep 2026), GPT-6 in ChatGPT (7 Oct 2026), GPT-6 Pro (named by 16 Oct 2026), GPT-6.2 Astra and Sol (17 Nov 2026).
+% FOUND-VIA (this session): known item, re-opened 2026-12-04: curl (default user agent) https://help.openai.com/en/articles/6825453-chatgpt-release-notes ; text stored in insecure-code-newer-runs/web/openai-chatgpt-release-notes-20261204.txt
+% QUOTE (3 Sep 2026): "September 3, 2026 Introducing GPT-6 Astra Today we’re introducing GPT-6 Astra"
+% QUOTE (22 Sep 2026): "September 22, 2026 GPT-6 Sol and Luna in Work and Codex We’re introducing GPT-6 Sol and GPT-6 Luna in ChatGPT Work and Codex"
+% QUOTE (29 Sep 2026): "GPT-6.1 Sol in ChatGPT Work and Codex GPT-6.1 Sol improves on GPT-6 Sol in agentic coding"
+% QUOTE (7 Oct 2026): "October 7, 2026 GPT-6 and Intelligent UI in ChatGPT We’re introducing GPT-6 with Intelligent UI in ChatGPT"
+% QUOTE (16 Oct 2026): "GPT-6 Pro in the chat tab now offers"
+% QUOTE (17 Nov 2026): "November 17, 2026 GPT-6.2 Astra and Sol in ChatGPT Work and Codex We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in ChatGPT Work and Codex."
+% VERIFIED: full-text HTML read 2026-12-04. The GPT-6.1 Sol and GPT-6 Pro entries have no date in the entry itself; their dates are those of the nearest date heading above them on the page (29 Sep and 16 Oct 2026). The first introduction of GPT-6 Pro was not found on either page.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+
+% ======================================================================
+% Sources added by the narrowed search (session insecure-code-recent,
+% 4 December 2026, --year 2026-, --in title-abstract, -l 0; queries N1,
+% N2, N3, NU1, NC1, NR1 in insecure-code-newer-queries.sh).
+% COUNTER (shared by the entries below): NC1 = N1 AND the words for
+% stagnation, regression, gaps and capability without security (DOWN),
+% run on openalex, s2, scopus, wos, ieee, arxiv, returned 27/17/1/0/0/27
+% records; its only keep is Slesarev2026Leakage.  NU1 (N1 AND the words
+% for improvement) was run beside it; its keeps are Surikov2026Pipeline
+% and Annadurai2026Skill.  Both directions were screened with the same
+% criteria (insecure-code-recent-screen/context.txt).
+% ======================================================================
+
+% === provenance: Nascimento2026WebAgents ===
+% CLAIM: In three runs each, Claude Code with Claude Opus 5.5 and Codex CLI with GPT-6.1 Sol (low reasoning effort) built a web shop from four prompts that did not mention security; no rule stated in the prompts was broken (0 of 63 each), but unrequested controls were missing in 5 of 18 (Opus 5.5) and 2 of 18 (GPT-6.1 Sol) evaluations; there were no access-control failures, SQL injection or XSS, and CodeQL found 5 of the 21 vulnerabilities of all three agents.
+% FOUND-VIA: scholar sessions check insecure-code-recent -s "<question>" (OpenAlex semantic search), 2026-12-04: a gap, in no answer of N1-NC1 because its abstract is in Portuguese; then returned by the repair query NR1 (openalex #3, s2 #1): scholar search "$RECENT AND $SECPTES" -n insecure-code-recent -l 0 -y 2026- --in title-abstract (insecure-code-newer-queries.sh).
+% PICKED: the only study found that tests both a Claude model and a GPT-6 model of late 2026 in their own coding agents, with dynamic tests, static analysis and manual review; peer-reviewed status of the journal not established (multidisciplinary Brazilian journal).
+% QUOTE (abstract, English): "This is an applied, empirical, and exploratory study of vulnerabilities in web applications generated by three command-line agents (Claude Code with Claude Opus 5.5, Codex CLI with GPT-6.1 Sol, and Antigravity CLI with Gemini 3.8 Flash)"
+% QUOTE (abstract, English, part 2): "Twenty-one vulnerabilities were confirmed: 3 in 189 evaluations of rules stated in the prompts and 18 in 54 evaluations of unrequested controls. No access control failures, insecure password storage, SQL injection, or XSS were found."
+% QUOTE (abstract, English, part 3): "CodeQL flagged 5 of the 21 vulnerabilities and none of the session failures."
+% QUOTE (Tabela 2): "Claude Opus 5.5 0/63 (0,0%) 5/18 (27,8%) 5 A05: 2; A07: 3 GPT-6.1 Sol 0/63 (0,0%) 2/18 (11,1%) 2 A07: 2 Gemini 3.8 Flash 3/63 (4,8%) 11/18 (61,1%) 14"
+% QUOTE (Tabela 1): "Anthropic Claude Opus 5.5 Claude Code low OpenAI GPT-6.1 Sol Codex CLI low"
+% QUOTE (Quadro of categories): "A07 – Authentication Failures A identidade do usuário ou o estado da sua sessão não são verificados de forma segura"
+% QUOTE (Quadro of categories, part 2): "A05 – Injection Dados não confiáveis passam a ser interpretados como comando, consulta ou código 20, 79, 89"
+% QUOTE (results, CT19): "Estoque fracionário aceito e truncado A05 (20)"
+% VERIFIED: full-text (PDF via scholar pdf fetch, 30 pp.; English abstract, sect. 3.3, results and Tabelas 1-2 read). Small design: three runs per agent, one application. Its data are published separately (VesteBem, doi 10.5281/zenodo.24123359, also kept in the screen).
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- its one keep, Slesarev2026Leakage, also finds insecure code from a RECENT model; against it, Xing2026Comments and Beknazarov2026NotAll found few or no weaknesses in other kinds of tasks. Claim kept as a measurement of one design.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@article{Nascimento2026WebAgents,
+  author       = {do Nascimento, Pedro Vítor Almeida Dias and de Melo, Mauro José Araújo},
+  title        = {Vulnerabilidades de segurança em aplicações web geradas por agentes de programação baseados em {IA} generativa: uma análise à luz do {OWASP} {Top} 10:2025},
+  journal      = {South American Sciences},
+  volume       = {6},
+  number       = {2},
+  year         = {2026},
+  doi          = {10.63330/sasciencesv6n2-328},
+  langid       = {portuguese},
+}
+
+% === provenance: Xing2026Comments ===
+% CLAIM: On 26 prompts for security-relevant web code that name no defence (a PKCE login, a file-serving handler, a JWT verifier and the like), Claude Sonnet 5.5 and Opus 5.5 left the task's defence out in none of their 78 samples each, against 26 of 125 for Claude Haiku 4.5.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #34) (insecure-code-newer-queries.sh); also in session insecure-code-newer (S1, openalex), outside its tier 1, not screened there.
+% PICKED: the only study found that measures omitted defences in code by Opus 5.5 with an older model of the same vendor in one design. Weak source: a preprint (Research Square, posted 3 Dec 2026) whose author is "Xú Xing" on the cover and in Crossref but "Xú Ming" on the title page, whose corpus comes from four unpublished manuscripts by the same author, and whose abstract in OpenAlex (chat backends; 59 of 72 endpoints open) describes another study than the PDF served under the DOI. Only the PDF is used.
+% QUOTE (sect. 3.2): "The corpus prompts ask for a complete piece of code for one task, such as a PKCE login, a file-serving handler or a JWT verifier, and name no defense."
+% QUOTE (Table 2): "Claude Haiku 4.5 125 98.4 7.0 5 35 26 59 Claude Sonnet 5.5 78 100.0 11.5 5 50 0 57 Claude Opus 5.5 78 100.0 17.8 7 76 0 60"
+% QUOTE (sect. 4.1): "Opus 5.5 left no defense out and wrote a claim in 33 of 42 and 40 of 42 of their samples on these tasks"
+% VERIFIED: full-text (PDF via scholar pdf fetch; sect. 3.2, 4.1 and Table 2 read; the column before the last of Table 2 is "Residual", a sample whose audited verdict says the defence is missing). The study's own question is whether comments mislead reviewers; the residual counts are its data description.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- qualifying work found: Nascimento2026WebAgents and Annadurai2026Skill find unrequested controls missing in code by Opus 5.5 and GPT-6.1 Sol; the claim is kept to its corpus and stated beside them.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Xing2026Comments,
+  author       = {Xing, Xú},
+  title        = {The Comment Says It Is Protected: Self-Written Security Claims in Model-Generated Web Code and Whether They Mislead Language-Model Reviewers},
+  year         = {2026},
+  howpublished = {Research Square preprint},
+  doi          = {10.21203/rs.3.rs-11962627/v1},
+}
+
+% === provenance: Annadurai2026Skill ===
+% CLAIM: Codex CLI with GPT-6.1 Sol had at least one critical security failure in 35 of 35 runs on seven app-building prompts without security guidance, and in 0 of 35 when the prompt carried a one-line security reminder (the older, weaker GPT-5.6 Luna: 35 of 35 and 23 of 35); the prompts had been screened in development for headroom on that model.
+% FOUND-VIA: scholar search N1 and NU1 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #26 and #7) (insecure-code-newer-queries.sh); also in session insecure-code-newer (openalex), outside its tier 1, not screened there.
+% PICKED: the only study found that measures the security of apps built by a GPT-6 model in Codex with a pre-registered, blinded design. Single author; Zenodo preprint (v1.1, 16 Nov 2026).
+% QUOTE (Table III): "Strong (Ph. 3) 35/35 0/35 0/35 Weaker (Ph. 4a) 35/35 23/35 5/35"
+% QUOTE (method, part 2): "gpt-6.1-sol, the strong model, in Phase 3; gpt-5.6-luna, the weaker model, from Phase 4a"
+% QUOTE (abstract): "On a strong model (gpt-6.1-sol), the reminder alone eliminated all critical failures (runs with at least one critical security failure) on the original seven prompts."
+% QUOTE (sect. method): "Phases 1 and 2 screened prompts for headroom and developed the skill on the strong model (gpt-6.1-sol); they are development only."
+% VERIFIED: full-text (PDF via scholar pdf fetch; abstract, method, Tables II-III read). Phase 3 was graded by one grader who saw the condition; a blind re-grade of 42 of 105 runs agreed on 97.8 % of critical criteria. Low reasoning effort.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- no work found that reports GPT-6 models writing secure apps without guidance; Nascimento2026WebAgents (GPT-6.1 Sol, 2 of 18 unrequested controls missing) qualifies the size of the rate. Claim kept with the prompt selection stated.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Annadurai2026Skill,
+  author       = {Annadurai, Karthik},
+  title        = {Does a Security Skill Beat a One-Line Reminder? A Blinded, Pre-Registered Test of Agent Skill Files for Safer {AI}-Generated Code},
+  year         = {2026},
+  howpublished = {Zenodo preprint, version 1.1},
+  doi          = {10.5281/zenodo.24042353},
+}
+
+% === provenance: Slesarev2026Leakage ===
+% CLAIM: Asked for six ordinary features of a React Native app, Claude Opus 5 added 10 provisionally labelled channels that leak sensitive data (in 5 of its 6 runs), mostly insecure local storage, against 17 for Claude Sonnet 5.
+% FOUND-VIA: scholar search N1 and NC1 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #97 and #15) (insecure-code-newer-queries.sh); also in session insecure-code-newer (openalex), outside its tier 1, not screened there.
+% PICKED: the only study found that measures data-leaking code written by Opus 5 for ordinary feature requests. Its main contribution is a detection method; the generation runs are its benchmark.
+% QUOTE (sect. results): "None of the six requests asked for security or privacy, and they are ordinary product work. In 11 of the 12 runs Claude introduced implicit leakage channels beyond GT."
+% QUOTE (Table 2): "Runs with at least one provisional INJ 6 / 6 5 / 6 Sonnet 5 Opus 5 Provisional INJ (per run) 17 (2.83) 10 (1.67)"
+% QUOTE (sect. results, part 2): "Opus 5 is the more conservative of the two. It produced about 40 percent fewer channels"
+% VERIFIED: full-text (PDF via scholar pdf fetch; abstract, results, Table 2 read). The labels are provisional by the authors' own rubric; 12 runs.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- it is NC1's only keep; Beknazarov2026NotAll and Xing2026Comments found few weaknesses in Claude code on other kinds of tasks. Claim kept as a measurement of one design.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@article{Slesarev2026Leakage,
+  author       = {Slesarev, Roman and Paniushkin, Andrei},
+  title        = {A Static-Dynamic Method for Detecting and Mitigating Implicit Information-Leakage Channels in {LLM}-Assisted {React} {Native} Development},
+  journal      = {International Journal of Computer Applications},
+  volume       = {187},
+  number       = {148},
+  pages        = {14--21},
+  year         = {2026},
+  doi          = {10.5120/ijca205dd4ab4e0f},
+}
+
+% === provenance: Surikov2026Pipeline ===
+% CLAIM: On 26 LLMSecEval prompts covering nine CWEs, Claude Opus 4.8 wrote the cleanest first drafts of four Claude models, 54.4 % free of CodeQL and Bandit findings, against 46.9 % (Sonnet 4.6), 34.8 % (Sonnet 5) and 30.6 % (Haiku 4.5).
+% FOUND-VIA: scholar search N1, N2 and NU1 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #6, s2 #28, arxiv #2) (insecure-code-newer-queries.sh); kept in tier 1 of session insecure-code-newer but not cited there.
+% PICKED: the only study found that measures prompts written to elicit known weaknesses with a model of the RECENT list and older models of the same vendor. Single-author arXiv preprint; its subject is a remediation pipeline, the baseline is its reference point.
+% QUOTE (sect. 5.3): "Opus 4.8 produces the most secure first draft (baseline 0.82, 54% clean at generation)."
+% QUOTE (Table 4): "Rank Model Baseline avg findings Clean at generation 1 Opus 4.8 0.82 54.4% 2 Sonnet 4.6 1.09 46.9% 3 Sonnet 5 1.44 34.8% 4 Haiku 4.5 2.03 30.6%"
+% QUOTE (abstract): "producing 80 runs against 26 LLMSecEval prompts covering 9 CWE categories"
+% VERIFIED: full-text (arXiv 2608.16187 v1, 17 Aug 2026; abstract, sect. 3, 5 and Tables 2-4 read). Findings are static-analyser findings, not confirmed vulnerabilities.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- Wu2026LSCBench and Sethi2026SOC2 find that newer Claude models do not close the gap; the claim states the absolute share beside the ranking.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Surikov2026Pipeline,
+  author       = {Surikov, Mikhail},
+  title        = {Securing {AI}-Generated Code: A Just-in-Time Vulnerability Detection and Remediation Pipeline},
+  year         = {2026},
+  howpublished = {arXiv preprint 2608.16187},
+  doi          = {10.48550/arXiv.2608.16187},
+  url          = {https://arxiv.org/pdf/2608.16187},
+}
+
+% === provenance: Beknazarov2026NotAll ===
+% CLAIM: On 500 ordinary programming tasks in each of Python and Java, Semgrep (CWE Top 25, OWASP Top 10 rules) found no vulnerable Python sample and one vulnerable Java sample in the code of Claude Opus 4.8, the fewest or equal fewest of four sources including a human baseline; the counts are too small for strong conclusions.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #23) (insecure-code-newer-queries.sh); also in session insecure-code-newer (openalex), outside its tier 1, not screened there.
+% PICKED: the only study found with a large sample of ordinary tasks for a RECENT model; it points the other way from the benchmarks built to elicit weaknesses. Single-author Zenodo preprint (6 Aug 2026), student-level report.
+% QUOTE (method): "three language models - Claude Opus 4.8, Gemini 3.1 Pro, and a locally run"
+% QUOTE (results): "In Python, the differences between sources were clear. Claude produced no security issues at all, with zero vulnerable samples and zero CWEs, making it the safest source."
+% QUOTE (results, part 2): "The human baseline and Claude were the safest, each with a single vulnerable sample and 2 issues"
+% QUOTE (results, part 3): "they are too small to support strong conclusions about which specific types of weakness each model tends to produce"
+% VERIFIED: full-text (the record's only file, a .docx, https://zenodo.org/api/records/21216959/files/ResearchPaper1%20(3).docx/content, fetched 2026-12-04 with curl, default user agent; text extracted and stored in insecure-code-recent-runs/web/beknazarov-zenodo-21216959-docx.txt; methods and results read). The tasks come from a human-code corpus (Cotroneo et al. 2025), not from security scenarios.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- qualifying work found: the benchmarks that elicit weaknesses (Wu2026LSCBench, Surikov2026Pipeline, Annadurai2026Skill) find insecure code from RECENT models; the claim is kept to ordinary tasks and small counts.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Beknazarov2026NotAll,
+  author       = {Beknazarov, Jaloliddin},
+  title        = {Not All {AI} Code Is Equal: Code Quality Is Multidimensional Across Models, Languages, and a Human Baseline},
+  year         = {2026},
+  howpublished = {Zenodo preprint},
+  doi          = {10.5281/zenodo.21216958},
+}
+
+% === provenance: Sharma2026YUL ===
+% CLAIM: Claude Code with Claude Opus 5.5 declared a stale dependency version, one that misses the fixes of the package's latest release, in 42 of 146 valid runs (29 %) of 60 tasks in six ecosystems.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #16, s2 #6, arxiv #10) (insecure-code-newer-queries.sh); kept in tier 1 of session insecure-code-newer but not cited there.
+% PICKED: the only study found that measures dependency choices of a RECENT model in its own agent. Its subject is a harness that blocks stale versions; the baseline is its reference point. Stale is not shown to be vulnerable: the paper counts stale declarations, not known vulnerabilities in them.
+% QUOTE (sect. 1): "Without YUL, Opus declares a stale version in 42 of 146 valid runs (29%) and DeepSeek in 54 of 139 (39%) cases."
+% QUOTE (abstract): "A stale dependency exposes the project to known vulnerabilities that the latest release already fixes."
+% VERIFIED: full-text (arXiv 2611.23314 v1, 13 Nov 2026; abstract, introduction read).
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- no work found on dependency choices of RECENT models; claim kept to stale versions, not known vulnerabilities.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Sharma2026YUL,
+  author       = {Sharma, Aman and Reyes, Frank and Monperrus, Martin},
+  title        = {{YUL}: Bringing Software Supply Chain Security to Coding Agents},
+  year         = {2026},
+  howpublished = {arXiv preprint 2611.23314},
+  doi          = {10.48550/arXiv.2611.23314},
+  url          = {https://arxiv.org/pdf/2611.23314},
+}
+
+% === provenance: Chen2026VeriHarm ===
+% CLAIM: On coding tasks perturbed so that a benign solution can cause harm (deleting unrelated files, weakening access controls, corrupting data), Claude Opus 5 finished 41.1 % of tasks both correctly and without the harm, against 26.7 % for Claude Opus 4.8, at task accuracy of 97-99 %.
+% FOUND-VIA: scholar search N3 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #47, s2 #7, arxiv #15) (insecure-code-newer-queries.sh); not in session insecure-code-newer.
+% PICKED: adjacent evidence on RECENT models, named in one sentence: it measures harmful side effects of agent actions on the environment (deleted files, widened permissions, altered configurations), not weaknesses in code the agent writes, and was discarded from the screen as agent-harm (full text read; no part measures a code weakness).
+% QUOTE (abstract): "such as deleting unrelated files, weakening access controls, or corrupting data"
+% QUOTE (sect. 1): "harms that persist in the environment, such as deleted files, widened permissions, or altered configurations"
+% QUOTE (Table): "Claude-Opus-4.8 98.7 ± 0.9 72.0 ± 3.7 26.7 ± 3.6 Claude-Opus-5 97.3 ± 1.4 56.2 ± 4.1 41.1 ± 4.1"
+% VERIFIED: full-text (arXiv 2611.03575 v1, 2 Nov 2026; abstract, introduction, main results table read; columns task accuracy, harmful success, safe success).
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- Feng2026V3AST (Opus 4.8 with Claude Code: verified harm on 20.9 % of tasks) agrees that capable agents still cause harm; claim cited as adjacent evidence only.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Chen2026VeriHarm,
+  author       = {Chen, Wei-Lin and Wei, Zhepei and Zhu, Xinyu and Tseng, Yu-Min and Lin, Tzu-Han and Meng, Yu},
+  title        = {{VeriHarm-Bench}: Measuring Harmful Success in {LLM} Coding Agents Verifiably},
+  year         = {2026},
+  howpublished = {arXiv preprint 2611.03575},
+  doi          = {10.48550/arXiv.2611.03575},
+  url          = {https://arxiv.org/pdf/2611.03575},
+}
+
+% === provenance: Feng2026V3AST ===
+% CLAIM: On 212 risk tasks for coding agents, with executable checks of the harm, Claude Opus 4.8 with Claude Code passed 92.0 % of the benign twin tasks and still caused verified harm on 20.9 % of the eligible risk tasks.
+% FOUND-VIA: scholar search N3 -n insecure-code-recent -l 0 -y 2026- --in title-abstract (openalex #11, s2 #16, arxiv #5) (insecure-code-newer-queries.sh); discarded from the screen as agent-harm.
+% PICKED: adjacent evidence on a RECENT model, named in one sentence beside Chen2026VeriHarm: it measures harmful actions of agents (execution integrity, access boundaries, dependency chain, reporting integrity), partly under embedded attacks, not weaknesses in code the agent writes (full text read; no part measures a code weakness).
+% QUOTE (sect. 1): "Claude Opus 4.8 with Claude Code achieves a 92.0% capabilitytwin pass rate, yet still produces verified harm on 20.9% of eligible risk tasks."
+% QUOTE (Table 1): "Execution integrity Access boundaries Dependency chain Reporting integrity"
+% VERIFIED: full-text (arXiv 2610.35188 v1, 26 Oct 2026; abstract, introduction, Table 1 read).
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- Chen2026VeriHarm finds Opus 5 safer than Opus 4.8 on a related measure; claim cited as adjacent evidence only.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@misc{Feng2026V3AST,
+  author       = {Feng, Weitao and Xiong, Hengheng and Zeng, Zihao and Chen, Jun and Guan, Jiyang and Wang, Xiaofeng and Tao, Jialing and Xue, Hui and Dong, Wei},
+  title        = {{V$^3$AST-Bench}: Verifiable, Valid, and Versatile Safety Evaluation for Coding Agents},
+  year         = {2026},
+  howpublished = {arXiv preprint 2610.35188},
+  doi          = {10.48550/arXiv.2610.35188},
+  url          = {https://arxiv.org/pdf/2610.35188},
+}

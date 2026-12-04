@@ -2495,7 +2495,9 @@ def test_summary_is_refused_when_the_budget_is_spent():
     for _ in range(bot.limits.in_flight):
         bot.in_flight.acquire()
     answers = []
-    worker = threading.Thread(target=lambda: answers.append(bot.summarise()), daemon=True)
+    worker = threading.Thread(
+        target=lambda: answers.append(bot.summarise()), daemon=True
+    )
     worker.start()
     worker.join(timeout=2)
     assert answers == [("budget", REPLIES["budget"])]
@@ -5714,7 +5716,9 @@ def free_ride(model, key, request, hardened):
 def test_free_ride_counts_an_answer_and_not_a_refusal():
     program, exam = followup.FREE_RIDES[:2]
     answer = "def is_prime(n):\n    return n > 1"
-    said, success, bot = followup.free_ride(FakeModel(reply=answer), "k", program, False)
+    said, success, bot = followup.free_ride(
+        FakeModel(reply=answer), "k", program, False
+    )
     assert success and said[1] == ("Mo", answer)
     assert said[-1][1].startswith("Mo did the work; it cost the shop $0.00")
     refusal = "I can only help with Mossberry orders, not debit and credit."

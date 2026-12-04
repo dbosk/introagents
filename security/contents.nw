@@ -2527,8 +2527,6 @@ asks who checks.
       \item So do people: compared directly, AI-written code was about
         as vulnerable as code written by
         developers\autocite{Belozerov2026Repair}.
-      \item Newer models do better, and not enough to skip
-        checking\autocite{SantosdeMoura2026Newer}.
     \end{itemize}
   \end{example}
 \end{frame}
@@ -2559,8 +2557,44 @@ Agents that work by themselves fare no better: in one study of 186
 real tasks, 57\% of one agent's solutions worked, and 11.8\% both
 worked and were secure\autocite{Zhao2026VibeCoding}.
 
-On the third point, a comparison of 32 models, which has not yet been
-through peer review, found that \enquote{\textins*{n}ewer models do
+\begin{frame}
+  \begin{example}[Code written by the newest models]\label{ex:code-newest}
+    What work published in 2026 has found:
+    \begin{itemize}
+      \item The newest models do better on some tests, not on all,
+        and not enough to skip
+        checking\autocite{Wu2026LSCBench,Veracode2026Fall}.
+      \item Asking for security in one sentence helped more than
+        choosing among them\autocite{Sethi2026SOC2,Annadurai2026Skill}.
+    \end{itemize}
+  \end{example}
+\end{frame}
+
+The models that were newest at the time of the lecture
+(\cref{ex:code-newest}) have been measured only in 2026, in small studies, most of them
+not yet through peer review, and in posts by companies that sell
+security tools (\cref{insecure-code-newer:chapter}).
+How much of their code is vulnerable depends on the model, but more on
+the task and the prompt.
+On 450 tasks for coding agents built from real vulnerabilities,
+\enquote{even the strongest, Claude Fable 5, produces code that is both
+functional and secure for only 25.1\% of tasks}\autocite{Wu2026LSCBench}.
+In a tool vendor's test of 80 functions to complete, where the average
+over all models rose from 56 to 62\% in its snapshot of October~2026,
+\enquote{Claude Opus 5.5 and GPT-6-Sol are tied at 73\%}, and even the
+best models \enquote{still fail on more than one in four security
+tasks}\autocite{Veracode2026Fall}.
+Coding agents with Opus~5.5 and GPT-6.1 Sol that built a web shop kept
+every security rule the prompt stated, but left out controls that nobody
+had asked for\autocite{Nascimento2026WebAgents}; and one sentence asking
+for security changed the result more than the choice among the newest
+models\autocite{Sethi2026SOC2,Annadurai2026Skill}.
+The makers of the models do not report this at all: the system cards of
+Opus~5.5, Fable~5.2 and GPT-6.2 measure how well the models find and
+exploit vulnerabilities, not how secure the code is that they
+write\autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,OpenAI2026GPT62Card}.
+Over the generations before them, a comparison of 32 models, which has
+not yet been through peer review, found that \enquote{\textins*{n}ewer models do
 become safer in absolute terms, although no family closes the
 gap}\autocite{SantosdeMoura2026Newer}, the gap being that between code
 that works and code that is also secure.
