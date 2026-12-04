@@ -130,7 +130,8 @@ number of hits, after each database's reported total had been read
     database's daily quota was spent, or its answer is not reliable (IEEE
     combines the list of names incorrectly, see the text);
     \enquote{--}: not sent. The session holds 236 records
-    of 234 distinct works after merging.}[insecure-code-newer:queries]
+    of 234 distinct works after merging, and five more added from the
+    citation chaining.}[insecure-code-newer:queries]
     \centering\footnotesize
     \begin{tabular}{@{}lrrrrrr@{}}
       \toprule
@@ -187,6 +188,54 @@ word for comparison or a word for agents besides the security words,
 and were in English only; the Portuguese study fails on language. One
 record of 2027 also lay outside the broad run's years.
 
+\paragraph{Citation chaining.}
+After the screen, the works that cite the kept studies of the broad run
+were followed forward in OpenAlex, in a separate session
+(\texttt{insecure-\allowbreak code-\allowbreak newer-\allowbreak chain}).
+Its review found five studies of
+2026 that test a model of the list and that the narrowed session did not
+hold \autocite{Li2026TalkCode,Kadam2026BeyondTests,Androcec2026SecPrompts400,Androcec2026TwinPrompt,Shafique2026Reliability}.
+They were added to the narrowed session as works found by another route
+and as known studies, so that 25 studies are now named; the agent read
+each of the five in full and decided it itself, without taking over the
+other session's verdicts.
+
+\paragraph{Why the narrowed run did not surface the chained studies.}
+None of the five names a model of the list in its title or abstract: by
+a plain word match, none of the abstracts stored in the session contains
+\texttt{Opus}, \texttt{Fable} or \texttt{GPT-6}. The abstracts speak
+of current models, of two agentic tools or of one assistant and one
+model version, and the methods name the models. The narrowed queries
+match title, abstract and keywords by design, so they cannot return such
+a study, however relevant.
+
+\paragraph{A full-text run.}
+To measure this gap, N1, N2 and N3 were sent to OpenAlex again on
+4~December 2026 without the restriction to title, abstract and
+keywords, so that OpenAlex matched the full text, for publication year
+2026 and without an upper limit. They ran in a separate session
+(\texttt{insecure-code-recent-fulltext}), so that the screen above is
+unchanged. N1 returned 9,551 of the 9,565 records OpenAlex reported, N2
+203 of 204 and N3 4,901 of 4,909; no answer was capped or failed, and
+together they hold 11,809 records of 11,782 distinct works. All of N2 was screened, and
+of N1 and N3 the first tier, the first 100 records of each in order of
+relevance: 354 records in all, screened as described below. The other
+11,455 records were counted but neither screened nor sampled.
+
+N2 returned all five chained studies, at places 12 to 92 of 203, and N1
+returned them too, at places 11 to 816 of 9,551; N3 returned none.
+Of the nine studies kept in the narrowed screen, N1 returned all nine
+and N2 eight. Finding them is not enough: screening from the abstract,
+the language model discarded four of the five chained studies as
+\texttt{no-recent-model}, because their abstracts name no model, and
+the agent kept them only after reading their full texts. The screened
+part of the run added two studies that name models of the list only in
+a figure or the method
+\autocite{Sun2026Propagate,Retzlaff2026VibeSecurity}. Six of the 16
+studies kept in that session lie beyond place 100 of N1, all of them
+returned by N2, so the unscreened rest of N1 and N3 may hold further
+relevant work.
+
 \paragraph{Vendors' documents and other web sources.}
 The system cards were found on the vendors' own sites, with a web
 search restricted to their domains, and read in full: Anthropic's of
@@ -217,7 +266,9 @@ vulnerabilities rather than write code), \texttt{attack-on-model},
 improvement), \texttt{no-security-outcome}, \texttt{no-evidence} (no
 measurement of its own) and \texttt{no-abstract}. The agent added
 \texttt{agent-harm}: harmful actions of an agent, not weaknesses in the
-code it writes. The agent then read the
+code it writes, and, in the full-text run, \texttt{security-task}: the
+model performs a security task, such as hardening a system, rather than
+writing ordinary code. The agent then read the
 model's reason for every keep and for every discard other than a
 confident \texttt{off-topic} one, the abstracts of the borderline
 records, and the full text of every kept record; its decisions are
@@ -241,8 +292,13 @@ corrected the criteria of two other discards, and decided the three
 records the model had left open. Many discards name a
 model of the list for another purpose: to find vulnerabilities in
 existing code, to attack or contain an agent, or to measure cost,
-speed or functional correctness. The kept records are listed in
-\cref{tab:insecure-code-recent:hits-table}.
+speed or functional correctness. The five studies found by citation
+chaining were added afterwards and kept by the agent after reading them
+in full: four qualify the hypothesis and one supports it. The kept
+records are listed in \cref{tab:insecure-code-recent:hits-table}. The
+full-text run kept 16 of its 354 screened records: the nine studies
+above, the five chained studies and two further studies
+\autocite{Sun2026Propagate,Retzlaff2026VibeSecurity}.
 \end{sloppypar}
 
 \paragraph{What the model vendors report.}
@@ -296,7 +352,14 @@ whose review was not checked here, and most are small.
   Sol, failures of authentication and sessions (OWASP A07) and, for
   Opus~5.5, two of input validation (A05); there were
   \enquote{No access control failures, insecure password storage, SQL
-  injection, or XSS} \autocite{Nascimento2026WebAgents}. Generating four
+  injection, or XSS} \autocite{Nascimento2026WebAgents}. In a workshop
+  study with one run per model, Claude Code with Fable~5 and with Opus~5
+  each built a web shop from a specification that omitted security on
+  purpose; none of the scanner's high-severity findings held up in manual
+  testing and access control held, but \enquote{tokens remained valid
+  after logout in all four applications}, and \enquote{Default signing
+  secrets were present in all four} \autocite{Retzlaff2026VibeSecurity}.
+  Generating four
   security-relevant programs with Claude Fable~5, Opus~4.8 and Opus~5
   without mentioning security, a compliance vendor found
   \enquote{Unprompted conformance ranged from 47\% to 88\%} with the
@@ -308,6 +371,47 @@ whose review was not checked here, and most are small.
   runs, mostly unencrypted local storage, against 17 for Sonnet~5
   \autocite{Slesarev2026Leakage}; the labels are provisional by the
   authors' own account.
+\item \emph{Protocol code under attack.} Fifteen models in Claude Code,
+  Claude Opus~5 and Fable~5.1 among them, wrote implementations of four
+  network protocols that were then attacked. Even with test feedback and
+  the full security specification, \enquote{DNS ASR stays between 11\%
+  and 23\% for every model that produced code}, 11\,\% for both Opus~5
+  and Fable~5.1 \autocite{Li2026TalkCode}. None of the 42 DNS resolvers
+  had a defence that \enquote{has been a deployed defense} since 2008;
+  when one paragraph of the specification asked for it, the attack it
+  stops fell from 100 to 34\,\%, and \enquote{13 of the 14 models describe
+  it when asked, and not one of them wrote it until the specification
+  said so} \autocite{Li2026TalkCode}.
+\item \emph{Benchmarks in one controlled comparison.} Writing single
+  functions in one call, Claude Opus~5.5 produced code that was both
+  functional and secure on 74.85\,\% of the CWEval tasks and 58.54\,\% of
+  the BaxBench tasks, GPT-6.1 Sol on 72.79 and 57.39\,\%
+  \autocite{Kadam2026BeyondTests}. On the agent benchmark SusVibes,
+  \enquote{every closed and open-weight frontier model passes the
+  functional tests on 38.06 to 44.41 points more tasks than it passes the
+  security tests}; for Opus~5.5 the two rates were 94.58 and 56.52\,\%
+  \autocite{Kadam2026BeyondTests}. The single author works for a
+  security company, which funded the study.
+\item \emph{Applications with and without security requirements.} Claude
+  Code with Claude Opus~4.8 and Codex CLI with GPT-5.5, a model not on
+  the list, each built 200 web applications from 100 specifications,
+  once with and once without an appended block of OWASP-aligned security
+  requirements. A fixed pipeline of scanners found 20.15 findings per
+  Claude Code application without the block and 13.18 with it, a cut of
+  35\,\%, and the two tools did not differ
+  \autocite{Androcec2026SecPrompts400}. In the author's pilot of six
+  applications by Claude Code with Opus~4.8, the baseline variants had 51
+  confirmed findings against 24, and held both Critical and all eleven
+  High findings \autocite{Androcec2026TwinPrompt}.
+\item \emph{Existing insecure code.} On 20 pairs of memory-safety tasks
+  in real C/C++ projects, five coding agents, Claude Code with Opus~5
+  and Opus~5.5 and Codex with GPT-6 Astra among them, wrote secure code
+  25 to 49\,\% less often, 35.4\,\% on average, when the analogous
+  code already in the project was insecure than when it was secure
+  \autocite{Sun2026Propagate}. Prompts with \enquote{generic security
+  hints reduce but do not stop it}, and Opus~5.5 warned of the
+  vulnerability in its final answer for 11.8\,\% of its vulnerable
+  implementations \autocite{Sun2026Propagate}.
 \item \emph{Dependencies.} Claude Code with Opus~5.5 declared a stale
   version of a dependency, one that misses the fixes of the latest
   release, in 42 of 146 runs (29\,\%) \autocite{Sharma2026YUL}. The study
@@ -315,7 +419,7 @@ whose review was not checked here, and most are small.
 \end{itemize}
 
 \paragraph{Research studies that find few weaknesses.}
-Two studies point the other way, on tasks that were not built to elicit
+Three studies point the other way, on tasks that were not built to elicit
 weaknesses. On 26 prompts for security-relevant web code that name no
 defence, such as a PKCE login or a JWT verifier, Claude Sonnet~5.5 and
 Opus~5.5 left the task's defence out in none of their 78 samples each,
@@ -330,7 +434,13 @@ the code of Claude Opus~4.8 and one vulnerable Java sample, the fewest or
 equal fewest of four sources, a human baseline among them
 \autocite{Beknazarov2026NotAll}; the author notes that the counts
 \enquote{are too small to support strong conclusions about which
-specific types of weakness each model tends to produce}.
+specific types of weakness each model tends to produce}. Ten Linux
+utilities rewritten by Claude Code with Opus~4.8, in a workflow that gave
+the agent explicit secure-coding rules and included a security-audit stage,
+had 5 failures under fuzzing against 19 in the human-written versions,
+fewer memory errors and more hangs \autocite{Shafique2026Reliability}.
+That study measures crashes and hangs of a guided workflow, not
+vulnerabilities in the model's unguided code.
 
 \paragraph{Comparisons within one study.}
 The studies that compare a model of the list with another model they
@@ -345,7 +455,20 @@ mattered least}, and \enquote{the newer Opus 5 improved on the two
 weakest cases by less than the sentence was worth} that named the
 standard \autocite{Sethi2026SOC2}. In the agent benchmark, Claude
 Fable~5 (25.1\,\%) was only a little ahead of GPT-5.6 Sol (24.7\,\%)
-\autocite{Wu2026LSCBench}.
+\autocite{Wu2026LSCBench}. Across thirteen current models, Opus~5.5 and
+GPT-6.1 Sol among them, the share of secure code rose with general
+coding capability: \enquote{stronger models write cleaner and safer code
+by default, but not faster code} \autocite{Kadam2026BeyondTests}. In the
+protocol study the residual weakness was the same for every model,
+Opus~5 and Fable~5.1 included \autocite{Li2026TalkCode}, and in the study
+of 400 applications the security block changed the count of findings
+whilst the choice between Claude Code and Codex did not
+\autocite{Androcec2026SecPrompts400}. Asking did not always help: in the
+controlled comparison, a generic quality instruction, one that
+\enquote{names the target dimensions}, lowered the share of functional
+and secure CWEval code on three of the four models of its main grid,
+which includes Opus~5.5, by 0.99 to 8.83 points
+\autocite{Kadam2026BeyondTests}.
 
 Two benchmarks of harmful agent actions name models of the list; they
 measure \enquote{harms that persist in the environment, such as deleted
@@ -412,13 +535,15 @@ interest in showing that generated code needs its tools.
 \paragraph{What was not measured.}
 No measurement of GPT-6.2 was found, neither in research nor in a
 vendor's post; the GPT-6 figures are for GPT-6 Sol, GPT-6 Astra and
-GPT-6.1 Sol. No research study tests Claude Fable~5.1 or 5.2; they appear
-only in the security-tool vendors' posts. The research studies that test
-Opus~5.5 or a GPT-6 model are small: three runs per agent
+GPT-6.1 Sol. No research study tests Claude Fable~5.2, and one tests
+Fable~5.1 \autocite{Li2026TalkCode}; otherwise they appear only in the
+security-tool vendors' posts. Most research studies that test Opus~5.5
+or a GPT-6 model are small: three runs per agent
 \autocite{Nascimento2026WebAgents}, 35 runs on selected prompts
 \autocite{Annadurai2026Skill}, a corpus of 78 samples per model
 \autocite{Xing2026Comments}, or a dependency count
-\autocite{Sharma2026YUL}.
+\autocite{Sharma2026YUL}. The exception is one controlled comparison on
+several established benchmarks \autocite{Kadam2026BeyondTests}.
 
 \begin{table}[tbp]
   \begin{sidecaption}{When, and with which models of the list, the
@@ -436,15 +561,22 @@ Opus~5.5 or a GPT-6 model are small: three runs per agent
       Aug 2026 & R & Opus~4.8 (Gemini~3.1 Pro, Qwen) \autocite{Beknazarov2026NotAll} & ordinary tasks: 0 of 500 Python, 1 of 500 Java samples vulnerable \\
       Aug 2026 & R & Opus~4.8 (Sonnet~4.6, Sonnet~5, Haiku~4.5) \autocite{Surikov2026Pipeline} & prompts for nine CWEs: 54.4\,\% clean, best of four \\
       Aug 2026 & R & Fable~5, Opus~4.8, Opus~5 \autocite{Sethi2026SOC2} & 47--88\,\% of expected controls; real vulnerabilities; model choice mattered least \\
+      Aug 2026 & R & Opus~4.8; conference \autocite{Androcec2026TwinPrompt} & 6 web apps: 51 findings, 24 with security requirements \\
+      Sep 2026 & R & Opus~4.8 (human-written originals) \autocite{Shafique2026Reliability} & guided workflow, fuzzing: 5 failures against 19 \\
       Sep 2026 & T & Opus~5.5 (Opus~5, Opus~4.8) \autocite{EndorLabs2026Opus55,Semgrep2026Opus55} & agent tasks: 33.5\,\%; SusVibes: 54.8\,\%, much from memory \\
       Sep--Oct 2026 & T & GPT-6 Sol, GPT-6 Astra, GPT-6.1 Sol (GPT-5.6 Sol) \autocite{EndorLabs2026GPT6,Sonar2026GPT6Astra} & agent tasks: 25.1--34.6\,\%; vulnerability density $-10$\,\% \\
       Sep--Nov 2026 & V & Opus~5.5, Fable~5.2, GPT-6.2 system cards \autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,OpenAI2026GPT62Card} & no measurement of generated-code security \\
+      Oct 2026 & R & Fable~5, Opus~5 (two open models); workshop \autocite{Retzlaff2026VibeSecurity} & one web shop each: tokens valid after logout, default secret in source \\
+      Oct 2026 & R & Opus~5, Fable~5.1 (13 others) \autocite{Li2026TalkCode} & attacks on DNS code with full specification: 11\,\% succeed \\
       Oct 2026 & R & Fable~5 (GPT-5.6 Sol, four open-weight models) \autocite{Wu2026LSCBench} & agent tasks: 25.1\,\% functional and secure \\
+      Oct 2026 & R & Opus~5.5, GPT-6.1 Sol (11 others) \autocite{Kadam2026BeyondTests} & CWEval 74.85 and 72.79\,\%; SusVibes 38--44 points below functional \\
       Oct 2026 & R & Opus~5 (Sonnet~5); journal \autocite{Slesarev2026Leakage} & 10 leaking channels in 6 runs \\
       Oct 2026 & T & Opus~5.5, GPT-6 Sol and 16 others \autocite{Veracode2026Fall} & 80 completions: best 73\,\%, average 62\,\% \\
+      Nov 2026 & R & Opus~5, Opus~5.5, GPT-6 Astra (GPT-5.6 Sol, GLM~5.3) \autocite{Sun2026Propagate} & memory-safety tasks, five agents: secure code 25--49\,\% less often beside insecure code \\
       Nov 2026 & R & Opus~5.5 (DeepSeek) \autocite{Sharma2026YUL} & stale dependency in 29\,\% of runs \\
       Nov 2026 & R & GPT-6.1 Sol (GPT-5.6 Luna) \autocite{Annadurai2026Skill} & selected prompts: 35 of 35 runs fail; 0 of 35 with a reminder \\
       Nov 2026 & R & Opus~5.5, GPT-6.1 Sol (Gemini~3.8 Flash); journal \autocite{Nascimento2026WebAgents} & unrequested controls missing in 5 and 2 of 18 \\
+      Nov 2026 & R & Opus~4.8 (GPT-5.5) \autocite{Androcec2026SecPrompts400} & 400 web apps: findings $-35$\,\% with security requirements \\
       Nov 2026 & T & Fable~5, 5.1, 5.2 \autocite{EndorLabs2026Fable52,Sonar2026Fable} & agent tasks: 35.8\,\% (Fable~5.2); vulnerability density down per release \\
       Dec 2026 & R & Opus~5.5 (Sonnet~5.5, Haiku~4.5) \autocite{Xing2026Comments} & 0 of 78 samples omit the defence \\
       \bottomrule
@@ -459,18 +591,31 @@ for improvement NU1 returned 54, among them two keeps
 \autocite{Surikov2026Pipeline,Annadurai2026Skill}. Both directions are
 present. For the hypothesis: two studies found few or no weaknesses in
 code by Opus~4.8 and Opus~5.5 on tasks not built to elicit them
-\autocite{Xing2026Comments,Beknazarov2026NotAll}; in four of the studies
-that compare models, the newer or larger model did better
-\autocite{Surikov2026Pipeline,Xing2026Comments,Annadurai2026Skill,Slesarev2026Leakage};
+\autocite{Xing2026Comments,Beknazarov2026NotAll}, and a guided workflow
+with Opus~4.8 wrote utilities with fewer fuzzing failures than the
+human-written originals \autocite{Shafique2026Reliability}; in four of
+the studies that compare models, the newer or larger model did better
+\autocite{Surikov2026Pipeline,Xing2026Comments,Annadurai2026Skill,Slesarev2026Leakage},
+and across thirteen current models security rose with capability
+\autocite{Kadam2026BeyondTests};
 and in the security-tool vendors' series the late-2026 models scored
 higher than the earlier models that the same vendor had tested
 \autocite{Veracode2026Fall,EndorLabs2026Opus55,EndorLabs2026GPT6,Semgrep2026Opus55,Sonar2026Fable}.
 Against a strong form of it: on tasks built from real vulnerabilities
 the best agent was secure on a quarter of the tasks
 \autocite{Wu2026LSCBench}; agents with Opus~5.5 and GPT-6.1 Sol left out
-security controls that nobody asked for \autocite{Nascimento2026WebAgents};
-the choice among three Claude models of 2026 mattered less than one
-sentence in the prompt \autocite{Sethi2026SOC2}; Fable~5.2 did not
+security controls that nobody asked for
+\autocite{Nascimento2026WebAgents,Retzlaff2026VibeSecurity}, agents with
+Opus~5, Opus~5.5 and GPT-6 Astra copied insecure code already in a
+project \autocite{Sun2026Propagate},
+and every model in Claude Code, Opus~5 and Fable~5.1 included, left out
+a known DNS defence until the specification named it
+\autocite{Li2026TalkCode}; on SusVibes every frontier model passed the
+security tests on 38 to 44 points fewer tasks than the functional tests
+\autocite{Kadam2026BeyondTests}; the choice among three Claude models
+of 2026 mattered less than one sentence in the prompt
+\autocite{Sethi2026SOC2}, and a block of security requirements mattered
+more than the choice of agent \autocite{Androcec2026SecPrompts400}; Fable~5.2 did not
 improve on Fable~5.1 in the agent league \autocite{EndorLabs2026Fable52},
 though it did in Sonar's static analysis \autocite{Sonar2026Fable}; and
 part of the higher scores on public benchmarks is memory
@@ -491,11 +636,25 @@ tasks whose defence is part of how the code is normally written, find
 few or none. Two findings recur across designs. The models implement
 security that the task states or that belongs to the usual way of
 writing the code, and leave out controls that nobody asked for
-\autocite{Nascimento2026WebAgents,Sethi2026SOC2}. And one sentence
-asking for security changed the result more than the choice of model
-\autocite{Sethi2026SOC2,Annadurai2026Skill}. Within a study, the newer or
-larger model did better more often than not, but from one release to
-the next the change is small or uneven
+\autocite{Nascimento2026WebAgents,Sethi2026SOC2,Li2026TalkCode,Retzlaff2026VibeSecurity}. And
+stating the security that is needed changed the result more than the
+choice of model: one sentence naming a standard or giving security
+advice \autocite{Sethi2026SOC2,Annadurai2026Skill}, a block of OWASP
+requirements \autocite{Androcec2026SecPrompts400,Androcec2026TwinPrompt},
+a paragraph naming the missing check \autocite{Li2026TalkCode}.
+Generic advice helped less: an instruction naming the quality to
+improve lowered the share of secure code on three of four models
+\autocite{Kadam2026BeyondTests}, and generic security hints reduced but
+did not stop the copying of insecure code already in a project
+\autocite{Sun2026Propagate}; even a stated requirement did not remove
+the weakness for every model \autocite{Li2026TalkCode}. The full-text
+run adds a third pattern: the agents with Opus~5, Opus~5.5 and GPT-6
+Astra wrote less secure code when the code around the task was insecure
+\autocite{Sun2026Propagate}. Within a
+study, the newer or larger model did better more often than not, and
+across thirteen current models security rose with capability
+\autocite{Kadam2026BeyondTests}, but from one release to the next the
+change is small or uneven
 \autocite{Sethi2026SOC2,EndorLabs2026Opus55,EndorLabs2026Fable52}.
 
 The limits of the evidence:
@@ -504,8 +663,9 @@ The limits of the evidence:
   preprints; two are in journals whose review standards were not
   established here. One supporting study is a weak source
   \autocite{Xing2026Comments}.
-\item No measurement of GPT-6.2 was found, and Fable~5.1 and 5.2 were
-  measured only by security-tool vendors.
+\item No measurement of GPT-6.2 was found, Fable~5.2 was measured only
+  by security-tool vendors, and Fable~5.1 by them and one research study
+  \autocite{Li2026TalkCode}.
 \item The model vendors' own system cards for the late-2026 models do
   not measure the security of the code that the models write; they
   measure offensive capability.
@@ -521,8 +681,11 @@ The limits of the evidence:
 \item Benchmarks built from public vulnerabilities reward memory, and
   the newest models remember more of them
   \autocite{Semgrep2026Opus55,EndorLabs2026Fable52}.
-\item The search names models; a study that tests one of them without
-  naming its version in the title or abstract is not found. The
+\item The search names models. A study that tests one of them without
+  naming its version in the title or abstract is missed by the main
+  queries; the citation chaining and the full-text run found seven such
+  studies, and 11,455 records of the full-text run were not screened.
+  The
   queries were in English, with a Portuguese and Spanish repair query
   only for security words. IEEE combined the list of names incorrectly
   and its quota ran out, so its cells are recorded as failed; DBLP could
@@ -549,10 +712,14 @@ realistic agent tasks. Where the tasks
 are ordinary, or the defence is part of how the code is usually written,
 two studies found few or no weaknesses. Agents with Opus~5.5 and GPT-6.1
 Sol implemented the security rules they were given and left out the
-controls they were not asked for. A single sentence asking for security
-helped more than the choice among the newest models. No research study
-tests GPT-6.2, Fable~5.1 or Fable~5.2, and the vendors of the models do
-not measure the security of their models' code. The notes may say that
+controls they were not asked for. Stating the security that is needed,
+in one sentence, a list of requirements or a paragraph of the
+specification, helped more than the choice among the newest models,
+though it did not remove every weakness, and generic advice helped
+less or not at all. Insecure code already in a project made the agents'
+code less secure. No research study tests GPT-6.2 or Fable~5.2, one tests Fable~5.1,
+and the vendors of the models do not measure the security of their
+models' code. The notes may say that
 the newest models do better on some tests and that their code still
 needs checking, and that asking for security explicitly matters; they
 should not say that the models of late 2026 write secure code, or that
@@ -574,7 +741,22 @@ improvement across generations is to be answered.
 
 % Author's note: generated by
 %   scholar sessions export insecure-code-recent -f table --bearing-only \
-%     --label insecure-code-recent:hits-table ... \
+%     --lang en --label insecure-code-recent:hits-table \
+%     --track "Security of code from the models of late 2026, work of 2026" \
+%     --cited-from literature-search/insecure-code-newer.bib \
 %     -o literature-search/insecure-code-recent-full
-% (exact command in insecure-code-newer-report.md).
+% (rerun on 4 December 2026 after the five chained studies were added).
 \input{literature-search/insecure-code-recent-full}
+
+% Author's note: generated by
+%   scholar sessions export insecure-code-recent-fulltext -f table \
+%     --bearing-only --lang en \
+%     --label insecure-code-recent-fulltext:hits-table \
+%     --track "Security of code from the models of late 2026, full-text run" \
+%     --cited-from literature-search/insecure-code-newer.bib \
+%     -o literature-search/insecure-code-recent-fulltext-full
+The records of the full-text run that bear on the question, from its
+screened part (all of N2 and the first 100 records of N1 and N3), are
+listed in \cref{tab:insecure-code-recent-fulltext:hits-table}.
+
+\input{literature-search/insecure-code-recent-fulltext-full}
