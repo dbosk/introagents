@@ -1,0 +1,455 @@
+% Backing chapter for the question whether the who-gains findings hold for
+% newer models (slug newer-models).
+% Author's note (verification and reproduction): all searches are in the
+% scholar session `newer-models`; the query strings are in
+% literature-search/newer-models-queries.sh, the hit matrix, the forward
+% chaining, the screening and the provenance of every cited source in
+% literature-search/newer-models-report.md, literature-search/newer-models-runs/
+% and literature-search/newer-models.bib.  Sources already cited in the
+% who-gains chapter keep their keys from who-gains.bib.
+% Status: screened by an AI agent and a language model; no human sample
+% review yet.
+
+\chapter{Do the findings on who gains from AI assistance hold for newer models?}
+\label{newer-models:chapter}
+
+\emph{Status: screened by an AI agent; awaiting human review.}
+
+The previous chapter found that on well-defined tasks inside what the
+model does well, the least experienced gain most, and that where the
+output must be judged, those who cannot judge it gain less or are
+harmed (\cref{who-gains:conclusion}). Several of the studies behind
+that answer used models that are now old. The customer-support
+assistant was rolled out in 2020 and 2021
+\autocite{Brynjolfsson2025Generative}, the consultants used GPT-4
+\autocite{DellAcqua2026Navigating}, and the developer trial used the
+tools of February to June 2025 \autocite{Becker2025Measuring}. A
+review of the field notes that \enquote{\textins*{m}ost studies employ
+GPT-based models (including Copilot)} \autocite{DelRioChanona2025AI}.
+Models have improved since. This chapter asks whether the findings
+still hold for newer, more capable models, in three parts. Has any of
+the studies been repeated or followed up with newer models? Do studies
+that compare models of different capability within one design find
+that the effect of assistance, or its difference between less and more
+skilled people, changes with the model? And is there evidence that
+tasks move from outside to inside what the models do well, and that
+the pattern of who gains moves with them?
+
+\section{Method}
+\label{newer-models:method}
+
+\paragraph{Scope.}
+The search was kept narrow. It crossed the concept of the previous
+chapter (AI assistance, the worker's skill or experience, productivity
+or performance) with a second concept: model generation, model
+capability, newer models, replication or follow-up. The first concept
+alone was not searched again. Included were empirical studies (randomised
+and natural experiments, field and observational studies, benchmarks
+that follow models over time, reviews) of 2022 to 2026. A study bore on
+the question if it repeated or extended an earlier study with newer
+models or tools, compared models of different capability within one
+design, or followed the tasks inside what models do well across model
+versions.
+
+\paragraph{Databases and their health.}
+All searches ran on 1 December 2026, through the university network.
+They went to Semantic Scholar (S2), OpenAlex (OA, not open access),
+Scopus, Web of Science (WoS) and IEEE Xplore (IEEE).
+\begin{itemize}
+\item DBLP answered the health check with a page that stops automated
+  clients instead of with data, so it was not searched.
+\item Semantic Scholar refused several queries because of its rate
+  limit. Each refused query was sent again until it answered, so every
+  query has an answer from every database in
+  \cref{newer-models:queries}.
+\item Scopus returned abstracts, since the searches ran through the
+  university network.
+\item No search had an upper limit on the number of hits. OpenAlex and
+  Scopus matched title, abstract and keywords, WoS its topic fields.
+  Semantic Scholar answered the Boolean queries through its bulk
+  search.
+\end{itemize}
+
+\paragraph{Queries.}
+The support queries (S) share the facets AI assistance, skill and
+outcome and add one facet each: model generation or capability (S1),
+replication or follow-up (S2), or the task frontier (S3). Two queries
+on the frontier drop the skill facet, since they look for model
+progress measured against people: tasks measured in the time experts
+take (S4), and model performance against human experts over time (S5).
+The counter-queries (C) repeat every support query with words for a
+stable or reversed pattern (C1 to C4, C7), or with words for the
+direction of the skill difference, so that a study in which the
+experts now gain more would be found (C5, C6). Every concept has several
+wordings; for example, model capability is searched as
+\enquote{model generation}, \enquote{newer models}, \enquote{more
+capable}, \enquote{stronger model}, \enquote{reasoning model},
+\enquote{scaling laws}, \enquote{training compute} and \enquote{model
+size}, among others. Every query went with the same keywords to every
+database. \Cref{newer-models:queries} gives the hits.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Queries and hits per database, 1 December 2026.
+    Every query has a facet for the AI. S1 to S3 and their
+    counter-queries also have the worker's skill and an outcome; R1, R2,
+    CR1 and CR2 an outcome and the people assisted, without a skill
+    word; S4, S5, C4 and C7 compare models with people and have neither
+    skill nor outcome. S = support query,
+    C = counter-query, R = repair query added after a check (see the
+    text), CR = its counter-query.
+    Databases: Semantic Scholar (S2), OpenAlex (OA; not open access),
+    Scopus, Web of Science (WoS), IEEE Xplore (IEEE). DBLP could not be
+    searched and is not listed. \enquote{N of M} means N records returned
+    of M reported. The searches had no upper limit.}[newer-models:queries]
+    \centering\footnotesize
+    \begin{tabular}{@{}lp{0.36\linewidth}rrrrr@{}}
+      \toprule
+      & Own facet & S2 & OA & Scopus & WoS & IEEE \\
+      \midrule
+      S1 & model generation or capability (newer, more capable, stronger, reasoning model, scaling laws, training compute, model size) & 1,943 & 2,837 & 1,141 & 695 & 394 \\
+      S2 & replication or follow-up (replicate, reproduce, revisit, follow-up study, earlier or original study) & 2,821 & 5,334 & 1,107 & 679 & 201 \\
+      S3 & task frontier (jagged frontier, technological or capability frontier, time horizon, task length) & 45 & 99 & 16 & 13 & 7 \\
+      S4 & task frontier $\times$ progress (improve, advance, shift, doubling) $\times$ people, no skill facet & 68 & 168 & 16 & 12 & 10 \\
+      S5 & model performance against human experts $\times$ over time, trend or progress $\times$ work tasks, no skill facet & 365 & 618 & 217 & 131 & 103 \\
+      R1 & repair: model capability $\times$ the people assisted, no skill word & 1,252 & 2,069 & 661 & 359 & 292 \\
+      R2 & repair: model upgrade, release or benchmark score $\times$ the people assisted & 279 & 510 & 123 & 70 & 41 \\
+      C1 & S1 $+$ stable, persist, robust, reverse, vanish, no difference & 843 & 1,032 & 221 & 145 & 88 \\
+      C2 & S2 $+$ the same stability and reversal words & 1,206 & 1,934 & 214 & 151 & 37 \\
+      C3 & S3 $+$ the same & 27 & 44 & 5 & 5 & 3 \\
+      C4 & S4 $+$ the same & 37 & 63 & 5 & 4 & 3 \\
+      C5 & S1 $+$ direction of the skill difference (amplify, complement, widen, skill gap, level, compress, narrow) & 678 & 1,123 & 106 & 222 & 154 \\
+      C6 & S2 $+$ the same direction words & 958 of 960 & 2,133 & 103 & 226 & 64 \\
+      C7 & S5 $+$ stability and reversal words & 129 & 216 & 35 & 23 & 19 \\
+      CR1 & R1 $+$ stability and reversal words & 467 & 690 & 117 & 65 & 48 \\
+      CR2 & R2 $+$ stability and reversal words & 103 & 190 & 19 & 6 & 5 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Known studies and the check by meaning.}
+Three studies of the previous chapter were named as ones that the
+first concept's terms must return: the customer-support study
+\autocite{Brynjolfsson2025Generative}, the developer trial
+\autocite{Becker2025Measuring} and the consultant experiment
+\autocite{DellAcqua2026Navigating}. All three came back when the three
+facets were run with words of their titles on every database. The
+keyword queries were then checked against a semantic search, with four
+questions of 50 works each, one per sub-question and one for the
+counter-direction. The check found a relevant experiment that no query had returned:
+it compared thirteen models with professionals but named no skill word
+in its abstract \autocite{Merali2025Scaling}. A repair query by concept
+(R1), which names the people assisted without a skill word, closed the
+gap. Forward chaining (below) found a natural experiment on model
+upgrades \autocite{Hua2026Higher} that no query had returned; its
+abstract speaks of
+\enquote{model upgrades} and benchmark scores. A second repair query
+(R2) with these and related words returned it.
+
+\paragraph{Forward chaining.}
+For the first sub-question, the works citing each study cited in the
+previous chapter were retrieved from OpenAlex (all versions of each
+study, 31 records for 23 studies). Of their
+citers, 237 distinct works matched the model and
+replication facets together with the skill facet in title or abstract.
+Their titles were screened and the abstracts of the candidates read.
+For the developer trial, whose preprint OpenAlex covers poorly, the
+271 citing works in Semantic Scholar were screened the same
+way. A web search for follow-ups of the developer trial found its
+repetition, which is published only on the authors' web site
+\autocite{Becker2026Changing}.
+
+\paragraph{Screening.}
+The queries returned 12,458 records, or 11,614 distinct works after
+copies of the same work were merged. Screening went in tiers.
+\begin{itemize}
+\item \emph{Tier 1} held the first 100 records of every answer ordered by
+  relevance (OpenAlex, Scopus, WoS): 2,104 records. A language model
+  classified them from title and abstract against the stated question,
+  with one of four categories and, for every discard, a labelled
+  exclusion criterion: no abstract, no evidence, not generative AI,
+  single model, models only, or other field. Abstracts missing in the
+  databases were looked up in Crossref first; 20 records without one
+  were excluded for that reason. The agent decided the 17 records the
+  model left undecided and the named studies.
+\item The agent went through every record that the model kept as
+  qualifying the question and the 65 decisions it made with low
+  confidence, read the abstracts of those that could matter, and read
+  the cited sources in full where they could be obtained.
+\item From the records outside tier 1, a seeded random sample of 60 was
+  screened by the model and the agent. A second seeded sample of 60
+  records returned by the counter-queries was screened by the agent,
+  so that the statement that no reversal was found does not rest on
+  tier 1 alone.
+\item The remaining records, about 10,000, were counted but not
+  screened.
+\end{itemize}
+No human has yet reviewed a sample of these decisions, so their error
+rate is unknown. Each source cited below was opened by the agent; where
+only the abstract could be read, this is said where the source is
+used. Every quotation is verbatim.
+
+\section{Results}
+\label{newer-models:results}
+
+\paragraph{The screen.}
+Of the 2,104 tier-1 records, 69 bore on the question and were kept:
+45 that report a change with newer or more capable models and 24 that
+report a stable pattern, a qualification or a confound. Most of those
+45 compare models alone against human examinations or benchmarks over
+model versions, which bears only on the third sub-question. Another 27
+were kept as adjacent, and 2,008 were discarded, 20 of them for lack
+of an abstract and most of the others because
+they evaluate models alone (1,230), give no evidence of their own (259)
+or study a single model (211). The sample of 60 from the rest held 2
+records that bore on the question (3.3\,\%; 95\,\% modified Wilson
+interval 0.6 to 11.4\,\%): an experiment with six models that is cited
+below \autocite{Morabito2026Rating} and a review that restates two of
+the legal trials. The counter-query sample held none (0 to 6.0\,\%).
+Forward chaining and a web search added the repetition of the
+developer trial, two studies of the newest tools and a follow-up of one
+cited study. The cited studies are few, and most are preprints.
+
+\paragraph{Repetitions and follow-ups of the cited studies.}
+Few of the studies have been repeated with newer models.
+\begin{itemize}
+\item The developer trial was repeated by its authors from August 2025,
+  \enquote{with a larger pool of developers using the latest AI tools}.
+  For the original developers who took part again they \enquote{now
+  estimate a speedup of -18\% with a confidence interval between -38\%
+  and +9\%}, and for new developers -4\,\%, on the same scale as the
+  earlier 19\,\% slowdown. The authors judge that the new data
+  \enquote{gives us an unreliable signal}: developers who did not wish
+  to work without AI declined to take part, so the study \enquote{is
+  thus systematically missing developers who have the most optimistic
+  expectations about AI's value}. They still \enquote{believe it is
+  likely that developers are more sped up from AI tools now}
+  \autocite{Becker2026Changing}. The slowdown has thus not been
+  reproduced, but its replacement has not been measured either.
+\item The research-reproduction experiment with 2025--2026 models
+  \autocite{Aparicio2026Generative}, already cited in the previous
+  chapter, is a follow-up by the same research programme. Its authors
+  state that their results \enquote{contrast with our 2024 experiment,
+  when AI-assisted teams performed similarly to human-only teams on
+  most outcomes}, and that the gains now span \enquote{the expertise
+  ladder}. They add that the two studies \enquote{differed in
+  participant composition and used teams and individuals under
+  different procedures, so their contrast does not isolate
+  improvements in AI capability}.
+\item Authors of the consultant experiment ran a later field experiment
+  with 776 professionals, with GPT-4 and in one workshop GPT-4o.
+  Employees for whom product development was not a core task gained
+  most: \enquote{AI allows less experienced employees to achieve
+  performance} levels that otherwise required a more experienced
+  colleague \autocite{DellAcqua2026Cybernetic}.
+\item A legal trial with a reasoning model (o1-preview) and a
+  retrieval-based legal tool found that both \enquote{significantly
+  enhance legal work quality, a marked contrast with previous research
+  examining older large language models like GPT-4}
+  \autocite{Schwarcz2026AIPowered}. The earlier trial, with GPT-4, had
+  found quality improved \enquote{only slightly and inconsistently},
+  and where it helped, \enquote{the lowest-skilled
+  participants saw the largest improvements}
+  \autocite{Choi2024Lawyering}. Only the abstracts could be read, so
+  whether the newer tools still favour the least skilled is not known.
+\item The ability result of \textcite{Caplin2026ABCs} was re-examined
+  with 227 radiologists, where lower unassisted accuracy went with
+  greater improvement from AI \autocite{Martin2026Revisiting}. That AI
+  was a diagnostic system, not a newer language model.
+\end{itemize}
+Three further studies of newer tools report who gains without
+repeating an earlier one. The education experiment of the previous chapter,
+which found the largest gains for the less educated, used GPT-4.1
+\autocite{Cruces2026Does}. In a software company whose developers used
+Cursor and Claude Code through 2025 and early 2026, the throughput gain
+from adopting the tools \enquote{is statistically indistinguishable
+across seniority} levels \autocite{He2026AI}. Adoption there was not
+randomised. Clinicians who revised their answers after reading the
+output of three models of 2025 gained in proportion to their lack of
+experience: \enquote{junior clinicians' scores increased by
+0.579-0.723 (15.9\%-20.8\%)}, those of senior clinicians by 1.3 to
+7.5\,\% \autocite{Tao2026Augmenting}; only the abstract could be
+read. A fourth study came to light on 2 December 2026, when the search
+of the previous chapter was run again. In the records of about half a
+million developers, the gain from each of the first two generations of
+coding tools (the authors call them autocomplete and sync agents) was
+largest for the least active developers; of the second they write that
+\enquote{effects are largest for less active developers and decrease
+monotonically as developers become more active}. They add that there
+are theoretical reasons to expect the direction to turn as the tools
+improve \autocite{Demirer2026Writing}. The data are observational, and
+activity stands in for skill. No repetition with newer models was found
+for the
+customer-support, writing, consulting, entrepreneur, mathematics or
+earlier software-development studies.
+
+\paragraph{Models of different capability within one design.}
+Five experiments let people work with models of different
+capability, and one natural experiment changed the model under the
+same people.
+\begin{itemize}
+\item Three hundred professional translators each worked with one of
+  thirteen models. \enquote{A tenfold increase in model compute
+  improved task completion speed by 12.3\%}, and \enquote{\textins*{g}ains
+  were four times larger for lower-skilled workers}: per tenfold
+  increase, the faster half cut their time by 4.9\,\%, the slower half
+  by 21.1\,\% \autocite{Merali2024Scaling}. In this one design, the
+  more capable the model, the more of its gain went to the less
+  skilled. The author limits the result to translation and short
+  tasks.
+\item The same design with over 500 consultants, data analysts and
+  managers found that \enquote{each year of frontier model progress is
+  associated with an 8\%} reduction in task time, but that \enquote{the
+  quality of human-assisted output remains stagnant across model}
+  generations \autocite{Merali2025Scaling}. It reports no split by
+  skill.
+\item In a study with 243 programmers and seven models, better
+  benchmark scores led to higher productivity, but the gaps between
+  models in benchmark scores were not matched by gaps of the same size
+  in human performance \autocite{Mozannar2024RealHumanEval}.
+\item When 3,750 participants worked with an older or a newer image
+  model (DALL-E 2 or DALL-E 3), the \enquote{performance gains from
+  upgrading from DALL-E 2 to DALL-E 3 are larger at lower points in the
+  outcome distribution}. On the task with a fixed target, participants
+  who adapted their prompts to the new model accounted for about half
+  of the gain \autocite{Jahani2026Prompt}. The study splits by outcome,
+  not by prior skill.
+\item With six models from GPT-3.5 to GPT-5, the quality of what 162
+  participants and the model \enquote{produced together depended only
+  on the model's true capability, not on what users were told}, while
+  the users' impressions followed what they had been told about the
+  model \autocite{Morabito2026Rating}.
+\item When a ban forced developers off a coding model onto one that
+  scored 11 points lower on a coding benchmark, and across five model
+  upgrades in 2026, \enquote{no significant increases of merge rates
+  were found with the upgrades} \autocite{Hua2026Higher}. Almost all
+  pull requests were merged anyway, so the measure leaves little room
+  for a gain.
+\end{itemize}
+None of these studies found that more capable models shift the gains
+towards the more skilled.
+
+\paragraph{The moving frontier.}
+Measured on models alone, the frontier moves. On software tasks, the
+length of task that frontier models complete with 50\,\% reliability
+has grown \enquote{with a doubling time of approximately seven months}
+\autocite{Kwa2025Measuring}. On work products from 44 occupations,
+\enquote{frontier model performance on GDPval is improving roughly
+linearly over time} \autocite{Patwardhan2025GDPval}, in a benchmark
+made by a model vendor. On business case questions, one model family
+gained \enquote{roughly a 23-percentage-point gain over two years}
+\autocite{Patel2026Frontier}. Whether the pattern of who gains moves
+with the frontier has not been measured directly. Two results point
+that way. In the research experiment, the expert tasks on which AI
+gave no clear gain in 2024 showed gains in 2025--2026
+\autocite{Aparicio2026Generative}. In the legal trials, newer tools
+improved the quality of complex work where GPT-4 barely did
+\autocite{Schwarcz2026AIPowered,Choi2024Lawyering}. Neither design
+isolates the model, and the frontier still has an edge: with newer
+models, gains were much smaller on tasks that need many steps with
+external tools \autocite{Merali2025Scaling}.
+
+\paragraph{The counter-direction.}
+The counter-queries found no study in which newer models reversed the
+levelling result. Where newer models were tested on well-defined
+tasks, the less skilled still gained most
+\autocite{Merali2024Scaling,DellAcqua2026Cybernetic,Cruces2026Does,Tao2026Augmenting},
+the gains from an upgrade were largest at the low end
+\autocite{Jahani2026Prompt}, or
+the gain was similar across seniority \autocite{He2026AI}. What the
+counter-queries did return qualifies the capability effect itself:
+assisted quality that stays flat across model generations
+\autocite{Merali2025Scaling}, productivity that rises less than
+benchmark scores \autocite{Mozannar2024RealHumanEval}, and no
+measurable gain from model upgrades \autocite{Hua2026Higher}.
+
+\section{Discussion and limitations}
+\label{newer-models:discussion}
+
+The evidence splits along the line drawn in the previous chapter. On
+well-defined tasks, the levelling result has survived newer models
+wherever it was tested, and in the two designs that varied capability
+and split the result, the gains of the better model went most to the
+low end. On tasks at the edge of what the models do well, the
+evidence has moved: newer tools gave gains on expert research and on
+complex legal work where older ones did not, and the authors of the
+developer trial believe that developers are sped up by the tools of
+early 2026, although their repetition could not measure by how much.
+That is what one would expect if tasks move inside the frontier as
+models improve, and with them from the amplifying to the levelling
+kind. No study shows it directly.
+
+The limits of the evidence:
+\begin{itemize}
+\item Only one experiment varies model capability and reports the
+  result by prior skill \autocite{Merali2024Scaling}. It is a
+  single-author preprint on translation, and its most capable model is
+  from 2024. A second reports it by outcome level, on image tasks
+  \autocite{Jahani2026Prompt}.
+\item The follow-ups that compare an earlier and a later study change
+  more than the model: participants, procedures and tasks differ
+  \autocite{Aparicio2026Generative}, and the repeated developer trial
+  lost the developers most likely to gain \autocite{Becker2026Changing}.
+\item The frontier studies measure models alone, and two of them are by
+  the organisations that build or evaluate models
+  \autocite{Kwa2025Measuring,Patwardhan2025GDPval}.
+\item Three sources could be read only in their abstracts
+  \autocite{Schwarcz2026AIPowered,Choi2024Lawyering,Tao2026Augmenting};
+  the servers that hold their full texts refused automated access.
+\item Most of the new sources are preprints or working papers, and the
+  repetition of the developer trial is a post on the authors' web
+  site.
+\item DBLP could not be searched. The screening was done by a language
+  model and an AI agent and has not yet been checked by a human.
+\end{itemize}
+
+\section{Conclusion}
+\label{newer-models:conclusion}
+
+The finding that the least skilled gain most on well-defined tasks has
+held for newer models wherever it was tested, and in the two
+experiments that varied model capability and split the result, the
+better model helped the low end most; the findings at the edge of what
+models do well have not been tested again in the same way, but the
+newer evidence there points to gains where older models gave none.
+The evidence is thin. Two experiments isolate model capability and
+split the result, one of them on image tasks; the follow-ups change
+more than the model; and no study tracks how the pattern of who gains
+moves as tasks cross the frontier. The slowdown of experienced
+developers in 2025 was not reproduced when the trial was repeated with
+late-2025 tools, but the repetition could not measure what replaced
+it. The lecture may therefore say that newer models have not
+overturned the levelling result, that results on expert work from
+2023 to early 2025 may already be out of date, and that nobody has yet
+measured how fast that happens.
+
+\section{Future work}
+\label{newer-models:future}
+
+This search left some work undone. The full texts of the two legal
+trials and of the clinical study should be read for a split by skill.
+The sample of the unscreened records held 2 of 60 that bore on the
+question, one of them a cited experiment, so a larger sample, or a
+screen of the whole rest, may find more. The repeated developer trial
+should be followed into the new design that its authors announce
+\autocite{Becker2026Changing}. DBLP should be searched when it answers
+automated clients again, and a human should review a random sample of
+the machine's decisions.
+
+The field needs experiments that hold the people, the tasks and the
+procedure fixed and vary only the model, on both well-defined and
+open-ended tasks, and that report the result separately for the less
+and the more skilled. Repeating the studies of the previous chapter in
+that way, with the models of each new year, would show whether the
+boundary between the levelling and the amplifying kind of task moves,
+and how fast.
+
+\section{Hits that bear on the question}
+\label{newer-models:hits}
+
+% Author's note: generated by
+%   scholar sessions export newer-models -f table --bearing-only --lang en \
+%     --label newer-models:hits-table --track "Who gains, with newer models" \
+%     --theme ... -o literature-search/newer-models-full
+% (exact command in newer-models-report.md).
+\input{literature-search/newer-models-full}
