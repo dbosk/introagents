@@ -441,9 +441,14 @@ in 3, and by more than one group in 9.
   counting.
 
 **Specific to this question or to providers.** The 84 N3-only records;
-the one 2027 record; IEEE combining the long name list incorrectly and
-its quota running out (per-model rewrite untested, IEEE recorded as
-failed). S2 429s and the OpenAlex cap played no part in these misses.
+the one 2027 record; IEEE's quota running out on 4 December (recorded as
+failed). The apparent fault in IEEE's handling of the long name list did
+not recur on 5 December: RECENT alone 9 records, RECENT AND SEC 2 (with
+the record whose title has "Security"), the Claude and GPT-6 halves 8
+and 1; the 4 December zeros came as the quota ran out, and their cause
+is not known. Rerun counts: N1 1, NU1 1 (one record already screened),
+the others 0; three answers were first served from scholar's cache of
+4 December and were fetched again live. S2 429s and the OpenAlex cap played no part in these misses.
 
 **Later corrections by the agent.** Sethi's FOUND-VIA said "outside tier
 1"; it was in tier 1 (arXiv S3 place 81). VeriHarm and V3AST (Feng2026V3AST,

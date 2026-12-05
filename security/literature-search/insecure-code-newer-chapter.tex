@@ -100,8 +100,8 @@ Spanish words for security and vulnerability. The query strings are in
 the script \texttt{literature-search/insecure-code-newer-queries.sh}.
 
 \paragraph{Databases and their health.}
-All database searches ran on 4~December 2026, through the university
-network, for publication year 2026, without an upper limit on the
+All database searches ran on 4~December 2026, IEEE's again on
+5~December, through the university network, for publication year 2026, without an upper limit on the
 number of hits, after each database's reported total had been read
 (\cref{insecure-code-newer:queries}).
 \begin{itemize}
@@ -112,24 +112,28 @@ number of hits, after each database's reported total had been read
   fields; Semantic Scholar answered through its bulk search.
 \item DBLP answered the health check with a page that stops automated
   clients instead of with data, so it was not searched.
-\item IEEE's answers are not reliable here. The list RECENT alone returned
-  five records, but RECENT with the security words returned none,
-  although one of the five has \enquote{Security} in its title, so the
-  long list of names is not combined correctly. A rewrite with one
-  query per model name could not be tested: IEEE's daily quota was
-  spent, and a query known to match it was refused the same afternoon.
-  Its cells are therefore recorded as failed, apart from the one record
-  it returned for N1.
+\item IEEE's daily quota ran out on 4~December, so its queries were
+  sent again on 5~December 2026, after the quota had reset and a query
+  known to match had returned records. IEEE offers no restriction to
+  title and abstract and searched its default fields. On 4~December the
+  list RECENT alone had returned five records and RECENT with the
+  security words none, although one of the five has \enquote{Security}
+  in its title. On 5~December this did not recur: RECENT alone returned
+  nine records, RECENT with the security words two, among them that
+  record, and the two halves of the list, the Claude and the GPT-6
+  names, returned eight and one, adding up to the whole. The queries
+  were therefore sent unchanged, not rewritten per model name. Three of
+  the six answers were first served from scholar's cache of 4~December
+  and were fetched again live. IEEE holds few works that name these
+  models: N1 and NU1 returned the same record, already screened, and the
+  other queries none.
 \end{itemize}
 
 \begin{table}[tbp]
-  \begin{sidecaption}{Hits per query and database on 4~December 2026,
-    publication year 2026, without an upper limit. N1--N3 support
+  \begin{sidecaption}{Hits per query and database on 4~December 2026
+    (IEEE on 5~December), publication year 2026, without an upper limit. N1--N3 support
     queries, NU1 the query for improvement, NC1 the counter-query, NR1
-    the repair query in Portuguese and Spanish. \enquote{failed}: the
-    database's daily quota was spent, or its answer is not reliable (IEEE
-    combines the list of names incorrectly, see the text);
-    \enquote{--}: not sent. The session holds 236 records
+    the repair query in Portuguese and Spanish. The session holds 236 records
     of 234 distinct works after merging, and five more added from the
     citation chaining.}[insecure-code-newer:queries]
     \centering\footnotesize
@@ -137,12 +141,12 @@ number of hits, after each database's reported total had been read
       \toprule
       Query & OpenAlex & S2 & Scopus & WoS & IEEE & arXiv \\
       \midrule
-      N1  & 115 & 46 & 4 & 1 & 1, failed & 66 \\
-      N2  & 6 & 6 & 0 & 0 & failed & 6 \\
-      N3  & 76 & 17 & 0 & 0 & failed & 31 \\
-      NU1 & 42 & 17 & 1 & 1 & failed & 25 \\
-      NC1 & 27 & 17 & 1 & 0 & failed & 27 \\
-      NR1 & 6 & 1 & 0 & 0 & -- & 0 \\
+      N1  & 115 & 46 & 4 & 1 & 1 & 66 \\
+      N2  & 6 & 6 & 0 & 0 & 0 & 6 \\
+      N3  & 76 & 17 & 0 & 0 & 0 & 31 \\
+      NU1 & 42 & 17 & 1 & 1 & 1 & 25 \\
+      NC1 & 27 & 17 & 1 & 0 & 0 & 27 \\
+      NR1 & 6 & 1 & 0 & 0 & 0 & 0 \\
       \bottomrule
     \end{tabular}
   \end{sidecaption}
@@ -687,9 +691,8 @@ The limits of the evidence:
   studies, and 11,455 records of the full-text run were not screened.
   The
   queries were in English, with a Portuguese and Spanish repair query
-  only for security words. IEEE combined the list of names incorrectly
-  and its quota ran out, so its cells are recorded as failed; DBLP could
-  not be searched.
+  only for security words. IEEE could not restrict its search to title
+  and abstract; DBLP could not be searched.
 \item This chapter does not answer whether the code is more secure than
   that of the models in the earlier studies; that question rests on the
   broad run, which was screened only in its first tier.
@@ -728,8 +731,7 @@ any one percentage is their rate.
 \section{Future work}
 \label{insecure-code-newer:future}
 
-The IEEE cells that failed should be run again when its quota allows. A
-peer-reviewed or at least independent measurement of Opus~5.5,
+A peer-reviewed or at least independent measurement of Opus~5.5,
 Fable~5.2 and GPT-6.2 on an established benchmark, with recalled
 solutions removed, should be looked for in 2027, and Veracode's next
 snapshot read. A human should review the machine's decisions, and the

@@ -85,7 +85,7 @@ showed no need for one. The query strings are in the script
 \end{sloppypar}
 
 \paragraph{Databases and their health.}
-All searches ran on 4~December 2026, through the university network, for
+All searches ran on 4~December 2026, IEEE's on 5~December, through the university network, for
 publication year 2026 (which keeps early-access records dated 2027),
 without an upper limit, after each database's reported total had been
 read; every total was below 1,000 (\cref{who-gains-recent:queries}).
@@ -94,10 +94,16 @@ read; every total was below 1,000 (\cref{who-gains-recent:queries}).
   topic fields; Semantic Scholar answered through its bulk search.
 \item DBLP answered the health check with a page that stops automated
   clients, so it was not searched.
-\item IEEE Xplore was not searched: its daily quota was already spent at
-  the health check, and earlier the same day it had combined the long
-  list of names incorrectly (\cref{insecure-code-newer:method}). Its
-  cells are recorded as failed, not as zero.
+\item IEEE Xplore's daily quota was already spent at the health check
+  on 4~December, so the four queries were sent to it on 5~December 2026,
+  after the quota had reset and a query known to match had returned
+  records. IEEE offers no restriction to title and abstract and searched
+  its default fields. The defect seen on 4~December, the long list of
+  names apparently combined incorrectly, did not recur
+  (\cref{insecure-code-newer:method}), so the queries were sent
+  unchanged. G1 and GL1 returned the same record, already in the
+  session from another database and discarded there; G2 and GA1
+  returned none.
 \item arXiv answered G1 as one request with a server error, while G2 and
   a short query answered, so G1 ran there as three queries, one per
   third of the skill group; GL1 and GA1 only narrow G1, so their arXiv
@@ -112,17 +118,18 @@ read; every total was below 1,000 (\cref{who-gains-recent:queries}).
     publication year 2026. OA = OpenAlex (not open access), S2 =
     Semantic Scholar. arXiv's G1 is the union of three queries, one per
     third of the skill group; \enquote{in G1} marks queries whose arXiv
-    records are contained in it. IEEE Xplore failed every query (daily
-    quota spent); DBLP was not searched.}[who-gains-recent:queries]
+    records are contained in it. IEEE Xplore was searched on
+    5~December, after its daily quota had reset; DBLP was not
+    searched.}[who-gains-recent:queries]
     \centering\footnotesize
-    \begin{tabular}{@{}lp{0.36\linewidth}rrrrr@{}}
+    \begin{tabular}{@{}lp{0.32\linewidth}rrrrrr@{}}
       \toprule
-      & Groups & OA & S2 & Scopus & WoS & arXiv \\
+      & Groups & OA & S2 & Scopus & WoS & IEEE & arXiv \\
       \midrule
-      G1 & RECENT $\times$ a level of skill & 291 & 138 & 13 & 9 & 116 \\
-      G2 & RECENT $\times$ human task performance & 426 & 60 & 14 & 4 & 139 \\
-      GL1 & G1 $\times$ levelling words & 99 & 44 & 0 & 3 & in G1 \\
-      GA1 & G1 $\times$ amplification words & 13 & 5 & 1 & 1 & in G1 \\
+      G1 & RECENT $\times$ a level of skill & 291 & 138 & 13 & 9 & 1 & 116 \\
+      G2 & RECENT $\times$ human task performance & 426 & 60 & 14 & 4 & 0 & 139 \\
+      GL1 & G1 $\times$ levelling words & 99 & 44 & 0 & 3 & 1 & in G1 \\
+      GA1 & G1 $\times$ amplification words & 13 & 5 & 1 & 1 & 0 & in G1 \\
       \bottomrule
     \end{tabular}
   \end{sidecaption}
@@ -316,7 +323,8 @@ of ability, and only one of its four assistants is in the list.
   version only in its full text is missed. Of the works the check by
   meaning returned, the two closest were read in full and name no
   version of the list; the others were judged from their abstracts.
-\item \emph{Databases.} IEEE Xplore failed, and arXiv limited the rate
+\item \emph{Databases.} IEEE Xplore could be searched only a day later
+  and not restricted to title and abstract, and arXiv limited the rate
   of requests; its failed cells were run again.
 \item \emph{Screening.} The screen is a language model's, with the
   agent's reading of every keep and of the uncertain and human-study
@@ -342,8 +350,7 @@ work remains untested.
 
 \begin{itemize}
 \item Run the four queries again in 2027, when field experiments with
-  these models may be published, and on IEEE Xplore with one query per
-  model name.
+  these models may be published.
 \item Follow the planned field study \autocite{Wachter2026EBTHub} for
   results.
 \end{itemize}
