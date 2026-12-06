@@ -224,7 +224,8 @@ unchanged. N1 returned 9,551 of the 9,565 records OpenAlex reported, N2
 together they hold 11,809 records of 11,782 distinct works. All of N2 was screened, and
 of N1 and N3 the first tier, the first 100 records of each in order of
 relevance: 354 records in all, screened as described below. The other
-11,455 records were counted but neither screened nor sampled.
+11,455 records were at first only counted; how they were searched
+afterwards is told below.
 
 N2 returned all five chained studies, at places 12 to 92 of 203, and N1
 returned them too, at places 11 to 816 of 9,551; N3 returned none.
@@ -239,6 +240,31 @@ a figure or the method
 studies kept in that session lie beyond place 100 of N1, all of them
 returned by N2, so the unscreened rest of N1 and N3 may hold further
 relevant work.
+
+\paragraph{The unscreened rest, searched for the names.}
+On 6~December 2026 the 11,455 unscreened records were searched for the
+names of the list RECENT with \texttt{scholar sessions grep}, which
+matches the names as whole words in a record's title, its abstract and,
+where scholar holds it, its full text. 988 records name a model of the
+list, 974 of them in the abstract; one full text names none; 10,466
+could not be checked, all but three for want of a full text. The
+language model classified the 988 in batches of ten. A first batch of
+fifty was refused by the provider's safety classifier as cyber content
+and left no decision; none of the smaller batches was refused. The
+model kept three, which the agent read and discarded: VeriHarm-Bench,
+discarded as \texttt{agent-harm} in the narrowed screen too; a
+benchmark harness released as software, whose sample results hold no
+result for the model's submission (\texttt{no-security-outcome}); and
+a record its author withdrew from Zenodo on 2~December 2026 as
+retracted (a new label, \texttt{retracted}). The other discards were
+\texttt{off-topic} (670), \texttt{no-security-outcome} (216),
+\texttt{attack-on-model} (58), \texttt{no-evidence} (20),
+\texttt{detection-only} (10), \texttt{security-task} (6),
+\texttt{new-technique} (3), \texttt{no-recent-model} (1) and one
+record with both \texttt{attack-on-model} and \texttt{no-evidence}.
+None of the 988 was kept. A study that names a model only in its full
+text, as the seven above do, is among the 10,466 that could not be
+checked.
 
 \paragraph{Vendors' documents and other web sources.}
 The system cards were found on the vendors' own sites, with a web
@@ -272,7 +298,8 @@ measurement of its own) and \texttt{no-abstract}. The agent added
 \texttt{agent-harm}: harmful actions of an agent, not weaknesses in the
 code it writes, and, in the full-text run, \texttt{security-task}: the
 model performs a security task, such as hardening a system, rather than
-writing ordinary code. The agent then read the
+writing ordinary code, and \texttt{retracted}: the author has
+withdrawn the record. The agent then read the
 model's reason for every keep and for every discard other than a
 confident \texttt{off-topic} one, the abstracts of the borderline
 records, and the full text of every kept record; its decisions are
@@ -688,7 +715,9 @@ The limits of the evidence:
 \item The search names models. A study that tests one of them without
   naming its version in the title or abstract is missed by the main
   queries; the citation chaining and the full-text run found seven such
-  studies, and 11,455 records of the full-text run were not screened.
+  studies. Of the 11,455 records of the full-text run outside its
+  first tier, the 988 that name a model in a text scholar holds were
+  screened; the 10,466 without a full text were not.
   The
   queries were in English, with a Portuguese and Spanish repair query
   only for security words. IEEE could not restrict its search to title

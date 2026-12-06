@@ -454,3 +454,31 @@ the others 0; three answers were first served from scholar's cache of
 1"; it was in tier 1 (arXiv S3 place 81). VeriHarm and V3AST (Feng2026V3AST,
 new entry) both discarded as agent-harm after reading their full texts,
 and named with their figures in one paragraph of the results.
+
+**The full-text run's unscreened rest, searched for the names (6 Dec).**
+`scholar sessions grep insecure-code-recent-fulltext "<RECENT as a
+Boolean OR list>" --status pending` over the 11,455 pending records:
+988 matched (974 in the abstract, 8 abstract and title, 3 full text
+only, 2 abstract and full text, 1 title), 1 absent, 10,466 unknown
+(10,463 no cached PDF, 3 PDF text not extracted). The 988 classified
+with `scholar llm classify ... --ids <chunk> -n 10 -m
+anthropic/claude-sonnet-5-5`, zero-shot as before (no human
+examples), in 99 chunks of 10. A first run with chunks of 50 was
+refused by the Anthropic API (`stop_reason: refusal`, category
+`cyber`, raised by llm-anthropic as `ClaudeRefusal`); no decision was
+applied. No chunk of 10 was refused; one chunk returned answers
+without confidence twice and was rerun. The model kept 3; the agent
+read and discarded them: VeriHarm-Bench (arXiv 2611.03575; agent-harm,
+as in the narrowed screen), TickBench (zenodo 21272054, a software zip;
+its sample results cover only the human reference and a walkthrough
+adapter, no result for the claude-fable-5 submission;
+no-security-outcome) and Fault Preservation and Repair in Linux Kernel
+C-to-Rust Translation (zenodo 24630378, deleted 2026-12-02 with removal
+reason "retracted" per the Zenodo API tombstone; new label retracted).
+The agent also read the model's reasons for the in-field discards whose
+reasons mention code-security measures, and the off-topic ones that
+mention security; none was changed. No new keep; the session keeps 16.
+Lesson: a stopping rule "fetch the unknown only if the matched records
+yield keeps" tests the wrong records, since the matched ones name the
+model in the abstract, which the narrowed queries already search; the
+gap lies in the records without a full text.
