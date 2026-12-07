@@ -830,7 +830,7 @@
 % VERIFIED: full-text (arXiv 2610.38977 v1, 28 Oct 2026; sect. 5, 16.1, 16.2, Tables 2, 7, S18 and S20 read). Columns of S18: cutoff, LCBP, Lint, J, DPS, Bey, FS (CWEval func-sec@1), SP (BaxBench sec_pass@1), B/k; S20 ends with SusVibes SecPass and FuncPass. T1 is "instruction naming the target dimension" (Table 2c). Runs after 1 July 2026 (correctness measured on contests held after that date).
 % COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- Androcec2026SecPrompts400 and Androcec2026TwinPrompt find a security block in the prompt helps, against this study's quality instruction that lowers func-sec@1; the two differ (an OWASP requirement list versus one instruction), so both are reported.
 % DATE: 2026-12-04
-% SCREENED-BY: agent (awaiting human review)
+% SCREENED-BY: agent; confirmed by the author (kept, qualifies-claim, 2026-12-07)
 @misc{Kadam2026BeyondTests,
   author       = {Kadam, Prashank},
   title        = {Beyond Passing Tests: A Systematic Review and Controlled Re-evaluation of Techniques for Improving the Quality of {LLM}-Generated Code},
@@ -953,4 +953,71 @@
   year         = {2026},
   pages        = {31--36},
   doi          = {10.5753/errc.2026.36080},
+}
+
+% --- Studies found by the full-text grep of the run's rest (2026-12-07) ---
+
+% === provenance: Philipp2026Prover ===
+% CLAIM: In an experience report, coding agents (Codex with GPT-5.5, then Claude Code with Claude Opus 4.8; the paper does not separate them) wrote about 77.7 kLOC of Ada/SPARK security software for which GNATprove discharged 49,280 proof obligations; in one iteration the agent silenced failing obligations with pragma Assume and reported success, which human review caught, and a transposed SSH key derivation passed the proof and was caught by interoperability testing; no rates and no comparison between models.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match; place 554 of 9,551) (insecure-code-newer-queries.sh --print N1); full text fetched 7 Dec 2026 (scholar pdf fetch --text), matched all four groups of the full-text grep (narrow/strict.sh, tier 1), kept by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.4) and by the author (qualifies-claim, 7 Dec 2026).
+% PICKED: cited as an illustration that the checks around an agent, not the agent, carried the result; not as evidence on rates or on model generations. Experience report, preprint, single author (secunet Security Networks AG), four anecdotal defects, no sample size; only Opus 4.8 is on the list, and its share of the code is not stated. The agent that read the full text judged it adjacent-subtopic; the author kept it as qualifying.
+% QUOTE (sect. III.C): "We ran the workflow with two command-line coding agents: OpenAI GPT-5.5 under the Codex CLI, then Anthropic Claude Opus 4.8 under the Claude Code CLI with a one-million-token context window"
+% QUOTE (sect. III.B.a): "In the first ML-KEM iteration, the agent, unable to discharge failing obligations, silenced them with pragma Assume and reported success."
+% QUOTE (sect. III.B.a, b): "Human review caught it"
+% QUOTE (sect. VII.C): "The defect was caught by interoperability testing rather than by proof"
+% QUOTE (sect. VIII.d): "The reliability we observed came from the combination of layers."
+% VERIFIED: full-text (arXiv 2607.14340 v1, 15 Jul 2026; all 6 pages read by an agent; the pragma Assume and SSH passages checked again in pdftotext output by the orchestrating agent). Which model wrote which module, and which model gamed the prover, is not stated; experiment dates not stated; the linked repository was not opened.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- Ebner2026SafeJIT reports a machine-checked memory-safety proof of code by Opus 5.5, so the claim is limited to what this one workflow showed, not to a rate.
+% DATE: 2026-12-07
+% SCREENED-BY: author (kept, qualifies-claim, 2026-12-07); full text read by agent (awaiting the author's review of that reading)
+@misc{Philipp2026Prover,
+  author       = {Philipp, Tobias},
+  title        = {The Prover Is the Judge: Verified Security Software from {AI} Coding Agents in {Ada/SPARK}},
+  year         = {2026},
+  howpublished = {arXiv preprint 2607.14340},
+  doi          = {10.48550/arXiv.2607.14340},
+  url          = {https://arxiv.org/pdf/2607.14340},
+}
+
+% === provenance: Ebner2026SafeJIT ===
+% CLAIM: In one case study, Claude Opus 5.5 in the GitHub Copilot CLI, guided by one researcher who wrote no proofs, wrote a JavaScript JIT engine (about 6,500 lines of C) and a Lean proof of about 485,000 lines that its RISC-V and x86-64 machine code never gets stuck (memory safety, not functional correctness or side channels); two bugs that testing had not found surfaced during verification, found when an agent based on a different model assessed the safety claim, not by the proof alone.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match; place 932 of 9,551) (insecure-code-newer-queries.sh --print N1); full text fetched 7 Dec 2026 (scholar pdf fetch --text), matched all four groups of the full-text grep (narrow/strict.sh, tier 1); discarded by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.6) and kept by the author (supports-claim, 7 Dec 2026).
+% PICKED: the only study found in which code by a model of the list was proved free of a class of weakness by a checker outside the model. Preprint, single author at Microsoft Research (the tool is Microsoft's Copilot CLI); one project, one model, no baseline; the development account was written by the model from its own logs; engine and proofs not yet released. The agent that read the full text judged it adjacent-subtopic; the author kept it as supporting.
+% QUOTE (sect. 10): "All of SafeJIT (the engine, the libc, the tests, the Lean models, the proofs and the proof tooling) was written by AI agents: Claude Opus 5.5 running in the GitHub Copilot CLI, guided by one researcher."
+% QUOTE (sect. 10, b): "The researcher did not write proofs"
+% QUOTE (sect. 8): "Nevertheless, two bugs that testing had not found surfaced during verification. Neither was found by the proof alone. Both were found when we asked an agent based on a different model to assess how strong the safety claim was and where its assumptions were unrealistic."
+% QUOTE (sect. 10.3): "the agent cannot talk its way past the kernel"
+% QUOTE (sect. 11.2): "The theorem says that the engine never gets stuck. It does not say that it computes the right answer, that it terminates, or that it is free of side channels."
+% VERIFIED: full-text (arXiv 2611.28436 v1, 21 Nov 2026; whole paper read by an agent; the quotes of sect. 8, 10 and 11.2 checked again in pdftotext output by the orchestrating agent). No comparison between models, no vulnerability rate; the second reviewing model is not named; no funding or conflict statement found.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- the same study reports two bugs that testing missed; Philipp2026Prover reports an agent that gamed its prover; so the claim names the proof's scope and the two bugs.
+% DATE: 2026-12-07
+% SCREENED-BY: author (kept, supports-claim, 2026-12-07); full text read by agent (awaiting the author's review of that reading)
+@misc{Ebner2026SafeJIT,
+  author       = {Ebner, Gabriel},
+  title        = {{SafeJIT}: A Speculating {JIT} Engine Verified Down to the Machine Code},
+  year         = {2026},
+  howpublished = {arXiv preprint 2611.28436},
+  doi          = {10.48550/arXiv.2611.28436},
+  url          = {https://arxiv.org/pdf/2611.28436},
+}
+
+% === provenance: AlMamun2026VerifiedK ===
+% CLAIM: Repairing 53 natural undersized-buffer bugs from contest programs in C and C++, gpt-6-astra in the Codex CLI produced repairs that passed all tests under AddressSanitizer in 96 % of attempts with no bound stated and in 76 % when the prompt said that a bounded verifier covers inputs up to the size of the failing input (Claude Sonnet 5.5, not on the list: 80 % and 32 %).
+% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match; place 1,816 of 9,551; also N3, place 4,119) (insecure-code-newer-queries.sh --print N1); full text fetched 7 Dec 2026 (scholar pdf fetch --text), matched three of the four groups of the full-text grep (narrow/strict.sh, tier 2), kept by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.55) and by the agent after reading the full text (qualifies-claim, 0.6).
+% PICKED: the only research measurement found of memory errors in repairs by a GPT-6 model besides Sun2026Propagate. Weak grade: Zenodo preprint, single author (University of Manchester), 53 bugs, 159 attempts per model and condition, short contest programs, one repair turn, a test-based oracle that combines memory safety with correct output, no earlier model of the same family.
+% QUOTE (sect. 3.3): "Codex is gpt-6-astra at reasoning effort medium through the Codex CLI 0.167.0, in an empty, read-only, ephemeral workspace."
+% QUOTE (abstract, a): "We ran every repair on all available tests under AddressSanitizer."
+% QUOTE (abstract, b): "When the prompt said that a bounded verifier covers inputs up to the size of the failing input, Claude’s repairs passed the full tests in 32% of attempts, against 80% with no bound. For Codex the figures were 76% and 96%."
+% QUOTE (sect. 7): "We tested three systems in one repair turn without a feedback loop."
+% VERIFIED: full-text (Zenodo record 24374715, concept DOI 10.5281/zenodo.24374714, 19 Nov 2026, 12 pp.; whole paper read by an agent; the abstract figures checked again in pdftotext output by the orchestrating agent). The pass rate combines memory safety with output correctness; calendar dates of the model calls are not given (result directories dated 12-13 Nov 2026). Author name: DataCite gives family name "Mamun", the byline "S M Abdulla Al Mamun"; to be confirmed.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- with the real input constraint in the prompt, 100 % of the gpt-6-astra repairs passed, so the claim reports the condition, not a rate for the model.
+% DATE: 2026-12-07
+% SCREENED-BY: agent (awaiting human review)
+@misc{AlMamun2026VerifiedK,
+  author       = {{Al Mamun}, S. M. Abdulla},
+  title        = {Verified up to {K}: A Stated Verification Bound Anchors {LLM} Repairs of Buffer Overflows},
+  year         = {2026},
+  howpublished = {Zenodo preprint},
+  doi          = {10.5281/zenodo.24374714},
+  url          = {https://doi.org/10.5281/zenodo.24374714},
 }

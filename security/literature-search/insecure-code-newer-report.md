@@ -482,3 +482,52 @@ Lesson: a stopping rule "fetch the unknown only if the matched records
 yield keeps" tests the wrong records, since the matched ones name the
 model in the abstract, which the narrowed queries already search; the
 gap lies in the records without a full text.
+
+**The rest's full texts, fetched, narrowed and screened (7 Dec).**
+Scripts and outputs: `insecure-code-recent-runs/fulltext/fetch/`
+(fetch.sh, fetch-2.sh) and `.../fulltext/narrow/` (narrow.sh,
+groups.sh, strict.sh, classify-tier.sh and the logs).
+
+- Fetch (`scholar pdf fetch --text`, open routes only) of the 10,466
+  records without a text: files for 5,248 of 5,249 arXiv records, 2,674
+  of 5,022 other DOIs, 133 of 195 records without a DOI. Of the 10,467
+  pending records, 7,699 then had a usable text and 2,768 none (no-pdf
+  2,433, title-not-found 249, too-short 75, no-title 10,
+  short-document 1).
+- narrow.sh (`sessions grep --in fulltext`, names AND specific
+  security terms): 5,743 absent, discarded as `no-fulltext-match`.
+- strict.sh (four groups of groups.sh: names, strong security term,
+  second security sign, model-written code): 244 match all four
+  (tier 1), 636 three (tier 2), 1,076 one or two, discarded as
+  `weak-fulltext-match` after a read sample held nothing relevant. All
+  13 kept records with a usable text match all four groups.
+- `scholar llm classify --grep` (scholarcli #544), Sonnet 5.5, batches
+  of 50: tier 1 with no example (one in one batch), 3 kept, 241 discarded, 1,073k tokens in and
+  60k out (nearly every paper retried for a missing category tag, fixed
+  in scholarcli #554); tier 2 with the author's decisions as examples,
+  2 kept, 634 discarded, about 1.3M tokens in; one request refused as
+  cyber content and split. Recall check: blind second screen of the 13
+  kept records with a text, 13 of 13 kept, same categories (same
+  model, so not independent).
+- The author reviewed five decisions: kept Philipp2026Prover
+  (qualifies) and Ebner2026SafeJIT (supports; a model discard),
+  discarded PM4Py-UCM (a model keep; no category tag yet), confirmed
+  Kadam2026BeyondTests (qualifies) and the discard of Foresight-SWE
+  (2611.01181).
+- The agent (subagents, one per paper, full texts read, quotes
+  checked) read the five model keeps and SafeJIT: kept
+  AlMamun2026VerifiedK (qualifies, 0.6); discarded the FIPS-to-FPGA
+  study (2611.25339; flaws planted or inherited, measures tests and
+  reviews: `detection-only`) and Governed Memory (zenodo 22994584; the
+  failing code is not attributed to a model: `no-recent-model`). It
+  judged Prover and SafeJIT adjacent rather than qualifying or
+  supporting; the author's decisions stand and the disagreement is in
+  their provenance blocks.
+- Cited in the chapter: Philipp2026Prover, Ebner2026SafeJIT (a new
+  paragraph, "Code checked by a prover") and AlMamun2026VerifiedK (a
+  new bullet, repairs of memory errors); rows in the table of when
+  each model was measured; the counter-direction, discussion,
+  limitations and conclusion updated.
+- Not screened: the 2,768 records without a usable text; four
+  borderline tier-2 discards (zenodo.24169185, 2609.07754, 2608.11234,
+  2610.31388) await the author's review.
