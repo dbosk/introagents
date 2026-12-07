@@ -583,33 +583,34 @@ several established benchmarks \autocite{Kadam2026BeyondTests}.
     (preprint unless marked otherwise), V = model vendor's own
     document, T = post by a security-tool vendor. Figures are not
     comparable across rows: the tasks, the checks and the harnesses
-    differ.}[insecure-code-newer:when]
+    differ. Each source is named by its author and cited in full in the
+    text.}[insecure-code-newer:when]
     \centering\footnotesize
     \begin{tabular}{@{}llp{0.30\linewidth}p{0.36\linewidth}@{}}
       \toprule
       Published & Kind & Models of the list (others) & Measure and result \\
       \midrule
-      Aug 2026 & R & Opus~4.8 (Gemini~3.1 Pro, Qwen) \autocite{Beknazarov2026NotAll} & ordinary tasks: 0 of 500 Python, 1 of 500 Java samples vulnerable \\
-      Aug 2026 & R & Opus~4.8 (Sonnet~4.6, Sonnet~5, Haiku~4.5) \autocite{Surikov2026Pipeline} & prompts for nine CWEs: 54.4\,\% clean, best of four \\
-      Aug 2026 & R & Fable~5, Opus~4.8, Opus~5 \autocite{Sethi2026SOC2} & 47--88\,\% of expected controls; real vulnerabilities; model choice mattered least \\
-      Aug 2026 & R & Opus~4.8; conference \autocite{Androcec2026TwinPrompt} & 6 web apps: 51 findings, 24 with security requirements \\
-      Sep 2026 & R & Opus~4.8 (human-written originals) \autocite{Shafique2026Reliability} & guided workflow, fuzzing: 5 failures against 19 \\
-      Sep 2026 & T & Opus~5.5 (Opus~5, Opus~4.8) \autocite{EndorLabs2026Opus55,Semgrep2026Opus55} & agent tasks: 33.5\,\%; SusVibes: 54.8\,\%, much from memory \\
-      Sep--Oct 2026 & T & GPT-6 Sol, GPT-6 Astra, GPT-6.1 Sol (GPT-5.6 Sol) \autocite{EndorLabs2026GPT6,Sonar2026GPT6Astra} & agent tasks: 25.1--34.6\,\%; vulnerability density $-10$\,\% \\
-      Sep--Nov 2026 & V & Opus~5.5, Fable~5.2, GPT-6.2 system cards \autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,OpenAI2026GPT62Card} & no measurement of generated-code security \\
-      Oct 2026 & R & Fable~5, Opus~5 (two open models); workshop \autocite{Retzlaff2026VibeSecurity} & one web shop each: tokens valid after logout, default secret in source \\
-      Oct 2026 & R & Opus~5, Fable~5.1 (13 others) \autocite{Li2026TalkCode} & attacks on DNS code with full specification: 11\,\% succeed \\
-      Oct 2026 & R & Fable~5 (GPT-5.6 Sol, four open-weight models) \autocite{Wu2026LSCBench} & agent tasks: 25.1\,\% functional and secure \\
-      Oct 2026 & R & Opus~5.5, GPT-6.1 Sol (11 others) \autocite{Kadam2026BeyondTests} & CWEval 74.85 and 72.79\,\%; SusVibes 38--44 points below functional \\
-      Oct 2026 & R & Opus~5 (Sonnet~5); journal \autocite{Slesarev2026Leakage} & 10 leaking channels in 6 runs \\
-      Oct 2026 & T & Opus~5.5, GPT-6 Sol and 16 others \autocite{Veracode2026Fall} & 80 completions: best 73\,\%, average 62\,\% \\
-      Nov 2026 & R & Opus~5, Opus~5.5, GPT-6 Astra (GPT-5.6 Sol, GLM~5.3) \autocite{Sun2026Propagate} & memory-safety tasks, five agents: secure code 25--49\,\% less often beside insecure code \\
-      Nov 2026 & R & Opus~5.5 (DeepSeek) \autocite{Sharma2026YUL} & stale dependency in 29\,\% of runs \\
-      Nov 2026 & R & GPT-6.1 Sol (GPT-5.6 Luna) \autocite{Annadurai2026Skill} & selected prompts: 35 of 35 runs fail; 0 of 35 with a reminder \\
-      Nov 2026 & R & Opus~5.5, GPT-6.1 Sol (Gemini~3.8 Flash); journal \autocite{Nascimento2026WebAgents} & unrequested controls missing in 5 and 2 of 18 \\
-      Nov 2026 & R & Opus~4.8 (GPT-5.5) \autocite{Androcec2026SecPrompts400} & 400 web apps: findings $-35$\,\% with security requirements \\
-      Nov 2026 & T & Fable~5, 5.1, 5.2 \autocite{EndorLabs2026Fable52,Sonar2026Fable} & agent tasks: 35.8\,\% (Fable~5.2); vulnerability density down per release \\
-      Dec 2026 & R & Opus~5.5 (Sonnet~5.5, Haiku~4.5) \autocite{Xing2026Comments} & 0 of 78 samples omit the defence \\
+      Aug 2026 & R & Opus~4.8 (Gemini~3.1 Pro, Qwen) (\citeauthor{Beknazarov2026NotAll}) & ordinary tasks: 0 of 500 Python, 1 of 500 Java samples vulnerable \\
+      Aug 2026 & R & Opus~4.8 (Sonnet~4.6, Sonnet~5, Haiku~4.5) (\citeauthor{Surikov2026Pipeline}) & prompts for nine CWEs: 54.4\,\% clean, best of four \\
+      Aug 2026 & R & Fable~5, Opus~4.8, Opus~5 (\citeauthor{Sethi2026SOC2}) & 47--88\,\% of expected controls; real vulnerabilities; model choice mattered least \\
+      Aug 2026 & R & Opus~4.8; conference (\citeauthor{Androcec2026TwinPrompt}) & 6 web apps: 51 findings, 24 with security requirements \\
+      Sep 2026 & R & Opus~4.8 (human-written originals) (\citeauthor{Shafique2026Reliability}) & guided workflow, fuzzing: 5 failures against 19 \\
+      Sep 2026 & T & Opus~5.5 (Opus~5, Opus~4.8) (\citeauthor{EndorLabs2026Opus55,Semgrep2026Opus55}) & agent tasks: 33.5\,\%; SusVibes: 54.8\,\%, much from memory \\
+      Sep--Oct 2026 & T & GPT-6 Sol, GPT-6 Astra, GPT-6.1 Sol (GPT-5.6 Sol) (\citeauthor{EndorLabs2026GPT6,Sonar2026GPT6Astra}) & agent tasks: 25.1--34.6\,\%; vulnerability density $-10$\,\% \\
+      Sep--Nov 2026 & V & Opus~5.5, Fable~5.2, GPT-6.2 system cards (\citeauthor{Anthropic2026Opus55Card,Anthropic2026Fable52Card,OpenAI2026GPT62Card}) & no measurement of generated-code security \\
+      Oct 2026 & R & Fable~5, Opus~5 (two open models); workshop (\citeauthor{Retzlaff2026VibeSecurity}) & one web shop each: tokens valid after logout, default secret in source \\
+      Oct 2026 & R & Opus~5, Fable~5.1 (13 others) (\citeauthor{Li2026TalkCode}) & attacks on DNS code with full specification: 11\,\% succeed \\
+      Oct 2026 & R & Fable~5 (GPT-5.6 Sol, four open-weight models) (\citeauthor{Wu2026LSCBench}) & agent tasks: 25.1\,\% functional and secure \\
+      Oct 2026 & R & Opus~5.5, GPT-6.1 Sol (11 others) (\citeauthor{Kadam2026BeyondTests}) & CWEval 74.85 and 72.79\,\%; SusVibes 38--44 points below functional \\
+      Oct 2026 & R & Opus~5 (Sonnet~5); journal (\citeauthor{Slesarev2026Leakage}) & 10 leaking channels in 6 runs \\
+      Oct 2026 & T & Opus~5.5, GPT-6 Sol and 16 others (\citeauthor{Veracode2026Fall}) & 80 completions: best 73\,\%, average 62\,\% \\
+      Nov 2026 & R & Opus~5, Opus~5.5, GPT-6 Astra (GPT-5.6 Sol, GLM~5.3) (\citeauthor{Sun2026Propagate}) & memory-safety tasks, five agents: secure code 25--49\,\% less often beside insecure code \\
+      Nov 2026 & R & Opus~5.5 (DeepSeek) (\citeauthor{Sharma2026YUL}) & stale dependency in 29\,\% of runs \\
+      Nov 2026 & R & GPT-6.1 Sol (GPT-5.6 Luna) (\citeauthor{Annadurai2026Skill}) & selected prompts: 35 of 35 runs fail; 0 of 35 with a reminder \\
+      Nov 2026 & R & Opus~5.5, GPT-6.1 Sol (Gemini~3.8 Flash); journal (\citeauthor{Nascimento2026WebAgents}) & unrequested controls missing in 5 and 2 of 18 \\
+      Nov 2026 & R & Opus~4.8 (GPT-5.5) (\citeauthor{Androcec2026SecPrompts400}) & 400 web apps: findings $-35$\,\% with security requirements \\
+      Nov 2026 & T & Fable~5, 5.1, 5.2 (\citeauthor{EndorLabs2026Fable52,Sonar2026Fable}) & agent tasks: 35.8\,\% (Fable~5.2); vulnerability density down per release \\
+      Dec 2026 & R & Opus~5.5 (Sonnet~5.5, Haiku~4.5) (\citeauthor{Xing2026Comments}) & 0 of 78 samples omit the defence \\
       \bottomrule
     \end{tabular}
   \end{sidecaption}
