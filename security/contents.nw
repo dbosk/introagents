@@ -2545,7 +2545,7 @@ worked and were secure\autocite{Zhao2026VibeCoding}.
   \begin{example}[Code written by the newest models]\label{ex:code-newest}
     What work published in 2026 has found:
     \begin{itemize}
-      \item The newest models do better on some tests, not on all,
+      \item The newest models do better on some tests, but not on all,
         and not enough to skip
         checking\autocite{Wu2026LSCBench,Veracode2026Fall}.
     \end{itemize}
