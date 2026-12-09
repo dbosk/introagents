@@ -2637,6 +2637,35 @@ ones\autocite{Khalid2026Trust}.
 The participants in these studies were mostly students, and the models
 were older than today's.
 
+The bot of \cref{sec:product} is a program of this kind.
+An agent wrote it, unsupervised: the lecturer specified what the bot
+was for and did not read its code.
+Who checks?
+The answer depends on what the program is for, since that decides which
+of its properties matter, and for a demonstration in a lecture they are
+few.
+The first is that the attacks work.
+The agent checked that by running them, and anyone can check it again
+by attacking the bot, as the room did; the recordings in this chapter
+are such runs.
+That check was itself once wrong, and only a look at the bot's answers
+found the mistake (\cref{sec:tries}).
+The second is that the bot, which runs on the lecturer's computer,
+cannot read the lecturer's files.
+That property is not checked in the bot's code, some 1\,200 lines of
+Python, but outside it.
+The bot runs in a sandbox, bubblewrap, which does not show it the home
+directory at all, and the script that starts the sandbox is 39 lines
+long.
+Those 39 lines are what the lecturer checked, as the proof checkers of
+\cref{sec:riemann} checked a proof that no person had read: a small
+check that does not depend on whoever produced the program.
+The third is the bill, and it is bounded outside the code too: the
+bot's key draws on prepaid credit that is not topped up automatically,
+so the bot cannot spend more than is left on the account.
+A program that customers depend on has many more properties that
+matter, and few of them can be fenced off like this.
+
 How to check software is a subject of its own: how to test it, how to
 review it, how to state what it must do and, for some programs, how to
 prove that it does.
