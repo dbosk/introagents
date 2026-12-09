@@ -304,6 +304,23 @@ earlier decisions: the model kept all 13, in the same categories. The
 check is not independent, since the same model made most of the first
 decisions.
 
+\paragraph{A third fetch.}
+From 7 to 9~December 2026 the 2,433 records without a file were
+fetched again, after scholar had gained two routes: the open-access
+text that Europe PMC holds of a work when no PDF can be had, and the
+other open copies that OpenAlex lists when a publisher refuses the
+download. Of the 2,768 records without a usable text, 1,123 then had
+one. The same searches as above discarded 576 of them as
+\texttt{no-fulltext-match} and 467 as \texttt{weak-fulltext-match};
+10 matched all four groups and 70 matched three. The language model
+classified these 80 in the same way as tiers 1 and 2, and discarded
+all of them: 70 as off the topic, most of them papers in medicine and
+other fields that name a model where their authors declare that they
+used AI, and 8 as adjacent subtopics. The 1,645 records still without a
+usable text are 1,283 for which no file or text could be had, most of
+them refused by their publishers, 272 whose file does not carry the
+record's title, and 90 whose text was too short or had no title.
+
 \paragraph{Vendors' documents and other web sources.}
 The system cards were found on the vendors' own sites, with a web
 search restricted to their domains, and read in full: Anthropic's of
@@ -816,9 +833,9 @@ The limits of the evidence:
   queries; the citation chaining and the full-text run found ten such
   studies. Of the 11,455 records of the full-text run outside its first
   tier, the 988 that name a model in a text scholar then held were screened, and
-  of the other 10,467 the 880 whose full text matches three or four
-  groups of words; 6,819 were discarded on the words of their full text
-  alone, and the 2,768 for which no usable full text could be fetched
+  of the other 10,467 the 960 whose full text matches three or four
+  groups of words; 7,862 were discarded on the words of their full text
+  alone, and the 1,645 for which no usable full text could be fetched
   were not screened. The groups of words were tested against the kept
   records, which all match them, not against studies still missed.
   The

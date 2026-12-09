@@ -528,6 +528,45 @@ groups.sh, strict.sh, classify-tier.sh and the logs).
   new bullet, repairs of memory errors); rows in the table of when
   each model was measured; the counter-direction, discussion,
   limitations and conclusion updated.
-- Not screened: the 2,768 records without a usable text; four
+- Not screened: the 2,768 records without a usable text (1,645 after
+  the third fetch, below); four
   borderline tier-2 discards (zenodo.24169185, 2609.07754, 2608.11234,
   2610.31388) await the author's review.
+
+**A third fetch, narrowed and screened (7-9 Dec).**
+Scripts and outputs: `insecure-code-recent-runs/fulltext/fetch/`
+(fetch-3.sh, fetch-3-chunks.sh, chunks/) and `.../fulltext/narrow/`
+(narrow-2.sh, strict-2.sh, tier1b-ids.txt, tier2b-ids.txt,
+exclude-absent-2.tsv, exclude-tier3-2.tsv, classify-tier1b.log,
+classify-tier2b.log).
+
+- Fetch (`scholar pdf fetch --text --session`, open routes only) of the
+  2,433 records whose text was unknown for want of a file, with scholar
+  e8c2161 and later (#526: Europe PMC's open-access text when no PDF
+  comes; #527: OpenAlex's other open copies and the session's preprint
+  links after a refusal). Two runs were stopped, for reinstalls of
+  scholar, after about 630 records; their rows are lost, their files
+  cached. The other 1,807 were fetched in ten chunks: 867 usable texts
+  (682 from Europe PMC, 185 PDFs); 937 failed, 782 of them refused by
+  the publisher. Claude Code stopped the chunk script twice for low
+  memory, each time just after a chunk had finished; the author ran the
+  last chunks outside Claude Code.
+- Of the 2,768 records without a usable text, 1,123 then had one.
+  narrow-2.sh: 576 absent, discarded as `no-fulltext-match`;
+  strict-2.sh: 10 match all four groups (tier 1b), 70 three (tier 2b),
+  467 one or two, discarded as `weak-fulltext-match` (agent decisions,
+  `--without-abstract`: 17 of them have no abstract, the verdict rests
+  on the full text).
+- `scholar llm classify --grep --no-tools` (scholar 7c5e520, where
+  classify reads with tools by default; `--no-tools` keeps the method of
+  tiers 1 and 2), Sonnet 5.5, zero-shot: all 80 discarded, 70 as
+  `off-topic-false-hit` (51 of them name a model where the authors
+  declare their use of AI, by a match on the passages; 10 match
+  "insecure"), 8 as `adjacent-subtopic`; lowest confidence 0.6
+  (zenodo.23993560, errors in AI-published research). Tokens: 28k in,
+  1.2k out (tier 1b); 113k in, 6.4k out (tier 2b).
+- Not screened: 1,645 records still without a usable text (no file or
+  text 1,283; file without the record's title 272; too short 78; no
+  title 10; short document 2).
+- Session backup before these decisions:
+  `insecure-code-recent-fulltext.json.pre-grep2-20261209T005112Z.bak.gz`.
