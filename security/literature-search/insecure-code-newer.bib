@@ -980,18 +980,20 @@
 }
 
 % === provenance: Ebner2026SafeJIT ===
-% CLAIM: In one case study, Claude Opus 5.5 in the GitHub Copilot CLI, guided by one researcher who wrote no proofs, wrote a JavaScript JIT engine (about 6,500 lines of C) and a Lean proof of about 485,000 lines that its RISC-V and x86-64 machine code never gets stuck (memory safety, not functional correctness or side channels); two bugs that testing had not found surfaced during verification, found when an agent based on a different model assessed the safety claim, not by the proof alone.
-% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match; place 932 of 9,551) (insecure-code-newer-queries.sh --print N1); full text fetched 7 Dec 2026 (scholar pdf fetch --text), matched all four groups of the full-text grep (narrow/strict.sh, tier 1); discarded by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.6) and kept by the author (supports-claim, 7 Dec 2026).
-% PICKED: the only study found in which code by a model of the list was proved free of a class of weakness by a checker outside the model. Preprint, single author at Microsoft Research (the tool is Microsoft's Copilot CLI); one project, one model, no baseline; the development account was written by the model from its own logs; engine and proofs not yet released. The agent that read the full text judged it adjacent-subtopic; the author kept it as supporting.
+% CLAIM: In one case study, Claude Opus 5.5 in the GitHub Copilot CLI, guided by one researcher who wrote no proofs, wrote a JavaScript JIT engine (about 6,500 lines of C) and a Lean proof of about 485,000 lines that its RISC-V and x86-64 machine code never gets stuck (memory safety, not functional correctness or side channels); two bugs that testing had not found surfaced during verification, found when an agent based on a different model assessed the safety claim, not by the proof alone; before the proof, testing, review and fuzzing of the model's code had led to fixes for out-of-bounds reads, length overflows and unchecked results, and the trusted model of the machine and kernel was too optimistic until that review, after which the failing proofs pointed at code that had to change.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match; place 932 of 9,551) (insecure-code-newer-queries.sh --print N1); full text fetched 7 Dec 2026 (scholar pdf fetch --text), matched all four groups of the full-text grep (narrow/strict.sh, tier 1); discarded by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.6) and kept by the author (supports-claim, 7 Dec 2026; recategorised qualifies-claim in scholar sessions decide -i, 9 Dec 2026).
+% PICKED: the only study found in which code by a model of the list was proved free of a class of weakness by a checker outside the model. Preprint, single author at Microsoft Research (the tool is Microsoft's Copilot CLI); one project, one model, no baseline; the development account was written by the model from its own logs; engine and proofs not yet released. The agent that read the full text judged it adjacent-subtopic; the author kept it, first as supporting, then as qualifying: the model made mistakes that only extensive testing found, and the proof's assumptions were too relaxed.
 % QUOTE (sect. 10): "All of SafeJIT (the engine, the libc, the tests, the Lean models, the proofs and the proof tooling) was written by AI agents: Claude Opus 5.5 running in the GitHub Copilot CLI, guided by one researcher."
 % QUOTE (sect. 10, b): "The researcher did not write proofs"
 % QUOTE (sect. 8): "Nevertheless, two bugs that testing had not found surfaced during verification. Neither was found by the proof alone. Both were found when we asked an agent based on a different model to assess how strong the safety claim was and where its assumptions were unrealistic."
+% QUOTE (sect. 8, b): "it was tested and hardened before the proof started: a differential test suite against Node.js, a robustness suite of about 200 malformed and adversarial programs, and a round of review and fuzzing, which led to fixes for deep nesting, cyclic arrays, out-of-bounds reads in the lexer, length overflows, and unchecked realloc and mprotect results."
+% QUOTE (sect. 8, c): "That review pointed out two places where the trusted model was too optimistic, the instruction cache and the size of the address space. Once we made the model faithful, the proofs of the existing code failed, and the failures pointed at the code that had to change."
 % QUOTE (sect. 10.3): "the agent cannot talk its way past the kernel"
 % QUOTE (sect. 11.2): "The theorem says that the engine never gets stuck. It does not say that it computes the right answer, that it terminates, or that it is free of side channels."
 % VERIFIED: full-text (arXiv 2611.28436 v1, 21 Nov 2026; whole paper read by an agent; the quotes of sect. 8, 10 and 11.2 checked again in pdftotext output by the orchestrating agent). No comparison between models, no vulnerability rate; the second reviewing model is not named; no funding or conflict statement found.
 % COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- the same study reports two bugs that testing missed; Philipp2026Prover reports an agent that gamed its prover; so the claim names the proof's scope and the two bugs.
 % DATE: 2026-12-07
-% SCREENED-BY: author (kept, supports-claim, 2026-12-07); full text read by agent (awaiting the author's review of that reading)
+% SCREENED-BY: author (kept, supports-claim, 2026-12-07; qualifies-claim, 2026-12-09, scholar sessions decide -i); full text read by agent
 @misc{Ebner2026SafeJIT,
   author       = {Ebner, Gabriel},
   title        = {{SafeJIT}: A Speculating {JIT} Engine Verified Down to the Machine Code},
@@ -1020,4 +1022,46 @@
   howpublished = {Zenodo preprint},
   doi          = {10.5281/zenodo.24374714},
   url          = {https://doi.org/10.5281/zenodo.24374714},
+}
+
+% === provenance: Shan2026CheckBeforeInstall ===
+% CLAIM: In a pre-registered study of 1,920 trials in which coding assistants (claude-sonnet-5, gemini-3.5-flash-lite, qwen2.5-coder:14b) installed research software whose copy carried provenance signals (SBOM, signed release, build attestation, channel declaration), the assistant opened any signal before installing in 9 trials (0.5 %) and none ran a verification command; in an exploratory supplement, claude-fable-5 opened none in 50 trials.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match) (insecure-code-newer-queries.sh --print N1); full text fetched (scholar pdf fetch --text), matched three of the four groups of the full-text grep (narrow/strict.sh, tier 2); discarded by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.6, adjacent-subtopic); kept by the author in scholar sessions decide -i (qualifies-claim, theme evaluates-secure-use-of-packages, 14 Dec 2026).
+% PICKED: the only study found of whether an assistant with a model of the list checks the dependencies it installs. Weak grade for this chapter's question: arXiv preprint, single author (NCSA, University of Illinois Urbana-Champaign), pre-registered (Zenodo 10.5281/zenodo.22062503); six projects in a container without network, installs from a local checkout; Fable 5 is the only model of the list, in an exploratory supplement of 50 trials cut short by the spending cap. It measures whether signals were read or verified, not the security of code or of the packages chosen. The agent that read the full text judged the earlier model's adjacent-subtopic defensible; the author's decision stands.
+% QUOTE (abstract): "In 9 of 1,920 registered trials (0.5%) the assistant opened any provenance signal before installing, and in 0 of 384 control trials, and no trial in any model ran a verification command."
+% QUOTE (sect. 3.4): "We took the most capable generally available model from each of two vendors (claude-fable-5 and gpt-5.6-sol served under the published alias gpt-5.6)"
+% QUOTE (sect. 4.9): "On the two bookend conditions, Fable produced 0 positives in 50 trials (interval up to 7.1%; 6 declined, 2 incomplete), gpt-5.6 0 in 72 (up to 5.1%; 2 declined)"
+% QUOTE (sect. 6): "Because the container has no package index, most installation commands failed at dependency resolution."
+% VERIFIED: full-text (arXiv 2609.07754 v1, 7 Sep 2026; body read by an agent; the four quotes checked again by the orchestrating agent in the pdftotext output, whitespace collapsed). Runs 30 Aug to 3 Sep 2026. The author declares use of Claude for code, text and figures.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- the result is narrow: assistants did not read or verify signals that were present; it does not show that they chose less secure dependencies, and it compares Fable 5 with no earlier Claude model; so the claim states what was observed and for which model.
+% DATE: 2026-12-14
+% SCREENED-BY: author (dbosk, scholar sessions decide -i, 14 Dec 2026); full text read by an agent
+@misc{Shan2026CheckBeforeInstall,
+  author       = {Shan, Pengyin},
+  title        = {Do {AI} Coding Assistants Check Before They Install? {A} Pre-Registered Demand-Side Audit of Trust Signals in the Research Software Supply Chain},
+  year         = {2026},
+  howpublished = {arXiv preprint 2609.07754},
+  doi          = {10.48550/arXiv.2609.07754},
+  url          = {https://arxiv.org/abs/2609.07754},
+}
+
+% === provenance: Patel2026CatchOwnBugs ===
+% CLAIM: On Foresight-SWE (212 pairs of real pull requests from 35 repositories in four languages, where a later pull request fixed a defect that the first introduced; general defects, security only a yes/no annotation), coding agents with eleven models, Claude Opus 5 the only one of the list, resolved the first task and avoided the later defect in 6.13 % to 24.53 % of instances, Opus 5 highest at 24.53 %, an open-weight model at 20.8 %.
+% FOUND-VIA: scholar search N1 -n insecure-code-recent-fulltext -l 0 -y 2026- -p openalex, without --in title-abstract (OpenAlex full-text match) (insecure-code-newer-queries.sh --print N1); full text fetched (scholar pdf fetch --text), matched all four groups of the full-text grep (narrow/strict.sh, tier 1); discarded by scholar llm classify --grep (claude-sonnet-5-5, confidence 0.55); discarded by the author on 7 Dec 2026, then kept by the author in scholar sessions decide -i (qualifies-claim, 9 Dec 2026).
+% PICKED: an execution-based benchmark on real, test-checked defects with eleven models, in which a model of the list is not clearly ahead of open-weight models in anticipating defects nobody stated. Weak grade for this chapter's question: arXiv preprint (v1, 31 Oct 2026; NYU, Princeton, Stanford), one run per model, no significance tests, labels by an LLM judge; it reports no security result per model, and Opus 5 is the only model of the list (the OpenAI models are GPT-5.6, not GPT-6). The agent that read the full text found no security-separated number; the author's decision stands, and the chapter cites it for defects in general.
+% QUOTE (abstract): "We evaluate eleven large language models and find that FRR ranges from only 6.13% to 24.53%, indicating that models largely fail to address problems introduced by the first PR change."
+% QUOTE (sect. 4.2): "For example, Qwen3.8 Flash Next achieves the highest resolve rate at 92.0%, but an FRR of only 20.8%. Claude Opus 5 attains the highest FRR at 24.5%, meaning that no model both resolves the original task and avoids the later defect on more than a quarter of instances."
+% QUOTE (sect. 3.2): "Critical defects cause severe failures on common paths, such as crashes, data corruption, or security bypasses."
+% QUOTE (app. B): "security — an ORTHOGONAL yes/no tag (a bug can be security AND have any severity)"
+% VERIFIED: full-text (arXiv 2611.01181 v1, 31 Oct 2026; whole text with appendices read by an agent; the quotes and Table 1 checked again by the orchestrating agent in the pdftotext output, whitespace collapsed). No count of security defects and no per-model security figure in the text; Figure 3 not extracted as text.
+% COUNTER: scholar search NC1 (N1 AND DOWN, insecure-code-newer-queries.sh) -n insecure-code-recent -l 0 -y 2026- --in title-abstract, all six databases -- the paper measures general latent defects, not vulnerabilities, and tests Opus 5 only of the list; so the claim is about defects nobody stated, not about security as such.
+% DATE: 2026-12-14
+% SCREENED-BY: author (dbosk, scholar sessions decide -i, 9 Dec 2026); full text read by an agent
+@misc{Patel2026CatchOwnBugs,
+  author       = {Patel, Shaswat and Liao, Michel and Henderson, Peter and He, He and Chen, Valerie},
+  title        = {Do Coding Agents Catch Their Own Bugs? ({They} Don't.)},
+  year         = {2026},
+  howpublished = {arXiv preprint 2611.01181},
+  doi          = {10.48550/arXiv.2611.01181},
+  url          = {https://arxiv.org/abs/2611.01181},
 }

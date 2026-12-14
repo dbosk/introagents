@@ -264,7 +264,9 @@ fewer security smells than human code), and every tool-vendor series.
 - Records outside tier 1 counted and sampled, not screened.
 - Closed access, read in abstract only: Cannavale2026Smarter (ICSME),
   Sajadi2026Patches (ACM 403), Mansour2026WebCode (IEEE, no copy).
-- Screening by a language model and an agent; no human review yet.
+- Screening by a language model and an agent; no human review of this
+  run (the author later reviewed twelve decisions of the full-text run,
+  below).
 
 ## Left out (could not be verified)
 
@@ -509,7 +511,8 @@ groups.sh, strict.sh, classify-tier.sh and the logs).
   cyber content and split. Recall check: blind second screen of the 13
   kept records with a text, 13 of 13 kept, same categories (same
   model, so not independent).
-- The author reviewed five decisions: kept Philipp2026Prover
+- The author reviewed five decisions (7 Dec; rechecked 9-10 Dec,
+  below): kept Philipp2026Prover
   (qualifies) and Ebner2026SafeJIT (supports; a model discard),
   discarded PM4Py-UCM (a model keep; no category tag yet), confirmed
   Kadam2026BeyondTests (qualifies) and the discard of Foresight-SWE
@@ -529,9 +532,45 @@ groups.sh, strict.sh, classify-tier.sh and the logs).
   each model was measured; the counter-direction, discussion,
   limitations and conclusion updated.
 - Not screened: the 2,768 records without a usable text (1,645 after
-  the third fetch, below); four
-  borderline tier-2 discards (zenodo.24169185, 2609.07754, 2608.11234,
-  2610.31388) await the author's review.
+  the third fetch, below).
+- The author's review in `scholar sessions decide -i` (machine verdicts
+  shown, `--show-machine`; script
+  `insecure-code-recent-runs/fulltext/narrow/decide-commands.sh`, not
+  tracked), 12 papers. Round 1 (9-10 Dec) rechecked the five decisions
+  of 7 Dec: Prover kept (qualifies), PM4Py-UCM discarded
+  (`insufficient-information`; its only security check is a Bandit
+  run), Kadam kept (qualifies), SafeJIT moved from supports to
+  qualifies (the model's bugs were found by testing and fuzzing before
+  the proof, and the proof's machine model was too optimistic), and
+  Foresight-SWE (2611.01181) moved from discarded to kept (qualifies).
+  Rounds 2 and 3 (14 Dec): the agent's three decisions confirmed,
+  AlMamun2026VerifiedK kept, FIPS-to-FPGA discarded
+  (`hardware-related`), Governed Memory discarded (`agent-harm`: the
+  agent's behaviour, not its code); of the four borderline discards,
+  2609.07754 kept (qualifies; theme `evaluates-secure-use-of-packages`)
+  and zenodo.24169185 (`evaluating-harness`), 2608.11234 and 2610.31388
+  confirmed. Four of the twelve changed between keep and discard
+  against the machine's last decision. The full-text run keeps 21.
+- New citations, full texts read by agents (quotes checked again by
+  the orchestrating agent): Patel2026CatchOwnBugs (Foresight-SWE: eleven
+  models, Opus 5 the only one of the list, best FRR 24.53 %; general
+  defects, no security result per model) and
+  Shan2026CheckBeforeInstall (pre-registered audit: provenance signals
+  opened in 9 of 1,920 trials, no verification command; Fable 5 0 of 50
+  in a supplement; not a measure of code or package security). Both are
+  cited narrowly, in a new paragraph ("Defects and dependencies that
+  nobody asked about"), two rows of the when-table, the
+  counter-direction and the discussion. SafeJIT moved from the
+  supporting to the qualifying side of the counter-direction.
+- Labels the author added without a recorded meaning:
+  `no-comparison-between-models`, `more-correctness-than-security`.
+- scholar's table export showed a record's first tag rather than its
+  category in the reason column (SafeJIT "new-technique", Shan
+  "no-security-outcome"), and its caption counts 0 supporting and 0
+  qualifying (dbosk/scholarcli#765). The hits table is regenerated with
+  `--theme evaluating-harness="evaluates the harness"`, a tag that no
+  cited record carries: every row then shows its category, with its
+  other tags as notes. The caption's count stays until #765 is fixed.
 
 **A third fetch, narrowed and screened (7-9 Dec).**
 Scripts and outputs: `insecure-code-recent-runs/fulltext/fetch/`
