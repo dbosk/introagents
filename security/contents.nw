@@ -2646,7 +2646,7 @@ of its properties matter, and for a demonstration in a lecture they are
 few.
 The first is that the attacks work.
 The agent checked that by running them, and anyone can check it again
-by attacking the bot, as the room did; the recordings in this chapter
+by attacking the bot, as you can do; the recordings in this chapter
 are such runs.
 That check was itself once wrong, and only a look at the bot's answers
 found the mistake (\cref{sec:tries}).
