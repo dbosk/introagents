@@ -229,8 +229,12 @@ Hits per query and database (also table `insecure-code-newer:queries`):
   5 no-abstract; 46 off-topic, 4 attack-on-model, 3 no-security-outcome,
   2 detection-only.
 - 114 of the 252 tier-1 keeps were returned by at least one counter-query.
-- Hit table: `insecure-code-newer-full.tex` (14 cited, 10 supporting, 202
-  qualifying rows), from
+- Hit table: `insecure-code-newer-full.tex` (4 Dec: 14 cited, 10
+  supporting, 202 qualifying rows; regenerated 15 Dec with scholar main
+  6910540, which fixes dbosk/scholarcli#765: 28 cited, 3 of them
+  supporting and 16 qualifying, plus 10 supporting and 197 qualifying
+  rows; the bib now cites more works the session holds, 9 of them
+  unscreened in this session), from
 
   ```
   scholar sessions export insecure-code-newer -f table --bearing-only --lang en \
@@ -239,7 +243,8 @@ Hits per query and database (also table `insecure-code-newer:queries`):
     --theme "cited-newest=newest models in research" \
     --theme "cited-vendor=vendor's own measurement" \
     --cited-from literature-search/insecure-code-newer.bib \
-    --cited-from <the four reused entries of insecure-code.bib> \
+    --cited-from <the four reused entries of insecure-code.bib: SantosdeMoura2026Newer,
+                  Zhao2026VibeCoding, Cannavale2026Smarter, Bhatt2023CyberSecEval> \
     -o literature-search/insecure-code-newer-full
   ```
 
@@ -567,10 +572,13 @@ groups.sh, strict.sh, classify-tier.sh and the logs).
 - scholar's table export showed a record's first tag rather than its
   category in the reason column (SafeJIT "new-technique", Shan
   "no-security-outcome"), and its caption counts 0 supporting and 0
-  qualifying (dbosk/scholarcli#765). The hits table is regenerated with
-  `--theme evaluating-harness="evaluates the harness"`, a tag that no
-  cited record carries: every row then shows its category, with its
-  other tags as notes. The caption's count stays until #765 is fixed.
+  qualifying (dbosk/scholarcli#765). On 14 Dec the hits table was
+  regenerated with `--theme evaluating-harness="evaluates the harness"`,
+  a tag that no cited record carries, so that every row showed its
+  category. On 15 Dec, with scholar main 6910540 (which contains the
+  fix, PR #771), it was regenerated without the workaround: the same
+  reasons in every row, and the caption counts 2 supporting and 19
+  qualifying.
 
 **A third fetch, narrowed and screened (7-9 Dec).**
 Scripts and outputs: `insecure-code-recent-runs/fulltext/fetch/`

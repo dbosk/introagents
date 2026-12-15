@@ -964,14 +964,11 @@ improvement across generations is to be answered.
 %     --bearing-only --lang en \
 %     --label insecure-code-recent-fulltext:hits-table \
 %     --track "Security of code from the models of late 2026, full-text run" \
-%     --theme evaluating-harness="evaluates the harness" \
 %     --cited-from literature-search/insecure-code-newer.bib \
 %     -o literature-search/insecure-code-recent-fulltext-full
-% (rerun on 14 December 2026; the --theme names a tag that no cited
-% record carries, so that the reason column shows each row's category
-% and lists its other tags as notes: without it the first tag won,
-% dbosk/scholarcli#765, which also leaves the caption's count of 0
-% supporting and 0 qualifying.)
+% (rerun on 15 December 2026 with scholar main 6910540, which fixes
+% dbosk/scholarcli#765: before it, a row showed its first tag instead of
+% its category and the caption counted 0 supporting and 0 qualifying.)
 The records of the full-text run that bear on the question, from its
 screened part (all of N2 and the first 100 records of N1 and N3), are
 listed in \cref{tab:insecure-code-recent-fulltext:hits-table}, together
