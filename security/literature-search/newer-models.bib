@@ -1,0 +1,502 @@
+% newer-models.bib -- new sources for "Do the findings on who gains from AI
+% assistance hold for newer models?" (continues who-gains.bib; sources already
+% there are cited by their keys in who-gains.bib and not repeated here).
+% Screened and verified by an AI agent on 2026-12-01; awaiting human review.
+% Queries: newer-models-queries.sh (labels S1-S5, R1 support; C1-C7, CR1
+% counter), session newer-models; forward chaining and web complements in
+% newer-models-report.md, "Search protocol".
+
+% === provenance: Becker2026Changing ===
+% CLAIM: METR repeated its developer trial from August 2025 with late-2025 AI
+%   tools; the raw estimates point to a speedup rather than the earlier
+%   slowdown, but the authors judge the data an unreliable signal because of
+%   selection effects.
+% FOUND-VIA: not indexed by any searched database (a research update on the
+%   METR web site). Found by forward search for follow-ups of
+%   Becker2025Measuring: WebSearch (2026-12-01) "METR follow-up study
+%   experienced open-source developers AI productivity late 2025 newer models";
+%   page fetched with curl through the KTH tunnel and read in full (HTML,
+%   https://metr.org/blog/2026-02-24-uplift-update/, accessed 2026-12-01).
+% PICKED: The only follow-up of the developer trial; written by the same
+%   group (Becker, Rush, Rein among the contributors). Not peer reviewed.
+% QUOTE (para. 2): "To understand how AI is impacting developer productivity over time, we started a new experiment in August 2025 with a larger pool of developers using the latest AI tools."
+% QUOTE (para. 5): "For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%."
+% QUOTE (para. 3): "we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools"
+% QUOTE (para. 4): "we believe it is likely that developers are more sped up from AI tools now"
+% QUOTE (section "Wider adoption"): "Our study is thus systematically missing developers who have the most optimistic expectations about AI’s value."
+% QUOTE (para. 3; added 2026-12-04, page fetched again): "The primary reason is that we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI, which likely biases downwards our estimate of AI-assisted speedup."
+% VERIFIED: full-text (HTML research update, read in full). Applies: a repeat
+%   of Becker2025Measuring with newer tools, by its authors; the sign of the
+%   change is stated, its size is not identified.
+% COUNTER: C2, C6 (replication x skill x outcome, with stability/reversal and
+%   direction terms) on s2, openalex, scopus, wos, ieee -- no other repeat of
+%   the developer trial; OpenAlex forward chaining of
+%   Becker2025Measuring (467 citers, 36 matching the model/replication facet)
+%   held no further repeat. Claim kept with the authors' own caveat.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@online{Becker2026Changing,
+  author = {Becker, Joel and Rush, Nate and Cunningham, Tom and Rein, David and Mahamud, Khalid},
+  title = {We are Changing our Developer Productivity Experiment Design},
+  organization = {METR},
+  date = {2026-02-24},
+  url = {https://metr.org/blog/2026-02-24-uplift-update/},
+  urldate = {2026-12-01},
+}
+
+% === provenance: Merali2024Scaling ===
+% CLAIM: In a preregistered experiment with 300 professional translators and 13
+%   LLMs of different training compute, more capable models raised
+%   productivity, and the gain from each tenfold increase in compute was about
+%   four times larger for lower-skilled translators.
+% FOUND-VIA: scholar search, session newer-models (queries in
+%   newer-models-queries.sh; label/provider): R1/openalex (place 2),
+%   S1/openalex (place 16), R1/s2 (place 270), S1/s2 (place 405)
+% PICKED: The only experiment found that varies model capability within one
+%   design and reports the skill gradient of the capability effect; single
+%   author, preprint (arXiv v2), translation only.
+% QUOTE (abstract): "A tenfold increase in model compute improved task completion speed by 12.3%, grades by 0.18 standard deviations, and earnings per minute by 16.1%. Gains were four times larger for lower-skilled workers."
+% QUOTE (section 3.5, passage 1): "high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute"
+% QUOTE (section 3.5, passage 2): "Scaling LLMs therefore leads to gains with significant heterogeneity by participant skill, with lower-skilled participants obtaining the largest gains."
+% QUOTE (section 5): "This paper focused on a single"
+% VERIFIED: full-text of arXiv 2409.02391v2. Applies: skill measured as
+%   baseline-task time (above or below the median); the levelling gradient
+%   grows with model capability; the author limits it to translation and
+%   short tasks (section 5: "focused on a single professional skill
+%   (translation) and only tested participants on short tasks").
+% COUNTER: C1, C5 and CR1 (model capability x skill/people x outcome, with
+%   stability/reversal and direction terms) on s2, openalex, scopus, wos, ieee
+%   -- found no experiment in which more capable models shifted gains towards
+%   the more skilled; the closest qualification is Merali2025Scaling (no skill
+%   split, quality flat across generations). Claim kept, scoped to translation.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Merali2024Scaling,
+  author = {Merali, Ali},
+  title = {Scaling Laws for Economic Productivity: Experimental Evidence in {LLM}-Assisted Translation},
+  year = {2024},
+  eprint = {2409.02391},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2409.02391},
+}
+
+% === provenance: Merali2025Scaling ===
+% CLAIM: With over 500 consultants, data analysts and managers and 13 LLMs, each
+%   year of model progress reduced task time by about 8 %, but the quality of
+%   human-assisted output stayed flat across model generations, and gains were
+%   much smaller on agentic tasks; no split by worker skill is reported.
+% FOUND-VIA: scholar search, session newer-models: R1/openalex (place 42),
+%   R1/s2 (place 97). R1 is a repair query (AI x people x outcome x model
+%   capability, no skill facet), written after the check by meaning returned
+%   this study in no session (its abstract names no skill term).
+% PICKED: The second experiment of the same design; extends Merali2024Scaling
+%   to high-skill professional tasks; single author, preprint.
+% QUOTE (abstract): "In a preregistered experiment, over 500 consultants, data analysts, and managers"
+% QUOTE (section 1, passage 1): "each year of frontier model progress is associated with an 8%"
+% QUOTE (section 1, passage 2): "the quality of human-assisted output remains stagnant across model"
+% QUOTE (section 1, passage 3): "This implies that human users effectively cap the realized capabilities"
+% VERIFIED: full-text of arXiv 2512.21316v1. Applies to the average effect of
+%   capability, not to who gains: the paper reports heterogeneity by task type
+%   (agentic vs non-agentic), not by skill.
+% COUNTER: C1, C5, CR1 on s2, openalex, scopus, wos, ieee (see
+%   Merali2024Scaling) -- no study contradicts the average capability effect;
+%   this source itself qualifies the translation result (quality flat).
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Merali2025Scaling,
+  author = {Merali, Ali},
+  title = {Scaling Laws for Economic Productivity: Experimental Evidence in {LLM}-Assisted Consulting, Data Analyst, and Management Tasks},
+  year = {2025},
+  eprint = {2512.21316},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2512.21316},
+}
+
+% === provenance: Schwarcz2026AIPowered ===
+% CLAIM: A randomised trial with law students found that a reasoning model
+%   (o1-preview) and a retrieval-augmented legal tool significantly improved
+%   the quality of legal work, in contrast to earlier research with GPT-4.
+% FOUND-VIA: scholar search, session newer-models: C5/s2 (place 123),
+%   C5/openalex (place 169), S1/s2 (place 359), S1/openalex (place 423);
+%   also OpenAlex forward chaining from Brynjolfsson2025Generative and
+%   Noy2023Experimental.
+% PICKED: The only randomised follow-up found that its authors frame as a
+%   comparison with an earlier GPT-4 trial (Choi2024Lawyering, with an
+%   overlapping author); peer-reviewed journal.
+% QUOTE (abstract, passage 1): "We find that both AI tools significantly enhance legal work quality, a marked contrast with previous research examining older large language models like GPT-4."
+% QUOTE (abstract, passage 2): "assigning upper-level law students to complete legal tasks using a RAG-powered legal AI tool (Vincent AI, 2024), an AI reasoning model (OpenAI's o1-preview), or no AI"
+% VERIFIED: abstract only (OpenAlex and Crossref). The full text was refused:
+%   Sage and the Michigan repository answered with a Cloudflare bot check
+%   through the KTH tunnel, the Minnesota repository with HTTP 403, and
+%   alphaXiv does not index it. Whether the gains differ by student skill
+%   could therefore not be checked; the claim states only the average. Used
+%   as corroboration of the contrast reported in full text by
+%   Aparicio2026Generative (expert tasks gaining with newer models), and
+%   stated in the text as the authors' summary.
+% COUNTER: C1, C5 on s2, openalex, scopus, wos, ieee -- no other legal trial
+%   with newer models found; claim stated as the authors' comparison only.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@article{Schwarcz2026AIPowered,
+  author = {Schwarcz, Daniel and Manning, Sam and Prescott, J. J. and Barry, Patrick and Cleveland, David R. and Rich, Beverly},
+  title = {{AI}-Powered Lawyering: {AI} Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice},
+  journal = {Journal of Law \& Empirical Analysis},
+  year = {2026},
+  volume = {3},
+  number = {1},
+  pages = {220--250},
+  doi = {10.1177/2755323X261427048},
+  abstract = {Generative AI is set to transform the legal profession, though its most promising uses and ultimate effects are still unclear. While AI models like GPT-4 improve efficiency, they can also ``hallucinate'' and may undermine legal judgment, particularly in complex tasks typically handled by skilled lawyers. This article examines two emerging AI innovations that may mitigate these concerns: Retrieval Augmented Generation (RAG), which grounds AI-powered analysis in legal sources, and AI reasoning models, which structure complex reasoning before generating output. We conduct the first randomized controlled trial assessing these technologies, assigning upper-level law students to complete legal tasks using a RAG-powered legal AI tool (Vincent AI, 2024), an AI reasoning model (OpenAI's o1-preview), or no AI. We find that both AI tools significantly enhance legal work quality, a marked contrast with previous research examining older large language models like GPT-4. Moreover, these newer models appear to maintain the efficiency benefits associated with older AI technologies. Our findings also show that these AI tools significantly boost productivity in five out of six tested legal tasks, with statistically significant gains of anywhere from 50\% to 130\%. They perform exceptionally well in complex tasks like drafting persuasive letters and analyzing complaints. Notably, o1-preview improves the analytical depth of work product and Vincent AI avoids introducing more hallucinations, suggesting that integrating domain-specific RAG capabilities with reasoning models could yield even larger improvements.},
+}
+
+% === provenance: Choi2024Lawyering ===
+% CLAIM: In an earlier randomised trial with GPT-4, access only slightly and
+%   inconsistently improved the quality of law students' legal analysis, and
+%   where it helped, the lowest-skilled participants gained most.
+% FOUND-VIA: backward chaining from Schwarcz2026AIPowered (OpenAlex
+%   referenced_works of W4408141654 includes W4388530369, checked
+%   2026-12-01); not returned by the session's queries (a single-model study,
+%   outside the narrow concept by design).
+% PICKED: The baseline that Schwarcz2026AIPowered contrasts itself with;
+%   law review.
+% QUOTE (abstract, passage 1): "We found that access to GPT-4 only slightly and inconsistently improved the quality of participants' legal analysis but induced large and consistent increases in speed."
+% QUOTE (abstract, passage 2): "useful at all, the lowest-skilled participants saw the largest improvements"
+% VERIFIED: abstract only (OpenAlex; the open copy at openscholarship.wustl.edu
+%   answered with a Cloudflare bot check through the KTH tunnel). Applies as
+%   the GPT-4 baseline of the legal comparison; used as corroboration, stated
+%   in the text as the authors' summary.
+% COUNTER: see Schwarcz2026AIPowered.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@article{Choi2024Lawyering,
+  author = {Choi, Jonathan H. and Monahan, Amy B. and Schwarcz, Daniel},
+  title = {Lawyering in the Age of Artificial Intelligence},
+  journal = {Minnesota Law Review},
+  year = {2024},
+  volume = {109},
+  number = {1},
+  pages = {147},
+  doi = {10.24926/265535.4225},
+  abstract = {We conducted the first randomized controlled trial to study the effect of AI assistance on human legal analysis. We randomly assigned law school students to complete realistic legal tasks either with or without the assistance of GPT-4, tracking how long the students took on each task and blind-grading the results. We found that access to GPT-4 only slightly and inconsistently improved the quality of participants' legal analysis but induced large and consistent increases in speed. AI assistance improved the quality of output unevenly—where it was useful at all, the lowest-skilled participants saw the largest improvements. On the other hand, AI assistance saved participants roughly the same amount of time regardless of their baseline speed. In follow-up surveys, participants reported increased satisfaction from using AI to complete legal tasks and correctly guessed the tasks for which GPT-4 was most helpful. These results have important descriptive and normative implications for the future of lawyering. Descriptively, they suggest that AI assistance can significantly improve productivity and satisfaction, and that it can be selectively employed by lawyers in areas where AI is most useful. Because AI tools have an equalizing effect on performance, they may also promote equality in a famously unequal profession. Normatively, our findings suggest that law schools, lawyers, judges, and clients should thoughtfully embrace AI tools and plan for a future in which they will become widespread.},
+}
+
+% === provenance: DellAcqua2026Cybernetic ===
+% CLAIM: In a later field experiment by the jagged-frontier group (776-791
+%   professionals at Procter & Gamble, GPT-4 and in one workshop GPT-4o),
+%   employees for whom product development was not a core task gained most:
+%   alone with AI they matched teams with an experienced member.
+% FOUND-VIA: scholar search, session newer-models: C6/s2 (place 32),
+%   C6/scopus (place 76), S2/s2 (place 87), C6/wos (place 129), S2/wos (place
+%   392) (published version); S2/openalex (place 667) (NBER version); also
+%   OpenAlex forward chaining from Noy2023Experimental and Peng2023Impact.
+% PICKED: A follow-up by authors of DellAcqua2026Navigating with a newer model
+%   in part of the sample; published version in Organization Science, the
+%   NBER working paper (w33641) read in full.
+% QUOTE (NBER WP, section 3): "at the July workshop had access to GPT-4o. The results remain consistent across the various workshop"
+% QUOTE (NBER WP, section 5.2, passage 1): "AI allows less experienced employees to achieve performance"
+% QUOTE (NBER WP, section 5.2, passage 2): "when given access to AI, non-core-job employees working alone achieved performance levels"
+% VERIFIED: full-text of NBER Working Paper 33641 plus the published abstract
+%   (OpenAlex). Applies: same levelling pattern with GPT-4/GPT-4o; not a
+%   comparison of models (the GPT-4o workshop is reported only as consistent).
+% COUNTER: C2, C6 on s2, openalex, scopus, wos, ieee -- no follow-up by the
+%   consulting group that found the levelling reversed.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@article{DellAcqua2026Cybernetic,
+  author = {Dell'Acqua, Fabrizio and Ayoubi, Charles and Lifshitz, Hila and Sadun, Raffaella and Mollick, Ethan and Mollick, Lilach and Han, Yi and Goldman, Jeff and Nair, Hari and Taub, Stew and Lakhani, Karim R.},
+  title = {The Cybernetic Teammate: A Field Experiment on Generative {AI} and Teamwork},
+  journal = {Organization Science},
+  year = {2026},
+  volume = {37},
+  number = {4},
+  pages = {1217--1242},
+  doi = {10.1287/orsc.2025.20702},
+}
+
+% === provenance: Mozannar2024RealHumanEval ===
+% CLAIM: In a user study with 243 programmers and seven LLMs of different
+%   benchmark performance, better models raised programmer productivity, but
+%   not in proportion to their benchmark gains.
+% FOUND-VIA: scholar search, session newer-models: R1/openalex (place 7),
+%   S1/openalex (place 126), R1/s2 (place 860), S1/s2 (place 1303); also
+%   OpenAlex forward chaining from Peng2023Impact.
+% PICKED: A within-design comparison of model capability with people in the
+%   loop (programming); preprint (arXiv v2).
+% QUOTE (abstract, passage 1): "users interacted with seven LLMs of varying base model performance"
+% QUOTE (abstract, passage 2): "we find that improvements in benchmark performance lead to increased programmer productivity; however gaps in benchmark versus human"
+% VERIFIED: full-text of arXiv 2404.02806v2. Applies to the average effect
+%   of capability only; no split by programmer experience is reported.
+% COUNTER: C1, CR1 on s2, openalex, scopus, wos, ieee -- see Merali2025Scaling
+%   (assisted quality flat across generations), consistent with "not
+%   proportional".
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Mozannar2024RealHumanEval,
+  author = {Mozannar, Hussein and Chen, Valerie and Alsobay, Mohammed and Das, Subhro and Zhao, Sebastian and Wei, Dennis and Nagireddy, Manish and Sattigeri, Prasanna and Talwalkar, Ameet and Sontag, David},
+  title = {The {RealHumanEval}: Evaluating Large Language Models' Abilities to Support Programmers},
+  year = {2024},
+  eprint = {2404.02806},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2404.02806},
+}
+
+% === provenance: Kwa2025Measuring ===
+% CLAIM: The length of software tasks (measured in the time human experts take)
+%   that frontier models complete with 50 % reliability has doubled about every
+%   seven months since 2019.
+% FOUND-VIA: scholar search, session newer-models: S4/scopus (place 1),
+%   C4/s2 (place 34), S4/s2 (place 63) (NeurIPS 2025 version); read as arXiv
+%   2503.14499v4.
+% PICKED: Primary source of the time-horizon trend; METR; NeurIPS 2025.
+% QUOTE (abstract): "current frontier AI models such as o3 have a 50% time horizon of around 110"
+% QUOTE (section 1): "with a doubling time of approximately seven months (Figure 1)"
+% VERIFIED: full-text of arXiv 2503.14499v4. Applies to models alone on
+%   software tasks: it measures what the models can do, not who gains when
+%   people use them; the authors discuss external validity.
+% COUNTER: C4 and C7 (frontier/expert-baseline x model progress, with
+%   stability terms) on s2, openalex, scopus, wos, ieee -- returned critiques
+%   of how such progress is measured (benchmark validity, contamination), no
+%   evidence that the trend has stopped; claim kept as a trend on these tasks.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Kwa2025Measuring,
+  author = {Kwa, Thomas and West, Ben and Becker, Joel and Deng, Amy and Garcia, Katharyn and Hasin, Max and Jawhar, Sami and Kinniment, Megan and Rush, Nate and Von Arx, Sydney and Bloom, Ryan and Broadley, Thomas and Du, Haoxing and Goodrich, Brian and Jurkovic, Nikola and Miles, Luke Harold and Nix, Seraphina and Lin, Tao and Painter, Chris and Parikh, Neev and Rein, David and Sato, Lucas Jun Koba and Wijk, Hjalmar and Ziegler, Daniel M. and Barnes, Elizabeth and Chan, Lawrence},
+  title = {Measuring {AI} Ability to Complete Long Software Tasks},
+  year = {2025},
+  eprint = {2503.14499},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2503.14499},
+  note = {NeurIPS 2025},
+}
+
+% === provenance: Patwardhan2025GDPval ===
+% CLAIM: On tasks built from the work of experienced professionals in 44
+%   occupations, frontier-model performance improved roughly linearly over
+%   time and the best models approached industry experts.
+% FOUND-VIA: scholar search, session newer-models: S5/openalex (place 2),
+%   S5/s2 (place 186); read as arXiv 2510.04374v1.
+% PICKED: The broadest benchmark of models against expert work products
+%   across model releases; OpenAI (vendor evaluation of its own and others'
+%   models).
+% QUOTE (abstract): "We find that frontier model performance on GDPval is improving roughly linearly over time"
+% VERIFIED: full-text of arXiv 2510.04374v1. Applies to models alone; a
+%   vendor benchmark (lower evidence grade than an independent experiment).
+% COUNTER: C7 on s2, openalex, scopus, wos, ieee -- see Kwa2025Measuring.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Patwardhan2025GDPval,
+  author = {Patwardhan, Tejal and Dias, Rachel and Proehl, Elizabeth and Kim, Grace and Wang, Michele and Watkins, Olivia and Posada Fishman, Simón and Aljubeh, Marwan and Thacker, Phoebe and Fauconnet, Laurance and Kim, Natalie S. and Chao, Patrick and Miserendino, Samuel and Chabot, Gildas and Li, David and Sharman, Michael and Barr, Alexandra and Glaese, Amelia and Tworek, Jerry},
+  title = {{GDPval}: Evaluating {AI} Model Performance on Real-World Economically Valuable Tasks},
+  year = {2025},
+  eprint = {2510.04374},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2510.04374},
+}
+
+% === provenance: Patel2026Frontier ===
+% CLAIM: On case-method questions from eighteen business disciplines, one
+%   model family gained about 23 percentage points over two years.
+% FOUND-VIA: scholar search, session newer-models: C5/s2 (place 226), R1/s2
+%   (place 436), C5/openalex (place 648), S1/s2 (place 668); also OpenAlex
+%   forward chaining from DellAcqua2026Navigating.
+% PICKED: An independent (academic) benchmark that tracks one model family
+%   over time on analytical knowledge work; preprint.
+% QUOTE (abstract): "frontier AI models"
+% QUOTE (significance statement, passage 1): "A longitudinal comparison within one model"
+% QUOTE (significance statement, passage 2): "family documents roughly a 23-percentage-point gain over two years."
+% VERIFIED: full-text of arXiv 2607.16057v5. Applies to models alone.
+% COUNTER: C7 on s2, openalex, scopus, wos, ieee -- see Kwa2025Measuring.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Patel2026Frontier,
+  author = {Patel, Ajay and Hosanagar, Kartik and Krishnan, Ramayya and Callison-Burch, Chris and Lakhani, Karim},
+  title = {Frontier {AI} Performance Across the Business Disciplines: A Case-Grounded Benchmark of Knowledge Work and Analytical Reasoning},
+  year = {2026},
+  eprint = {2607.16057},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2607.16057},
+}
+
+% === provenance: Martin2026Revisiting ===
+% CLAIM: A re-analysis extending Caplin2026ABCs to 227 radiologists (with a
+%   diagnostic AI, not a language model) found that lower unassisted accuracy
+%   is associated with greater improvement with AI.
+% FOUND-VIA: OpenAlex forward chaining from Caplin2026ABCs (citers of
+%   W4415513885 matching the model/replication x skill facet; 2026-12-01);
+%   not in the session (the AI is not generative, so no query's AI facet
+%   matches).
+% PICKED: The only follow-up of Caplin2026ABCs found; single author (a
+%   co-author of the original), preprint.
+% QUOTE (abstract): "both lower unassisted accuracy and smaller miscalibration"
+% QUOTE (section 1): "They find that unassisted performance does not consistently predict AI benefits."
+% VERIFIED: full-text of arXiv 2606.12585v2. Applies to SQ1 only as an
+%   extension to another AI and population, not to a newer model.
+% COUNTER: C2, C6 on s2, openalex, scopus, wos, ieee -- no other follow-up of
+%   Caplin2026ABCs; the paper itself reports a qualifying earlier result (Yu
+%   et al.: no consistent relation in a subsample).
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Martin2026Revisiting,
+  author = {Martin, Daniel},
+  title = {Revisiting the {ABCs} of Working with {AI}: Evidence from Radiologists},
+  year = {2026},
+  eprint = {2606.12585},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2606.12585},
+}
+
+% === provenance: Hua2026Higher ===
+% CLAIM: When users were forced to switch from a coding model to one scoring 11
+%   points lower on a coding benchmark, and across five model upgrades in 2026,
+%   the merge rate of their pull requests did not change detectably; most pull
+%   requests were already merged, which leaves little room to measure a gain.
+% FOUND-VIA: Semantic Scholar forward chaining of Becker2025Measuring
+%   (graph/v1/paper/arXiv:2507.09089/citations, 271 citers, 2026-12-01); then
+%   repair query R2 (AI x model upgrade/release/benchmark x outcome x people),
+%   session newer-models: R2/openalex (place 235), CR2/s2 (place 30).
+% PICKED: The only natural experiment found that holds people and projects
+%   fixed and changes only the model; single author, preprint (November 2026).
+% QUOTE (abstract, passage 1): "We treat this suspension as a natural experiment, where the people"
+% QUOTE (abstract, passage 2): "no significant increases of merge rates were found with the upgrades"
+% QUOTE (section 3, passage 1): "Because almost all PRs were already merged, a"
+% QUOTE (section 3, passage 2): "new model could raise the merge rate only for developers"
+% VERIFIED: full-text of arXiv 2611.23216v1. Applies to the average effect of
+%   a model change on an output measure close to its ceiling; no split by
+%   developer experience.
+% COUNTER: R2, CR2, C1, CR1 on s2, openalex, scopus, wos, ieee -- this source
+%   is itself the counter-direction for the capability effect; the queries
+%   returned the experiments with positive capability effects (Merali2024Scaling,
+%   Merali2025Scaling, Mozannar2024RealHumanEval).
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Hua2026Higher,
+  author = {Hua, Yining},
+  title = {Higher-Scoring Coding Models Did Not Get More Work Done},
+  year = {2026},
+  eprint = {2611.23216},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2611.23216},
+}
+
+% === provenance: He2026AI ===
+% CLAIM: In a software company whose developers used Cursor and Claude Code in
+%   2025-2026 (with Sonnet 4.5, Opus 4.5 and Opus 4.6 released in the window),
+%   the throughput gain from adopting AI tools was statistically
+%   indistinguishable across seniority levels.
+% FOUND-VIA: Semantic Scholar forward chaining of Becker2025Measuring
+%   (graph/v1/paper/arXiv:2507.09089/citations, 271 citers, 2026-12-01); not
+%   in the session (it compares adopters with non-adopters, not models, so no
+%   query's model facet matches; outside the narrow concept by design).
+% PICKED: The only study found that reports who gains by seniority with
+%   tools of late 2025 and 2026; observational panel (802 developers), one
+%   company, preprint (arXiv v3).
+% QUOTE (abstract): "The gain is similar across seniority"
+% QUOTE (section 1): "it is statistically indistinguishable across seniority"
+% QUOTE (section 3, passage 1): "Developers used two commercial AI coding tools during"
+% QUOTE (section 3, passage 2): "Three frontier models were"
+% QUOTE (section 4): "so the gain from AI is fairly uniform across seniority"
+% VERIFIED: full-text of arXiv 2607.01904v3. Applies: adoption was not
+%   randomised; output is merged pull requests; the authors say they "cannot
+%   pin down the exact size of the causal effect".
+% COUNTER: C1, C5, CR1 on s2, openalex, scopus, wos, ieee -- no randomised
+%   study of who gains with late-2025 tools in software; claim stated as one
+%   observational datum.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{He2026AI,
+  author = {He, Hao and Agarwal, Shyam and Denisov-Blanch, Yegor and Azaletskiy, Pavel and Koyejo, Sanmi and Vasilescu, Bogdan},
+  title = {{AI} Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise \enquote{2$\times$} Mandate},
+  year = {2026},
+  eprint = {2607.01904},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2607.01904},
+}
+
+% === provenance: Morabito2026Rating ===
+% CLAIM: In a controlled study, 162 participants worked with one of six LLMs
+%   (GPT-3.5 to GPT-5, and a Claude family); the quality of what users and
+%   model produced together depended on the model's true capability, while
+%   users' impressions followed what they had been told about the model.
+% FOUND-VIA: scholar search, session newer-models: CR1/s2 (place 385);
+%   drawn into the seeded random sample of the rest (seed 20261201) and
+%   screened there.
+% PICKED: A within-design comparison of model tiers with people in the loop;
+%   preprint (arXiv v2).
+% QUOTE (abstract, passage 1): "162 participants each used one of six LLMs from two"
+% QUOTE (abstract, passage 2): "they produced together depended only on the model’s true capability, not on what users were told"
+% VERIFIED: full-text of arXiv 2607.05113v2 (tiers listed in its model table:
+%   gpt-3.5-turbo, gpt-4-preview, gpt-5). Applies to the average effect of
+%   capability on joint output and to perceived versus measured value; no
+%   split by user skill.
+% COUNTER: CR1, C1 on s2, openalex, scopus, wos, ieee -- see Hua2026Higher for
+%   a model change without a measurable gain; claim kept for this design.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@misc{Morabito2026Rating,
+  author = {Morabito, Robert and McDonald, Tyler and Viswanath, Charitra and Hwang, Angel Hsing-Chi and Gaube, Susanne and Kabbara, Jad and Emami, Ali},
+  title = {Rating the Pitch, Not the Product: User Evaluations of {LLMs} Reflect Expectations More Than Performance},
+  year = {2026},
+  eprint = {2607.05113},
+  archiveprefix = {arXiv},
+  doi = {10.48550/arXiv.2607.05113},
+}
+
+% === provenance: Jahani2026Prompt ===
+% CLAIM: In preregistered experiments with 3,750 participants assigned to an
+%   older or a newer image model (DALL-E 2 or DALL-E 3), the upgrade raised
+%   performance more at the lower end of the outcome distribution, compressing
+%   outcomes; about half of the gain on the bounded task came from users
+%   adapting their prompts.
+% FOUND-VIA: scholar search, session newer-models: R2/wos (place 10), C5/wos
+%   (place 23), R1/wos (place 54), S1/wos (place 150); read as arXiv
+%   2407.14333 (OpenAlex lists it as a version of the ISR article).
+% PICKED: A preregistered within-design comparison of two model generations
+%   with people; Information Systems Research. Creative image tasks, not
+%   knowledge work in the narrow sense.
+% QUOTE (abstract): "accounts for roughly half of the performance gains from a model upgrade"
+% QUOTE (section 4.1.3): "performance gains from upgrading from DALL-E 2 to DALL-E 3 are larger at lower points in the outcome distribution"
+% QUOTE (section 1): "about half of the gains came from participants"
+% VERIFIED: full-text of arXiv 2407.14333 (version of the published article).
+%   Applies: outcome quantile, not a measure of prior skill; the authors' own
+%   model predicts and finds compression on the bounded task.
+% COUNTER: C1, C5, CR1, CR2 on s2, openalex, scopus, wos, ieee -- no study found
+%   in which a model upgrade widened the distribution; claim kept for these tasks.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@article{Jahani2026Prompt,
+  author = {Jahani, Eaman and Manning, Benjamin S. and Zhang, Joe and TuYe, Hong-Yi and Alsobay, Mohammed and Nicolaides, Christos and Suri, Siddharth and Holtz, David},
+  title = {Prompt Adaptation as a Dynamic Complement in Generative {AI} Systems},
+  journal = {Information Systems Research},
+  year = {2026},
+  doi = {10.1287/isre.2025.2029},
+}
+
+% === provenance: Tao2026Augmenting ===
+% CLAIM: Clinicians assisted by three 2025 models (DeepSeek-R1, GPT-4o-mini,
+%   LLaMA-4) improved, with much larger gains for junior than for senior
+%   clinicians in the specialty scenario.
+% FOUND-VIA: scholar search, session newer-models: S2/scopus (place 8),
+%   C6/openalex (place 232), S2/openalex (place 613)
+% PICKED: A recent study of who gains with 2025 models in clinical decisions;
+%   JAMIA. Corroboration of the levelling pattern with newer models.
+% QUOTE (abstract, passage 1): "junior clinicians' scores increased by 0.579-0.723 (15.9%-20.8%) across 4 clinical stages, whereas senior clinicians' improvements ranged from 0.053-0.303 (1.3%-7.5%)"
+% QUOTE (abstract, passage 2): "We evaluated 3 LLMs (Deepseek-R1, GPT-4o-mini and LLaMA-4)"
+% VERIFIED: abstract only (session record from Scopus; the PMC full text
+%   answered HTTP 403 through the KTH tunnel). Used as corroboration of the
+%   levelling pattern with newer models; the clinicians repeated tasks after
+%   reading model output, so the design is a before/after comparison.
+% COUNTER: C2, C6 on s2, openalex, scopus, wos, ieee -- no study with newer
+%   models found in which seniors gained more.
+% DATE: 2026-12-01
+% SCREENED-BY: agent (awaiting human review)
+@article{Tao2026Augmenting,
+  author = {Tao, Yuechen and Lin, Xiushi and Sun, He and Bao, Wenrui and Zhu, Xiaobo and Wu, Shiwei and Liu, Yixiao and Li, Ziang and Wu, Jialong and Zhao, Zhenkun and Qiu, Lei and Ni, Qianyang and Zhang, Song and Tang, Zhenchao and Ying, Zuobin and An, Yu and Tian, Jie and Liu, Zhenyu and Lu, Jian},
+  title = {Augmenting Clinical Decision-Making with Large Language Models: Evaluation Across General and Specialty Tasks},
+  journal = {Journal of the American Medical Informatics Association},
+  year = {2026},
+  volume = {33},
+  number = {9},
+  pages = {1660--1670},
+  doi = {10.1093/jamia/ocag053},
+  abstract = {OBJECTIVE: Large language models (LLMs) have shown promise in clinical applications, yet prior studies mainly evaluated their standalone performance on benchmarks or examinations. This study assesses how LLMs support clinicians across specialties, disease contexts, experience levels and decision-making stages. METHODS: We evaluated 3 LLMs (Deepseek-R1, GPT-4o-mini and LLaMA-4) using 2 task types: (1) general-disease tasks spanning specialties and disease incidence levels, and (2) prostate disease scenario covering the clinical workflow, including diagnosis, treatment planning, postoperative rehabilitation and prognosis. Clinicians with different seniority completed tasks independently and repeated them after reviewing LLM-generated responses. Performance was rated by experts using a 5-point Likert scale, and differences were analyzed with the Wilcoxon signed-rank test. RESULTS: LLM assistance significantly improved clinician performance across general disease tasks (P < .05). In the specialty scenario, junior clinicians' scores increased by 0.579-0.723 (15.9\%-20.8\%) across 4 clinical stages, whereas senior clinicians' improvements ranged from 0.053-0.303 (1.3\%-7.5\%). With LLM support, junior clinicians surpassed senior clinicians' unaided performance in postoperative rehabilitation and prognosis stages (P < .05) and achieved comparable performance in diagnosis and treatment stages (P > .05). Performance varied among models, with Deepseek-R1 performing best in diagnostic tasks. DISCUSSION: These findings suggest that LLM assistance may provide greater benefit to less-experienced clinicians and are particularly effective in downstream decision-making stages, indicating a potential role in mitigating experience-related performance disparities. CONCLUSIONS: LLMs may serve as supportive clinical-decision support tools across diseases, specialties, clinician experience levels, and workflow stages, with observed improvements in decision quality and reduced performance disparities.},
+}

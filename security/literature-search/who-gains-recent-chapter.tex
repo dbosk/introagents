@@ -1,0 +1,361 @@
+% Backing chapter for the question what work published in 2026 reports
+% about who gains from AI assistance at work, the less or the more
+% skilled, with the models of late 2026 (slug who-gains-recent; narrows
+% who-gains and newer-models to the named models).
+% Author's note (verification and reproduction): all database searches
+% are in the scholar session `who-gains-recent` (4 December 2026).  The
+% query strings are in literature-search/who-gains-recent-queries.sh, the
+% screening context in literature-search/who-gains-recent-screen/, the
+% runs, the check by meaning, the trace against the session `who-gains`
+% (read-only, streamed with ijson) and the web texts in
+% literature-search/who-gains-recent-runs/, and the provenance of every
+% cited source in literature-search/who-gains-recent.bib.  The dates of
+% the named models are cited from known-items.bib.
+% Status: screened by an AI agent and a language model; no human sample
+% review yet.
+
+\chapter{What does work published in 2026 report about who gains from AI assistance with the models of late 2026?}
+\label{who-gains-recent:chapter}
+
+\emph{Status: searched and screened on 4~December 2026 by an AI agent and a language model; awaiting human review.}
+
+\Cref{who-gains:chapter} asked who gains more from generative-AI
+assistance at work, the less or the more skilled, and found the
+strongest evidence for levelling on tasks that the model handles well
+(\cref{who-gains:results}). \Cref{newer-models:chapter} asked whether
+those findings hold for newer models. None of the studies cited in
+either chapter names one of the models in use at the time of the
+lecture (\cref{who-gains-recent:method}): Anthropic's newest models were Claude
+Opus~5.5, released on 22~September 2026, and Claude Fable~5.2, released
+on 9~November \autocite{Anthropic2026ReleaseNotes}, and OpenAI had
+introduced GPT-6.2 on 17~November \autocite{OpenAI2026ModelNotes}. This
+chapter asks what the work published in 2026 reports about who gains
+from assistance by exactly these models.
+
+\section{Method}
+\label{who-gains-recent:method}
+
+\paragraph{Scope.}
+Included is every publication of 2026 that reports empirical evidence on
+how the effect of assistance by at least one model of the list RECENT
+below on human task performance in knowledge work differs by the
+worker's skill, experience or ability, or on what moderates that
+difference. The criteria are those of \cref{who-gains:chapter}, with two
+changes: the humans must have used a model of the list, and a record
+that names a model of the list only as the subject of a benchmark, with
+no humans using it, is excluded (\texttt{model-only}).
+
+\paragraph{The named models.}
+The list RECENT is the one of the security chapter
+(\cref{insecure-code-newer:method}), made from the vendors' release
+notes. From Anthropic it holds every Claude Fable version and the Claude
+Opus versions from 4.8 to 5.5: Claude Opus~4.8 (28~May 2026), Claude
+Fable~5 (9~June), Claude Opus~5 (24~July), Claude Fable~5.1
+(1~September), Claude Opus~5.5 (22~September) and Claude Fable~5.2
+(9~November) \autocite{Anthropic2026ReleaseNotes}. From OpenAI it holds
+the GPT-6 series: GPT-6 Astra (3~September 2026), GPT-6 Sol and GPT-6
+Luna (22~September), GPT-6.1 Sol, GPT-6 in ChatGPT (7~October), GPT-6
+Pro, GPT-6.1 Terra (26~October), GPT-6 Rosalind Research (30~October)
+and GPT-6.2 Astra and Sol (17~November)
+\autocite{OpenAI2026ChatGPTNotes,OpenAI2026ModelNotes}; GPT-6.1 Sol and
+GPT-6 Pro are dated by the nearest date heading above them in OpenAI's
+notes. Only versions are searched, in the spellings that authors use,
+never a bare family name.
+
+\paragraph{Queries.}
+Every query requires the subject and never a finding, and none has more
+than three groups. The word groups for skill, work output and the two
+directions are those of \cref{who-gains:chapter}, unchanged.
+\begin{itemize}
+\item G1 requires RECENT together with a wording for a level of skill or
+  experience (the skill group of B1 there).
+\item G2 requires RECENT together with a word for human task
+  performance: the work-output group of B2 there, plus words for a study
+  of people using a model (participants, user study, randomised or field
+  experiment, human--AI collaboration, AI assistance), so that an
+  experiment whose abstract does not name a split by skill is reached.
+\item Beside the bare query G1, GL1 adds the levelling words of C1 there
+  and GA1 the amplification words of S1 there, so that a study reporting
+  either direction would be found.
+\end{itemize}
+\begin{sloppypar}
+No repair for Portuguese or Spanish was added: the check by meaning below
+showed no need for one. The query strings are in the script
+\texttt{literature-search/who-gains-recent-queries.sh}.
+\end{sloppypar}
+
+\paragraph{Databases and their health.}
+All searches ran on 4~December 2026, IEEE's on 5~December, through the university network, for
+publication year 2026 (which keeps early-access records dated 2027),
+without an upper limit, after each database's reported total had been
+read; every total was below 1,000 (\cref{who-gains-recent:queries}).
+\begin{itemize}
+\item OpenAlex and Scopus matched title, abstract and keywords, WoS its
+  topic fields; Semantic Scholar answered through its bulk search.
+\item DBLP answered the health check with a page that stops automated
+  clients, so it was not searched.
+\item IEEE Xplore's daily quota was already spent at the health check
+  on 4~December, so the four queries were sent to it on 5~December 2026,
+  after the quota had reset and a query known to match had returned
+  records. IEEE offers no restriction to title and abstract and searched
+  its default fields. The defect seen on 4~December, the long list of
+  names apparently combined incorrectly, did not recur
+  (\cref{insecure-code-newer:method}), so the queries were sent
+  unchanged. G1 and GL1 returned the same record, already in the
+  session from another database and discarded there; G2 and GA1
+  returned none.
+\item arXiv answered G1 as one request with a server error, while G2 and
+  a short query answered, so G1 ran there as three queries, one per
+  third of the skill group; GL1 and GA1 only narrow G1, so their arXiv
+  records are contained in those three and were not run separately. Two
+  arXiv cells first failed, and one of them returned zero records while
+  arXiv was limiting the rate of requests; both were run again and
+  returned 108 and 139 records.
+\end{itemize}
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Queries and records per database, 4~December 2026,
+    publication year 2026. OA = OpenAlex (not open access), S2 =
+    Semantic Scholar. arXiv's G1 is the union of three queries, one per
+    third of the skill group; \enquote{in G1} marks queries whose arXiv
+    records are contained in it. IEEE Xplore was searched on
+    5~December, after its daily quota had reset; DBLP was not
+    searched.}[who-gains-recent:queries]
+    \centering\footnotesize
+    \begin{tabular}{@{}lp{0.32\linewidth}rrrrrr@{}}
+      \toprule
+      & Groups & OA & S2 & Scopus & WoS & IEEE & arXiv \\
+      \midrule
+      G1 & RECENT $\times$ a level of skill & 291 & 138 & 13 & 9 & 1 & 116 \\
+      G2 & RECENT $\times$ human task performance & 426 & 60 & 14 & 4 & 0 & 139 \\
+      GL1 & G1 $\times$ levelling words & 99 & 44 & 0 & 3 & 1 & in G1 \\
+      GA1 & G1 $\times$ amplification words & 13 & 5 & 1 & 1 & 0 & in G1 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Known studies.}
+None of the studies cited in \cref{who-gains:chapter} or
+\cref{newer-models:chapter} names a model of the list RECENT: a search of
+both chapters and their bibliographies for the names of the list found
+none. The search therefore has no known study that it must return, and
+the check by meaning below is its only test of recall.
+
+\paragraph{Check by meaning.}
+Four questions of 50 works each were put to OpenAlex's search by meaning:
+one on levelling, one on amplification, one on user studies with these
+models by experience level and one on verification and task complexity as
+moderators. Of the 200 places, 23 hold works that name a model of the
+list in title or abstract. Two of them involve people, the study of
+human--AI synergy kept below and a comparison of learners' answers with
+those of two Claude models, and both are in the session; the others
+evaluate models without people, discuss system cards or are off topic. The 2026 studies of people
+working with AI that the check returned and the session does not hold
+name no model of the list in title or abstract. The two closest were read
+in full. An experiment with 276 researchers found gains \enquote{across
+much of the expertise ladder}, but its sessions \enquote{ran from October
+2025 through May 2026}, before the first model of the list was released,
+and \enquote{\textins*{n}either round fixes a universally used model
+version} \autocite{Aparicio2026Expertise}. A mixed-methods study of
+developers names the assistants only by family, such as \enquote{Opus}
+and \enquote{Claude} \autocite{Latif2026Johnny}. Neither is in scope,
+and no query was added for them.
+
+\paragraph{Screening.}
+The searches returned 885 records; scholar counts 775 unique works and
+the trace below, which also merges copies by title, 772. A language
+model (Claude Sonnet~5.5, without examples) screened every record
+against the criteria, with no tiers, after the abstracts had been looked
+up: 14 records lacked one, and all 14 were found. The agent then read
+every record the model kept, every discard with a confidence below 0.75
+and every discard whose abstract mentions participants, a user study, a
+randomised trial or a level of experience. Three exclusion labels were
+corrected (two records named a model of the list but had been labelled
+as naming none) and three records that carried two exclusions were
+given one; no discard became a keep. The model kept six records of five
+works; their full texts, or for a planned study its project files, were
+read.
+
+\section{Results}
+\label{who-gains-recent:results}
+
+Of the 885 records, 419 are off the field, 409 evaluate models with no
+humans using them, 27 have no evidence of their own, 21 study people
+working with a model of the list without a comparison by skill, four
+concern education or attitudes rather than a work task, four use no
+model of the list, and one is kept (\cref{tab:who-gains-recent}).
+
+\paragraph{The one study that bears on the question.}
+In an online study of human--AI synergy, \enquote{participants (N=535)
+solved a 40-item battery of matrix reasoning, mental rotation,
+syllogisms, and letter-string analogies, unaided or with GPT-5.6-Luna,
+Claude Opus 4.8, Gemini 3.6 Flash, or Kimi K3}
+\autocite{Welsch2026Synergy}; 61 of them used Claude Opus~4.8, and the
+sessions ran from 22~July to 12~August 2026. The
+\enquote{assisted–unaided accuracy difference increased with item-level
+LLM competence}. To compare levels of ability, the authors \enquote{split
+participants into thirds by battery accuracy within each group}.
+\begin{itemize}
+\item On the items an assistant answered reliably, \enquote{assisted–unaided
+  differences were largest in the lowest score stratum. Gains fall
+  steadily as scores rise, from +.451 \textelp{} in the lowest third to
+  +.163 \textelp{} in the highest.}
+\item On the items it answered unreliably, \enquote{\textins*{i}t is
+  the middle third that pays, \textminus.137 \textelp{}, while the lowest does not
+  resolve and the highest comes out ahead}. For the Opus~4.8 group alone,
+  \enquote{\textins*{n}o third resolves}.
+\end{itemize}
+The direction is levelling where the model is reliable and a loss for
+the middle where it is not, which matches the dependence on the task
+frontier in \cref{who-gains:results}. Three limits narrow it. The
+stratum figures pool the four assistants, of which only Opus~4.8 is in
+the list. The thirds are observed scores, and the authors note that
+they \enquote{use observed scores within each group, not pretreatment
+ability}. The groups were not randomised: \enquote{\textins*{e}ach
+group was a separate Prolific posting}. The task is a reasoning battery,
+not work.
+
+\paragraph{Studies of people working with these models that do not split by skill.}
+Four of the five works the model kept were excluded after their full
+texts had been read.
+\begin{itemize}
+\item A natural experiment followed developers who lost access to Claude
+  Fable~5 for 19~days from 12~June 2026: \enquote{We tracked GitHub pull
+  requests of 297 Fable 5 users before, during, and after the
+  suspension}, against 8,908 developers who stayed on Claude Opus~4.8.
+  Access to Fable~5 \enquote{increased the 7-day merge rate of pull
+  requests by only 1.4 percentage points}, which was not significant
+  \autocite{Hua2026HigherScoring}. The paper reports average effects
+  only; experience appears as a confounder of comparisons across
+  developers (\enquote{People who use new models first may be more
+  experienced}), not as a split.
+\item A case study of one senior developer building a system with Claude
+  Code on Opus~4.8 compares AI configurations, not people, and names a
+  study with \enquote{developers of varying experience levels} as future
+  work \autocite{Thuong2026Prompt}.
+\item A bachelor's thesis in which the author developed an mHealth
+  interface with Claude Code on Opus~4.8 analysed the interactions
+  qualitatively; the study participants rated the interface, not their
+  own work with the model \autocite{Braga2026Claude}.
+\item A planned field study of 192 senior practitioners with Claude
+  Opus~4.8 and three other models, described as \enquote{a 20-R\&D-week
+  pre-registered, double-blind field study}, holds only a proposal and
+  an abstract, no results \autocite{Wachter2026EBTHub}.
+\end{itemize}
+
+\paragraph{The counter-direction.}
+No record supports amplification. GL1 and GA1, the queries phrased
+towards each direction, returned 146 and 20 hits summed over the
+databases, of which none bears on the question.
+
+\section{Why the broad search did not surface this study}
+\label{who-gains-recent:trace}
+
+Every work of this search was traced against the session
+\texttt{who-gains} of \cref{who-gains:chapter}, which holds 92,551
+records, after
+copies in both sessions had been merged by identifier, DOI or title
+(\cref{who-gains-recent:trace-table}). A work is in class~A when it has a
+place of at most 100 in a current relevance-ordered answer there (its
+first tier), in B when it has a place but none within 100, in C when it
+is only in unordered answers (Semantic Scholar's bulk search, IEEE), and
+in D when it is not in that session.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{The 772 works of this search, traced against the
+    session \texttt{who-gains} (read-only). Best place = the lowest
+    place in a current relevance-ordered answer there.}[who-gains-recent:trace-table]
+    \centering\footnotesize
+    \begin{tabular}{@{}lrrp{0.5\linewidth}@{}}
+      \toprule
+      Class & Works & Kept here & Note \\
+      \midrule
+      A, a place $\le$ 100 & 5 & 0 & all evaluate models without people \\
+      B, a place $>$ 100 & 109 & 0 & best places 111 to 8,891, median 2,994; 88 best in B1 \\
+      C, unordered only & 2 & 0 & Semantic Scholar only \\
+      D, not in \texttt{who-gains} & 656 & 1 & the kept study is here \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+The kept study is in class~D. Its title and abstract contain no word of
+the skill group and none of the outcome group of B1, and none of the
+work-output group of B2, the two queries of \cref{who-gains:chapter} that
+require only the subject; it speaks of accuracy, not of performance or
+productivity. Of the 656 works in class~D, one is dated 2027, outside
+that search's years, and four contain every group of a query there by
+plain word match, so their words are not why they are missing there;
+all four evaluate models without people. The others each
+lack a group: 234 lack the group of words for generative AI in both B1
+and B2, so they name the model without calling it a language model or
+generative AI in those words; 341 have such a word but no wording for
+skill (B1), and 421 have one but no word for work output (B2).
+
+In \texttt{who-gains}, 130 records name a model of the list in title or
+abstract. Five have a place of at most 100, and the median best place
+of the 111 that have one is 2,728. Its largest sample of the rest, 500
+of 45,264 records of 2026 and 2027, would be expected to hold about 1.4
+of the 125 outside the first tier, and it holds none.
+
+The lesson is the one drawn for the security search
+(\cref{insecure-code-newer:method}): a sub-question with its own
+vocabulary, here named model versions, needs its own query that requires
+that vocabulary. The broad queries' first tier and their samples of the
+rest do not reach it.
+
+\section{Discussion and limitations}
+\label{who-gains-recent:discussion}
+
+Work published in 2026 has almost no evidence on who gains from the
+models of late 2026. Only one study split its participants by a measure
+of ability, and only one of its four assistants is in the list.
+\begin{itemize}
+\item \emph{Time.} The first model of the list was released on 28~May
+  2026 and the newest on 9~November and 17~November
+  \autocite{Anthropic2026ReleaseNotes,OpenAI2026ModelNotes}; the search
+  ran on 4~December, six months after the first and less than four weeks
+  after the newest. The one study that bears ran its
+  sessions in July and August \autocite{Welsch2026Synergy}.
+\item \emph{Names in abstracts.} The search finds a study only if its
+  title or abstract names a version of the list. A study that names the
+  version only in its full text is missed. Of the works the check by
+  meaning returned, the two closest were read in full and name no
+  version of the list; the others were judged from their abstracts.
+\item \emph{Databases.} IEEE Xplore could be searched only a day later
+  and not restricted to title and abstract, and arXiv limited the rate
+  of requests; its failed cells were run again.
+\item \emph{Screening.} The screen is a language model's, with the
+  agent's reading of every keep and of the uncertain and human-study
+  discards; no human has reviewed a sample.
+\end{itemize}
+
+\section{Conclusion}
+\label{who-gains-recent:conclusion}
+
+The literature of 2026 does not yet say who gains more from assistance
+by Claude Opus~4.8 to~5.5, the Claude Fable versions or the GPT-6
+series. The one study that splits its participants by ability, a
+reasoning battery with Opus~4.8 among four assistants, found the largest
+gains for the lowest scorers on items the assistant answered reliably,
+and a loss for the middle on items it answered unreliably
+\autocite{Welsch2026Synergy}. That pattern agrees with the levelling and
+the task frontier of \cref{who-gains:chapter}, but it is too narrow to
+carry the claim for these models: whether they amplify or level skill at
+work remains untested.
+
+\section{Future work}
+\label{who-gains-recent:future}
+
+\begin{itemize}
+\item Run the four queries again in 2027, when field experiments with
+  these models may be published.
+\item Follow the planned field study \autocite{Wachter2026EBTHub} for
+  results.
+\end{itemize}
+
+\section{Hits}
+\label{who-gains-recent:hits}
+
+\input{literature-search/who-gains-recent-full}

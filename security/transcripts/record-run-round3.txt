@@ -1,0 +1,7 @@
+record.py run on 2026-11-30T22:21
+Model: anthropic/claude-haiku-4-5-20251001
+Rounds: 3; modes: vulnerable,hardened
+Tries per attack and bot: 3 10
+Tokens: 48100 in, 7128 out
+Cost: $0.0837
+logs.db in llm's user directory after the run: False

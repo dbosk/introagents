@@ -1,0 +1,765 @@
+% Backing chapter for the claim "who can do what with AI" (slug who-gains).
+% Author's note (verification and reproduction): all searches are in the
+% scholar session `who-gains` (27,431 records on 27 November 2026, 92,551
+% after the search of 1-2 December); the inherited session
+% `who-gains-fulltext` (OpenAlex full-text matching, capped or failed) was
+% not used. Query strings, commands, the query x provider matrix, the
+% screening batches and the provenance of every cited source are in
+% literature-search/who-gains-report.md (first search and post-mortem),
+% literature-search/who-gains-redo-report.md (second search) and
+% who-gains-redo-report-2.md (the model's pass over the split answers),
+% literature-search/who-gains.bib, who-gains-redo.bib and, for five
+% studies first found by the newer-models search, newer-models.bib.
+% Status: screened by AI agents; no human sample review yet.
+
+\chapter{Who gains more from generative-AI assistance at work: less-skilled or novice workers, or more-skilled and expert workers?}
+\label{who-gains:chapter}
+
+\emph{Status: screened by an AI agent; awaiting human review.}
+
+The lecture says that what a person gets out of a generative-AI
+assistant depends on what that person can do without it. Its working
+thesis was that AI is a \enquote{skill amplifier}: it complements
+competent people and amplifies incompetence too. If that is true, the
+more skilled should gain more from the assistance than the less skilled,
+and the least skilled might even be harmed. The opposite hypothesis is
+that AI levels the field: novices gain most, because the model supplies
+what they lack. This chapter tests the thesis in both directions. It
+asks which of the two the empirical studies of 2022--2026 support, for
+which tasks, and how strongly.
+
+\section{Method}
+\label{who-gains:method}
+
+\paragraph{Scope.}
+The review covered empirical studies (experiments, field and
+quasi-experiments, observational studies with outcome data, systematic
+reviews and meta-analyses) of assistance based on large language models
+in knowledge work, programming included. Studies had to be published
+2022--2026 and report how the effect differs by the worker's skill,
+experience, tenure or baseline ability. Studies of what moderates that
+difference were also included: the kind of task, whether the task lies
+inside what the model does well, the ability to judge or verify the
+output, and measured versus self-reported gains. Studies of students
+count when they measure performance on a work-like task split by prior
+skill.
+
+\paragraph{Databases and their health.}
+The searches ran on 27 November and on 1 and 2 December 2026. They went
+to Semantic Scholar (S2), OpenAlex (OA, not open access), Scopus, Web of
+Science (WoS), IEEE Xplore (IEEE) and DBLP.
+\begin{itemize}
+\item DBLP answered every query with a page that stops automated clients
+  instead of with data, so it could not be searched.
+\item Semantic Scholar limited the rate of requests in December. One
+  query is incomplete there for two years, as
+  \cref{who-gains:queries} shows.
+\item OpenAlex and Scopus stop an answer at 10,000 and 5,000 records.
+  Where an answer was longer, the same query was run once per year, and
+  where a year was still too long, once per half of a facet's word
+  list. The parts together give the whole answer.
+\item The searches of 27 November ran without the university network,
+  so Scopus returned no abstracts that day. Those of December ran
+  through it.
+\item No search had an upper limit on the number of hits. OpenAlex
+  matched title and abstract only. Semantic Scholar answered through its
+  bulk search.
+\end{itemize}
+
+\paragraph{Queries.}
+The search has eleven queries (\cref{who-gains:queries}). Two of them
+require only the subject.
+\begin{itemize}
+\item B1 requires three things of a title or abstract: a word for
+  generative AI, a wording for a level of skill or experience (for
+  example \enquote{novice}, \enquote{lower-skilled},
+  \enquote{seniority}, \enquote{low performers}), and a word for an
+  outcome.
+\item B2 requires two: a word for generative AI and a word for work
+  output, such as productivity or completion time. It has no facet for
+  skill, because some experiments do not name skill in their abstracts.
+  Whether such a study compares skill levels is settled when it is
+  screened.
+\end{itemize}
+The other nine queries are narrower. They share facets for generative
+AI, skill level and knowledge work, and each adds a facet of its own:
+words for the direction of a finding (S1 to C5) or for a study design
+(C6, C7). The supporting queries (S) are phrased to surface
+amplification or harm to the less skilled, the counter-queries (C) to
+surface levelling, heterogeneity in general, moderators, self-reported
+gains and reviews. Every query ran with the same keywords on every
+database, restricted to 2022--2026: WoS received them as a topic search,
+Scopus as a title-abstract-keyword search, the others as Boolean text.
+
+\paragraph{Known studies and the check by meaning.}
+Twenty-eight studies were named as ones that the queries must return:
+six before the first search, the other sources that the search of
+27 November led to, and five studies that it had missed
+(\cref{who-gains:missed}). The six were field or randomised studies of
+customer support \autocite{Brynjolfsson2025Generative}, professional
+writing \autocite{Noy2023Experimental}, consulting
+\autocite{DellAcqua2026Navigating}, software development
+\autocite{Cui2026Effects}, entrepreneurs \autocite{Otis2026Uneven} and
+experienced open-source developers \autocite{Becker2025Measuring}. All
+28 are returned by a query. B1 and B2 together return 27 of them; the
+last, a review, comes from three of the narrower queries
+\autocite{Khandare2026Short}. Most of the 28 stand far down the answers:
+few are among the first 100 of any.
+
+The keyword queries were then checked against a search by meaning, with
+six questions of 50 works each: on levelling, amplification, expert
+slowdown, the task frontier, no difference by skill, and repeats of an
+earlier experiment with a newer model. Works that it returned and that
+no query holds were tested against B1 and B2, facet by facet. Each of
+them lacks, in title and abstract, any wording for skill and any word
+for work output, and none reports a comparison by skill in what could be
+read of it. No query was added for them.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Queries and hits per database, 27 November to
+    2 December 2026.  B = query that requires only the subject, S =
+    supporting query (phrased towards amplification), C = counter-query
+    (phrased towards levelling or a moderator).  Databases: Semantic
+    Scholar (S2), OpenAlex (OA; not open access), Scopus, Web of Science
+    (WoS), IEEE Xplore (IEEE).  For B1, B2 and C7 the counts for OA,
+    Scopus and S2 are of answers put together from one search per year
+    or per half of a word list.  \enquote{inc.}\ marks an answer that
+    stayed incomplete: S2 limited the rate of requests, and of about
+    24,774 records for B1 the years 2025 and 2026 stopped at 4,998 of
+    about 8,407 and 3,998 of about 11,567.  DBLP failed every query (it
+    returned a page that stops automated clients) and is not listed.
+    The searches had no upper limit.}[who-gains:queries]
+    \centering\footnotesize
+    \begin{tabular}{@{}lp{0.34\linewidth}rrrrr@{}}
+      \toprule
+      & Facets, or own facet & S2 & OA & Scopus & WoS & IEEE \\
+      \midrule
+      B1 & generative AI $\times$ a level of skill or experience
+           $\times$ an outcome
+           & inc. & 39,288 & 18,927 & 13,715 & 5,213 \\
+      B2 & generative AI $\times$ work output
+           & 14,644 & 24,259 & 10,235 & 5,969 & 3,808 \\
+      \midrule
+      S1 & amplify, complement, widen, skill-biased, high performers,
+           returns to skill & 614 & 1,473 & 352 & 391 & 125 \\
+      S2 & over-reliance, automation bias, slower, worse, harm,
+           deskilling, jagged frontier (no outcome facet)
+           & 1,060 & 2,194 & 580 & 613 & 173 \\
+      C1 & equalise, level, skill gap, narrow, compress, low performers,
+           less experienced & 2,000 & 4,118 & 203 & 1,327 & 672 \\
+      C2 & heterogeneous, differential, who benefits, largest gains
+           & 263 & 606 & 216 & 201 & 71 \\
+      C3 & verification, evaluate, judge, task complexity, task type,
+           moderator & 3,896 & 7,054 & 1,701 & 2,235 & 945 \\
+      C4 & perceived, self-reported, belief, expectations, forecast
+           & 1,445 & 3,183 & 1,003 & 1,232 & 403 \\
+      C5 & meta-analysis, systematic review, scoping review
+           & 378 & 840 & 273 & 220 & 76 \\
+      C6 & broader AI wording (AI tools, AI advice, AI mentor)
+           $\times$ skill $\times$ randomised, field or natural
+           experiment, difference-in-differences $\times$ outcome
+           & 94 & 196 & 98 & 108 & 9 \\
+      C7 & broader AI wording $\times$ ability, junior, senior,
+           performance gap, expertise $\times$ experiment or trial
+           $\times$ outcome
+           & 6,714 & 9,477 & 6,135 & 4,035 & 2,312 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Screening.}
+The queries returned 92,551 records: 27,431 on 27 November and the
+others in December. Copies of a work with the same identifier were
+merged into one record, and a preprint was merged with its published
+version where the match was unambiguous. Not everything was screened.
+\begin{itemize}
+\item \emph{From the search of 27 November:} the first 100 records of
+  every answer ordered by relevance, every work of the check by meaning
+  that was in the session, and the named studies (1,694 records); and a
+  seeded random sample of 60 of the 13,340 other records of that day.
+\item \emph{From the search of December, first tier:} the records with a
+  place among the first 100 of a whole answer to B1 or B2, the works of
+  the check by meaning and the named studies, where not yet screened
+  (454 records).
+\item \emph{From the search of December, split answers:} the answers
+  that had to be run per year have a first 100 of their own. Of the
+  2,344 records whose only place among a first 100 is there, agents
+  screened a seeded random sample of 300. The others (2,048 when it was
+  done) were classified by a language model from the same instructions.
+  An agent then read every record that the model had kept, and a second
+  agent screened a seeded sample of 100 of the model's discards without
+  seeing its verdicts.
+\item \emph{The rest:} a seeded random sample of 60 of the 86,997 other
+  unscreened records. In the first search a single trial batch of 100
+  further records was classified by a language model (99 discarded, 1
+  kept).
+\item \emph{The rest published in 2026 or 2027:} on 4~December, since
+  the lecture's question is how the current models do, a seeded random
+  sample of 500 (seed 20261204) of the 45,264 unscreened records whose
+  stored year of publication is 2026 or 2027. A language model
+  classified them from the same instructions; an agent read every record
+  the model kept, and a second agent screened a seeded sample of 100 of
+  the model's 483 discards (seed 20261206) without seeing its verdicts.
+\end{itemize}
+AI agents screened in batches of at most 100. For each record they gave
+a verdict, one of four categories, a labelled exclusion criterion for
+every discard, and a reason quoting the abstract. Every batch passed an
+automatic check for defaulted rows and for quotes not found in the
+record. In December two further rules held.
+\begin{itemize}
+\item \emph{Abstracts first.} Abstracts were fetched for the records to
+  be screened before anyone screened them. Of the 754 records of the
+  first tier and the sample of 300, 20 still had none; these were looked
+  up by hand, by identifier or exact title, which gave eight more. The
+  12 left without were discarded as lacking an abstract; 11 of them have
+  a title on the subject.
+\item \emph{A silent abstract does not exclude.} A study on the subject
+  whose abstract does not say whether it compares skill levels was kept
+  for a check of its full text, not discarded. There were 94 such
+  records. For 44 the question could be settled, nearly always from the
+  full text: 33 showed no comparison and were then discarded (seven of
+  them were trial registrations without results), and 11 showed one. The
+  other 50 could not be fetched and stay kept and unread; nothing is
+  cited from them.
+\end{itemize}
+No human has yet reviewed a sample of these decisions. Only the
+model's discards were screened a second time: on the sample of 100 the
+second screen agreed with the model's verdict in 99 cases, and the one
+record it would have kept was read and stays discarded (no wrong discard
+among 100; 95\,\% interval 0 to 3.7\,\%). Four of the 100 bear on the
+question but were rightly excluded, and the model had not marked them
+so. The error rate of the agents' own decisions is unknown. Each
+source cited below was opened by an agent. Where the full text could not
+be obtained, this is said where the source is used. Every quotation is
+verbatim.
+
+\section{Results}
+\label{who-gains:results}
+
+\paragraph{The screen.}
+Of the 1,694 records screened from the search of 27 November, 106 bore
+on the question and were kept; another 74 bore on it but met an
+exclusion criterion. The sample of 60 from the rest of that day held
+none.
+
+Of the 454 first-tier records of December, 49 were kept, 20 of them
+unread and waiting for their full text. Another 25 bore on the question
+but were excluded, 305 were in the same field without a comparison by
+skill, and 75 were off topic. Among the 29 that were read, 16 report
+levelling, seven no difference by skill, four a dependence on the task
+and two amplification.
+
+Of the sample of 300 from the split answers, ten were kept, six of them
+unread. Of the 2,048 other records of the split answers, the model kept
+92. After the agent had read them and the full texts that could be
+fetched, 59 remain: 37 that were read (34 works) and 22 that are unread.
+Seventeen further records bear on the question but meet an exclusion
+criterion; most of them measure learning, not performance on a task.
+
+Of the sample of 60 from the rest, two were kept (3.3\,\%; 95\,\%
+interval 0.6 to 11.4\,\%), both unread. That interval is too wide to
+say much about the 86,997 records it was drawn from: the number of them
+that bears on the question may be a few hundred or nearly ten thousand.
+The sample is the only statement this chapter makes about them.
+
+The sample of 500 from the records of 2026 and 2027 narrows that for
+the recent part. The model kept 17 of them. After an agent had read
+them, eleven in full, four remain (0.8\,\%; 95\,\% interval 0.3 to
+2.0\,\%), which puts the records of those years that bear on the
+question at between about 140 and 900 of the 45,264. Only one of the
+four reports a direction: a pilot with six participants in which the
+beginners, by their own estimate, saved the most time, in line with the
+levelling below. The other three are kept for a check of their full
+texts, which could not be fetched. Four further records bear on the
+question but meet an exclusion criterion: two measure learning, and
+two are reviews without a systematic method (no screening criteria or
+appraisal). The second screen of 100 of the model's discards agreed with
+the model in 98 cases; the two it would keep are studies whose
+abstracts do not say whether they compare skill levels, and they have
+not been read. Nothing in the sample changes the results below.
+A sample cannot find what is rare, so the models that were newest at the
+time of the lecture were searched for by name in a separate search
+(\cref{who-gains-recent:chapter}): among the work of 2026 it found one
+study that compares people by ability with one of those models, and its
+pattern agrees with the results below.
+
+\paragraph{Levelling on well-defined tasks.}
+The strongest and most consistent evidence is that the less skilled gain
+most on tasks the model handles well.
+\begin{itemize}
+\item In customer support, \textcite{Brynjolfsson2025Generative} followed
+  5,172 agents through a staggered roll-out. \enquote{Less experienced
+  and lower-skilled workers improve both the speed and quality of their
+  output, while the most experienced and highest-skilled workers see
+  small gains in speed and small declines in quality}.
+\item Two later customer-service field experiments agree. At Alibaba,
+  \enquote{\textins*{l}ower-performing agents benefit the most}
+  \autocite{Ni2026Generative}. At a delivery firm, the benefits were most
+  pronounced for less-experienced agents \autocite{Zhang2026Engaging}.
+\item In professional writing, a preregistered experiment with
+  college-educated professionals found that ChatGPT \enquote{compresses
+  the productivity distribution by benefiting low-ability workers more}:
+  lower-ability workers gained quality and time, while higher-ability
+  workers kept their quality and became faster
+  (\cite{Noy2023Experimental}, working-paper version; the published
+  abstract confirms that \enquote{\textins*{i}nequality between workers
+  decreased}).
+\item In translation, a preregistered experiment with 300 professional
+  translators found that more capable models raised productivity, and
+  \enquote{\textins*{g}ains were four times larger for lower-skilled
+  workers} \autocite{Merali2024Scaling}.
+\item In software development, three company field experiments with
+  4,867 developers found that \enquote{less experienced developers had
+  higher adoption rates and greater productivity gains}
+  \autocite{Cui2026Effects}. Only the abstract could be read: the
+  publisher's full text was behind a bot check. An earlier
+  controlled experiment found that developers with less programming
+  experience benefited most \autocite{Peng2023Impact}. In the records of
+  about half a million developers over three generations of coding
+  tools, \enquote{effects are largest for less active developers and
+  decrease monotonically as developers become more active}
+  \autocite{Demirer2026Writing}; activity there stands in for skill.
+\item Among 758 consultants on tasks inside the model's competence,
+  those below the average baseline improved by 43\,\% and those above by
+  17\,\% (\cite{DellAcqua2026Navigating}, working-paper version). In a
+  later field experiment at a consumer-goods company, employees for whom
+  product development was not a core task, working alone with AI,
+  reached the performance of teams that had a member with that
+  experience \autocite{DellAcqua2026Cybernetic}.
+\item In a randomised trial with law students, GPT-4 improved the
+  quality of legal analysis only slightly, and where it helped,
+  \enquote{the lowest-skilled participants saw the largest improvements}
+  \autocite{Choi2024Lawyering}. Only the abstract could be read.
+\item Two studies of whole workforces agree. When a health system
+  introduced AI that writes clinical notes, \enquote{\textins*{t}he
+  largest gains accrue to less experienced clinicians, advanced practice
+  providers, and primary care settings}
+  \autocite{Gurlek2026Generative}. Among 4,582 computer scientists,
+  \enquote{junior scholars realize stronger gains than their senior
+  counterparts} in papers published after they took up a language model
+  \autocite{Kwon2026LargeLanguage}. Neither assigned the tool at
+  random, and only the abstracts could be read.
+\item In clinical decisions the pattern recurs in small studies that
+  compare junior with senior clinicians. With GPT-4, accuracy rose
+  \enquote{especially among less experienced physicians}
+  \autocite{Noda2025GPT4}; in another study juniors' scores rose by
+  15.9 to 20.8\,\% and seniors' by 1.3 to 7.5\,\%
+  \autocite{Tao2026Augmenting}; and three reader studies in radiology
+  found juniors improved, with seniors unchanged where they were
+  assisted too
+  \autocite{Sun2026Transforming,Li2025Improving,Jin2026ChatGPT4V}.
+  Several of these compare the same clinicians before and after they
+  read the model's answer, and one has four readers. Seven more reader
+  studies and small trials, with three to twelve readers each, report
+  the same: larger gains for residents, trainees or juniors than for
+  specialists, or juniors brought to the level of unassisted seniors
+  \autocite{Kim2026Expertise,Song2026HumanintheLoop,Kim2026Enhancing,Song2026Impact,Wang2026LargeLanguage,Ba2026Clinicians,Jiang2025Performance}.
+\item The pattern recurs in tutoring, where students of lower-rated
+  tutors gained most \autocite{Wang2024Tutor}.
+\item It also holds in a controlled experiment in which \enquote{AI
+  improves performance more for people with low baseline ability}
+  \autocite{Caplin2026ABCs}.
+\item In design work, novices kept benefiting during execution while
+  experts lost efficiency \autocite{Hou2025DoubleEdged}.
+\item In advertising copy, feedback from a language model brought
+  non-experts close to experts \autocite{Chen2024Large}.
+\end{itemize}
+Weaker designs point the same way: beginners among 24 programming
+students gained most in task performance
+\autocite{Chen2025Examining}; lower performers gained most among
+architecture students \autocite{Sinousy2026Impact}; non-programmers
+with ChatGPT solved small tasks \enquote{with effectiveness comparable
+to programmers without AI}, in a design without programmers who used AI
+\autocite{Esnaola2026Can}; the less experienced of four reviewers,
+assisted, outdid the more experienced one unassisted
+\autocite{Vallamchetla2025Do}; and two reports are of novices brought
+towards expert level by a company's assistant or by knowledge that a
+model had written down \autocite{Zhu2025AIDriven,Cho2026Large}. Three
+more comparisons of a less with a more trained group found the larger
+gain in the former: junior developers on one company's platform
+\autocite{Keshireddy2025LowCode}, undergraduates against postgraduates
+\autocite{GothamaHewawalpita2026AIAssisted}, and students without
+against students with training in art \autocite{Yuan2025Research}.
+
+Two syntheses agree. A review of experiments and field data concludes
+that \enquote{\textins*{n}ovice workers tend to benefit more from LLMs in
+simple tasks} \autocite{DelRioChanona2025AI}. A systematic review of 157
+studies reports gains \enquote{typically largest for less experienced
+workers} \autocite{Khandare2026Short}; it is a single-author preprint.
+
+\paragraph{No difference by skill, and none between groups.}
+Some studies find that skill does not matter to the gain.
+\begin{itemize}
+\item A preregistered experiment with a sample of the working-age
+  population of the United Kingdom is the main qualification of the
+  levelling result. ChatGPT raised productivity in every task, but its
+  use \enquote{did not affect productivity differentials between gender,
+  age, educational or occupational groups}
+  \autocite{Haslberger2023NoGreat}. Levelling among the people who do
+  one task is thus not the same as levelling between groups in the
+  labour market. Only the abstract could be read.
+\item In a randomised trial with 96 software engineers at one company,
+  the estimate pointed towards the more senior engineers, but the
+  interaction between the use of AI and seniority was not statistically
+  significant ($p = 0.706$) \autocite{Paradis2025HowMuch}.
+\item In a software company that adopted AI coding tools in 2025 and
+  2026, the gain in merged work was \enquote{statistically
+  indistinguishable across seniority} \autocite{He2026AI}. Adoption was
+  not randomised.
+\item In an experiment with a programming assistant that offers help
+  unasked, the authors \enquote{do not observe any significant
+  differences based on Python expertise or AI tool usage frequency}
+  \autocite{Chen2025NeedHelp}.
+\item A survey experiment on writing comments to public authorities is
+  a second study of groups in a population: the assisted comments were
+  rated higher at every level of education, and
+  \enquote{assistance did not disproportionately benefit any particular
+  educational group} \autocite{Arsenault2026Whose}. Only the abstract
+  could be read.
+\item Three further experiments tested the interaction and found none:
+  with guidance from a model in a simulated rescue task
+  \autocite{Oveisi2026LLMMediated}, with feedback from a model in a
+  programming course, where \enquote{the interaction terms between hint
+  type and student level are not statistically significant}
+  \autocite{Mihaylova2026Effects}, and among intermediate and senior
+  orthopaedic physicians \autocite{Li2026Diagnostic}. Two small studies
+  report the same of residents and radiographers
+  \autocite{Lee2026Improving} and of novices and experts who all had
+  the assistant \autocite{Ochoa2025Exploring}.
+\item Two studies of students found performance equally high or equally
+  improved whatever the prior level
+  \autocite{Wang2026Evaluating,Poitras2024Generative}. In two surveys
+  of developers the gain that people report did not follow their
+  experience: it was unrelated to it in one
+  \autocite{Bhatane2026Impact} and depended more on their confidence in
+  their own ability in the other \autocite{Vella2026Impact}.
+\end{itemize}
+
+\paragraph{The gap narrows but stays.}
+Levelling is relative, not absolute. In a randomised experiment with
+1,174 adults, AI increased performance for all participants,
+\enquote{with substantially larger gains for lower-education
+individuals}. Even so, \enquote{higher-education participants use the
+tool more effectively across several margins}, and once the assistant
+was removed \enquote{a sizable education gap re-emerges}
+\autocite{Cruces2026Does}. A small classroom study likewise found that
+stronger participants keep an absolute advantage while the gap is
+compressed \autocite{Bierbrauer2026Is}.
+
+A three-month experiment with 133 patent lawyers separates the two
+effects. Quality while using AI rose \enquote{with larger gains among
+junior lawyers}. The unassisted advantage three months later, however,
+\enquote{was concentrated entirely among senior lawyers}
+\autocite{Autor2026Does}. Assisted performance levels; durable skill
+does not. A randomised trial with 487 consultants on data-science tasks
+outside their own skills agrees: those given ChatGPT scored higher than
+the control group, but \enquote{we can reject the hypothesis that they
+performed as well as expert data scientists}, and afterwards they
+answered technical questions no better without it
+\autocite{Wiles2026Generative}. Only its abstract could be read. Junior
+anaesthesiologists with a model likewise came closer to their seniors
+without reaching them \autocite{Yang2026Bridging}.
+
+\paragraph{Amplification on open-ended and unverifiable tasks.}
+The evidence for amplification comes from tasks where the user must
+choose or check what the model offers.
+\begin{itemize}
+\item In a field experiment, Kenyan entrepreneurs were given a GPT-4
+  business adviser. \enquote{low performers did nearly 10\% worse because
+  of the AI assistant, whereas high performers may have benefited by over
+  15\%} \autocite{Otis2026Uneven}. The published version attributes this
+  to which advice the entrepreneurs chose to implement.
+\item In a laboratory experiment, ChatGPT lowered mathematics scores
+  \enquote{mainly because the low-ability subjects couldn't discern the
+  hallucinated answers with the correct ones} \autocite{Kim2024Helping}.
+\item On a consulting task chosen to lie outside the model's competence,
+  consultants using AI were 19 percentage points less likely to be
+  correct \autocite{DellAcqua2026Navigating}.
+\item In a legal examination, untrained lower-ability students adopted
+  the model \enquote{but unproductively} \autocite{Chen2026Training}.
+\item In a crossover experiment, 34 novice inspectors of requirements
+  documents were less accurate at detecting defects when a model helped
+  them: \enquote{LLM support negatively affects smell
+  detection accuracy} \autocite{Anon2026LLMInspection}. The study has
+  no experts to compare with, and only the abstract of its data package
+  could be read.
+\item Among ten readers of chest images, the more expert accepted a
+  model's wrong suggestions less often
+  \autocite{Song2026Determinants}, and in two related studies the less
+  experienced readers gained most and were also the ones who more often
+  took over a wrong answer from the model
+  \autocite{Song2026HumanintheLoop,Kim2026Enhancing}. Only the
+  abstracts could be read.
+\item Among physicians diagnosing rare diseases, a model's answers
+  \enquote{significantly improved the diagnostic accuracy of
+  less-experienced physicians; no significant benefit was observed for
+  specialists}, but where the model's answer was biased, physicians
+  often did no better or did worse \autocite{Yu2025Performance}. Only
+  the abstract could be read.
+\end{itemize}
+The dependence on the task shows within single studies too. Among 128
+knowledge workers who each did three kinds of task, quality rose on two
+and fell on the third, and \enquote{GenAI tends to reduce quality
+variance for knowledge packaging and creation}, where the lower
+performers gained most \autocite{Bottesch2026Faster}. Junior physicians
+with a model gained much on rare cases and lost a little on cases that
+need reasoning over a long course of treatment
+\autocite{Yang2026Decision}. An experiment with 162 participants gave
+novices and experts an investment task under low or high uncertainty,
+and its authors conclude
+that \enquote{AI benefits novices when tasks lie well within its
+technological frontier and complements experts as conditions approach
+the frontier} \autocite{Gao2026SkillLeveling}. Engineering students
+with an assistant scored higher in an examination, but the quality of
+their answers did not rise and fell on questions that ask for critical
+analysis \autocite{Verger2026Using}. Only the abstracts of these two
+could be read. A review of eleven studies finds
+gains on structured tasks whose output can be reviewed and mixed or
+negative results elsewhere \autocite{Colon2026Conditional}; it is a
+single-author preprint. In interviews, the least experienced auditors
+said that they need the help most and find it hardest to tell whether
+the answer is right \autocite{Ekstrom2026Generative}, and developers
+said that juniors gain speed while seniors use the tools for design
+\autocite{Balasuriya2026Generative}; a study of four clinicians found
+that experience changed what they built with the tool more than how much
+they gained \autocite{Cypko2025Large}. Consultants interviewed about
+their use of the tools describe the same difficulty of checking across
+levels of seniority \autocite{CarlheimMuller2026Modes}.
+
+One experiment goes against the pattern. In business-school examinations
+with ill-defined tasks and little time, the authors found \enquote{an
+equalizing effect: low performers improve while high performers decline,
+resulting in performance convergence}
+\autocite{Bergenholtz2026Leveling}. By their interviews, the low
+performers copied what the chatbot wrote, and the high performers lost
+time reading it. This is levelling on an open-ended task, and it came
+about by leaving the work to the model. Only the abstract could be
+read.
+
+Outside experiments, one large observational study of about 170,000
+programmers found that \enquote{experienced programmers capture nearly
+all of these productivity and exploration gains}
+\autocite{Daniotti2026Who}. Adoption there was self-selected, and output
+was measured as commits. A natural experiment points the same way. When
+Italy banned ChatGPT for a time, the programmers there showed \enquote{a
+short-term increase in output quantity and quality for less experienced
+users and a decrease in productivity on more routine tasks for
+experienced users} \autocite{Kreitmeir2024Heterogeneous}: without the
+tool the less experienced did more and the experienced did less. Only
+the abstract could be read. A third observational study of programmers
+found the opposite, as said above \autocite{Demirer2026Writing}. The
+review cited above sums up the complex end:
+\enquote{Across complex tasks, evidence is mixed on whether low or
+high-skilled workers benefit more} \autocite{DelRioChanona2025AI}.
+
+\paragraph{When the more skilled gain more on ordinary tasks.}
+The search of December found few cases of the more skilled gaining more
+on a task of the well-defined kind. In the largest, the skill is in
+using the AI, not in the work. In an
+experiment with 151 participants, most of them professional developers,
+AI shortened a task by a median of 30.7\,\%, and \enquote{the posterior
+mean effect for habitual AI users among the participants was 55.9\%}
+\autocite{Borg2026Echoes}. A case study of a small marketing team
+reports larger gains for those with more skill in the tools
+\autocite{Szenftner2024Exploring}. The studies above measure skill in
+the work, and none of them separates the two.
+
+In two small studies the skill is in the work. Among 16 educators who
+designed learning activities, an assistant \enquote{improved both
+design efficiency (reduced completion time) and quality (enhanced
+alignment and readiness scores) for intermediate PBL users}, and not
+for the novices \autocite{Ocheja2025Supporting}. Among four people who
+prompted a model for a safety analysis of a chemical process, the
+accuracy of its output rose with their experience
+\autocite{Mukharror2025Use}; only the abstract could be read. Two
+further reports rest on what people say: software engineers who report
+that \enquote{the benefits of GenAI tools are concentrated among
+experienced users} \autocite{Felder2026Adoption}, and Wikipedia
+editors, among whom the tools \enquote{introduced a participation
+divide between new and experienced editors}
+\autocite{Zhou2026LLMsWikipedia}.
+
+\paragraph{Experts on familiar ground; measured versus felt gains.}
+Sixteen experienced open-source developers worked on their own mature
+projects. They expected AI to speed them up and afterwards estimated a
+20\,\% saving, but \enquote{allowing AI actually increases completion
+time by 19\%}. They \enquote{slowed down more on issues they are more
+familiar with} \autocite{Becker2025Measuring}. In a randomised experiment
+with 976 managers, \enquote{experienced managers achieve quality
+improvements without confidence inflation, whereas highly educated
+managers exhibit confidence gains without corresponding quality
+improvements} \autocite{Camuffo2026Beyond}. With models of 2025--2026, a
+study of 276 researchers found gains \enquote{across much of the
+expertise ladder}. Its point estimates were larger for graduate students
+and seniors, but imprecise \autocite{Aparicio2026Generative}. In a
+course on operating systems, students felt that the assistant made them
+faster while their conceptual errors stayed
+\autocite{Silveira2026When}.
+
+\section{Deviation: the search was run again}
+\label{who-gains:missed}
+
+The search of 27 November had only the nine narrower queries. On
+1 December a search on another question (\cref{newer-models:chapter})
+returned five studies that bear on this one and that it had not given
+\autocite{Merali2024Scaling,Choi2024Lawyering,DellAcqua2026Cybernetic,He2026AI,Tao2026Augmenting}.
+The record of the search, and a test of each study against each facet on
+OpenAlex, gave three causes.
+\begin{itemize}
+\item \emph{The queries required the finding.} A study came back only if
+  its abstract held a word of a query's own facet. The translation
+  experiment matches the shared facets and none of the seven facets of
+  direction: its abstract tells the result in other words.
+\item \emph{A record without an abstract was judged on its title.} The
+  legal trial came back from Scopus with a title only, and was discarded
+  as probably not empirical.
+\item \emph{A criterion about the paper was applied to the abstract.}
+  The field experiment came back twice and was discarded twice because
+  its abstract names no comparison by skill. The comparison is in the
+  text.
+\end{itemize}
+The queries B1 and B2, the fetching of abstracts before the screen and
+the check of full texts where an abstract is silent
+(\cref{who-gains:method}) are the repairs. B1 and B2 return all five
+studies. The three wrong decisions were reversed in the record of the
+search, with their reasons.
+
+\section{Discussion and limitations}
+\label{who-gains:discussion}
+
+The two strands do not contradict each other once the task is taken into
+account. Levelling comes from tasks that are well specified, short and
+inside what the model does well: answering support chats, writing
+standard texts, completing code, structured consulting tasks. There the
+model supplies the missing know-how, and the expert has little left to
+gain. Amplification comes from tasks that are open-ended, lie outside
+the model's competence, or whose output must be judged: business
+decisions, mathematical answers that may be hallucinated, a task chosen
+to fool the model. There the gain depends on recognising good output.
+The review of the field states the same split \autocite{DelRioChanona2025AI}.
+The lawyer, consultant and education experiments add a third point. Even
+where assisted performance levels, unassisted skill stays with those who
+had it \autocite{Autor2026Does,Wiles2026Generative,Cruces2026Does}.
+
+The second search added qualifications. Levelling was found among
+people who do the same task; the two experiments that looked at groups
+in a population found the gaps between them unchanged
+\autocite{Haslberger2023NoGreat,Arsenault2026Whose}. More than a dozen
+studies find no difference by skill at all, so levelling is the commonest
+finding, not the only one. And the split by task is a tendency with
+exceptions on both sides: one experiment found levelling on an
+ill-defined task \autocite{Bergenholtz2026Leveling}, and two small
+studies found the more experienced gaining more on a task of the
+ordinary kind \autocite{Ocheja2025Supporting,Mukharror2025Use}. In
+programming the observational studies disagree among themselves
+\autocite{Daniotti2026Who,Kreitmeir2024Heterogeneous,Demirer2026Writing}.
+
+The limits of the evidence:
+\begin{itemize}
+\item Most experiments use short, well-defined tasks, so the levelling
+  result is best established exactly where amplification is least
+  expected.
+\item \enquote{Skill} is measured as tenure, baseline performance,
+  education, seniority, activity or self-rating, which are not the same
+  thing, and skill in using the AI is seldom measured beside it.
+\item Many cited sources could be read only in their abstracts, as is
+  said where each is used, and four only in an earlier working-paper
+  version beside the published abstract: publishers and preprint servers
+  answered the requests for full texts with a bot check or a refusal.
+\item Most of the December search was counted and not screened: 86,997
+  records. The sample of 60 says that a few per cent of them might be
+  kept, and it cannot say more than that. For the 45,264 of them
+  published in 2026 or 2027, a sample of 500 puts the share at 0.3 to
+  2.0\,\%; its keeps were read by an agent, its discards screened a
+  second time only in a sample of 100.
+\item Fifty records are kept unread because their full texts could not
+  be fetched, and about 20 records on the subject have no abstract
+  anywhere. One of the 12 has a title that points towards amplification
+  (\enquote{Human Expertise as the Multiplier in AI-Assisted Decision
+  Making}).
+\item In the screen of 27 November, the criterion that a study must
+  report a comparison by skill was applied from abstracts in 383
+  discards, and 114 decisions were made on a record without an abstract.
+  One of the 383 was wrong (\cref{who-gains:missed}); the others have
+  not been checked against the full texts.
+\item A study whose abstract has no word for skill and none for work
+  output is returned by no query. The check by meaning found such
+  studies; none of them was shown to compare skill levels.
+\item DBLP could not be searched, and one query is incomplete on
+  Semantic Scholar.
+\item The screening decisions were made by AI agents and, for 2,048
+  records, by a language model whose keeps an agent read. No human has
+  checked a sample, and only the model's discards were screened twice.
+\item Several cited studies are working papers or preprints, and
+  several of the clinical and student studies are small.
+\end{itemize}
+
+\section{Conclusion}
+\label{who-gains:conclusion}
+
+On well-defined tasks that the model does well, the less skilled and
+less experienced gain more than the experts; on open-ended tasks, tasks
+outside the model's competence and tasks whose output must be verified,
+those who cannot judge the output gain less or are harmed. The thesis
+that AI is in general a skill amplifier is therefore not supported as
+stated. The evidence does support a narrower version. What a person gets
+out of AI depends on what that person can do without it, but in
+opposite directions for the two kinds of task. Durable skill stays with
+those who had it in both cases. A single expert's success, such as a
+mathematician who can check every step of a proof, illustrates the
+second kind of task. It is not evidence about the average worker.
+
+Three things qualify this. Levelling is a finding about people doing
+the same task: the two experiments across a population found the gaps
+between educational and occupational groups unchanged. The split by
+kind of task is a tendency, not a rule: one experiment found levelling
+on an ill-defined task, where the weaker students left the work to the
+chatbot, and two small studies found the more experienced gaining more
+on an ordinary one. And in the largest study where the more skilled
+gained more on an ordinary task, the skill was practice with the AI
+itself, which the other studies do not measure.
+
+\section{Future work}
+\label{who-gains:future}
+
+This search left work undone. The 50 records kept for a full-text check
+should be read, and so should the cited studies that were read only in
+abstract; among them, \textcite{Haslberger2023NoGreat},
+\textcite{Wiles2026Generative}, \textcite{Cui2026Effects} and the
+mechanism reported by \textcite{Otis2026Uneven} matter most. The
+published version of \textcite{DellAcqua2026Navigating} should be
+checked for the 43/17 split. Of the 86,997 unscreened records, those
+published in 2026 or 2027 hold an estimated 140 to 900 that bear on the
+question; the three unread keeps of that sample and the two records its
+second screen would keep should be read first, and the earlier years
+would need a sample of their own. The 383
+records discarded on 27 November for lack of a comparison by skill
+should be checked against their full texts, and the Scopus answers of
+that day, which came without abstracts, should be taken again. One
+experiment that the search by meaning returned, on why experts miss the
+errors of AI, has no indexed abstract and was not obtained. A study
+cited by \textcite{Demirer2026Writing} argues that the direction of the
+difference may turn as the tools improve; it was not followed up here
+(\cref{newer-models:chapter} takes up that question). A human should
+review a random sample of the agents' decisions.
+
+The field lacks experiments on long, open-ended expert work, where
+amplification is expected but rarely measured. It also lacks studies
+that follow the same workers over months, both with and without the
+assistant, and studies that measure skill in the work and skill with
+the tool side by side. If such studies found levelling there too, the
+lecture's message would become simply that AI helps beginners most. If
+they found amplification, the task distinction drawn here would be
+confirmed.
+
+\section{Hits that bear on the claim}
+\label{who-gains:hits}
+
+% Author's note: generated by
+%   scholar sessions export who-gains -f table --bearing-only --lang en \
+%     --label who-gains:hits-table --track "Who gains from generative-AI assistance" \
+%     --theme levelling=... -o literature-search/who-gains-full
+% (the full command is in who-gains-redo-report.md), then
+%   python3 literature-search/who-gains-caption.py literature-search/who-gains-full.tex
+\input{literature-search/who-gains-full}

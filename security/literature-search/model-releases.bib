@@ -1,0 +1,314 @@
+% Vendor sources for the "newest public model" column of tab:gains-when
+% (contents.nw, Table 1.3). Each entry backs one or more release dates
+% or availability statements; the report beside this file
+% (model-releases-report.md) says which row each one serves.
+% All pages were downloaded with curl and its default user agent on
+% 2026-12-04, no credentials; tags stripped with a script (python3 -I,
+% regex) and the quoted passages checked against the stripped text.
+
+% === provenance: OpenAI2019GPT2Release ===
+% CLAIM: OpenAI released the largest version of GPT-2 (1.5B parameters), with code and model weights, on 5 November 2019.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/gpt-2-1-5b-release/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full.
+% PICKED: primary source (vendor's release post); the newest OpenAI language model with public weights among the vendor posts read (see the report) before GPT-3 came, in a waitlisted beta, in June 2020 (OpenAI2020API).
+% QUOTE (header): "OpenAI November 5, 2019 Release GPT‑2: 1.5B release"
+% QUOTE (body): "As the final model release of  GPT‑2 ⁠ ’s  staged release ⁠ , we’re releasing the largest version (1.5B parameters) of GPT‑2 along with  code and model weights"
+% VERIFIED: full-text HTML read; dated 5 November 2019; the post says the weights are released.
+% COUNTER: read the FAQ of OpenAI2020API (curl 2026-12-04) -- "Why did OpenAI choose to release an API instead of open-sourcing the models?": GPT-3 was offered through an API, not as weights; no contradicting date found. No search for other open releases by OpenAI in 2020 was run beyond the posts listed in the report, so "newest with public weights" holds only for the posts read.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2019GPT2Release,
+  author       = {{OpenAI}},
+  title        = {{GPT-2}: 1.5B release},
+  date         = {2019-11-05},
+  url          = {https://openai.com/index/gpt-2-1-5b-release/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2020API ===
+% CLAIM: On 11 June 2020 OpenAI opened an API running GPT-3-family models, as a private beta to which one had to request access, not as general availability.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/openai-api/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full.
+% PICKED: primary source (vendor's launch post); it states both the model family and the access restriction in the vendor's own words.
+% QUOTE (header): "OpenAI June 11, 2020 Product OpenAI API"
+% QUOTE (body): "Today the API runs models with weights from the  GPT‑3 ⁠ (opens in a new window)  family"
+% QUOTE (body, 2): "we are launching today in a private beta rather than general availability"
+% QUOTE (body, 3): "You can now request access in order to integrate the API into your product"
+% VERIFIED: full-text HTML read; dated 11 June 2020. A banner says the post "introduced the OpenAI API in 2020".
+% COUNTER: OpenAI2021NoWaitlist (same day) says the waitlist for GPT-3 was removed on 18 November 2021, and https://openai.com/index/gpt-3-apps/ (curl, default user agent, 2026-12-04), dated 25 March 2021, says "Nine months since the  launch ⁠  of our first commercial product, the  OpenAI API" -- both consistent with a June 2020 launch and a waitlist in between; no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2020API,
+  author       = {{OpenAI}},
+  title        = {{OpenAI} {API}},
+  date         = {2020-06-11},
+  url          = {https://openai.com/index/openai-api/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2021NoWaitlist ===
+% CLAIM: OpenAI removed the waitlist for GPT-3 on its API on 18 November 2021.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/api-no-waitlist/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full.
+% PICKED: primary source (vendor's post); it dates the end of the waitlist, which bounds the time in which GPT-3 was not open to the public.
+% QUOTE (header): "OpenAI November 18, 2021 Product OpenAI’s API now available with no waitlist"
+% QUOTE (body): "Our progress with safeguards makes it possible to remove the waitlist for GPT‑3. Starting today, developers in  supported countries"
+% QUOTE (body, 2): "Improvements to our API over the past year include the  Instruct Series ⁠ (opens in a new window)  models that adhere better to human instructions"
+% VERIFIED: full-text HTML read; dated 18 November 2021.
+% COUNTER: compared with OpenAI2020API and OpenAI2022InstructGPT (curl 2026-12-04) -- consistent: private beta from June 2020, and Instruct models "in beta on the API for more than a year" by January 2022; no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2021NoWaitlist,
+  author       = {{OpenAI}},
+  title        = {{OpenAI}'s {API} now available with no waitlist},
+  date         = {2021-11-18},
+  url          = {https://openai.com/index/api-no-waitlist/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2021Codex ===
+% CLAIM: OpenAI Codex, a descendant of GPT-3, is the model that powered GitHub Copilot at its launch in 2021; OpenAI opened Codex in its API as a private beta on 10 August 2021.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/openai-codex/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full.
+% PICKED: primary source from the model's vendor that names the model behind Copilot; GitHub's own statements for 2023 (Zhao2023Copilot, Dohmke2023CopilotX) corroborate it from the other side.
+% QUOTE (header): "OpenAI August 10, 2021 Product OpenAI Codex"
+% QUOTE (body): "we are releasing it through our API in private beta starting today"
+% QUOTE (body, 2): "Codex is the model that powers  GitHub Copilot ⁠ (opens in a new window) , which we built and launched in partnership with GitHub a month ago."
+% QUOTE (body, 3): "OpenAI Codex is a descendant of GPT‑3"
+% QUOTE (update note): "The OpenAI Codex models were deprecated ⁠ (opens in a new window) in March 2023."
+% VERIFIED: full-text HTML read; dated 10 August 2021, with later update notes (2025) at the top.
+% COUNTER: compared with GitHub's own posts, URLs tried directly (curl 2026-12-04) -- the posts of 14 February 2023 (Zhao2023Copilot: "upgrading the underlying Codex model") and 22 March 2023 (Dohmke2023CopilotX: "made with OpenAI’s Codex model") say that the same model family ran Copilot after the study's start; no source found that names another model behind Copilot's completions in 2022. The note that the Codex models were deprecated in March 2023 refers to OpenAI's API; GitHub's post of 14 February 2023 says Copilot had just moved to "a new OpenAI Codex model".
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2021Codex,
+  author       = {{OpenAI}},
+  title        = {{OpenAI} {Codex}},
+  date         = {2021-08-10},
+  url          = {https://openai.com/index/openai-codex/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2022InstructGPT ===
+% CLAIM: On 27 January 2022 OpenAI made its InstructGPT models the default language models of its API; they had been in beta on the API for more than a year.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/instruction-following/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full for the passages quoted.
+% PICKED: primary source (vendor's post); dates the Instruct models, which the 2021 no-waitlist post mentions without a date.
+% QUOTE (header): "OpenAI January 27, 2022 Publication Aligning language models to follow instructions"
+% QUOTE (body): "These InstructGPT models, which have been in beta on the API for more than a year, are now the default language models accessible on our API."
+% VERIFIED: full-text HTML read; dated 27 January 2022. "More than a year" gives no exact start of the beta; it is not used as a date.
+% COUNTER: compared with OpenAI2021NoWaitlist (curl 2026-12-04) -- consistent ("Instruct Series" among the improvements "over the past year"); no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2022InstructGPT,
+  author       = {{OpenAI}},
+  title        = {Aligning language models to follow instructions},
+  date         = {2022-01-27},
+  url          = {https://openai.com/index/instruction-following/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2022EditInsert ===
+% CLAIM: On 15 March 2022 OpenAI released new versions of GPT-3 and Codex (edit and insert) in its API, with insertion being piloted in GitHub Copilot.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/gpt-3-edit-insert/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full for the passages quoted.
+% PICKED: primary source (vendor's post); the newest OpenAI language-model release before September 2022 that I could date from a vendor page.
+% QUOTE (header): "OpenAI March 15, 2022 Product New GPT‑3 capabilities: Edit & insert"
+% QUOTE (body): "We’ve released new versions of  GPT‑3 ⁠ (opens in a new window)  and  Codex ⁠ (opens in a new window)  which can edit or insert content into existing text"
+% QUOTE (body, 2): "insertion is already being piloted in  GitHub Copilot"
+% VERIFIED: full-text HTML read; dated 15 March 2022.
+% COUNTER: none found, searched: only the posts listed in model-releases-report.md (no full check: no index of OpenAI's releases between March and September 2022 was opened), so a later 2022 release before September cannot be ruled out from this source. The OpenAI model release notes (OpenAI2026ModelNotes) start only in July 2024.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2022EditInsert,
+  author       = {{OpenAI}},
+  title        = {New {GPT-3} capabilities: Edit \& insert},
+  date         = {2022-03-15},
+  url          = {https://openai.com/index/gpt-3-edit-insert/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Zhao2023Copilot ===
+% CLAIM: Until February 2023 GitHub Copilot ran on an OpenAI Codex model; on 14 February 2023 GitHub upgraded Copilot to a new OpenAI Codex model.
+% FOUND-VIA: known item: the vendor's blog post, URL tried directly: https://github.blog/news-insights/product-news/github-copilot-now-has-a-better-ai-model-and-new-capabilities/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full.
+% PICKED: primary source from GitHub (the product's vendor) that names the model behind Copilot during the programmers' study (Microsoft arm, September 2022 to May 2023).
+% QUOTE (byline): "Shuyin Zhao ( @shuyinzjk ) February 14, 2023 | Updated February 17, 2023"
+% QUOTE (body): "Since we first launched GitHub Copilot, we have worked to improve the quality and responsiveness of its code suggestions by upgrading the underlying Codex model."
+% QUOTE (body, 2): "An upgraded AI Codex model : We upgraded GitHub Copilot to a new OpenAI Codex model, which delivers better results for code synthesis."
+% VERIFIED: full-text HTML read; dated 14 February 2023, updated 17 February 2023.
+% COUNTER: compared with OpenAI2021Codex and Dohmke2023CopilotX (curl 2026-12-04) -- consistent: Codex powers Copilot (2021), and Copilot was "made with OpenAI’s Codex model" (March 2023). The post does not name the Codex version or say whether all users received it on the same day.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Zhao2023Copilot,
+  author       = {Zhao, Shuyin},
+  title        = {{GitHub} {Copilot} now has a better {AI} model and new capabilities},
+  organization = {The GitHub Blog},
+  date         = {2023-02-14},
+  url          = {https://github.blog/news-insights/product-news/github-copilot-now-has-a-better-ai-model-and-new-capabilities/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Dohmke2023CopilotX ===
+% CLAIM: GitHub Copilot was made with OpenAI's Codex model; on 22 March 2023 GitHub announced GitHub Copilot X, adopting OpenAI's GPT-4 for new features offered as technical previews one signed up for.
+% FOUND-VIA: known item: the vendor's blog post, URL tried directly: https://github.blog/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full for the passages quoted.
+% PICKED: primary source (GitHub's then CEO); dates when GPT-4 entered Copilot, and only as a preview.
+% QUOTE (byline): "Thomas Dohmke ( @ashtom ) March 22, 2023 | Updated May 21, 2024"
+% QUOTE (body): "We partnered with OpenAI to create GitHub Copilot , the world’s first at-scale generative AI development tool made with OpenAI’s Codex model, a descendent of GPT-3."
+% QUOTE (body, 2): "We are not only adopting OpenAI’s new GPT-4 model, but are introducing chat and voice for Copilot"
+% QUOTE (body, 3): "Sign up for the technical preview >"
+% QUOTE (body, 4): "You can now sign up for a technical preview of the first AI-generated descriptions for pull requests on GitHub . This new functionality is powered by OpenAI’s new GPT-4 model"
+% VERIFIED: full-text HTML read; dated 22 March 2023, updated 21 May 2024, so the text may differ from the original; the date is unchanged.
+% COUNTER: compared with Zhao2023Copilot and OpenAI2021Codex (curl 2026-12-04) -- consistent; no contradicting statement found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Dohmke2023CopilotX,
+  author       = {Dohmke, Thomas},
+  title        = {{GitHub} {Copilot} {X}: The {AI}-powered developer experience},
+  organization = {The GitHub Blog},
+  date         = {2023-03-22},
+  url          = {https://github.blog/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2023ChatGPTAPI ===
+% CLAIM: On 1 March 2023 OpenAI opened the model of ChatGPT, gpt-3.5-turbo, in its API.
+% FOUND-VIA: known item: the vendor's post; the current page https://openai.com/index/introducing-chatgpt-and-whisper-apis/ (curl, default user agent, 2026-12-04) shows only "Updated: April 24, 2024", so the original date was read from the Internet Archive's copy, found with https://archive.org/wayback/available?url=openai.com/blog/introducing-chatgpt-and-whisper-apis&timestamp=20230302 and downloaded with curl (default user agent) on 2026-12-04: http://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis ; tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's post); the newest OpenAI model release before the writing study's working paper of 10 March 2023.
+% QUOTE (archived copy, header): "Introducing ChatGPT and Whisper APIs Developers can now integrate ChatGPT and Whisper models into their apps and products through our API. Ruby Chen March 1, 2023"
+% QUOTE (archived copy, body): "The ChatGPT model family we are releasing today, gpt-3.5-turbo , is the same model used in the ChatGPT product."
+% VERIFIED: full-text HTML of the archived copy (captured 2 March 2023) read; the current page carries the same sentence on gpt-3.5-turbo.
+% COUNTER: compared with OpenAI2022ChatGPT (curl 2026-12-04) -- consistent ("ChatGPT is fine-tuned from a model in the GPT‑3.5 series"); no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2023ChatGPTAPI,
+  author       = {{OpenAI}},
+  title        = {Introducing {ChatGPT} and {Whisper} {APIs}},
+  date         = {2023-03-01},
+  url          = {http://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2023GPT4 ===
+% CLAIM: OpenAI released GPT-4 on 14 March 2023, in ChatGPT for paying Plus subscribers (with a usage cap) and in its API with a waitlist.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/gpt-4-research/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read in full for the passages quoted.
+% PICKED: primary source (vendor's launch post); it gives the access restrictions in the vendor's words, which the ChatGPT release notes give only for ChatGPT.
+% QUOTE (header): "OpenAI March 14, 2023 Milestone GPT‑4"
+% QUOTE (body): "We are releasing GPT‑4’s text input capability via ChatGPT and the API (with a waitlist ⁠ )."
+% QUOTE (body, 2): "ChatGPT Plus subscribers will get GPT‑4 access on chatgpt.com ⁠ (opens in a new window) with a usage cap."
+% QUOTE (body, 3): "To get access to the GPT‑4 API (which uses the same ChatCompletions API ⁠ (opens in a new window) as gpt-3.5-turbo), please sign up for our waitlist ⁠ ."
+% VERIFIED: full-text HTML read; dated 14 March 2023.
+% COUNTER: compared with OpenAI2026ChatGPTNotes (curl 2026-12-04) -- same date: "March 14, 2023 Announcing GPT-4 in ChatGPT"; no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2023GPT4,
+  author       = {{OpenAI}},
+  title        = {{GPT-4}},
+  date         = {2023-03-14},
+  url          = {https://openai.com/index/gpt-4-research/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2023FunctionCalling ===
+% CLAIM: On 13 June 2023 OpenAI released a new version of GPT-4 in its API, gpt-4-0613.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/function-calling-and-other-api-updates/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's post); a newer GPT-4 version inside the entrepreneurs' study period, not a new model.
+% QUOTE (header): "OpenAI June 13, 2023 Product Function calling and other API updates"
+% QUOTE (body): "Developers can now describe functions to gpt-4-0613 and gpt-3.5-turbo-0613"
+% QUOTE (update of 20 July 2023): "the gpt-4-0613 model introduced last month"
+% VERIFIED: full-text HTML read; dated 13 June 2023, with an update of 20 July 2023 at the top.
+% COUNTER: compared with the post's own update note of 20 July 2023 -- agrees on the month; no other check run.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2023FunctionCalling,
+  author       = {{OpenAI}},
+  title        = {Function calling and other {API} updates},
+  date         = {2023-06-13},
+  url          = {https://openai.com/index/function-calling-and-other-api-updates/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2023GPT4API ===
+% CLAIM: On 6 July 2023 OpenAI gave all paying API customers access to GPT-4, ending the waitlist for existing paying developers.
+% FOUND-VIA: known item: the vendor's post; the current page https://openai.com/index/gpt-4-api-general-availability/ (curl, default user agent, 2026-12-04) shows only "Updated: April 24, 2024", so the original date was read from the Internet Archive's copy, found with https://archive.org/wayback/available?url=openai.com/blog/gpt-4-api-general-availability&timestamp=20230707 and downloaded with curl (default user agent) on 2026-12-04: http://web.archive.org/web/20230708004952/https://openai.com/blog/gpt-4-api-general-availability ; tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's post); the date GPT-4 stopped being waitlisted in the API.
+% QUOTE (archived copy, header): "Illustration: Ruby Chen July 6, 2023 Authors OpenAI Product ,  Announcements Starting today, all paying API customers have access to GPT-4."
+% QUOTE (current page, body): "Today all existing API developers with a history of successful payments can access the GPT‑4 API with 8K context. We plan to open up access to new developers by the end of this month"
+% VERIFIED: full-text HTML of the archived copy (captured 8 July 2023) and of the current page read.
+% COUNTER: compared with OpenAI2023DevDay (curl 2026-12-04) -- it says "made GPT‑4 generally available to all developers in July"; consistent; no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2023GPT4API,
+  author       = {{OpenAI}},
+  title        = {{GPT-4} {API} general availability and deprecation of older models in the Completions {API}},
+  date         = {2023-07-06},
+  url          = {http://web.archive.org/web/20230708004952/https://openai.com/blog/gpt-4-api-general-availability},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: OpenAI2023DevDay ===
+% CLAIM: On 6 November 2023 OpenAI launched a preview of GPT-4 Turbo in its API.
+% FOUND-VIA: known item: the vendor's own post, URL tried directly: https://openai.com/index/new-models-and-developer-products-announced-at-devday/ ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's post); the only newer OpenAI model inside the entrepreneurs' study period (May to November 2023).
+% QUOTE (header): "OpenAI November 6, 2023 Product New models and developer products announced at DevDay"
+% QUOTE (body): "We released the first version of GPT‑4 in March and made GPT‑4 generally available to all developers in July. Today we’re launching a preview of the next generation of this model, GPT‑4 Turbo"
+% VERIFIED: full-text HTML read; dated 6 November 2023.
+% COUNTER: compared with OpenAI2026ChatGPTNotes (curl 2026-12-04) -- it has an entry of the same day ("November 6, 2023 Introducing GPTs"), consistent; it does not mention GPT-4 Turbo. No contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{OpenAI2023DevDay,
+  author       = {{OpenAI}},
+  title        = {New models and developer products announced at {DevDay}},
+  date         = {2023-11-06},
+  url          = {https://openai.com/index/new-models-and-developer-products-announced-at-devday/},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Anthropic2024Claude35Upgrade ===
+% CLAIM: On 22 October 2024 Anthropic released an upgraded Claude 3.5 Sonnet, available for all users.
+% FOUND-VIA: known item: the vendor's news post, URL tried directly: https://www.anthropic.com/news/3-5-models-and-computer-use ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's announcement); it says who could use the model, which the API release notes do not.
+% QUOTE (header): "Published Oct 22, 2024"
+% QUOTE (body): "Today, we’re announcing an upgraded Claude 3.5 Sonnet , and a new model, Claude 3.5 Haiku ."
+% QUOTE (body, 2): "The upgraded Claude 3.5 Sonnet is now available for all users."
+% VERIFIED: full-text HTML read; dated 22 October 2024.
+% COUNTER: compared with Anthropic2026ReleaseNotes (curl 2026-12-04) -- same date ("October 22, 2024 ... just got an upgrade and is now available on the Claude API"); its entries between 4 November 2024 (Claude Haiku 3.5) and 24 February 2025 launch no model, so this Sonnet was Anthropic's newest on 1 February 2025.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Anthropic2024Claude35Upgrade,
+  author       = {{Anthropic}},
+  title        = {Introducing computer use, a new {Claude} 3.5 {Sonnet}, and {Claude} 3.5 {Haiku}},
+  date         = {2024-10-22},
+  url          = {https://www.anthropic.com/news/3-5-models-and-computer-use},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Anthropic2025Claude37 ===
+% CLAIM: On 24 February 2025 Anthropic released Claude 3.7 Sonnet on all Claude plans, the free plan included (extended thinking not on the free plan).
+% FOUND-VIA: known item: the vendor's news post, URL tried directly: https://www.anthropic.com/news/claude-3-7-sonnet ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's announcement); gives the plans in the vendor's words.
+% QUOTE (header): "Published Feb 24, 2025"
+% QUOTE (body): "Claude 3.7 Sonnet is now available on all Claude plans—including Free, Pro, Team, and Enterprise—as well as the Claude Developer Platform"
+% QUOTE (body, 2): "Extended thinking mode is available on all surfaces except the free Claude tier."
+% VERIFIED: full-text HTML read; dated 24 February 2025.
+% COUNTER: compared with Anthropic2026ReleaseNotes (curl 2026-12-04) -- same date ("February 24, 2025 We’ve launched Claude Sonnet 3.7"); no contradicting date found.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Anthropic2025Claude37,
+  author       = {{Anthropic}},
+  title        = {{Claude} 3.7 {Sonnet} and {Claude} {Code}},
+  date         = {2025-02-24},
+  url          = {https://www.anthropic.com/news/claude-3-7-sonnet},
+  urldate      = {2026-12-04},
+}
+
+% === provenance: Anthropic2025Claude4 ===
+% CLAIM: On 22 May 2025 Anthropic released Claude Opus 4 and Claude Sonnet 4: both on the paid plans and the API, Sonnet 4 also for free users.
+% FOUND-VIA: known item: the vendor's news post, URL tried directly: https://www.anthropic.com/news/claude-4 ; downloaded with curl (default user agent) on 2026-12-04, tags stripped with a script (python3 -I, regex), text read for the passages quoted.
+% PICKED: primary source (vendor's announcement); gives the plans in the vendor's words.
+% QUOTE (header): "Published May 22, 2025"
+% QUOTE (body): "Today, we’re introducing the next generation of Claude models: Claude Opus 4 and Claude Sonnet 4"
+% QUOTE (body, 2): "The Pro, Max, Team, and Enterprise Claude plans include both models and extended thinking, with Sonnet 4 also available to free users. Both models are available on our API, Amazon Bedrock, and Google Cloud's Vertex AI."
+% VERIFIED: full-text HTML read; dated 22 May 2025.
+% COUNTER: compared with Anthropic2026ReleaseNotes and Becker2025Measuring (who-gains.bib) -- same date ("May 22, 2025 We’ve launched Claude Opus 4 and Claude Sonnet 4"); Becker2025Measuring says most of its issues were done "before models like Claude 4 Opus or Gemini 2.5 Pro were released", consistent.
+% DATE: 2026-12-04
+% SCREENED-BY: agent (awaiting human review)
+@online{Anthropic2025Claude4,
+  author       = {{Anthropic}},
+  title        = {Introducing {Claude} 4},
+  date         = {2025-05-22},
+  url          = {https://www.anthropic.com/news/claude-4},
+  urldate      = {2026-12-04},
+}
