@@ -234,7 +234,11 @@ Hits per query and database (also table `insecure-code-newer:queries`):
   6910540, which fixes dbosk/scholarcli#765: 28 cited, 3 of them
   supporting and 16 qualifying, plus 10 supporting and 197 qualifying
   rows; the bib now cites more works the session holds, 9 of them
-  unscreened in this session), from
+  unscreened in this session; regenerated 17 Dec with scholar main
+  ca8437a, which adds each decision's reason and themes and counts every
+  cited work: 29 cited, 3 supporting, 16 qualifying, 9 not yet screened
+  and 1 discarded, plus 207 more kept, 10 supporting and 197
+  qualifying), from
 
   ```
   scholar sessions export insecure-code-newer -f table --bearing-only --lang en \

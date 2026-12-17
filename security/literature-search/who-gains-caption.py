@@ -8,21 +8,21 @@ import sys
 path = sys.argv[1]
 text = open(path, encoding="utf-8").read()
 m = re.search(
-    r"\\caption(?:\[\{[^]]*\}\])?\{Records bearing on the claim, ([^(]*)\((\d+) cited, "
-    r"(\d+) supporting and (\d+) qualifying or contradicting it, out of "
-    r"([\d,]+) unique hits; (.*?) are not listed\)\.",
+    r"\\caption(?:\[\{[^]]*\}\])?\{Records bearing on the claim, ([^(]*)\(([\d,]+) kept "
+    r"\(([\d,]+) supporting the claim and ([\d,]+) qualifying or contradicting it\), "
+    r"out of ([\d,]+) unique hits; (.*?) are not listed\)\.",
     text,
     flags=re.S,
 )
 if not m:
     sys.exit("caption pattern not found")
-track, cited, sup, qual, uniq, rest = m.groups()
+track, kept, sup, qual, uniq, rest = m.groups()
 unscreened = re.search(r"([\d,]+) unclassified", rest).group(1)
 new = (
     f"\\caption[{{Records bearing on the claim, {track.strip()}}}]"
-    f"{{Records bearing on the claim, {track}({cited} cited, {sup} "
-    f"supporting and {qual} qualifying or contradicting it, out of {uniq} "
-    "unique hits). All screening was done by AI agents. Screened in the "
+    f"{{Records bearing on the claim, {track}({kept} kept ({sup} "
+    f"supporting the claim and {qual} qualifying or contradicting it), out "
+    f"of {uniq} unique hits). All screening was done by AI agents. Screened in the "
     "search of 27 November 2026: the first 100 hits of every "
     "relevance-ordered answer, the works found by a check by meaning and "
     "the named studies (1,694 records), and a seeded random sample of 60 "

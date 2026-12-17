@@ -210,7 +210,10 @@ Suggested slide wording (every line backed above):
 - **Export**: `insecure-code-export.csv` (raw, all records),
   `insecure-code-full.tex` (`scholar sessions export -f table --bearing-only
   --lang en`, 0 cited because no decision is author-confirmed, 238
-  supporting and 63 qualifying rows listed).
+  supporting and 63 qualifying rows listed; regenerated 17 Dec 2026 with
+  scholar main ca8437a, whose caption reads "301 kept (238 supporting the
+  claim and 63 qualifying or contradicting it)" and whose table adds each
+  decision's reason and themes).
 
 ## Supports (cited; all opened in this session)
 

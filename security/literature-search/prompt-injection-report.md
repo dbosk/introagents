@@ -317,8 +317,11 @@ statement changes.
   - tagged the 48 cited works with themes.
 - Side effect: because session tags form the classifier's vocabulary,
   sample 2 also received theme tags such as pi-by-design. These are
-  machine notes, not citations; the table counts "0 cited", because only
-  an author-confirmed decision counts as cited.
+  machine notes, not citations. The table first counted "0 cited",
+  because only an author-confirmed decision counted as cited; regenerated
+  on 17 Dec 2026 with scholar main ca8437a, it counts every keep: "1,041
+  kept (623 supporting the claim and 418 qualifying or contradicting
+  it)", and says that a model or an agent made all 1,041 decisions.
 - Before the sampling design was fixed, 592 tier-2 records had been
   classified by claude-haiku-5-5, not at random. They were reset to pending
   with the history kept and are counted among the 8,724.
