@@ -18,6 +18,22 @@ notes include a customer-support chatbot that is vulnerable by design, with
 its complete source and instructions for running it, so that you can try
 attacking it on your own computer.
 
+## The lecture at SSE, 30 November 2026
+
+The lecture was given at the Stockholm School of Economics on
+30 November 2026. This release holds its slides and notes as revised
+until 17 December 2026: they add what came up in the lecture, and also
+parts that were not taught, among them a table of the period and the AI
+of each study of who gains from AI, and frames on the code written by
+the newest models.
+
+- [Slides (PDF)](https://github.com/dbosk/introagents/releases/download/security-sse-2026-11-30/llm-security-slides.pdf)
+- [Lecture notes (PDF)](https://github.com/dbosk/introagents/releases/download/security-sse-2026-11-30/llm-security-notes.pdf),
+  with the backing literature searches as appendices
+- [The release, with the source as it stood on 17 December 2026](https://github.com/dbosk/introagents/releases/tag/security-sse-2026-11-30)
+
+## Source
+
 - [Browse the `security/` folder on GitHub](https://github.com/dbosk/introagents/tree/main/security)
 - [The chatbot's source in `security/chatbot/`](https://github.com/dbosk/introagents/tree/main/security/chatbot)
 
