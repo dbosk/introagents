@@ -55,6 +55,12 @@ cd tcs && make clean      # removes built PDFs
 make -C book              # both editions; about 20 minutes
 ```
 
+These need more than the submodules: a newer `didactic` than the pinned
+one (they use `\ensv`, `\codebycodesetup` and `\runbasedir`), installed
+in `~/texmf`; the `noweave` of <https://github.com/dbosk/noweb>, since they
+weave with `-autolang`; and the `mentipy` command, which makes each deck's
+`.venv`. `tcs/` uses the pinned `didactic`.
+
 The script builds both PDFs, one after the other, and runs the checks.
 Without it, `make -C agents` builds the PDFs only. Never build the two
 PDFs of one deck at the same time.
