@@ -1,0 +1,389 @@
+% The deck's sources.  Every entry carries a provenance block: load the
+% backing-claims skill before adding one.
+% === provenance: Marton2015 ===
+% CLAIM: Contrast must be experienced simultaneously (instances
+%   juxtaposed), not reconstructed from memory, for the varying aspect to
+%   be discerned.
+% FOUND-VIA: inherited from modules/files/slides/ltnotes.bib (branch
+%   notes-on-files) where it backs the same variation-pattern notes.
+% FOUND-VIA (here): backed in Algoritmiskt tänkande
+%   (modules/computational-thinking/slides/ltnotes.bib); entry and
+%   provenance copied verbatim from that deck.  The entry originally
+%   came from this deck's own bib, without provenance; the provenance
+%   block was written for the model deck and is now carried back here.
+% FOUND-VIA (here, 2026-11-27): backed in the intropy deck on files
+%   (modules/files/slides/ltnotes.bib); entry and provenance copied
+%   verbatim.  Used in design.tex for the same claims and pages,
+%   not re-read for this deck.
+% PICKED: the primary book-length statement of variation theory's
+%   necessary conditions, used course-wide in ltnotes.
+% QUOTE (pp. 45--47): "if you cannot see the greenness of any of three
+%   green, though otherwise different, things, you cannot see what they
+%   have in common, either" (p. 46); of two teachers juxtaposing objects,
+%   "[o]ne is betting on induction, the other on contrast. The latter
+%   wins" (p. 47); discernment comes from "the simultaneous experience of
+%   things that differ in color but are the same otherwise" (p. 46).
+% HISTORY (model deck): pp. 45--47 quotes as recorded in the variation-theory skill
+%   (verified there against the book); Routledge lists the print year as
+%   2014, the 2015 year is kept for key-consistency with the files deck's
+%   ltnotes.bib.
+% HISTORY (files deck): not re-read; this deck cites the source for the same
+%   claim (contrast before generalisation, experienced simultaneously)
+%   at the same pages, and adds no new use of it.  The ltnotes that
+%   earlier cited MartonPang2006 for the simultaneity of a contrast now
+%   cite this entry, since that article could not be obtained in full
+%   text (see MartonPang2006).
+% VERIFIED: full-text, on 2026-09-04 for an earlier deck and not again
+%   for this lecture, which cites the same pages for the same claims:
+%   re-read in the user's own copy of the
+%   book on the reMarkable (/VT/NCoL/Necessary Conditions of Learning);
+%   the three pp. 45--47 quotes stand on printed pp. 46 ("if you cannot
+%   see the greenness ..."; "the simultaneous experience of things that
+%   differ in color but are the same otherwise") and 47 ("[o]ne is betting
+%   on induction, the other on contrast. The latter wins"), read off the
+%   running heads.  The same page (46) adds that which arrangement counts
+%   as contrast depends on the object of learning -- "we have to see this
+%   question from the point of view of what is to be learned".  Where a
+%   deck cites p. 13, that sentence is confirmed too ("the more clearly
+%   the teacher tells the students what is to be done, the less chance
+%   the students get to make the necessary distinctions"), framed by
+%   Brousseau's didactic contract and stated for teacher and students
+%   alike.
+% COUNTER: scholar search '"variation theory" learning contrast
+%   generalisation critique' and '"variation theory" learning criticism
+%   limitations' -n variation-theory-counter -l 0 -p openalex -p wos
+%   -p scopus -p s2 (2026-11-27, through the KTH tunnel) -- 408 unique
+%   records, NOT screened: design.tex attributes its method of analysis
+%   to this book and does not claim that the method is better than
+%   another, so no claim in the notes rests on the outcome.  One s2 cell
+%   failed (rate limited); the log is
+%   literature-search/variation-theory-counter.log.
+% FOUND-VIA (here, 2026-12-18): backed in security/ltnotes.bib (deck
+%   "LLMs, agents and security: who checks?"); entry and provenance
+%   copied verbatim.  Used in design.tex for the same claims and pages
+%   (pp. 13, 46--47), not re-read for this deck.
+% DATE: 2026-07-20
+@book{Marton2015,
+  author    = {Marton, Ference},
+  title     = {Necessary Conditions of Learning},
+  publisher = {Routledge},
+  address   = {London},
+  year      = {2015},
+  isbn      = {978-0-415-739139}
+}
+
+
+% === provenance: Willison2025Agents ===
+% CLAIM: Simon Willison defines an LLM agent as something that runs tools in a loop to achieve a goal, and notes that the term has no single universally accepted definition.
+% FOUND-VIA: known item class "definition of an agent from a named author": https://simonwillison.net/2025/Sep/18/agents/ downloaded with curl 2026-11-27 (candidate named by the lead; the same author wrote Willison2025Trifecta).
+% PICKED: the plainest wording found; a named practitioner, and the post explains why other definitions exist. Chosen over the OWASP wording (a description inside an attack entry, quoted in OWASP2026Agentic) and Anthropic's (below, Anthropic2024Agents) for plainness.
+% QUOTE (opening): "An LLM agent runs tools in a loop to achieve a goal."
+% QUOTE (section on definitions): "Jargon terms are only useful if you can be confident that the people you are talking to share the same definition!"
+% VERIFIED: full-text HTML read; posted 18 September 2025 (page footer "Posted 18th September 2025 at 7:12 pm").
+% COUNTER: searched the page for update notes -- none; compared with Anthropic2024Agents (agents are systems "where LLMs dynamically direct their own processes and tool usage") and OWASP2026Agentic -- the three wordings differ in emphasis (loop of tool calls; LLM controls its own process; autonomy towards a goal) but are compatible; the page itself says the term "defies attempts to produce a single universally accepted definition", so say "one common definition".
+% FOUND-VIA (here, 2026-12-21): backed in security/literature-search/known-items.bib;
+%   entry and provenance copied verbatim, for the same claim.
+% DATE: 2026-11-27
+% SCREENED-BY: agent (awaiting human review)
+@online{Willison2025Agents,
+  author       = {Willison, Simon},
+  title        = {I think ``agent'' may finally have a widely enough agreed upon definition},
+  organization = {Simon Willison's Weblog},
+  date         = {2025-09-18},
+  url          = {https://simonwillison.net/2025/Sep/18/agents/},
+  urldate      = {2026-11-27},
+}
+
+% === provenance: ClaudeCodeMemory ===
+% CLAIM: Claude Code reads CLAUDE.md at the start of every session, and AGENTS.md only when there is no CLAUDE.md; a CLAUDE.md can import AGENTS.md.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://code.claude.com/docs/en/memory
+% PICKED: the program's own documentation.
+% QUOTE (page text, passage 1): "Claude reads them at the start of every session."
+% QUOTE (page text, passage 2): "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it."
+% QUOTE (page text, passage 3): "you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it."
+% VERIFIED: full-text page read; also run: transcripts/both-claude.txt.
+% COUNTER: same page searched for "claude-md-and-agents-md" -- the default can be changed with the setting Project instructions, so the deck says "by default".
+% DATE: 2026-12-21
+@online{ClaudeCodeMemory,
+  author  = {{Anthropic}},
+  title   = {How Claude remembers your project},
+  url     = {https://code.claude.com/docs/en/memory},
+  urldate = {2026-12-21},
+}
+
+% === provenance: ClaudeCodeSkills ===
+% CLAIM: A skill is a SKILL.md file; its description decides when Claude loads it; personal skills apply to all projects, project skills in the project.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://code.claude.com/docs/en/skills
+% PICKED: the program's own documentation.
+% QUOTE (page text, passage 1): "Claude uses skills when relevant, or you can invoke one directly with `/skill-name`."
+% QUOTE (page text, passage 2): "the `description` helps Claude decide when to load the skill automatically."
+% QUOTE (page text, passage 3): "What the skill does and when to use it. Claude uses this to decide when to apply the skill."
+% VERIFIED: full-text page read; also run: the counts in the deck's table of descriptions.
+% COUNTER: same page searched for "not triggering" and "too often" -- both failures are documented and traced to the description; a skill can also be called by name, which the deck says.
+% DATE: 2026-12-21
+@online{ClaudeCodeSkills,
+  author  = {{Anthropic}},
+  title   = {Extend Claude with skills},
+  url     = {https://code.claude.com/docs/en/skills},
+  urldate = {2026-12-21},
+}
+
+% === provenance: ClaudeCodeVSCode ===
+% CLAIM: Claude Code has a VS Code extension, also on Open VSX for editors built on VS Code; the extension carries its own copy of Claude Code.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://code.claude.com/docs/en/vs-code
+% PICKED: the program's own documentation.
+% QUOTE (page text, passage 1): "get it from [Open VSX](https://open-vsx.org/extension/Anthropic/claude-code) for other editors built on VS Code."
+% QUOTE (page text, passage 2): "The VS Code extension includes its own copy of Claude Code for the chat panel"
+% VERIFIED: full-text page read; the Open VSX registry answered with Anthropic.claude-code 2.1.352, verified, on 2026-12-18.
+% COUNTER: same page searched for "VSCodium" -- not named; it says "other editors built on VS Code", and the deck does not claim that VSCodium was tried.
+% DATE: 2026-12-21
+@online{ClaudeCodeVSCode,
+  author  = {{Anthropic}},
+  title   = {Use Claude Code in VS Code},
+  url     = {https://code.claude.com/docs/en/vs-code},
+  urldate = {2026-12-21},
+}
+
+% === provenance: ClaudeCodeVSCodeSettings ===
+% CLAIM: The extension and the CLI share history and settings; claude run in the integrated terminal connects to the editor.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://code.claude.com/docs/en/vs-code-settings
+% PICKED: the program's own documentation.
+% QUOTE (page text, passage 1): "The VS Code extension and the CLI share your conversation history and [Claude Code settings]"
+% QUOTE (page text, passage 2): "open the terminal with `` Ctrl+` ``, and run `claude`. The CLI connects automatically."
+% VERIFIED: full-text page read; that the extension's copy follows CLAUDE.md and uses a project skill was run, not read: transcripts/editor.txt.
+% COUNTER: same page searched for "only in the CLI" -- some commands and the ! shortcut exist only in the CLI; instruction files and skills are not among them.
+% DATE: 2026-12-21
+@online{ClaudeCodeVSCodeSettings,
+  author  = {{Anthropic}},
+  title   = {{VS Code} extension settings and shortcuts},
+  url     = {https://code.claude.com/docs/en/vs-code-settings},
+  urldate = {2026-12-21},
+}
+
+% === provenance: ClaudeCodeWorks ===
+% CLAIM: The context window holds the conversation, file contents, command outputs, CLAUDE.md and loaded skills; a new session starts without the previous conversation.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://code.claude.com/docs/en/how-claude-code-works
+% PICKED: the program's own documentation.
+% QUOTE (page text, passage 1): "Each new session starts with a fresh context window, without the conversation history from previous sessions."
+% QUOTE (page text, passage 2): "Claude's context window holds your conversation history, file contents, command outputs"
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "compact" -- long sessions are summarised and early instructions can be lost, which strengthens the point.
+% DATE: 2026-12-21
+@online{ClaudeCodeWorks,
+  author  = {{Anthropic}},
+  title   = {How Claude Code works},
+  url     = {https://code.claude.com/docs/en/how-claude-code-works},
+  urldate = {2026-12-21},
+}
+
+% === provenance: OpenCodeRules ===
+% CLAIM: OpenCode prefers AGENTS.md over CLAUDE.md in the same directory and falls back on CLAUDE.md.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://opencode.ai/docs/rules/
+% PICKED: the program's own documentation.
+% QUOTE (page text, passage 1): "In any directory without an AGENTS.md , OpenCode reads CLAUDE.md instead."
+% QUOTE (page text, passage 2): "A directory’s AGENTS.md always wins over its CLAUDE.md"
+% VERIFIED: full-text page read; also run: transcripts/both-opencode.txt.
+% COUNTER: same page searched for "DISABLE" -- the fallback can be switched off with an environment variable; the default is as stated.
+% DATE: 2026-12-21
+@online{OpenCodeRules,
+  author  = {{OpenCode}},
+  title   = {Instructions},
+  url     = {https://opencode.ai/docs/rules/},
+  urldate = {2026-12-21},
+}
+
+% === provenance: OpenCodeSkills ===
+% CLAIM: OpenCode also finds skills in .claude/skills, in the project and the home directory.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://opencode.ai/docs/skills/
+% PICKED: the program's own documentation.
+% QUOTE (page text): "Project compatibility .claude/skills , .agents/skills"
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "disable" -- a skill can opt out of automatic use; the search locations are as stated.
+% DATE: 2026-12-21
+@online{OpenCodeSkills,
+  author  = {{OpenCode}},
+  title   = {Skills},
+  url     = {https://opencode.ai/docs/skills/},
+  urldate = {2026-12-21},
+}
+
+% === provenance: GitHubCopilotSkills ===
+% CLAIM: Copilot finds project skills in .github/skills, .claude/skills or .agents/skills.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+% PICKED: the program's own documentation.
+% QUOTE (page text): "Project skills, stored in your repository ( .github/skills , .claude/skills , or .agents/skills )"
+% VERIFIED: full-text page read; VS Code's own reference page (fetched 2026-12-18) lists .claude/skills only under other harnesses, so the deck says that GitHub documents it, not that it was tried.
+% COUNTER: VS Code reference page on agent skills (fetched 2026-12-18) searched for ".claude/skills" -- lists it only under other harnesses, so the deck attributes the statement to GitHub.
+% DATE: 2026-12-21
+@online{GitHubCopilotSkills,
+  author  = {{GitHub}},
+  title   = {About agent skills},
+  url     = {https://docs.github.com/en/copilot/concepts/agents/about-agent-skills},
+  urldate = {2026-12-21},
+}
+
+% === provenance: KTHEECSHonour ===
+% CLAIM: The EECS Code of Honour applies to all examinations at EECS; students must find out which aids each examination component allows.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://www.kth.se/en/eecs/utbildning/hederskodex/inledning-1.17237
+% PICKED: the code itself.
+% QUOTE (page text): "It is the student's responsibility to find out the rules that apply to each examination component in a course"
+% VERIFIED: full-text page read; the page says the code was adopted in 2024.
+% COUNTER: same page searched for "allowed" and "permitted" -- the teacher should state the permitted aids; nothing takes the duty to find out from the student.
+% DATE: 2026-12-21
+@online{KTHEECSHonour,
+  author  = {{KTH Royal Institute of Technology}},
+  title   = {Code of honour for students and teachers},
+  date    = {2024},
+  url     = {https://www.kth.se/en/eecs/utbildning/hederskodex/inledning-1.17237},
+  urldate = {2026-12-21},
+}
+
+% === provenance: KTHEECSHonourDisclose ===
+% CLAIM: Help received must be disclosed, also ideas generated with AI.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://www.kth.se/en/eecs/utbildning/hederskodex/regel2-1.55625
+% PICKED: the rule itself.
+% QUOTE (page text): "Anyone utilizing an idea originating from another person or generated using AI must clearly state the source of the idea."
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "often allowed" and "unless" -- help with troubleshooting is often allowed but must be reported when it is of fundamental importance.
+% DATE: 2026-12-21
+@online{KTHEECSHonourDisclose,
+  author  = {{KTH Royal Institute of Technology}},
+  title   = {Rule 2: In any assessment, every student shall honestly disclose any help received and sources used},
+  url     = {https://www.kth.se/en/eecs/utbildning/hederskodex/regel2-1.55625},
+  urldate = {2026-12-21},
+}
+
+% === provenance: KTHEECSHonourAI ===
+% CLAIM: The rule on generative AI: not where it diminishes learning; check the task; disclose; do not rely on it.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://www.kth.se/en/eecs/utbildning/hederskodex/regel-7-hantera-generativ-ai-korrekt-1.1349346
+% PICKED: the rule itself.
+% QUOTE (page text, passage 1): "Do not use generative AI if it diminishes your own learning."
+% QUOTE (page text, passage 2): "Do not rely on AI-generated material being correct."
+% VERIFIED: full-text page read.
+% COUNTER: same page read whole (six sentences) -- it also says that AI used correctly can help learning, and the deck shows the whole rule.
+% DATE: 2026-12-21
+@online{KTHEECSHonourAI,
+  author  = {{KTH Royal Institute of Technology}},
+  title   = {Rule 7: Handle generative AI appropriately},
+  url     = {https://www.kth.se/en/eecs/utbildning/hederskodex/regel-7-hantera-generativ-ai-korrekt-1.1349346},
+  urldate = {2026-12-21},
+}
+
+% === provenance: KTHStudentGenAI ===
+% CLAIM: KTH recommends that every course publish course-specific information on generative AI in Canvas and the course memo; if it is missing, ask.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://www.kth.se/en/student/studier/kurs/generativ-ai
+% PICKED: the page KTH addresses to students.
+% QUOTE (page text, passage 1): "Every course at KTH is recommended to have course-specific information about generative AI published in both Canvas and course memos"
+% QUOTE (page text, passage 2): "If you cannot find the information or are unsure of what applies, ask your teacher or the course responsible."
+% VERIFIED: full-text page read.
+% COUNTER: KTH teacher page on course-specific information searched for "recommendation" -- it says "must" but calls it the Faculty Council's recommendation, so the deck says "recommends".
+% DATE: 2026-12-21
+@online{KTHStudentGenAI,
+  author  = {{KTH Royal Institute of Technology}},
+  title   = {Course-specific information about generative {AI}},
+  url     = {https://www.kth.se/en/student/studier/kurs/generativ-ai},
+  urldate = {2026-12-21},
+}
+
+% === provenance: KTHAgents2026 ===
+% CLAIM: KTH E-learning recommends great caution with AI agents, has procured none, and names information leaking and prompt injection as risks.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://intra.kth.se/en/utbildning/e-larande/e-larande-nyheter/ai-agenter-tank-pa-riskerna-och-folj-kth-s-rekommendationer-1.1464834
+% PICKED: KTH's own recommendation on agents, addressed to students and employees.
+% QUOTE (page text, passage 1): "KTH E-learning recommends that students and employees exercise great caution regarding agentic AI."
+% QUOTE (page text, passage 2): "KTH does not have any procured agentic AI"
+% QUOTE (page text, passage 3): "the tool gets the same access to the systems as you"
+% QUOTE (page text, passage 4): "Some use of AI agents violates the KTH terms and conditions regarding the usage of computers, network, and system resources."
+% QUOTE (page text, passage 5): "There is a high risk of violating GDPR and other laws and agreements when giving agentic AI access to the information on your computer."
+% QUOTE (page text, passage 6): "AI agents are prohibited for administrators in Canvas"
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "prohibited" -- a prohibition is stated for administrators in Canvas only; for students it recommends caution.
+% DATE: 2026-12-21
+@online{KTHAgents2026,
+  author  = {{KTH E-learning}},
+  title   = {AI agents: consider the risks and follow {KTH}'s recommendations},
+  date    = {2026-03-24},
+  url     = {https://intra.kth.se/en/utbildning/e-larande/e-larande-nyheter/ai-agenter-tank-pa-riskerna-och-folj-kth-s-rekommendationer-1.1464834},
+  urldate = {2026-12-21},
+}
+
+% === provenance: VSCodium ===
+% CLAIM: VSCodium is a binary distribution of VS Code, under another licence and without telemetry.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://vscodium.com/
+% PICKED: the project's own page.
+% QUOTE (page text, passage 1): "VSCodium is a community-driven, freely-licensed binary distribution of Microsoft’s editor VS Code."
+% QUOTE (page text, passage 2): "These binaries are licensed under the MIT license. Telemetry is disabled."
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "Telemetry" and "not" -- says the product VS Code is under a non-free licence with telemetry; no exception that touches the claim.
+% DATE: 2026-12-21
+@online{VSCodium,
+  author  = {{VSCodium}},
+  title   = {{VSCodium}: Open Source Binaries of {VSCode}},
+  url     = {https://vscodium.com/},
+  urldate = {2026-12-21},
+}
+
+% === provenance: OpenCodeIDE ===
+% CLAIM: OpenCode can be installed in VS Code and VSCodium.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://opencode.ai/docs/ide/
+% PICKED: the program's own documentation.
+% QUOTE (page text): "To install OpenCode on VS Code and popular forks like Cursor, Windsurf, VSCodium: Open your IDE’s Extension Marketplace."
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "VSCodium" -- one mention, the installation; not tried here, and the deck does not say it was.
+% DATE: 2026-12-21
+@online{OpenCodeIDE,
+  author  = {{OpenCode}},
+  title   = {{IDE}},
+  url     = {https://opencode.ai/docs/ide/},
+  urldate = {2026-12-21},
+}
+
+% === provenance: CanvasTokens ===
+% CLAIM: A Canvas access token is to be protected like a password.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://canvas.instructure.com/doc/api/file.oauth.html
+% PICKED: Canvas's own documentation of its access tokens.
+% QUOTE (page text, passage 1): "Storing a token is in many ways equivalent to storing the user's password, so tokens should be stored and used in a secure manner"
+% QUOTE (page text, passage 3): "asking any other user to manually generate a token and enter it into your application is a violation of Canvas' API Policy"
+% QUOTE (page text, passage 2): "take advantage of user keychain stores and other operating system functionality for securely storing passwords"
+% VERIFIED: full-text page read.
+% COUNTER: same page searched for "manually generate" -- it also says that asking other users to generate a token by hand for an application violates the API policy; the deck quotes that too, and its teacher's note says to settle the matter before the workshop.
+% DATE: 2026-12-21
+@online{CanvasTokens,
+  author  = {{Instructure}},
+  title   = {{OAuth2} Overview},
+  url     = {https://canvas.instructure.com/doc/api/file.oauth.html},
+  urldate = {2026-12-21},
+}
+
+% === provenance: ClaudeCodeModes ===
+% CLAIM: Claude Code starts in auto mode by default since v2.1.283; there, file edits in the folder are approved without asking and a classifier model reviews other actions; in manual mode it asks.
+% FOUND-VIA: known item, fetched with curl on 2026-12-21 from https://code.claude.com/docs/en/permission-modes
+% PICKED: the program's own documentation of the modes.
+% QUOTE (opening paragraphs, passage 1): "With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions."
+% QUOTE (opening paragraphs, passage 2): "a classifier model reviews actions instead of you"
+% QUOTE (how the classifier evaluates actions): "Read-only actions and file edits in your working directory are auto-approved, except writes to"
+% QUOTE (switch permission modes, VS Code): "click the mode indicator at the bottom of the prompt box"
+% VERIFIED: full-text page read in the parts on modes, defaults and protected paths.
+% COUNTER: same page searched for "default" and "unavailable" -- a setting, an organisation or an unsupported model can make a session start in manual mode, so the deck says "unless it has been set up otherwise".
+% DATE: 2026-12-21
+@online{ClaudeCodeModes,
+  author  = {{Anthropic}},
+  title   = {Choose a permission mode},
+  url     = {https://code.claude.com/docs/en/permission-modes},
+  urldate = {2026-12-21},
+}
+
+% === provenance: KTHStudyAI ===
+% CLAIM: KTH tells students to leave personal data and copyrighted material out of what they give a generative AI tool, and to see to it that their material is not used for training.
+% FOUND-VIA: known item, linked from KTHAgents2026, fetched with curl on 2026-12-21 from https://www.kth.se/en/student/studier/kurs/generativ-ai/avvagningar-1.1410997
+% PICKED: the page KTH addresses to students.
+% QUOTE (GDPR): "Make sure that you have set up so that your material is not used for training the tool."
+% QUOTE (Copyright): "Exclude copyrighted material from your prompts or get permission from the copyright owner before using it."
+% VERIFIED: full-text page read.
+% COUNTER: same page read whole for exceptions -- the only one is the owner's permission, which the deck states.
+% DATE: 2026-12-21
+@online{KTHStudyAI,
+  author  = {{KTH Royal Institute of Technology}},
+  title   = {Considerations for studying with generative {AI}},
+  url     = {https://www.kth.se/en/student/studier/kurs/generativ-ai/avvagningar-1.1410997},
+  urldate = {2026-12-21},
+}

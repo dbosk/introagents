@@ -1,0 +1,263 @@
+% The teacher's appendix: the workshop's design.  Its subject is the
+% teaching design, so the analysis of what varies and what stays
+% invariant is body text here; the margin notes in the chapter carry the
+% same analysis activity by activity.  It is input only when the
+% instructor notes are printed (see notes-body.tex).
+%
+% Written before the frames (variation-theory, "Design before writing")
+% and revised to match what the deck offers: revise it again when an
+% activity changes.
+
+\chapter{How the workshop is designed}
+\label{app:agents-design}
+
+This appendix is for whoever gives the workshop.
+It takes the four learning objectives one at a time, divides each into
+the aspects a student has to notice to reach it, and says what the
+workshop offers for each aspect and what it does not.
+
+The analysis follows variation theory as Marton states it.
+In that theory a learner notices an aspect of something when the aspect
+varies while the rest stays the same, and the cases have to be
+experienced together: discernment comes from \enquote{the simultaneous
+experience of things that differ in color but are the same otherwise}%
+\autocite[46]{Marton2015}.
+The workshop takes three rules of design from it.
+A contrast comes before a generalisation, since on Marton's account what
+several cases have in common cannot be seen by someone who has not yet
+seen the aspect in any of them\autocite[46--47]{Marton2015}.
+The cases of a contrast stand side by side, on one slide or in one pair
+of runs.
+And a question does not point at the aspect it is meant to bring out,
+because \enquote{the more clearly the teacher tells the students what is
+to be done, the less chance the students get to make the necessary
+distinctions}\autocite[13]{Marton2015}.
+That rule is about the question, not about what follows it.
+Once the students have had the chance to notice the aspect for
+themselves, the text names it: every exercise is followed by its answer,
+and the prose after the answer says what differed and why it matters.
+Whoever gives the workshop should do the same aloud, after the answers
+have been collected and not before.
+
+Two things stay invariant through the whole workshop, so that they do
+not compete with what varies: the student's own folder of course
+material, and one agent, Claude Code, with the other agents named only
+where their file names differ.
+
+For each aspect below, \emph{offered} says which activity varies it and
+how, and \emph{possible to learn} is a judgement of whether a student
+can notice the aspect from that activity alone, or is only told it.
+
+
+\section{The agent in the terminal (\cref{AgentLOTerminal})}
+\label{sec:design-terminal}
+
+\AgentLOTerminal*
+
+\paragraph{The agent acts on files and runs commands; the chat only
+answers the text it is given.}
+\emph{Offered:} a contrast.
+In \cref{ex:folder} the students predict what a chat and an agent answer
+to one question about a folder, and \cref{ex:folder-runs} shows both
+runs side by side.
+The question, the folder and the model stay the same; what varies is
+whether the model can open the files itself.
+\Cref{act:own-folder} repeats the contrast on the student's own
+material.
+Misconception targeted: that the agent is the same chatbot in a black
+window.
+\emph{Possible to learn:} yes, and best if the students put their own
+question to both.
+
+\paragraph{The agent asks before it acts, if it has been told to, and
+the student decides.}
+\emph{Offered:} a contrast, in \cref{ex:modes-ask,ex:modes-runs}: the
+folder and the request stay the same, and the mode varies, manual or
+plan.
+\emph{Possible to learn:} yes for the approval, which the students also
+meet in their own session.
+That a plan brings out what an approval can hide depends on the detail
+that the plan has five lectures and the notes three; point to it if
+nobody does.
+Auto mode, where a student who starts the agent in the ordinary way ends
+up, is only told, although it is the contrast that matters most.
+It is left out because the workshop asks everyone to stay in manual
+mode; a teacher with time to spare can show it on the projector.
+
+\paragraph{What the agent reads is sent to the model's provider.}
+\emph{Offered:} told, in \cref{sec:leaves}, together with KTH
+E-learning's advice of caution and its reasons.
+The workshop's own rules, which follow, are stated and not discovered.
+\emph{Possible to learn:} as a fact only.
+Accepted because the companion notes, \emph{LLMs, agents and security:
+who checks?}, give the same aspect its variation.
+
+
+\section{The same agent in the editor (\cref{AgentLOEditor})}
+\label{sec:design-editor}
+
+\AgentLOEditor*
+
+\paragraph{Which file is followed depends on the agent.}
+\emph{Offered:} a contrast, in \cref{ex:two-files,ex:two-files-runs}.
+Each agent falls back on the other's file when its own is missing, so a
+folder with only one of the files shows no difference.
+The folder therefore has both files, saying different things: Claude
+Code follows \texttt{CLAUDE.md} and OpenCode follows \texttt{AGENTS.md}.
+What varies is the agent; the folder, its two files and the question
+stay the same.
+The two agents also run different models, which the text says;
+\cref{sec:agents-programs} rules that out as the explanation.
+\emph{Possible to learn:} yes; both runs stand on one slide.
+
+\paragraph{The instructions and skills are files the agent reads, not
+settings of the interface.}
+\emph{Offered:} a prediction and a generalisation that rests on the
+contrast above.
+In \cref{ex:editor} the students say which of the editor's two ways to
+the agent will follow the file they have just written.
+\Cref{ex:editor-run} and \cref{act:editor} answer: the interface varies,
+while the agent, the folder, the file and the question stay the same,
+and so does the behaviour.
+Misconception targeted: that each interface has to be set up again.
+\emph{Possible to learn:} yes, if the students do \cref{act:editor}.
+The recording alone is weaker evidence than it looks, since it ran the
+extension's program and not its panel.
+
+\paragraph{Where a file lives decides where it applies.}
+\emph{Offered:} told in \cref{tab:skill-places}, and varied in the last
+step of \cref{act:first-skill}, where the same request is made in
+another folder.
+\emph{Possible to learn:} only by those who reach that step; otherwise a
+fact.
+
+
+\section{Skills, written by the agent (\cref{AgentLOSkill})}
+\label{sec:design-skill}
+
+\AgentLOSkill*
+
+\paragraph{A skill is used when its description matches the task; an
+instruction file is read at every start.}
+\emph{Offered:} a contrast, in \cref{ex:where-to-put,tab:three-places}.
+One instruction, to disclose help before handing something in, can be
+typed, put in the instruction file or made a skill.
+The instruction stays the same; what varies is when it reaches the
+model.
+\Cref{ex:skill-runs} adds a run without the skill and one with it.
+Misconception targeted: that a skill is a longer prompt that is always
+there.
+\emph{Possible to learn:} in part.
+The runs show the skill arriving when it is wanted, and the second
+request of \cref{tab:descriptions} shows it staying away.
+In \cref{ex:skill-runs} the agent came across the skill's file in the
+folder first, which the text says.
+That the instruction file is read every time is only told, since no
+recording shows a file being read in vain.
+
+\paragraph{The student supplies the source and checks the result; the
+agent writes the skill.}
+\emph{Offered:} a contrast and a generalisation.
+\Cref{ex:source-runs} varies how the agent got the rules it was to
+quote.
+\Cref{sec:honour,sec:canvas} then keep the way of working and vary the
+kind of source: the text of the EECS Code of Honour, and a program's own
+help.
+The students do both, in \cref{act:honour,act:canvas}.
+\emph{Possible to learn:} yes.
+
+\paragraph{An instruction in a skill is not a lock.}
+\emph{Offered:} asked in \cref{ex:canvas-risk} and then told, in the
+agent's own words, in \cref{ex:canvas-report}.
+\emph{Possible to learn:} as a fact; the contrast between asking a model
+and stopping it is the subject of the notes on security.
+
+\paragraph{A skill can hold a procedure for finding the answer, not the
+answer.}
+\emph{Offered:} a contrast and the fusion of the two skills.
+\Cref{ex:two-courses} asks what a skill with one course's rules written
+into it says about another course, and \cref{ex:policy-runs} puts one
+question about two courses to the skill that looks the rules up.
+What varies is the course; the question and the skills stay the same.
+The skill with a stored answer is reasoned about and not run.
+\emph{Possible to learn:} yes.
+The second course has published only that nothing is specified, which
+lets the students see that silence is not permission.
+
+
+\section{Testing a skill (\cref{AgentLOTest})}
+\label{sec:design-test}
+
+\AgentLOTest*
+
+\paragraph{The description is what leads the agent to a skill.}
+\emph{Offered:} a prediction and a contrast, in
+\cref{ex:descriptions,tab:descriptions}.
+The two skills have the same name and body; one description says what
+the skill makes and the other when to use it.
+The result is less dramatic than one would like, and is shown as it is:
+both are used nearly every time, but only the second at once.
+The aspect is therefore how directly the agent finds the skill, and the
+one run in ten where it did not use it.
+\emph{Possible to learn:} yes, if the class looks at the middle column.
+A teacher who presents this as \enquote{the first description does not
+work} teaches something that the runs do not show.
+
+\paragraph{One try is not a test, and a test also needs requests that
+should not use the skill.}
+\emph{Offered:} both in \cref{tab:descriptions}, where one run in ten
+with the first description went differently, and where the second request
+should use neither version.
+The two runs on course B, told after \cref{ex:policy-runs}, repeat the
+first half: the same question got another first word.
+The students make requests of both kinds in \cref{act:first-skill}, and
+let a neighbour make them in \cref{act:own-skill}.
+\emph{Possible to learn:} in part.
+Nothing in the workshop shows a skill that is used when it should not
+be, so that kind of failure has to be imagined.
+
+\paragraph{What the skill produces is checked against its source.}
+\emph{Offered:} a generalisation: a rule in the honour-code skill beside
+the rule's page (\cref{act:honour}), and a deadline beside Canvas
+(\cref{act:canvas}).
+The aspect stays the same, output against source; the source varies.
+\emph{Possible to learn:} yes, if the students make the comparison.
+The nearest thing to a contrast is course A, whose page pulls in two
+directions while the agent had to pick one: there the output is not
+wrong, but it is not the page either.
+
+
+\section{Time}
+\label{sec:design-time}
+
+\Cref{tab:schedule} is a plan for two hours.
+It has not been tried: the times are guesses, to be corrected after the
+first workshop.
+The activities marked as core are the ones that a later part depends on.
+The rest can be cut, or left for afterwards, without breaking anything.
+
+\begin{table}
+  \centering\footnotesize
+  \begin{tabular}{@{}R{0.36\linewidth}rR{0.44\linewidth}@{}}
+    \toprule
+    Part & Minutes & Activity \\
+    \midrule
+    \Cref{sec:start,sec:terminal} & 35
+      & \cref{act:own-folder}, core \\
+    \Cref{sec:files} & 15 & \cref{act:instruction}, core \\
+    \Cref{sec:editor} & 10
+      & \cref{act:editor}; the panel is optional \\
+    \Cref{sec:skills} & 25 & \cref{act:first-skill}, core \\
+    \Cref{sec:honour} & 15
+      & \cref{act:honour}; hand out the text file to save time \\
+    \Cref{sec:canvas} & 10
+      & \cref{act:canvas}, optional: see the note there \\
+    \Cref{sec:combine,sec:own} & 10
+      & \cref{act:own-skill}, started here and finished afterwards \\
+    \bottomrule
+  \end{tabular}
+  \caption{A plan for two hours, without breaks.
+    Installing the agent, the editor and \texttt{canvaslms} is done
+    before the workshop (see its web page).}
+  \label{tab:schedule}
+\end{table}
