@@ -434,7 +434,7 @@ It is written in a file, in the folder.
 
 \begin{frame}[fragile]
   \begin{example}[Two instruction files]\label{ex:instruction-files}
-    Our folder now holds two more files.
+    There are now two more files in our folder.
     \texttt{CLAUDE.md} says:
 \begin{minted}{text}
 When I ask what a lecture is about, do not explain it: ask me
