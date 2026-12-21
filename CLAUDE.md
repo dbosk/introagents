@@ -6,13 +6,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repo is the source for "The life agentic" — a GitHub Pages site
 (<https://github.com/dbosk/introagents>) introducing students and TCS staff
-to agentic LLM tool use. It has **two audiences and two build pipelines**:
+to agentic LLM tool use. It has **three build pipelines**:
 
 - **`students/`** — Jekyll markdown pages (the main content area, ~16 pages).
   Rendered to HTML by GitHub Pages on push; nothing is built locally.
 - **`tcs/`** — a LaTeX/Beamer slide deck (`slides.tex` → `slides.pdf`) plus a
   small Jekyll landing page at `tcs/index.md`. The slide deck is built
   locally with `make`.
+- **`agents/`**, **`studying/`** and **`security/`** — didactic decks: one
+  literate source, `contents.nw`, gives `slides.pdf` and `notes.pdf`.
+  `agents/` and `studying/` are the two halves of a half-day student
+  workshop. `security/` is a guest lecture with a chatbot to attack.
+  **`book/`** binds the three into one PDF, *The Life Agentic*, in a
+  student and a teacher edition. `tcs/` is not in it.
 
 Other top-level pieces worth knowing about:
 
@@ -41,6 +47,17 @@ cd tcs && make            # produces tcs/ltxobj/slides.pdf
                           # (tcs/slides.pdf is a symlink to it)
 cd tcs && make clean      # removes built PDFs
 ```
+
+**Build a didactic deck or the book:**
+
+```bash
+~/.claude/skills/didactic-decks/scripts/build_deck.sh --deck agents
+make -C book              # both editions; about 20 minutes
+```
+
+The script builds both PDFs, one after the other, and runs the checks.
+Without it, `make -C agents` builds the PDFs only. Never build the two
+PDFs of one deck at the same time.
 
 The build uses `latexmk` under the hood and requires `-shell-escape` (already
 set in `tcs/Makefile`) because of `minted` and `pythontex`.
@@ -124,6 +141,19 @@ prose in `tcs/`.
   `` ``...'' ``.
 - `pythontex` working dir is `..` (one level up from `tcs/`).
 
+## Didactic decks (`agents/`, `studying/`, `security/`)
+
+- Edit `contents.nw`, never `contents.tex` or `examples/`, which are
+  generated.
+- Transcripts and the skills in `*/transcripts/` and `*/skills/` are
+  recordings of real runs. Do not edit what the agent said: shorten with
+  `[...]`, or record again.
+- Every claim about the world has a source in the deck's `ltnotes.bib`
+  with a provenance block, and the searches are reported in
+  `search-appendices.tex`.
+- Labels and bibliography keys must be unique, or mean the same, across
+  the decks, since the book binds them. `make -C book` checks this.
+
 ## Private / local files
 
 - `tcs/elena.email` — mode `600`, contains a private email used as raw
@@ -134,6 +164,8 @@ prose in `tcs/`.
 
 Let these auto-trigger rather than re-deriving their conventions:
 
+- `didactic-decks` — when editing `agents/`, `studying/`, `security/` or
+  `book/`.
 - `latex-writing` — when editing `tcs/*.tex`.
 - `didactic-notes` — when adding pedagogical reasoning; keep those in
   `\ltnote{}`, out of student-facing prose.
