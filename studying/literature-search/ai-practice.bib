@@ -1,0 +1,2192 @@
+% ai-practice.bib -- sources for "Does practising with generative AI help or harm students' learning,
+% as measured later without the AI, and on what does the result depend?"
+% Found, screened and verified by an AI agent on 2026-12-21; awaiting human review.
+
+% === provenance: Bastani2025Generative ===
+% CLAIM: In a randomised field experiment with about 1,000 Turkish high-school pupils in
+%   mathematics, access to an answer-giving GPT-4 chat raised practice grades by 48 per cent but
+%   lowered grades on the later exam without AI by 17 per cent; a tutor set up to give
+%   teacher-designed hints raised practice by 127 per cent and largely removed the harm, without
+%   a gain on the exam.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): C1/scopus (place 2); C1/wos (place 9); S4/scopus (place 9); S4/wos (place
+%   22); S2/scopus (place 29); S10/scopus (place 32)
+% PICKED: The largest randomised test that measures both the assisted practice and the later
+%   unassisted exam, in a refereed journal, with two set-ups of the same model.
+% QUOTE (Europe PMC full text, abstract): "However, we additionally find that when access is
+%   subsequently taken away, students actually perform worse than those who never had access
+%   (17% reduction in grades for GPT Base)"
+% QUOTE (Europe PMC full text, abstract, passage 2): "These negative learning effects are
+%   largely mitigated by the safeguards in GPT Tutor."
+% QUOTE (results): "they did not perceive that they performed worse or learned less"
+% VERIFIED: full-text read (Europe PMC text). Design: cluster randomised; population:
+%   high-school pupils; measured: assisted practice and a later exam without AI; no delayed
+%   retention test. GPT-4, autumn 2023.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning and Contractor2026Experimental find gains from unrestricted
+%   AI, and Lehmann2024AI finds no overall effect; so the harm is stated for this set-up and not
+%   for generative AI in general
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Bastani2025Generative,
+  author = {Bastani, Hamsa and Bastani, Osbert and Sungu, Alp and Ge, Haosen and Kabakcı, Özge and Mariman, Rei},
+  title = {Generative {AI} without guardrails can harm learning: Evidence from high school mathematics},
+  journal = {Proceedings of the National Academy of Sciences},
+  year = {2025},
+  volume = {122},
+  number = {26},
+  doi = {10.1073/pnas.2422633122},
+}
+
+% === provenance: Contractor2026Experimental ===
+% CLAIM: In a randomised experiment with 211 US undergraduates, access to generative AI raised
+%   scores on tests without AI by 0.28 standard deviations at once and by a smaller amount one
+%   week later; the mean over 14 other randomised studies of outcomes without AI is 0.19
+%   standard deviations; gains remain for those who used the AI as a tutor and fade for those
+%   who had it write for them.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3a/arxiv (place 29); S12/arxiv (place 30); A1/arxiv (place 64);
+%   S3/openalex (place 688); S12/s2 (place 779); S12/openalex (place 977)
+% PICKED: Randomised, measures without AI both at once and after a week, and pools the
+%   unassisted outcomes of 14 other randomised studies.
+% QUOTE (v2, PDF p. 1): "AI access raises test scores, and a smaller gain persists a week later.
+%   Gains remain for students who use AI as a tutor (“augmentation”) and fade for students who
+%   have AI write for them (“automation”)."
+% QUOTE (v2, PDF p. 17): "the random-effects grand mean across the 14 studies is 0.19 SD (95
+%   percent confidence interval 0.08 to 0.29)"
+% VERIFIED: full-text read of arXiv v2 (preprint, not refereed). Design: randomised, in person,
+%   proctored; population: US undergraduates; measured: test without AI at once and one week
+%   later (the later difference is p = 0.068 in the main estimate). The comparison of
+%   augmentation and automation is descriptive, because students chose their use.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bastani2025Generative and Barcaui2025ChatGPT report losses without AI; the
+%   pooled mean therefore stands beside them, not instead of them
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Contractor2026Experimental,
+  author = {Contractor, Zara and Reyes, Germán},
+  title = {Experimental Evidence on the Learning Impact of Generative {AI}},
+  year = {2026},
+  eprint = {2607.08849},
+  eprinttype = {arxiv},
+  eprintclass = {econ.GN},
+  doi = {10.48550/arXiv.2607.08849},
+}
+
+% === provenance: Barcaui2025ChatGPT ===
+% CLAIM: In a randomised trial with 120 undergraduates, those who studied with unrestricted
+%   ChatGPT scored lower on a surprise test 45 days later than those who studied without AI
+%   (57.5 against 68.5 per cent correct).
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/scopus (place 16); S3/scopus (place 17); S12/scopus (place 20);
+%   C1/scopus (place 31); S3/openalex (place 140); S12/openalex (place 162)
+% PICKED: The longest delay of the randomised studies found that report a loss.
+% QUOTE (abstract): "Students who used ChatGPT scored significantly lower on the retention test
+%   (57.5 % correct) compared to those who studied traditionally (68.5 % correct), t (83) =
+%   −3.19, p = .002, Cohen's d = 0.68."
+% VERIFIED: abstract only, used as corroboration until the article has been read: the publisher
+%   refused the full text (HTTP 403). Design: randomised, n = 120, of whom about 85 took the
+%   delayed test by the degrees of freedom; population: undergraduates; measured: surprise test
+%   without AI after 45 days. The article must be read before it is used on a slide.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Contractor2026Experimental finds a remaining gain after one week; the two
+%   differ in delay and set-up
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Barcaui2025ChatGPT,
+  author = {Barcaui, André},
+  title = {{ChatGPT} as a cognitive crutch: Evidence from a randomized controlled trial on knowledge retention},
+  journal = {Social Sciences \& Humanities Open},
+  year = {2025},
+  volume = {12},
+  pages = {102287},
+  doi = {10.1016/j.ssaho.2025.102287},
+  abstract = {The rapid integration of generative artificial intelligence into higher education has outpaced empirical understanding of its effects on fundamental learning processes. To address this gap, this randomized controlled trial (n = 120) tested ChatGPT's impact on long-term knowledge retention in undergraduates learning AI. Participants were randomly assigned either to use ChatGPT as a study aid (AI-Assisted Group) or to use only traditional, non-AI study methods (traditional learning group). Knowledge retention was assessed with a surprise test 45 days after learning. Students who used ChatGPT scored significantly lower on the retention test (57.5 \% correct) compared to those who studied traditionally (68.5 \% correct), t (83) = −3.19, p = .002, Cohen's d = 0.68. This suggests that unrestricted ChatGPT use impaired long-term retention, likely by reducing the cognitive effort that supports durable memory. The findings align with cognitive offloading theory and the ‘desirable difficulties’ principle: while AI assistance may ease initial learning, it appears to undermine the effortful processes needed for robust learning. These results have important implications for how generative AI tools should be integrated into higher education.},
+}
+
+% === provenance: Kreijkes2026Effects ===
+% CLAIM: In a randomised experiment with 405 pupils aged 14 to 15 in England, taking notes,
+%   alone or together with an LLM, gave better comprehension and retention three days later than
+%   using the LLM alone, although most pupils preferred the LLM and thought it more helpful.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/scopus (place 47); C2/wos (place 80); S2/wos (place 86); C2/scopus
+%   (place 141); S3/scopus (place 168); S12/wos (place 415)
+% PICKED: Randomised, pre-registered, with a test three days later, and compares an LLM with a
+%   study technique that students know.
+% QUOTE (abstract): "both note-taking alone and combined with LLM use had significant positive
+%   effects on retention and comprehension compared to using the LLM alone"
+% QUOTE (abstract, passage 2): "most students preferred using the LLM over note-taking, and
+%   perceived it as more helpful"
+% VERIFIED: abstract only: the publisher refused the full text. Design: randomised, within and
+%   between participants; population: secondary pupils; measured: comprehension and retention
+%   test after three days.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- no study found that gives an LLM alone the advantage over note-taking on a
+%   delayed test
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Kreijkes2026Effects,
+  author = {Kreijkes, Pia and Kewenig, Viktor and Kuvalja, Martina and Lee, Mina and Hofman, Jake M. and Vitello, Sylvia and Sellen, Abigail and Rintel, Sean and Goldstein, Daniel G. and Rothschild, David and Tankelevitch, Lev and Oates, Tim},
+  title = {Effects of {LLM} use and note-taking on reading comprehension and memory: A randomised experiment in secondary schools},
+  journal = {Computers \& Education},
+  year = {2026},
+  volume = {243},
+  pages = {105514},
+  doi = {10.1016/j.compedu.2025.105514},
+  abstract = {Students' rapid uptake of Generative Artificial Intelligence tools, particularly large language models (LLMs), raises urgent questions about their effects on learning. We compared the impact of LLM use to that of traditional note-taking, or a combination of both, on secondary school students' reading comprehension and retention. We conducted a pre-registered, randomised controlled experiment with within- and between-participant design elements in schools in England. 405 students, aged 14–15 years, studied two text passages and completed comprehension and retention tests three days later. Quantitative results demonstrated that both note-taking alone and combined with LLM use had significant positive effects on retention and comprehension compared to using the LLM alone. Yet, most students preferred using the LLM over note-taking, and perceived it as more helpful. Qualitative results revealed that many students valued the LLM for making complex material more accessible and reducing cognitive load, while they appreciated note-taking for promoting deeper engagement and aiding memory. Additionally, we identified “archetypes” of prompting behaviour, offering insights into the different ways students interacted with the LLM. Overall, our findings suggest that, while note-taking promotes cognitive engagement and long-term comprehension and retention, LLMs may facilitate initial understanding and student interest. The study reveals the continued importance of traditional learning activities, the benefits of combining LLM use with traditional learning over using LLMs alone, and the AI skills that students need to maximise those benefits.},
+}
+
+% === provenance: Bassner2026Less ===
+% CLAIM: In a randomised trial with 275 students of an introductory programming course, both a
+%   hint-giving tutor and unrestricted ChatGPT raised the exercise score, but neither gave
+%   greater knowledge gains or better code comprehension than web resources without AI.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S10/scopus (place 148); S4/wos (place 174); S10/wos (place 175); S4/scopus
+%   (place 308); S12/wos (place 486); S12/scopus (place 587)
+% PICKED: Randomised, the largest one found with first-year programming students that measures
+%   assisted performance and learning in the same sitting, with two set-ups.
+% QUOTE (abstract): "Despite these performance gains, neither AI condition produced greater
+%   pre–post knowledge gains or code-comprehension advantages."
+% VERIFIED: abstract only: the publisher refused the full text (HTTP 403). Design: three-arm
+%   randomised; population: CS1 students, N = 275; measured: assisted exercise score, and
+%   knowledge test and code comprehension after 90 minutes; no delayed test.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Albadarin2026Short finds a loss after seven weeks and Kazemitabaar2023Studying
+%   no significant difference after one week, both in programming
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Bassner2026Less,
+  author = {Bassner, Patrick and Lenk-Ostendorf, Ben and Beinstingel, Ramona and Wasner, Tobias and Krusche, Stephan},
+  title = {Less stress, better scores, same learning: The dissociation of performance and learning in {AI}-supported programming education},
+  journal = {Computers and Education: Artificial Intelligence},
+  year = {2026},
+  volume = {10},
+  pages = {100537},
+  doi = {10.1016/j.caeai.2025.100537},
+  abstract = {Introduction Generative AI is reshaping programming education, yet its effects on conceptual learning, intrinsic motivation, and cognitive load remain unclear. This study tests whether assistance deepens understanding or primarily boosts task completion, and how scaffolded versus answer-giving designs matter. Objectives This study compares performance, learning, cognitive load, frustration, and motivation across three AI support types, and examines students’ perceptions. Methods A three-arm randomized controlled trial was conducted in an introductory programming (CS1) course at TUM (N=275). Participants completed a 90-minute exercise on concurrency, implementing a parallel sum with threading in one of three conditions: (1) Iris , a scaffolded tutor providing calibrated hints while withholding full solutions; (2) ChatGPT , unrestricted assistance that can provide complete solutions; (3) no-AI control using traditional web resources. Pre- and post-knowledge tests and a code comprehension task measured learning, while auto-graded test coverage measured performance. Validated scales captured intrinsic, germane, and extraneous cognitive load, frustration, and intrinsic motivation. Results Both AI groups achieved substantially higher exercise scores than the control group, with distinct distributions: ChatGPT users clustered at high scores, control participants at low scores, and Iris users spread across the full range. Despite these performance gains, neither AI condition produced greater pre–post knowledge gains or code-comprehension advantages. Both AI groups reported lower frustration and reduced extraneous and germane load than the control group, while intrinsic load did not differ. Only Iris increased intrinsic motivation. Students rated ChatGPT as easier to use and more helpful. Conclusion In this setting, generative AI acted primarily as a performance aid rather than a learning enhancer. Scaffolded, hint-first design preserved motivational benefits, whereas AI providing unrestricted solutions encouraged a “comfort trap” where students’ preferences misaligned with pedagogical effectiveness. These findings motivate scaffolded AI integration and assessment designs resilient to environments where performance no longer reliably tracks understanding.},
+}
+
+% === provenance: Kestin2025AI ===
+% CLAIM: In a randomised crossover experiment in a university physics course, students learnt
+%   more from a purpose-built AI tutor at home than from an active-learning class on the same
+%   material, in less time.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/scopus (place 21); C2/openalex (place 29); S2/openalex (place 37);
+%   S1/scopus (place 100); S1/openalex (place 105); S12/s2 (place 143)
+% PICKED: The most cited positive result, in a refereed journal; the tutor was built on teaching
+%   principles and given the solutions step by step.
+% QUOTE (Europe PMC full text, abstract): "We find that students learn significantly more in
+%   less time when using the AI tutor, compared with the in-class active learning."
+% VERIFIED: full-text read (Europe PMC text). Design: randomised crossover, two lessons, N =
+%   194; population: Harvard undergraduates in introductory physics; measured: test directly
+%   after each lesson; no delayed test. The comparison is with a class and not with studying
+%   alone without AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bassner2026Less finds no learning gain from a scaffolded tutor in programming
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Kestin2025AI,
+  author = {Kestin, Greg and Miller, Kelly and Klales, Anna and Milbourne, Timothy and Ponti, Gregorio},
+  title = {{AI} tutoring outperforms in-class active learning: an {RCT} introducing a novel research-based design in an authentic educational setting},
+  journal = {Scientific Reports},
+  year = {2025},
+  volume = {15},
+  number = {1},
+  doi = {10.1038/s41598-025-97652-6},
+}
+
+% === provenance: Fischer2025Learning ===
+% CLAIM: In a randomised experiment with 334 German university students, access to an AI tutor
+%   raised the result on a test without AI by 0.23 standard deviations; those with free access
+%   did better than those who first had to read on their own.
+% FOUND-VIA: known item, not returned by the queries of the session: named in the list of
+%   randomised studies in Contractor2026Experimental (appendix B.7); retrieved as IZA discussion
+%   paper 18338
+% PICKED: The only randomised comparison found that directly varies whether the student must
+%   work alone first, and its result goes against the advice to always try first.
+% QUOTE (abstract, PDF p. 3): "AI tutor access raises test performance by 0.23 standard
+%   deviations relative to control. Surprisingly, unrestricted access significantly outperforms
+%   restricted access by 0.21 standard deviations"
+% QUOTE (PDF p. 12): "This di”erence is marginally significant (F-test p = 0.066)"
+% VERIFIED: full-text read (working paper, not refereed). Design: randomised laboratory;
+%   population: university students, N = 334; measured: test without textbook or AI at once; no
+%   delayed test. The restriction was ten minutes of own reading, not an own attempt at
+%   problems.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fan2026Humanfirst finds the opposite order better for diagnostic reasoning, so
+%   the order of trying and asking is reported as unsettled
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@techreport{Fischer2025Learning,
+  author = {Fischer, Mira and Rau, Holger A. and Rilke, Rainer Michael},
+  title = {{AI} Tutoring Enhances Student Learning Without Crowding Out Reading Effort},
+  type = {IZA Discussion Paper},
+  number = {18338},
+  institution = {IZA Institute of Labor Economics},
+  year = {2025},
+}
+
+% === provenance: Gallegos2026Guiding ===
+% CLAIM: In two randomised interventions with undergraduates in econometrics in Chile,
+%   encouraging the use of a course chatbot did not change the exam result, whereas guidance on
+%   using it for learning raised the final exam by 0.21 standard deviations.
+% FOUND-VIA: known item, not returned by the queries of the session: named in
+%   Contractor2026Experimental among the experiments that steer the use; retrieved as IZA
+%   discussion paper 18513
+% PICKED: Randomises how the AI is used, not whether it is available, with a course exam as the
+%   outcome.
+% QUOTE (PDF p. 2): "does not change its perceived value and does not improve midterm
+%   performance"
+% QUOTE (PDF p. 3): "the guidance intervention improves final exam performance by 0.21 standard"
+% VERIFIED: full-text read (working paper, not refereed). Design: two randomised interventions;
+%   population: undergraduates at one selective university; measured: ordinary course exams.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Xiao2026Brief finds that instruction in learning-oriented prompting changed the
+%   prompts but not the final exam, so the effect of guidance is reported as mixed
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@techreport{Gallegos2026Guiding,
+  author = {Gallegos, Sebastian},
+  title = {Guidance Over Adoption: Experimental Evidence on {AI}-Assisted Learning},
+  type = {IZA Discussion Paper},
+  number = {18513},
+  institution = {IZA Institute of Labor Economics},
+  year = {2026},
+}
+
+% === provenance: Lehmann2024AI ===
+% CLAIM: In two pre-registered experiments on learning to program in Python, access to an LLM
+%   had no effect on overall learning; in exploratory analyses, students who let it produce
+%   solutions understood each topic less, and those who asked for explanations understood it
+%   more; the gap between low and high prior knowledge widened.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S6/arxiv (place 30); S10/arxiv (place 57); A1/arxiv (place 245); S7/s2
+%   (place 307); S10/s2 (place 1125); C1/s2 (place 1433)
+% PICKED: Pre-registered, about programming, and separates two ways of using the same tool.
+% QUOTE (v2, PDF p. 1): "we find no effect of LLMs on overall learning outcomes"
+% QUOTE (v2, PDF p. 1, passage 2): "Students who complement their learning activities with LLMs
+%   (e.g., by asking for explanations) do not increase topic volume but do increase their
+%   understanding."
+% QUOTE (v2, PDF p. 1, passage 3): "We also observe that LLMs widen the gap between students
+%   with low and high prior knowledge."
+% VERIFIED: full-text read of arXiv v2 (preprint). Design: two randomised laboratory experiments
+%   (107 and 69 participants) and a field study; population: university students; measured: test
+%   without the LLM directly afterwards. The part on ways of use is exploratory.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds larger gains for students who knew less, so who gains
+%   is reported as unsettled
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Lehmann2024AI,
+  author = {Lehmann, Matthias and Cornelius, Philipp B. and Sting, Fabian J.},
+  title = {{AI} Meets the Classroom: When Do Large Language Models Harm Learning?},
+  year = {2024},
+  eprint = {2409.09047},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2409.09047},
+}
+
+% === provenance: Franco2026Does ===
+% CLAIM: In a pre-registered laboratory experiment with 572 university students learning a new
+%   topic, access to AI had no overall effect on an exam without AI; those who pasted the most
+%   practice questions into the chatbot scored 16 per cent below the control group.
+% FOUND-VIA: known item, not returned by the queries of the session: named in the list of
+%   randomised studies in Contractor2026Experimental (appendix B.7)
+% PICKED: Pre-registered and one of the largest laboratory experiments found, with a null
+%   result.
+% QUOTE (PDF p. 4): "We find no overall effect of AI access on learning outcomes."
+% QUOTE (PDF p. 7): "participants with the highest copy-paste index, score on average 6.7 on the
+%   final exam, a significant difference of 16% from the control mean equal to 8"
+% VERIFIED: full-text read (working paper, not refereed). Design: randomised, three arms;
+%   population: university students in Nottingham, December 2024; measured: exam without AI in
+%   the same session. The result on pasting is a correlation inside the experiment.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Contractor2026Experimental finds a gain in a comparable design; both are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Franco2026Does,
+  author = {Franco, Catalina and Irmert, Natalie and Isaksson, Siri},
+  title = {Does {AI} Help or Hurt Learning?},
+  year = {2026},
+  doi = {10.2139/ssrn.6425840},
+  howpublished = {Working paper, Lund University},
+}
+
+% === provenance: Hou2026Role ===
+% CLAIM: In a controlled experiment with 95 undergraduates in construction engineering, AI used
+%   with prompts that guide the learner gave higher scores on open questions than lecture
+%   slides, whereas AI without such guidance was comparable to the slides.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): C2/openalex (place 2014); S2/s2 (place 2221); C2/s2 (place 4478); S1/s2
+%   (place 5329); S1/openalex (place 5908)
+% PICKED: Compares the same tool with and without guidance against a condition without AI.
+% QUOTE (PDF p. 1): "The unprompted condition remains comparable to slide-based learning."
+% QUOTE (PDF p. 1, passage 2): "no significant differences are observed in multiple-choice
+%   performance"
+% VERIFIED: full-text read (preprint). Design: experiment with three arms, N = 95; population:
+%   undergraduates; measured: test after the review session; no delayed test.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bassner2026Less finds no difference between a guiding and an answering tool on
+%   learning
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Hou2026Role,
+  author = {Hou, Xiaoyu and Xiao, Bo and Liu, Hexu and Mueller, Shane},
+  title = {The Role of Instructional Guidance in Generative {AI}-Assisted Learning: Empirical Evidence from Construction Engineering Education},
+  year = {2026},
+  eprint = {2606.05509},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2606.05509},
+}
+
+% === provenance: Dai2025How ===
+% CLAIM: In two randomised experiments with 387 Chinese high-school pupils in physics, hints
+%   generated by AI helped low achievers, help on demand helped high achievers, and there was no
+%   significant effect for the whole sample; the autonomy of low achievers declined with help on
+%   demand.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/arxiv (place 15); S6/arxiv (place 31); S5/arxiv (place 123); S4/arxiv
+%   (place 252); S6/s2 (place 289); A1/arxiv (place 380)
+% PICKED: Randomised, five weeks, and tests which pupils gain from which set-up.
+% QUOTE (PDF p. 1): "low-achieving students significantly improved academic performance (d =
+%   0.673, p < 0.05) when receiving AI-generated heuristic solution hints"
+% QUOTE (PDF p. 1, passage 2): "autonomy notably declined among lower achievers exposed to
+%   on-demand AI interventions (d = -0.383, p < 0.05)"
+% VERIFIED: full-text read (preprint). Design: two randomised experiments (121 and 266 pupils);
+%   population: high-school pupils; measured: achievement test. The effects are in subgroups;
+%   the whole-sample effects are not significant (PDF pp. 15 and 17).
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Lehmann2024AI finds that the gap widens; who gains is reported as unsettled
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Dai2025How,
+  author = {Dai, Xusheng and Wen, Zhaochun and Jiang, Jianxiao and Liu, Huiqin and Zhang, Yu},
+  title = {How Students Use {AI} Feedback Matters: Experimental Evidence on Physics Achievement and Autonomy},
+  year = {2025},
+  eprint = {2505.08672},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2505.08672},
+}
+
+% === provenance: Dietrich2026What ===
+% CLAIM: In a randomised experiment with 185 university students, those who worked only from
+%   ChatGPT scored lower on a later knowledge test without materials than those who worked from
+%   the texts themselves; accepting answers directly went with lower and deepening questions
+%   with higher scores.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3/wos (place 34); S10/wos (place 36); S2/wos (place 65); S3/scopus (place
+%   143); S12/wos (place 148); S10/scopus (place 173)
+% PICKED: Randomised and refereed; it compares asking the AI about a text with reading the text,
+%   which is a choice students make every week.
+% QUOTE (results): "Tukey-adjusted post-hoc comparisons showed that the ChatGPT-only group
+%   scored significantly lower than the text-only group (mean difference = − 3.06, p = 0.010)."
+% QUOTE (abstract): "deepening questions were positively associated, whereas direct acceptance
+%   of AI-generated responses was negatively associated with test performance"
+% VERIFIED: full-text read (publisher's HTML). Design: randomised, three arms, N = 185;
+%   population: university students; measured: knowledge test without materials at once; no
+%   delayed test. The part on kinds of questions is correlational.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Contractor2026Experimental finds a gain when AI is added to other sources;
+%   Dietrich finds none for text with ChatGPT over text alone
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Dietrich2026What,
+  author = {Dietrich, Lars and Fink, Laura and Urhahne, Detlef and Kremer, Kerstin},
+  title = {What Makes Learning with {GenAI} Effective? Text Support and Deeper Engagement are Associated with Higher Performance in an Ecology Context},
+  journal = {Journal of Science Education and Technology},
+  year = {2026},
+  doi = {10.1007/s10956-026-10374-w},
+}
+
+% === provenance: Kazemitabaar2023Studying ===
+% CLAIM: In a randomised study with 69 beginners aged 10 to 17 learning Python, access to an AI
+%   code generator raised the scores while it was available, and the later tests without it, at
+%   once and one week later, showed no significant difference.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/wos (place 68); S7/scopus (place 121); S3/scopus (place 723); S2/wos
+%   (place 969); S2/scopus (place 1644); S1/wos (place 1855)
+% PICKED: The earliest randomised study found with programming beginners that has a delayed test
+%   without AI.
+% QUOTE (abstract): "learners with access to Codex during the training phase performed slightly
+%   better on the evaluation post-tests conducted one week later, although this difference did
+%   not reach statistical significance"
+% VERIFIED: full-text read. Design: randomised, N = 69; population: ages 10 to 17, no earlier
+%   text programming; measured: assisted performance, test without AI at once and after one
+%   week. Codex, 2022; learners also modified code by hand after each task.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Albadarin2026Short finds a loss after seven weeks
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Kazemitabaar2023Studying,
+  author = {Kazemitabaar, Majeed and Chow, Justin and Ma, Carl Ka To and Ericson, Barbara J. and Weintrop, David and Grossman, Tovi},
+  title = {Studying the effect of {AI} Code Generators on Supporting Novice Learners in Introductory Programming},
+  booktitle = {Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems},
+  year = {2023},
+  pages = {1--23},
+  doi = {10.1145/3544548.3580919},
+}
+
+% === provenance: Shen2026How ===
+% CLAIM: In a randomised experiment with 52 programmers learning a library that was new to them,
+%   those who had an AI chat assistant scored 17 per cent lower on a quiz afterwards, without
+%   being significantly faster; three ways of using the assistant that kept the user thinking
+%   went with preserved learning.
+% FOUND-VIA: openalex-semantic question 4 (ai-practice-complements.md) and WebSearch "randomized
+%   experiment students coding agent (Claude Code OR Cursor OR agentic) learning outcome test
+%   without AI programming course 2026"; not returned by the queries S1 to S9; the repair query
+%   S10 returned it (arxiv place 15, openalex place 367)
+% PICKED: Randomised and pre-registered, about learning by doing in programming, with a quiz
+%   without AI.
+% QUOTE (PDF p. 2): "resulted in a reduction in the evaluation score by 17% or two grade points
+%   (Cohen’s d = 0.738, p = 0.010)"
+% QUOTE (PDF p. 1): "We identify six distinct AI interaction patterns, three of which involve
+%   cognitive engagement and preserve learning outcomes even when participants receive AI
+%   assistance."
+% VERIFIED: full-text read of arXiv v2 (preprint, by employees and a fellow of Anthropic).
+%   Design: randomised, N = 52; population: mostly working programmers, not students in a
+%   course; measured: quiz without AI directly after the task; the patterns are descriptive.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Kazemitabaar2023Studying and Bassner2026Less find no difference among beginners
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Shen2026How,
+  author = {Shen, Judy Hanwen and Tamkin, Alex},
+  title = {How {AI} Impacts Skill Formation},
+  year = {2026},
+  eprint = {2601.20245},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2601.20245},
+}
+
+% === provenance: Liu2026AI ===
+% CLAIM: In randomised experiments with 1,222 adults recruited online, those who had an AI
+%   assistant solved fewer problems and gave up more often once it was removed; the loss was
+%   found among those who said they used it for direct answers.
+% FOUND-VIA: openalex-semantic question 2 (ai-practice-complements.md); not returned by the
+%   queries of the session, whose people group requires students or learners
+% PICKED: Randomised, with removal of the assistant inside the session; larger than the
+%   classroom experiments.
+% QUOTE (PDF p. 5): "Participants in the AI condition had a lower solve rate (mean 0.71, s.d.
+%   0.36) than participants in the control condition (mean 0.77, s.d. 0.32; t(583) = −2.36, P =
+%   0.019"
+% QUOTE (PDF p. 7): "participants who used AI for direct answers show the lowest solve rate and
+%   highest skip rate at test-time"
+% VERIFIED: full-text read (preprint; accepted at COLM 2026 according to the paper). Design:
+%   randomised; population: adults online, not students in a course; measured: problems without
+%   AI minutes later. The comparison of ways of use is cross-sectional.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the authors themselves warn against reading it as a result for all tasks
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Liu2026AI,
+  author = {Liu, Grace and Christian, Brian and Dumbalska, Tsvetomira and Bakker, Michiel A. and Dubey, Rachit},
+  title = {{AI} Assistance Reduces Persistence and Hurts Independent Performance},
+  year = {2026},
+  eprint = {2604.04721},
+  eprinttype = {arxiv},
+  eprintclass = {cs.AI},
+  doi = {10.48550/arXiv.2604.04721},
+}
+
+% === provenance: Maier2026Metaanalysis ===
+% CLAIM: A meta-analysis of ten studies of programming education finds no significant effect of
+%   generative AI on learning outcomes; when AI was not allowed in the test the estimate is near
+%   zero, and when it was allowed the estimate is large.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/s2 (place 192); S7/openalex (place 331)
+% PICKED: The only meta-analysis found on programming that separates tests with and without AI.
+% QUOTE (PDF p. 2): "we find no statistically significant effect of GenAI assistance on learning
+%   outcomes (g = 0.14, 95% CI: [−0.18, 0.47])"
+% QUOTE (PDF p. 16): "The most influential moderator was the exam environment, meaning whether
+%   GenAI assistance was permitted during assessment."
+% QUOTE (PDF p. 17): "when AI tools were permitted during the assessment, the estimated effect
+%   was large and statistically significant (g = 0.76"
+% VERIFIED: full-text read (preprint). Design: random-effects meta-analysis, 11 effects from 10
+%   studies, 1,069 participants, 4 of the 10 studies experimental and 6 quasi-experimental;
+%   measured: exam performance. Without AI in the test: g = -0.06, 95% CI -0.36 to 0.24, eight
+%   effects.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Wu2026How finds a small positive effect on independent programming outcomes
+%   over 35 studies; both are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Maier2026Metaanalysis,
+  author = {Maier, Sebastian and Gunzenhäuser, Moritz and Schweisthal, Jonas and Schneider, Manuel and Feuerriegel, Stefan},
+  title = {A meta-analysis of the effect of generative {AI} on productivity and learning in programming},
+  year = {2026},
+  eprint = {2605.04779},
+  eprinttype = {arxiv},
+  eprintclass = {cs.SE},
+  doi = {10.48550/arXiv.2605.04779},
+}
+
+% === provenance: Wu2026How ===
+% CLAIM: A Bayesian meta-analysis of 35 studies of programming education finds small to medium
+%   positive effects on both assisted and independent programming outcomes; no included study
+%   had a delayed test, and no set-up could be shown to matter.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/wos (place 90); S7/openalex (place 112); S7/scopus (place 175); S7/s2
+%   (place 191)
+% PICKED: The largest meta-analysis found on programming education, refereed, with independent
+%   outcomes apart from assisted ones.
+% QUOTE (discussion): "Second, IPO was measured at the end of the intervention, and no included
+%   study conducted a delayed test."
+% QUOTE (abstract): "Results demonstrated credible small-to-medium positive effects of GenAI on
+%   all four outcome categories, and no credible difference among categories was detected."
+% VERIFIED: full-text read (publisher's HTML). Design: three-level Bayesian meta-analysis, 131
+%   effects from 35 studies, 2022 to 2025. The bias-adjusted estimate for independent outcomes
+%   is 0.22 and less certain.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Maier2026Metaanalysis finds an estimate near zero without AI in the test; both
+%   are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Wu2026How,
+  author = {Wu, Mian and Ouyang, Fan},
+  title = {How Generative {AI} Influences Learning Outcomes in Programming Education: A Three-level {Bayesian} Meta-analysis},
+  journal = {Educational Psychology Review},
+  year = {2026},
+  volume = {38},
+  number = {1},
+  doi = {10.1007/s10648-026-10211-x},
+}
+
+% === provenance: Boolzen2026Evidence ===
+% CLAIM: A meta-analysis of 49 studies in STEM education finds a large mean effect of generative
+%   AI that disappears after correction for publication bias, and finds that large effects come
+%   from comparisons where the AI group also had a more demanding activity.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S10/s2 (place 24); S2/s2 (place 43); C2/s2 (place 76); S1/s2 (place 98);
+%   C2/wos (place 227); S10/wos (place 280)
+% PICKED: Refereed, codes what the learner did in each condition, and corrects for publication
+%   bias.
+% QUOTE (results): "This means that after correcting for publication bias the overall positive
+%   effect of GAI in STEM education observed in the classical random-effects meta-analysis
+%   disappears"
+% QUOTE (abstract): "numerous studies (N=33) reported large effects, but only because the
+%   cognitive activities of the students in the intervention and control groups were not
+%   comparable"
+% VERIFIED: full-text read (publisher's HTML). Design: meta-analysis, 59 effects from 49
+%   studies; heterogeneity 96 per cent; no included study had a low risk of bias.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the unadjusted pooled estimate is g = 0.84; it is reported beside the corrected
+%   one
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Boolzen2026Evidence,
+  author = {Boolzen, Chiara and Kuhn, Jochen and Flegr, Salome and Rott, Eva-Maria and Stausberg, Niklas and Küchemann, Stefan},
+  title = {Evidence of impact and interpretational limits of generative {AI} in {STEM} education: a systematic review and meta-analysis on cognitive learning outcomes},
+  journal = {Artificial Intelligence Review},
+  year = {2026},
+  volume = {59},
+  number = {10},
+  doi = {10.1007/s10462-026-11665-9},
+}
+
+% === provenance: Cetin2026Large ===
+% CLAIM: An umbrella review of 54 meta-analyses finds that almost all report positive effects of
+%   generative AI, that nearly all are of critically low quality, and that the effects shrink
+%   where learning without AI is measured apart from assisted performance.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3/openalex (place 467); S3/s2 (place 751); S2/s2 (place 931); C2/s2 (place
+%   1890)
+% PICKED: Covers the meta-analyses that are often cited for large gains, and grades their
+%   quality.
+% QUOTE (PDF p. 2): "GenAI reliably improves what learners produce with it, whereas its effect
+%   on what they can do without it remains uncertain."
+% VERIFIED: full-text read (preprint, single author, not refereed). The abstract says 54
+%   included and 47 (87 per cent) critically low; the results section says 47 (89 per cent) of
+%   53, an inconsistency in the source.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the meta-analyses it covers report median effects of about 0.6; the statement
+%   names them
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Cetin2026Large,
+  author = {Çetin, İsmail},
+  title = {Large Effects, Fragile Evidence: An Umbrella Review of Meta-Analyses on Generative {AI} and Learners’ Cognitive Outcomes},
+  year = {2026},
+  doi = {10.21203/rs.3.rs-11962728/v1},
+  howpublished = {Preprint, Research Square},
+}
+
+% === provenance: Bartos2025Adjusting ===
+% CLAIM: A reanalysis of the most cited meta-analysis on ChatGPT and learning finds that its
+%   large effects shrink by a factor of two to three once publication bias is corrected for; the
+%   original article has been retracted.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S1/openalex (place 1376); C2/openalex (place 1398)
+% PICKED: Reanalyses the source behind the common statement that ChatGPT has a large effect on
+%   learning.
+% QUOTE (PDF p. 2): "our findings do not imply that there is no positive effect of ChatGPT, or
+%   other large language models on learning"
+% VERIFIED: full-text read (preprint). The retraction (22 April 2026) of the reanalysed article,
+%   10.1057/s41599-025-04787-y, was checked in Crossref and in the publisher's retraction note,
+%   which gives discrepancies in the meta-analysis as the reason.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the authors state that this is absence of evidence and not evidence of absence
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Bartos2025Adjusting,
+  author = {Bartoš, František and Martinková, Patrícia and Wagenmakers, Eric-Jan},
+  title = {Adjusting for Publication Bias Reveals No Evidence for the Effect of {ChatGPT} on Students’ Learning Performance, Learning Perception, and Higher-Order Thinking},
+  year = {2025},
+  doi = {10.31234/osf.io/8vs32_v1},
+  howpublished = {Preprint, PsyArXiv},
+}
+
+% === provenance: Albadarin2026Short ===
+% CLAIM: In a quasi-experiment with 152 students of an introductory programming course, those
+%   who had practised debugging with an LLM did as well as the control group on a closed-book
+%   test at once, but worse on a test seven weeks later.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/s2 (place 57); S10/wos (place 64); S3/wos (place 64); S7/wos (place
+%   107); S5/wos (place 118); S7/openalex (place 185)
+% PICKED: The only study found with programming students that has a test without AI after more
+%   than a month.
+% QUOTE (abstract): "Results from a long-term retention test administered seven weeks later
+%   showed that the control group remembered and applied the debugging concepts and skills
+%   better than the experimental group"
+% VERIFIED: full-text read (publisher's HTML). Design: quasi-experimental, not randomised;
+%   population: CS1 students, N = 152; measured: assisted tasks, closed-book test at once, test
+%   without AI after seven weeks.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Kazemitabaar2023Studying finds no significant difference after one week
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Albadarin2026Short,
+  author = {Albadarin, Yazid and Saqr, Mohammed and Pope, Nicolas and Tukiainen, Markku},
+  title = {Short- and long-term impacts of generative {AI}-assisted debugging on learning outcomes, retention, and perceptions},
+  journal = {Journal of Computers in Education},
+  year = {2026},
+  volume = {14},
+  number = {1},
+  doi = {10.1007/s40692-026-00410-4},
+}
+
+% === provenance: TalandronFelipe2025Efficiency ===
+% CLAIM: In a small randomised experiment with 30 computing students, the group with ChatGPT
+%   solved more of the programming tasks, and the group without it scored higher on the test
+%   afterwards.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/openalex (place 20); S7/s2 (place 431); S12/s2 (place 917); S12/openalex
+%   (place 1789); S3/openalex (place 1794); S3/s2 (place 2020)
+% PICKED: Randomised, with programming beginners at a university, and measures the assisted task
+%   and the later test in the same students.
+% QUOTE (PDF p. 6): "the non-AI group outperformed the AI group (M = 12.40, SD = 1.90 vs. M =
+%   10.87, SD = 1.78), t(28) = –2.13, p = .04"
+% VERIFIED: full-text read. Design: randomised, N = 30 (two groups of 15); population:
+%   second-year computing students; measured: assisted tasks and a test 15 minutes later. Small
+%   sample.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bassner2026Less, with 275 students, finds no difference in learning
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{TalandronFelipe2025Efficiency,
+  author = {Talandron-Felipe, May Marie P.},
+  title = {Efficiency or Understanding? Novice Programmers’ Problem-Solving With and Without {ChatGPT}},
+  booktitle = {International Conference on Computers in Education},
+  year = {2025},
+  doi = {10.58459/icce.2025.6065},
+}
+
+% === provenance: Zhou2025Impact ===
+% CLAIM: In a randomised trial with 257 students of an introductory programming course, LLM
+%   explanations of compiler errors raised scores while they were shown, and the benefit did not
+%   last once they were removed.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/scopus (place 35); S10/scopus (place 51); S10/openalex (place 75);
+%   S2/openalex (place 156); S12/scopus (place 189); S12/s2 (place 333)
+% PICKED: Randomised, in a real programming course, and measures the same students after the
+%   help is removed.
+% QUOTE (PDF p. 1): "However, its benefits did not sustain once the feedback was removed."
+% VERIFIED: full-text read. Design: randomised, N = 257; population: CS1 students; measured:
+%   scores and persistence in tasks with and later without the feedback.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- no loss is reported either: the groups are alike without the help
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Zhou2025Impact,
+  author = {Zhou, Yiqiu and Pankiewicz, Maciej and Paquette, Luc and Baker, Ryan},
+  title = {Impact of {LLM} Feedback on Learner Persistence in Programming},
+  booktitle = {International Conference on Computers in Education},
+  year = {2025},
+  doi = {10.58459/icce.2025.5957},
+}
+
+% === provenance: Xiao2026Brief ===
+% CLAIM: In a randomised trial with 431 students of an introductory programming course, short
+%   instruction in asking AI for learning rather than for solutions changed how students
+%   prompted six weeks later, but not their final exam.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/openalex (place 235); S12/openalex (place 597); C1/openalex (place 678);
+%   S1/s2 (place 1094); S1/openalex (place 1097)
+% PICKED: Randomised, refereed, first-year programming students, and tests exactly the kind of
+%   advice that a workshop gives.
+% QUOTE (abstract): "final examination performance did not differ between conditions"
+% VERIFIED: abstract only (publisher's page; the unedited full text was not served to the
+%   fetch). Design: randomised, four kinds of instruction without a group that got none;
+%   population: CS1 students, N = 431; measured: prompting skill at once and after six weeks,
+%   and the final exam.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Gallegos2026Guiding finds a gain on the exam from guidance; both are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Xiao2026Brief,
+  author = {Xiao, Ruiwei and Ye, Runlong and Hou, Xinying and Wen, Jessica and Kumar, Harsh and Liut, Michael and Stamper, John},
+  title = {Brief instruction durably improves students’ generative {AI} prompting skills but not academic performance},
+  journal = {Scientific Reports},
+  year = {2026},
+  doi = {10.1038/s41598-026-81859-2},
+  abstract = {Generative artificial intelligence (GenAI) is now commonplace in higher education, yet unguided use can harm learning. Universities have responded with policies asking students to use GenAI for learning, not solutions, but how to translate these policies into classroom instruction remains untested. Here we report a randomized controlled trial with a six-week, end-of-semester follow-up ( \(N = 431\) ) in an introductory programming course comparing four instructional approaches, from a two-sentence reminder (Condition 1) to a multi-step constructive task (Condition 4). We found: (1) all four approaches produced learning-oriented prompting gains that persisted six weeks later and scaled with the designed engagement level, from 8 to 51 percentage points; (2) students in every condition self-reported sustained voluntary use, and confidence grew in step with skill; and (3) final examination performance did not differ between conditions, placing the possible boundary of the effects at the pathway from prompting skill to achievement. These findings provide instructors with an empirically calibrated set of options for translating GenAI-use policies into classroom practice.},
+}
+
+% === provenance: CruzCastro2026SelfRegulation ===
+% CLAIM: Among 589 students of a second programming course, those who chose to use an LLM help
+%   tool had better exam results, and the advantage disappeared when their earlier attendance,
+%   lab work and first exam were taken into account.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/ieee (place 31); S4/ieee (place 58); S7/wos (place 114); S7/scopus
+%   (place 153); S7/ieee (place 201); S2/wos (place 260)
+% PICKED: Shows why a correlation between using AI and results says little: the students who
+%   chose the tool were already ahead.
+% QUOTE (abstract): "the apparent performance benefit associated with CodeHelp disappeared"
+% VERIFIED: full-text read. Design: observational with propensity-score matching; population:
+%   programming students, N = 589; measured: course exams, where the tool was not available.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the study does not contradict the experiments; it bears on correlational
+%   evidence only
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{CruzCastro2026SelfRegulation,
+  author = {Cruz Castro, Laura M. and Multani, Maryam K. and Castelblanco, Gabriel and Rukshan Jayasinghe, Rohantha and Colon, Evelyn and Leite, Walter L. and Aggarwal, Ashish and Shin, Jinnie and Gheisari, Masoud},
+  title = {Self-Regulation, Scaffolding, and the Illusion of Improvement: A Quasi-Experimental Evaluation of an {LLM}-Based Programming Help Tool},
+  journal = {IEEE Access},
+  year = {2026},
+  volume = {14},
+  pages = {119137--119147},
+  doi = {10.1109/access.2026.3719079},
+}
+
+% === provenance: Balepur2026Impaired ===
+% CLAIM: In a randomised experiment with 54 computing students, those whose coding agent edited
+%   the files finished more of the task but understood their own code less than those whose
+%   chatbot gave only generic snippets; they extended the code without AI about equally well.
+% FOUND-VIA: scholar sessions check ai-practice (OpenAlex search by meaning), question 5
+%   "programming students learning outcomes after using an AI coding assistant or coding agent,
+%   test without AI", place 11; not returned by the queries S1 to S9, whose agent query required
+%   a word for a learning outcome; query S11 was added for this gap
+% PICKED: The only experiment found that randomises students to a tool-using agent and then
+%   tests them without it.
+% QUOTE (PDF p. 1): "While agents aid initial task completion, they harm users’ code
+%   comprehension and thus do not prepare users to extend their code"
+% QUOTE (PDF p. 2): "learning tests if users acquire generalizable skills, but understanding
+%   tests if users can reason about and work with their own code"
+% QUOTE (PDF p. 9): "Our study is limited in population and domain: we evaluate CS students on
+%   two website development tasks."
+% VERIFIED: full-text read of the arXiv preprint. Design: randomised, 27 in each group;
+%   population: computing students at two US universities, most at master level, with 5.4 years
+%   of coding on average; measured: questions about their own code and an extension task without
+%   the agent, both directly afterwards; no delayed test, no group without AI. The authors say
+%   that understanding of own code is not the same as learning a skill.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Yaeesh2025Students reports a gain with an agentic editor but contradicts
+%   itself; no other result on agents found by S8, S9 and S11
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Balepur2026Impaired,
+  author = {Balepur, Nishant and Baumler, Connor and Chen, Valerie and Choi, Eunsol and Rudinger, Rachel and Boyd-Graber, Jordan},
+  title = {(Im)Paired Programming: Coding Agents Improve Productivity but Harm Understanding},
+  year = {2026},
+  eprint = {2607.26375},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CL},
+  doi = {10.48550/arXiv.2607.26375},
+}
+
+% === provenance: Yaeesh2025Students ===
+% CLAIM: One self-published trial with 48 computing students reports higher learning gains with
+%   an agentic programming environment than without AI, but its statistics contradict each other
+%   and it does not say whether the test was taken without AI.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S8/openalex (place 149); S11/openalex (place 179); S9/openalex (place 301);
+%   S12/openalex (place 335); S7/openalex (place 354); S10/openalex (place 2023)
+% PICKED: A randomised study in which students learnt with a tool-using agent; cited to show how
+%   thin the evidence is, not as support.
+% QUOTE (PDF p. 5): "Positive correlation (r=.42, p=.041) shows higher usage associated with
+%   larger gains."
+% QUOTE (PDF p. 2): "Cursor IDE with full agentic AI features enabled"
+% VERIFIED: full-text read (self-deposited on Zenodo, one author, not refereed). Figure 6 gives
+%   r=0.259, p=0.222 for the correlation that the text gives as r=.42, p=.041; and the reported
+%   assignment scores (66.9, SD 8.2, against 64.8, SD 7.9, 24 per group) give t of about 0.9 and
+%   not the reported 2.09 (recomputed 2026-12-21).
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Balepur2026Impaired finds worse understanding of own code with an agent; beyond
+%   these two only registrations without results (Bapna2025Agentic, Ahmad2026Performance)
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Yaeesh2025Students,
+  author = {Yaeesh, Baker},
+  title = {Do Students Using {Cursor} Achieve Higher Learning Gains in Algorithm Design Compared to Those Using Traditional {IDEs}? A Randomized Controlled Trial},
+  year = {2025},
+  doi = {10.5281/zenodo.17692425},
+  howpublished = {Preprint, Zenodo},
+}
+
+% === provenance: Bapna2025Agentic ===
+% CLAIM: A registered randomised trial compares two kinds of guidance for students who use an
+%   agentic AI tool in an analytics course, with a closed-book final exam as the outcome; the
+%   registration gives no results.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S8/openalex (place 876); S11/openalex (place 1009); S12/openalex (place
+%   1268)
+% PICKED: Shows that a trial on agents exists and what it measures.
+% QUOTE (abstract of the registration): "An agentic-AI tool is deployed in a core analytics
+%   course at a top-30 global MBA program"
+% VERIFIED: abstract of the trial registration, read in the search record; no results are given
+%   there.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- none found: no publication of the results in the session
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Bapna2025Agentic,
+  author = {Bapna, Sofia and Bapna, Ravi and Yang, Mochen and Umyarov, Akhmed and Pamuru Subramanya Rama, Vandith},
+  title = {Agentic {AI} and Structured vs. Self-guided learning},
+  year = {2025},
+  doi = {10.1257/rct.16373},
+  howpublished = {AEA RCT Registry},
+  abstract = {Agentic-AI tools are beginning to be integrated into classrooms to support student learning and prepare them for a workforce where such tools are increasingly common. An agentic-AI tool is deployed in a core analytics course at a top-30 global MBA program; the tool serves as a virtual data scientist and is used by students to solve case assignments. We test which type of guidance is most effective for students using the tool. Students are randomly assigned to one of two conditions: a Structured Learning condition and a Self-guided Learning condition. In each condition, students receive either exact prompts to use for the case or a description of the tool’s capabilities as they pertain to the case. In both conditions, the guidance is intended only to help students get started on solving the assigned cases; neither provides a complete solution. We examine (1) which type of agentic-AI usage guidance improves learning outcomes (captured by performance on a proctored, in-person, closed-book, pen-and-paper final exam), (2) whether usage differs across students based on the type of guidance, and (3) whether the type of guidance has heterogeneous effects on learning outcomes and usage patterns by gender, competence (e.g., prior academic performance), and work experience (e.g., analytics experience).},
+}
+
+% === provenance: Ahmad2026Performance ===
+% CLAIM: A registered randomised study at a Nigerian teacher college is to test whether a
+%   scaffolded AI coding agent improves later learning without AI; the registration gives no
+%   results.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S9/openalex (place 19); S11/openalex (place 46)
+% PICKED: The only registration found that measures delayed learning without AI after practice
+%   with a coding agent.
+% QUOTE (abstract of the registration): "testing whether a scaffolded AI coding agent improves
+%   delayed unaided learning compared with free AI use"
+% VERIFIED: abstract of the registration (corroboration: it shows that a study is under way),
+%   read in the search record; no results are given there.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- none found: no publication of the results in the session
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Ahmad2026Performance,
+  author = {Ahmad, Muhammad},
+  title = {Performance or Learning? A Teacher-Configured, Scaffolded {AI} Coding Agent and Delayed Unaided Learning Among {NCE} Computer Science Students},
+  year = {2026},
+  doi = {10.17605/osf.io/682xg},
+  howpublished = {Registration, Open Science Framework},
+  abstract = {Randomised study at the Federal University of Education, Zaria, testing whether a scaffolded AI coding agent improves delayed unaided learning compared with free AI use, and whether resource conditions change the effect.},
+}
+
+% === provenance: Eastwood2026Guardrails ===
+% CLAIM: In a randomised study with 132 introductory programming students, a Socratic assistant
+%   that saw the whole task was rated lowest, and the differences in comprehension between the
+%   kinds of assistant were not significant.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/arxiv (place 32); S4/arxiv (place 99); S12/s2 (place 418); S7/openalex
+%   (place 557); A1/arxiv (place 946); S4/openalex (place 999)
+% PICKED: Randomises guiding against direct answers in programming; qualifies the advice to
+%   always use a tutor that refuses to answer.
+% QUOTE (PDF p. 1): "These findings suggest that guardrailed AI TAs are not automatically better
+%   for learning."
+% VERIFIED: full-text read (preprint). Design: randomised, N = 132; population: introductory
+%   programming students; measured: ratings, use and an explanation directly afterwards; no
+%   group without AI and no later test.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bastani2025Generative finds that guardrails remove a harm; both are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Eastwood2026Guardrails,
+  author = {Eastwood, Madeleine and Narne, Harshith and Hilby, Joseph and Denny, Paul and Aggarwal, Ashish and Kapoor, Amanpreet},
+  title = {Guardrails or Roadblocks? Effects of Pedagogical Style and Context Awareness in {AI} Teaching Assistants for Programming},
+  year = {2026},
+  eprint = {2609.29995},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2609.29995},
+}
+
+% === provenance: Fan2026Humanfirst ===
+% CLAIM: In a randomised trial with medical students, those who first got AI prompts to reason
+%   and only then an answering assistant were more accurate when all AI was removed than those
+%   who had the assistant from the start.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S4/openalex (place 674); S3/openalex (place 845); S12/openalex (place 1458)
+% PICKED: Randomises the order of own reasoning and AI answers, with a final assessment without
+%   AI.
+% QUOTE (abstract): "Students who began with AI scaffolding achieved higher diagnostic accuracy
+%   than those given access to the AI assistant from the outset both during the subsequent
+%   intervention phase"
+% VERIFIED: abstract only (preprint; the full text was not served to the fetch). Design:
+%   randomised, six arms, 496 medical students, 389 analysed; measured: diagnostic accuracy
+%   after withdrawal (24.6 against 14.4 per cent).
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds free access better than a forced start alone; the
+%   order is reported as unsettled
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Fan2026Humanfirst,
+  author = {Fan, Yizhou and Tang, Luzhen and Xia, Mengyu and Xu, Jiaqi and Li, Zijian and Chen, Naping and Xu, Mingxue and Zhu, Taolin and Xiao, Linfei and Li, Xinyu and Xia, Oudong and Lin, Changmin and Gasevic, Danijela and Yan, Lixiang and Stadler, Matthias and Gasevic, Dragan},
+  title = {Human-first learning: scaffolding reasoning before {AI} assistance improves diagnostic accuracy},
+  year = {2026},
+  doi = {10.21203/rs.3.rs-11417031/v1},
+  howpublished = {Preprint, Research Square},
+  abstract = {Generative AI could improve physicians' clinical performance, yet its use in medical training raises questions about whether trainees can develop the clinical reasoning needed to use AI effectively and independently. We conducted a longitudinal randomised controlled trial involving 496 medical students (389 analysed). Students completed clinical reasoning tasks with virtual standardised patients and were randomised to six conditions: no intervention, an AI assistant alone, AI scaffolding alone, scaffolding followed by the AI assistant, the AI assistant followed by scaffolding, or both simultaneously. AI scaffolding prompted students to reflect on and evaluate their reasoning without providing direct answers; the assistant provided requested information and answers. The study comprised an AI-free baseline, two intervention phases and a final assessment after all AI support was withdrawn. Frontier large language models (LLMs) completed the same tasks as an additional benchmark. Students initially performed below LLMs but later exceeded them following the interventions. Students who began with AI scaffolding achieved higher diagnostic accuracy than those given access to the AI assistant from the outset both during the subsequent intervention phase (75.2\% vs 66.0\%; OR 1.73, 95\% CIs [1.12–2.68]) and after withdrawal (24.6\% vs 14.4\%; OR 2.19, 95\% CIs [1.15–4.14]). After withdrawal, scaffold-first groups were the only groups to outperform both unsupported students (24.5–24.7\% vs 9.0\%; ORs 3.77–3.87, 95\% CIs [1.25–12.00]) and LLMs (24.5–24.7\% vs 8.6\%; ORs 3.48–3.50, 95\% CIs [1.22–9.89]). Introducing the AI assistant after scaffolding decreased intrinsic cognitive load (t (50) = 3.25, p BH = .006, Cohen’s d z = 0.46, 95\% CIs [0.17, 0.75]) and increased metacognitive evaluation (t (50) = 3.11, p BH = .019, Cohen’s d z = 0.44, 95\% CIs [0.15, 0.73]). These findings support a staged and human-first approach to AI use in medical training, in which reasoning-focused scaffolding precedes answer-providing assistance to strengthen diagnostic performance both during AI-supported learning and after AI support is withdrawn.},
+}
+
+% === provenance: Li2026Scaffold ===
+% CLAIM: In a class-randomised experiment with 272 vocational students, practice with an LLM
+%   raised the immediate test, and three weeks later the estimate without AI was negative but
+%   not confirmed by the tests that respect the class randomisation.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3/s2 (place 224); C1/s2 (place 227); S4/s2 (place 318); S3/wos (place
+%   470); S3/scopus (place 552); C1/scopus (place 603)
+% PICKED: Separates practice with AI from testing with AI and adds a retest after three weeks.
+% QUOTE (abstract): "however, randomization tests (p = 0.208–0.333) and the wild bootstrap (p =
+%   0.11) did not confirm the delayed cost"
+% VERIFIED: abstract only: the publisher refused the full text (HTTP 403). Design:
+%   class-randomised, eight classes, 272 students, 236 at the retest; measured: immediate test
+%   with or without AI, retest without AI after three weeks.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Barcaui2025ChatGPT and Albadarin2026Short report a delayed loss;
+%   Contractor2026Experimental a delayed gain
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Li2026Scaffold,
+  author = {Li, Shunping},
+  title = {Scaffold or Crutch? Immediate Benefits and an Unresolved Delayed Cost of {LLM}-Assisted Practice in Vocational Education},
+  journal = {Computers},
+  year = {2026},
+  volume = {15},
+  number = {11},
+  pages = {827},
+  doi = {10.3390/computers15110827},
+  abstract = {Large language models (LLMs) are entering vocational classrooms faster than behavioral evidence on durable skill. In a class-randomized 2 × 2 factorial experiment embedded in a vocational data-analysis course, 272 students in eight classes practiced with either a course-customized LLM assistant or resource-matched conventional support and then took an immediate posttest with the assistant available or unavailable; three weeks later, all cells completed an unassisted parallel-form retest (236 retained; 13.2\% attrition). Primary inference is design-aware—randomization tests over the eight-class assignment space, cluster-robust t(7) intervals, and wild cluster bootstrap—with individual-level ANCOVA as a precision-weighted description. Test-phase availability improved immediate performance by 7.0 points (d = 0.50, p < 0.001; randomization p = 0.063, wild bootstrap p = 0.008), and assisted practice raised it by 5.1 points (p = 0.001; randomization p = 0.17). Three weeks later, the estimates indicated a retention cost of assisted practice (−4.1 points, d = −0.31, p = 0.006; cluster-robust p = 0.030), with lower far transfer and error detection (Holm p = 0.049, not design-confirmed); however, randomization tests (p = 0.208–0.333) and the wild bootstrap (p = 0.11) did not confirm the delayed cost, which therefore remains a model-based, unresolved estimate. No moderator buffered it (metacognitive awareness b = 1.10, p = 0.814); self-reported willingness to reuse the assistant rose in the trained arm, and copy-adoption of assistant output tracked it within the trained arm (r = −0.27, unadjusted). The findings are evidence about when an LLM is present during learning, not a verdict on the technology.},
+}
+
+% === provenance: Alsarayreh2027Impact ===
+% CLAIM: In a cluster-randomised trial with 604 Jordanian pupils in physics, guided use of
+%   ChatGPT gave better understanding at once and better delayed retention than open use of the
+%   same model.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/wos (place 259); S10/wos (place 281); S12/scopus (place 414);
+%   S7/openalex (place 418); S10/scopus (place 436); S4/scopus (place 974)
+% PICKED: Randomises guided against open use of one model, with a delayed test.
+% QUOTE (abstract): "guided AI-supported learning significantly improved immediate conceptual
+%   understanding compared with open chatbot use"
+% VERIFIED: abstract only (closed access, not obtained). Design: cluster-randomised, 24 cohorts,
+%   N = 604; measured: understanding at once, transfer, delayed retention (g = 0.40). No group
+%   without AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bassner2026Less and Eastwood2026Guardrails find no learning difference between
+%   guiding and answering set-ups
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Alsarayreh2027Impact,
+  author = {Alsarayreh, Raghad Shaher and Al-Kahlan, Thabet Bin Saeed},
+  title = {Impact of guided {AI} Interaction on secondary students’ physics learning outcomes: evidence from a cluster-randomized longitudinal design and multilevel model},
+  journal = {International Journal of Educational Research},
+  year = {2027},
+  volume = {141},
+  pages = {103152},
+  doi = {10.1016/j.ijer.2026.103152},
+  abstract = {This study aimed to examine the impact of AI-supported learning environments on secondary students’ physics learning outcomes by comparing a guided ChatGPT interaction design with open chatbot use. A facilitator-matched cluster-randomized longitudinal online trial was conducted among 604 Jordanian Grade 11 and Grade 12 students participating in a six-week Arabic-language physics learning program between February and April 2026. Participants were assigned to 24 supervised virtual cohorts, with 12 cohorts receiving a structured guided-prompting approach and 12 cohorts engaging in open ChatGPT use. Both conditions used the same ChatGPT model, learning materials, instructional tasks, session duration, and facilitator support. Because participants were nested within virtual cohorts and facilitator-matched pairs, multilevel mixed-effects models were applied to examine changes in conceptual understanding while accounting for baseline performance, cohort clustering, and facilitator effects. The analysis showed that guided AI-supported learning significantly improved immediate conceptual understanding compared with open chatbot use after controlling for baseline differences and design factors (adjusted difference = 3.07 points, 95\% CI [1.43, 4.72], p = .002, Hedges’ g = 0.48). Guided interaction also produced stronger immediate transfer (adjusted difference = 2.54, p < .001, g = 0.53) and delayed retention (adjusted difference = 3.01, p = .001, g = 0.40). Transcript analyzes further indicated that guided learning environments promoted more evidence seeking, critical examination, verification, reflection, and revision, while reducing direct-answer seeking. These findings show that the educational value of generative AI depends not only on access to a capable system but also on the instructional structures that shape what learners do with its output. The results support designing AI-supported physics learning environments that preserve students’ cognitive responsibility and foster transferable learning.},
+}
+
+% === provenance: Errifaiy2026Guided ===
+% CLAIM: In a randomised trial with 60 medical students, guided ChatGPT raised the clinical
+%   reasoning score while it was available, and one month later without AI the control group
+%   scored slightly higher.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/openalex (place 362); S3/openalex (place 1286)
+% PICKED: Randomised, guided use, and a test without AI after one month.
+% QUOTE (PDF p. 3): "Guided ChatGPT assistance improves immediate documented clinical reasoning
+%   performance, but this benefit does not persist at one month and is accompanied by poorly
+%   calibrated learner confidence."
+% VERIFIED: full-text read of the Research Square version (rs-10463281, 17 November 2026).
+%   Design: randomised, N = 60; population: medical students; measured: assisted score, and
+%   score without AI after one month (difference 0.48 of 10 points); registered after the study
+%   began.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Alsarayreh2027Impact finds better retention with guided than with open use, but
+%   has no group without AI
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Errifaiy2026Guided,
+  author = {Errifaiy, Hayate and {El Maghtoum}, Hicham and Rhezali, Manal and Boukoub, Naila and Nejmi, Hicham},
+  title = {Guided {ChatGPT} Use and Medical Students’ Clinical Reasoning Documentation During Assisted Practice and at One-Month Follow-Up: An Exploratory Randomized Controlled Trial (Preprint)},
+  year = {2026},
+  doi = {10.2196/preprints.118577},
+  howpublished = {Preprint, JMIR Preprints},
+}
+
+% === provenance: Fan2024Beware ===
+% CLAIM: In a randomised experiment, students who revised an essay with ChatGPT improved the
+%   essay most, but their knowledge gain and transfer did not differ from those of the other
+%   groups.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S10/arxiv (place 48); S10/wos (place 87); S8/arxiv (place 93); S10/scopus
+%   (place 151); S10/openalex (place 177); C1/scopus (place 285)
+% PICKED: Refereed; separates the quality of the product from what the student learnt.
+% QUOTE (PDF p. 2): "ChatGPT group outperformed in the essay score improvement but their
+%   knowledge gain and transfer were not significantly different"
+% VERIFIED: full-text read (accepted manuscript). Design: randomised, four groups; population:
+%   university students; measured: essay, knowledge test and transfer test in the same session.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- no loss of knowledge is reported either
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Fan2024Beware,
+  author = {Fan, Yizhou and Tang, Luzhen and Le, Huixiao and Shen, Kejie and Tan, Shufang and Zhao, Yueying and Shen, Yuan and Li, Xinyu and Gašević, Dragan},
+  title = {Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance},
+  journal = {British Journal of Educational Technology},
+  year = {2024},
+  volume = {56},
+  number = {2},
+  pages = {489--530},
+  doi = {10.1111/bjet.13544},
+}
+
+% === provenance: Kumar2024Supporting ===
+% CLAIM: In a randomised field experiment with 112 computing students, reflecting with an LLM
+%   after an assignment gave a better proctored exam two weeks later than rereading slides, and
+%   no better than reflecting with a questionnaire.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/openalex (place 85); C2/scopus (place 105); C2/wos (place 144);
+%   C2/openalex (place 176); S2/scopus (place 177); A1/arxiv (place 196)
+% PICKED: Randomised, computing students, exam without AI after two weeks; shows that the
+%   reflection and not the LLM carried the gain.
+% QUOTE (PDF p. 1): "students in the questionnaire and LLM-based reflection groups performed
+%   equally well and better than those who were only exposed to lecture slides, according to
+%   their scores on a proctored exam two weeks later"
+% VERIFIED: full-text read. Design: randomised field experiments (N = 145 and 112); population:
+%   undergraduates in computing courses; measured: proctored exam. In the first experiment the
+%   difference was not significant.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- none found that gives LLM-guided reflection an advantage over other reflection
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Kumar2024Supporting,
+  author = {Kumar, Harsh and Xiao, Ruiwei and Lawson, Benjamin and Musabirov, Ilya and Shi, Jiakai and Wang, Xinyuan and Luo, Huayin and Williams, Joseph Jay and Rafferty, Anna N. and Stamper, John and Liut, Michael},
+  title = {Supporting Self-Reflection at Scale with Large Language Models: Insights from Randomized Field Experiments in Classrooms},
+  booktitle = {Proceedings of the Eleventh ACM Conference on Learning @ Scale},
+  year = {2024},
+  pages = {86--97},
+  doi = {10.1145/3657604.3662042},
+}
+
+% === provenance: LearnLM2025AI ===
+% CLAIM: In a randomised trial with 165 pupils in the United Kingdom, those tutored by an AI
+%   whose messages a human tutor approved solved 66.2 per cent of new problems on the next
+%   topic, against 60.7 per cent for those tutored by humans.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S10/arxiv (place 6); S2/openalex (place 16); S12/arxiv (place 22); S4/arxiv
+%   (place 23); S4/openalex (place 30); A1/arxiv (place 39)
+% PICKED: Randomised, a tutor built for teaching, and a later problem as the outcome.
+% QUOTE (PDF p. 1): "with a success rate of 66.2%"
+% VERIFIED: full-text read (preprint by the maker of the model and the platform). Design:
+%   exploratory randomised, N = 165; population: secondary pupils in mathematics; measured:
+%   first question of the next unit. A human tutor supervised every message.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the comparison is with human tutoring and not with practice alone; the authors
+%   call it exploratory
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{LearnLM2025AI,
+  author = {{LearnLM Team} and {Eedi}},
+  title = {{AI} tutoring can safely and effectively support students: An exploratory {RCT} in {UK} classrooms},
+  year = {2025},
+  eprint = {2512.23633},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2512.23633},
+}
+
+% === provenance: Rismanchian2026Faster ===
+% CLAIM: In data from a mathematics platform with 3.2 million interactions, students spent 27
+%   per cent less time on problems that AI can solve in the eleven quarters after ChatGPT was
+%   released, and the odds of a correct answer on proctored retention items fell by 25 per cent.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/arxiv (place 50); A1/arxiv (place 172); C1/openalex (place 716); S12/s2
+%   (place 751); S12/openalex (place 1466); C1/s2 (place 1633)
+% PICKED: The only study found at the scale of a whole student population, with proctored items;
+%   correlational.
+% QUOTE (PDF p. 12): "The individual-level causal chain — a specific student used AI during
+%   learning and later failed a retention test — cannot be established with current data."
+% VERIFIED: full-text read of arXiv v3 (preprint; four of the authors are employed by the
+%   platform). Design: panel data, not randomised; population: US college and school students;
+%   measured: time on task and proctored retention items.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the authors state that the use of AI by single students was not observed
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Rismanchian2026Faster,
+  author = {Rismanchian, Sina and Uzun, Hasan and Matayoshi, Jeffrey and Cosyn, Eric and Kurd-Misto, Eyad},
+  title = {Faster Completion, Less Learning: Generative {AI} Reduced Study Time on Math Problems and the Knowledge They Build},
+  year = {2026},
+  eprint = {2605.21629},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2605.21629},
+}
+
+% === provenance: Li2026InstructorDesigned ===
+% CLAIM: In a pre-registered randomised trial over 55 classes and about 7,200 students at 19
+%   universities, AI tools that teachers designed for their own courses raised results on
+%   examinations without AI by 0.26 to 0.32 standard deviations.
+% FOUND-VIA: OpenAlex, works that cite Bastani2025Generative (W4411627694) with a word for a
+%   trial in title or abstract, 2026-12-21; not returned by the queries S1 to S11, because the
+%   abstract says only "artificial intelligence (AI)" for the tool; query S12 was added for this
+%   gap
+% PICKED: The largest randomised trial found, over whole terms and many subjects, with proctored
+%   examinations without AI.
+% QUOTE (PDF p. 2): "We show that these instructor-designed AI innovations improved student
+%   learning, measured by AI-proof assessments (proctored, in-person examinations)."
+% QUOTE (PDF p. 4): "The class-level estimate is 0.26 SD (SE=0.12; P=0.038; 95% CI=[0.02,
+%   0.51])"
+% VERIFIED: full-text read (arXiv preprint of 14 November 2026, not refereed). Design: classes
+%   randomised to use at once or a term later, with difference-in-differences; population:
+%   university students in applied technical subjects; measured: ordinary examinations without
+%   AI over full terms. The tools were many (simulations, coaching agents, tutors), so no single
+%   design is tested; the teachers were volunteers.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- the authors set their result against Bastani2025Generative and other negative
+%   studies and put the difference down to who designs the tool; that explanation was not
+%   randomised
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Li2026InstructorDesigned,
+  author = {Li, Jun and Bray, Robert and Martin, Sébastien and Van den Steen, Nils and Wu, Andrew and others},
+  title = {Instructor-designed {AI} improves learning in a randomized trial across 19 universities},
+  year = {2026},
+  eprint = {2611.19099},
+  eprinttype = {arxiv},
+  eprintclass = {cs.AI},
+  doi = {10.48550/arXiv.2611.19099},
+}
+
+% === provenance: Lira2025Coach ===
+% CLAIM: In a randomised experiment with 2,238 adults, those who practised rewriting a cover
+%   letter with an AI tool put in less effort and wrote better letters without AI, at once and
+%   one day later, than those who practised alone; seeing one good AI example did as well.
+% FOUND-VIA: OpenAlex, works that cite Lehmann2024AI (W4403011826) with a word for a trial in
+%   title or abstract, 2026-12-21; not returned by the queries S1 to S11 (the abstract says "AI"
+%   and "participants"); query S12 was added for this gap
+% PICKED: Randomised and pre-registered, with a test without AI after one day; a counter-example
+%   to the view that less effort always means less learning.
+% QUOTE (PDF p. 3): "participants who had practiced with the AI tool wrote better cover letters
+%   than participants who either had practiced without the AI tool (d = .38, p <.001)"
+% QUOTE (PDF p. 3, passage 2): "an advantage that persisted in a one-day follow-up test"
+% VERIFIED: full-text read (arXiv preprint, marked not peer reviewed). Design: randomised,
+%   several experiments; population: adults recruited online, not students in a course;
+%   measured: writing test without AI, at once and after one day. The AI applied the principles
+%   that had just been taught, so it worked as a worked example.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Liu2026AI finds a loss in reasoning tasks when the AI is removed; the task and
+%   the use differ
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Lira2025Coach,
+  author = {Lira, Benjamin and Rogers, Todd and Goldstein, Daniel G. and Ungar, Lyle and Duckworth, Angela L.},
+  title = {Coach not crutch: Evidence that {AI} can improve writing skill despite reducing effort},
+  year = {2025},
+  eprint = {2502.02880},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2502.02880},
+}
+
+% === provenance: Chen2025Examining ===
+% CLAIM: In a study with 24 undergraduates, letting ChatGPT write complete solutions improved
+%   the programming task, but not consistently the knowledge gain; both relying on it heavily
+%   and hardly using it went with weaker gains.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S10/arxiv; A1/arxiv; it was not returned by S1 to S9, whose outcome group
+%   lacked "knowledge gains"
+% PICKED: About programming students, and describes the ways of use behind the averages.
+% QUOTE (PDF p. 1): "significantly improves task performance, especially for beginners, but does
+%   not consistently result in knowledge gains"
+% QUOTE (PDF p. 1, on the amount of use): "both over-reliance and minimal use result in weaker
+%   knowledge gains overall"
+% VERIFIED: full-text read (arXiv preprint). Design: small user study, N = 24; population:
+%   computing undergraduates; measured: assisted task, and conceptual questions before and
+%   after; the part on ways of use is correlational.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- agrees with Lehmann2024AI and Shen2026How; no study found in which copying
+%   solutions went with more learning
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Chen2025Examining,
+  author = {Chen, Rufeng and Jiang, Shuaishuai and Shen, Jiyun and Moon, AJung and Wei, Lili},
+  title = {Examining the Usage of Generative {AI} Models in Student Learning Activities for Software Programming},
+  year = {2025},
+  eprint = {2511.13271},
+  eprinttype = {arxiv},
+  eprintclass = {cs.SE},
+  doi = {10.48550/arXiv.2511.13271},
+}
+
+% === provenance: Chung2026Effective ===
+% CLAIM: In a randomised field experiment in ten high schools in Taipei, a Python course with an
+%   AI tutor that chose the next exercise for each pupil gave 0.15 standard deviations better
+%   results on a written examination without AI than the same tutor with a fixed order.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3a/arxiv (place 26); A1/arxiv (place 405); S3/s2 (place 1579); S1/s2
+%   (place 4912)
+% PICKED: Randomises one design choice of the tutor and measures an examination without AI;
+%   about programming.
+% QUOTE (PDF p. 5): "personalized sequencing improves outcomes compared to fixed sequencing by
+%   0.15 standard deviations on an in-person written exam completed without AI assistance"
+% VERIFIED: full-text read (arXiv preprint). Design: randomised field experiment; population:
+%   high-school pupils learning Python; measured: final written examination without AI. No group
+%   without a chatbot.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bassner2026Less finds no difference in learning between two designs; the design
+%   choices differ
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Chung2026Effective,
+  author = {Chung, Angel Tsai-Hsuan and Zhang, Botong and Kung, Ling-Chieh and Bastani, Hamsa and Bastani, Osbert},
+  title = {Effective Personalized {AI} Tutors via {LLM}-Guided Reinforcement Learning},
+  year = {2026},
+  eprint = {2608.16907},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2608.16907},
+}
+
+% === provenance: Zhang2026Teacherregulated ===
+% CLAIM: In a group-randomised study with 126 university students, group tasks with
+%   teacher-regulated generative AI were followed by slightly better individual results without
+%   AI.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/wos (place 361); S3/wos (place 399); S10/wos (place 516); S10/openalex
+%   (place 651); S3/openalex (place 663); S3/scopus (place 671)
+% PICKED: Refereed, an individual test after group work with AI that the teacher had bounded.
+% QUOTE (results): "B = 0.506, SE = 0.188, t = 2.693, p = 0.013, 95% CI [0.117, 0.894], d =
+%   0.196"
+% VERIFIED: full-text read (publisher's HTML). Design: groups randomised, N = 126; population:
+%   university students; measured: individual post-task assessment; a small effect with scores
+%   near the top of the scale.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- agrees in direction with Contractor2026Experimental; the size is small
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Zhang2026Teacherregulated,
+  author = {Zhang, Wei and Yang, Miaomiao and Bai, Lu and Liu, Yihao and Dong, Xiaolu},
+  title = {Teacher-regulated generative {AI} in structured group tasks: independent performance and metacognitive judgements in higher education},
+  journal = {Frontiers in Psychology},
+  year = {2026},
+  volume = {17},
+  doi = {10.3389/fpsyg.2026.2007654},
+}
+
+% === provenance: Wang2025Effects ===
+% CLAIM: In a randomised trial with 6,515 students of an open online programming course, ten
+%   designs of a course chatbot changed how much the students used it but made no meaningful
+%   difference to their results.
+% FOUND-VIA: OpenAlex, works that cite Bastani2025Generative (W4411627694) with a word for a
+%   trial in title or abstract, 2026-12-21; not returned by the queries S1 to S11, because the
+%   abstract says only "chatbot"; query S12 was added for this gap
+% PICKED: The largest randomised trial found on beginners in programming, with ten designs and a
+%   group without the chatbot.
+% QUOTE (abstract): "Despite these significant differences in chatbot usage, we found no
+%   meaningful impact on student performance in the course."
+% VERIFIED: abstract only: the publisher refused the full text. Design: randomised, 11 groups, N
+%   = 6,515 from 149 countries; population: students of an open online CS1 course; measured:
+%   performance in the course, where the abstract does not say whether AI was available.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Li2026InstructorDesigned finds gains from tools that teachers built for their
+%   courses; the tools and the outcomes differ
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Wang2025Effects,
+  author = {Wang, Sierra and Jefferson, Thomas and Piech, Chris and Mitchell, John C.},
+  title = {The Effects of Chatbot Placement, Personification, and Functionality on Student Outcomes in a Global {CS1} Course},
+  booktitle = {Proceedings of the Twelfth ACM Conference on Learning @ Scale},
+  year = {2025},
+  pages = {73--82},
+  doi = {10.1145/3698205.3729557},
+  abstract = {We conducted a large-scale randomized controlled trial (RCT) in a massive, open-access, online CS1 course to examine how a chatbot's (1) placement within the course interface, (2) degree of personification, and (3) technical functionality impact student outcomes. When the chatbot was placed in the course's Integrated Development Environment instead of the lessons interface, over five times the proportion of students sent a message. Additionally, these students sent four times as many messages and asked about the homework four times as often. Subtle design choices -- such as greeting students with ''Hello'' -- nearly doubled the percentage of students who engaged with the tool. Despite these significant differences in chatbot usage, we found no meaningful impact on student performance in the course. The study included 6,515 students from 149 countries, divided into 10 experiment groups - each receiving a distinct chatbot implementation - and one control group. Our results show that chatbot design dramatically influences how students engage with the tool, providing valuable insights for further development of AI-based pedagogical tools.},
+}
+
+% === provenance: Autor2026Does ===
+% CLAIM: In a randomised trial over three months with 133 patent lawyers, those who had an AI
+%   drafting assistant did better on a later task without it, but only the senior lawyers
+%   gained; the junior ones showed no average gain.
+% FOUND-VIA: OpenAlex, works that cite Shen2026How (W7124228484) with a word for a trial in
+%   title or abstract, 2026-12-21; not returned by the queries, which require students or
+%   learners
+% PICKED: The longest randomised study found with a final task without AI; it concerns
+%   professionals and not students.
+% QUOTE (abstract): "Treated lawyers outperformed controls by 0.32 SD (p = 0.04), but this
+%   advantage was concentrated entirely among senior lawyers (0.45 SD, p = 0.02). Junior lawyers
+%   showed no average gain."
+% VERIFIED: abstract only (corroboration): the publisher refused the full text (HTTP 403).
+%   Design: randomised, three months, N = 133; population: practising lawyers; measured: a
+%   professional task without AI at the end.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds larger gains for students who knew less; the
+%   population and the time differ
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@techreport{Autor2026Does,
+  author = {Autor, David and Rodchenko, Tanya and Martin, Josh and Iscenko, Zanna and Strand, Scott and Pearl, David and Ferere, Melissa},
+  title = {Does {AI} Assistance Enhance or Erode Expertise? Evidence from a Three-Month Field Experiment in Patent Drafting},
+  institution = {National Bureau of Economic Research},
+  number = {35720},
+  type = {Working Paper},
+  year = {2026},
+  doi = {10.3386/w35720},
+  abstract = {AI assistance in expertise-intensive work presents a tension between performance and learning: AI tools may raise the quality of the work a professional delivers while stunting the expertise they would otherwise develop in producing it. In a pre-registered three-month randomized controlled trial, we gave 133 practicing patent lawyers at eleven U.S. intellectual property law firms access to a custom AI patent drafting assistant and measured both their performance while using AI and their professional judgment afterward without it. All work was scored by blinded expert patent attorneys. AI access raised the quality of work delivered on benchmark patent drafting tasks at 10 days (0.34 SD, p = 0.03) and 90 days (0.38 SD, p = 0.01), with larger gains among junior lawyers. After three months, all subjects redlined an existing patent application without AI, a core task of patent practice that requires expert judgment. Treated lawyers outperformed controls by 0.32 SD (p = 0.04), but this advantage was concentrated entirely among senior lawyers (0.45 SD, p = 0.02). Junior lawyers showed no average gain. Their scores instead bifurcated, with sharply fewer mediocre scores offset by more poor and more good ones, suggesting that AI assistance served as a springboard for some juniors and a cushion for others. Foundational expertise may be a prerequisite for extracting durable skill from AIassisted practice.},
+}
+
+% === provenance: Zhang2024Impact ===
+% CLAIM: In a randomised study over eight weeks with 52 language students, those who had a
+%   chatbot built on language models learnt more words, tested at once and two weeks later.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3/scopus (place 47); S3/openalex (place 58); S3/wos (place 90); S3/s2
+%   (place 1453)
+% PICKED: Randomised, weeks of practice, and a delayed test; a positive result to set against
+%   the delayed losses.
+% QUOTE (abstract): "Post-treatment assessments, including systematic observation and
+%   quantitative tests assessing both receptive and productive vocabulary knowledge, were
+%   conducted immediately after the study and again two weeks later."
+% VERIFIED: full-text read (NCBI copy of the open article). Design: randomised, N = 52;
+%   population: students of a foreign language; measured: vocabulary at once and after two
+%   weeks; the control group used other digital resources. The text does not say how the use of
+%   the chatbot at the tests was prevented.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Barcaui2025ChatGPT and Kreijkes2026Effects report delayed losses; both sides
+%   are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Zhang2024Impact,
+  author = {Zhang, Zhihui and Huang, Xiaomeng},
+  title = {The impact of chatbots based on large language models on second language vocabulary acquisition},
+  journal = {Heliyon},
+  year = {2024},
+  volume = {10},
+  number = {3},
+  pages = {e25370},
+  doi = {10.1016/j.heliyon.2024.e25370},
+}
+
+% === provenance: Daniel2026Integrating ===
+% CLAIM: In a study with 253 medical students, supervised retrieval practice with ChatGPT was
+%   followed by better test results that lasted for three months; the groups were not
+%   randomised.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3/s2 (place 56); S5/s2 (place 76); S5/wos (place 79); S4/s2 (place 85);
+%   S5/scopus (place 132); C2/s2 (place 134)
+% PICKED: The longest follow-up found among students, and the student does the retrieval while
+%   the AI supports it.
+% QUOTE (abstract): "Gains were sustained at one month (+3.78, d = 0.99) and three months
+%   (+3.65, d = 0.95), demonstrating durable higher-order learning retention."
+% VERIFIED: full-text read (NCBI copy of the open article). Design: delayed-intervention, not
+%   randomised; population: third-year medical students at one college; measured:
+%   multiple-choice tests at once, after one and after three months. No comparison with
+%   retrieval practice without AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- without a group that practised retrieval without AI, the gain cannot be
+%   ascribed to the AI
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Daniel2026Integrating,
+  author = {Daniel, Roy Arokiam and V, Nivethitha and BN, Surya and Daniel, Antoinette and R, Visalakshi},
+  title = {Integrating {ChatGPT} into knowledge-retrieval tutorials in undergraduate medical education: a prospective evaluation of higher-order learning and feasibility},
+  journal = {Medical Education Online},
+  year = {2026},
+  volume = {31},
+  number = {1},
+  doi = {10.1080/10872981.2026.2639203},
+}
+
+% === provenance: ModirroustaGalian2026Large ===
+% CLAIM: In four pre-registered online experiments, short-answer questions with personal
+%   feedback that a language model made and gave improved recall of a video seven days later,
+%   compared with watching it again; multiple-choice questions with fixed feedback made by the
+%   model did not help after two days.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): C2/openalex (place 100); S5/openalex (place 152); S2/openalex (place 366)
+% PICKED: Randomised, with a delay of a week, and lets the learner do the retrieval while the AI
+%   asks and gives feedback.
+% QUOTE (PDF p. 3): "LLM-generated short-answer tests with personalized feedback significantly
+%   improved 7-day recall of an educational video relative to rewatching it (Studies 3 and 4)"
+% QUOTE (PDF p. 26): "t(191.05) = 4.29, p < .001, d = 0.60"
+% QUOTE (PDF p. 27): "The effect of practice test format should thus be interpreted cautiously."
+% VERIFIED: full-text read (preprint). Design: four randomised online experiments and one
+%   correlational classroom study, 623 participants in all; population: adults online, and
+%   final-year psychology students in the classroom part; measured: final test without AI after
+%   two or seven days (d = 0.36 and 0.60 in studies 3 and 4). The comparison is rewatching, not
+%   questions made by a human, so the gain shows the testing effect with AI as the examiner.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- studies 1 and 2 of the same paper find no effect with multiple-choice
+%   questions; both results are cited
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{ModirroustaGalian2026Large,
+  author = {Modirrousta-Galian, Ariana and Lee, Daryl Yu Heng and Dick, Frederic and Lash, Eva and Shanks, David},
+  title = {Large Language Models for Test-Enhanced Learning: A Tutorial and Proof of Concept},
+  year = {2026},
+  doi = {10.31234/osf.io/h5r4w},
+  howpublished = {Preprint, PsyArXiv},
+}
+
+% === provenance: Kalam2025ChatGPT ===
+% CLAIM: In a small randomised trial with 33 medical students, those who answered a quiz with
+%   ChatGPT scored highest, and a week later without any resources the groups did not differ.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/openalex (place 83); S5/openalex (place 386); S2/openalex (place 508);
+%   S3/openalex (place 903); S12/s2 (place 933); C2/openalex (place 1263)
+% PICKED: Randomised, students, and the same quiz with the AI and later without it; small.
+% QUOTE (PDF p. 1): "retention scores one week later (Week 2) showed no significant differences
+%   among the groups"
+% VERIFIED: full-text read. Design: randomised, three groups, N = 33 of 198 invited; population:
+%   first-year medical students; measured: quiz with resources, the same quiz without resources
+%   after one week. With 10 to 12 in a group only a large difference could have been found.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Contractor2026Experimental, with more participants, finds a smaller remaining
+%   gain after one week
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Kalam2025ChatGPT,
+  author = {Kalam, Kazi A and Masoud, Fadi D and Muntaser, Adam and Ranga, Raghav and Geng, Xue and Goyal, Munish},
+  title = {{ChatGPT} as a Learning Tool for Medical Students: Results From a Randomized Controlled Trial},
+  journal = {Cureus},
+  year = {2025},
+  doi = {10.7759/cureus.85767},
+}
+
+% === provenance: Sankaranarayanan2026Mitigating ===
+% CLAIM: In a randomised experiment with 78 beginners who built a web application, 23 per cent
+%   of those with a free coding assistant in the editor could afterwards repair their own
+%   program without AI, against 69 per cent of those who had written by hand and 62 per cent of
+%   those who had to explain each piece of code before it was applied; both groups with AI had
+%   built more.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S9/arxiv (place 20); S10/arxiv (place 44); S8/arxiv (place 64); S4/arxiv
+%   (place 89); S10/openalex (place 147); S7/s2 (place 181)
+% PICKED: Randomises the way of use of an assistant that writes into the files, and tests
+%   without AI afterwards; the closest study found to the use of coding agents.
+% QUOTE (PDF p. 1): "unrestricted AI users suffered a 77% failure rate in a subsequent 30-minute
+%   AI-blackout maintenance task, compared to only 39% in the scaffolded group"
+% QUOTE (PDF p. 6): "This feature automatically diffs and merges generated code into the active
+%   file, mimicking the default vibe coding experience."
+% VERIFIED: full-text read of the arXiv version (its header names L@S 2026). Design: stratified
+%   randomisation, 26 in each of three groups; population: 53 undergraduates in computing or
+%   STEM and 25 recent bootcamp graduates in the USA; measured: repairing a bug planted in the
+%   own program, directly afterwards, without AI. Threats to validity in section 6 of the paper; it has
+%   one author, at a company; the control group had built only 42 per cent of the program, and
+%   it is not explained how the same bug was planted in an unfinished program. The assistant was
+%   Claude 3.5 Sonnet in the sidebar of Cursor with an Apply button: it writes into files on
+%   request but does not run a chain of steps itself.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Balepur2026Impaired finds about equal results when students extend their own
+%   code without help after working with an agent; so the finding is stated for this set-up
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Sankaranarayanan2026Mitigating,
+  author = {Sankaranarayanan, Sreecharan},
+  title = {Mitigating ``Epistemic Debt'' in Generative {AI}-Scaffolded Novice Programming using Metacognitive Scripts},
+  booktitle = {Proceedings of the ACM Conference on Learning @ Scale (L@S)},
+  year = {2026},
+  eprint = {2602.20206},
+  eprinttype = {arxiv},
+  eprintclass = {cs.SE},
+  doi = {10.48550/arXiv.2602.20206},
+}
+
+% === provenance: Bergh2026Your ===
+% CLAIM: In an experiment with 55 computing students, those who solved three C tasks with
+%   ChatGPT wrote better programs (89 against 69 per cent) but recalled less of them at once (41
+%   against 53 per cent) and 48 hours later (39 against 52 per cent) than those who used web
+%   search without AI.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S6/arxiv (place 15); S3a/arxiv (place 17); C2/openalex (place 1336); S3/s2
+%   (place 1990); C2/s2 (place 5240)
+% PICKED: Computing students, a test after 48 hours, and a comparison with web search instead of
+%   with no help.
+% QUOTE (PDF p. 1): "ChatGPT-assisted students achieved higher coding scores (89% vs. 69%) but
+%   lower recall scores immediately (41% vs. 53%) and after 48 hours (39% vs. 52%)."
+% VERIFIED: full-text read (preprint, not refereed). Design: pseudo-randomised to balance
+%   gender, 59 recruited and 55 analysed; population: first-year computing students at one
+%   university; measured: cued recall of the own work, at once and after 48 hours. Recall of the
+%   own solution is not the same as being able to program.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Kazemitabaar2023Studying finds no significant difference after a week, with
+%   another test (new programming tasks)
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Bergh2026Your,
+  author = {Bergh, Christian and Tag, Benjamin and Vassar, Alexandra and Renzella, Jake},
+  title = {Your Programming Students' Cognition with {ChatGPT}: Higher Performance, Lower Retention, and Reduced Ownership},
+  year = {2026},
+  eprint = {2609.21194},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2609.21194},
+}
+
+% === provenance: Chen2026Supporting ===
+% CLAIM: In a mathematics course with 153 students, randomised early access to a chatbot and a
+%   feedback tool raised homework scores but not the results of the next examination, taken
+%   without AI; more messages to the chatbot went with lower examination scores.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/arxiv (place 5); S5/arxiv (place 18); S12/s2 (place 130); A1/arxiv
+%   (place 199); S5/s2 (place 347); S2/s2 (place 361)
+% PICKED: Randomised access in a real course, with both the assisted homework and an examination
+%   without AI.
+% QUOTE (PDF p. 1): "their homework scores were 2.56 points higher, but exam performance did not
+%   differ significantly between groups"
+% QUOTE (PDF p. 8): "The groups did not differ significantly on Midterm 2"
+% VERIFIED: full-text read (preprint, not refereed). Design: randomised staggered access, 153
+%   students; population: undergraduates in a proof-based mathematics course at one US
+%   university; measured: homework with AI and an examination without. The relation between
+%   messages and results is a correlation. It extends the analysis of an earlier preprint on the
+%   same course (arXiv 2509.16778), which is therefore not counted as a second study.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Li2026InstructorDesigned finds higher examination results with tools made for
+%   the course
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Chen2026Supporting,
+  author = {Chen, Eason and Judicke, Sophia and Beigh, Kayla and Tang, Xinyi and Wang, Isabel and Yuan, Nina and Xiao, Zimo and Li, Chuangji and Li, Shizhuo and Luttmer, Reed and Singh, Shreya and Yampolsky, Maria and Parikh, Naman and Zhao, Yvonne and Chen, Meiyi and Huang, Scarlett and Mohanty, Anishka and Johnson, Gregory and Mackey, John and Lin, Jionghao and Koedinger, Ken},
+  title = {Supporting or Replacing Students' Reasoning? Cognitive Offloading in {AI}-Assisted Proof Learning},
+  year = {2026},
+  eprint = {2610.31481},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2610.31481},
+}
+
+% === provenance: Cao2026Assessing ===
+% CLAIM: In a randomised experiment with 199 US college students, feedback from an AI that gave
+%   encouragement and hints before the answer led to lower results afterwards than feedback that
+%   gave the explanation at once.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/arxiv (place 19); S4/arxiv (place 203); A1/arxiv (place 385);
+%   S12/openalex (place 547); S12/s2 (place 601); S2/s2 (place 1656)
+% PICKED: A randomised counter-example to the rule that hints are better than answers.
+% QUOTE (PDF p. 3): "sequenced feedback led to significantly poorer learning outcomes when
+%   compared to direct, non-sequenced feedback"
+% VERIFIED: full-text read (preprint, not refereed). Design: randomised, 215 recruited and 199
+%   analysed; population: college students recruited online, mean age 32; measured: a test
+%   directly afterwards, identical to the pre-test.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Asher2026Turning finds the opposite order for a Socratic dialogue after an
+%   error
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Cao2026Assessing,
+  author = {Cao, Jie and Zhao, Chloe Qianhui and Schunn, Christian and McLaughlin, Elizabeth A. and Lin, Jionghao and Koedinger, Kenneth R.},
+  title = {Assessing the Impact and Underlying Pathways of Sequenced {AI} feedback on Student Learning},
+  year = {2026},
+  eprint = {2604.07469},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2604.07469},
+}
+
+% === provenance: Akgun2025Struggle ===
+% CLAIM: In a randomised experiment in a statistics course, 29 students who first tried the task
+%   and then asked ChatGPT scored 91.85 on the final test, against 78.59 for 31 students who
+%   could ask at once.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S6/arxiv (place 56); S5/arxiv (place 117); A1/arxiv (place 372); S6/s2
+%   (place 499); S5/openalex (place 791); C2/openalex (place 2419)
+% PICKED: Randomises exactly the rule try first, then ask.
+% QUOTE (PDF p. 5): "Those in the pretest group attempted to complete the task before accessing
+%   additional information through ChatGPT, while those in the no-pretest group could access the
+%   information immediately using ChatGPT."
+% QUOTE (PDF p. 7): "the mean score for the no-pretest group was 78.59 (SD = 7.62), while that
+%   of the pretest group was 91.85 (SD = 9.52)"
+% VERIFIED: full-text read (preprint, not refereed), Study 1. Design: randomised, 60 analysed;
+%   population: students in an intermediate statistics course; measured: 11 multiple-choice
+%   transfer questions after the task. The text does not say in so many words that the test was
+%   taken without ChatGPT, and the effect (d = 1.54) is unusually large. Tests how the start is
+%   set up, not AI against no AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds that a compulsory period of reading before AI access
+%   does not help; the two restrict different things
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Akgun2025Struggle,
+  author = {Akgun, Mahir and Toker, Sacip},
+  title = {Struggle First, Prompt Later: How Task Complexity Shapes Learning with {GenAI}-Assisted Pretesting},
+  year = {2025},
+  eprint = {2504.10249},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2504.10249},
+}
+
+% === provenance: Akgun2026Gains ===
+% CLAIM: Among 89 undergraduates who practised with an AI agent for seven weeks, those whom the
+%   agent asked questions adapted to their answers scored higher on the test at the end than
+%   those who asked the agent whatever they liked (d = 0.92).
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S6/s2 (place 9); S12/s2 (place 18); S12/arxiv (place 23); S3/s2 (place 46);
+%   S2/s2 (place 53); S5/s2 (place 53)
+% PICKED: Randomises who does the asking, the AI or the student, over seven weeks.
+% QUOTE (PDF p. 6): "G1 significantly outperformed G3 (d = 0.92, p = .003)"
+% QUOTE (PDF p. 1): "sustained learning depends on how subsequent AI-supported practice is
+%   structured"
+% VERIFIED: full-text read of the arXiv version (its comment names AIED 2026). Design:
+%   randomised, 89 analysed; population: undergraduates; measured: test at the end of the
+%   semester. There is no group without AI, the difference for fixed questions without feedback
+%   was not significant (d = 0.57, p = .071), and the text does not say in so many words that
+%   the test was taken without AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- ModirroustaGalian2026Large finds the same direction for short-answer questions
+%   and none for multiple choice with fixed feedback
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Akgun2026Gains,
+  author = {Akgun, Mahir and Toker, Sacip},
+  title = {Do Gains from Generative {AI}-Enabled Adaptive Pretesting Persist? Evidence from a Retention Study},
+  booktitle = {Artificial Intelligence in Education (AIED)},
+  year = {2026},
+  eprint = {2606.22328},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2606.22328},
+}
+
+% === provenance: Akgun2025ShortTerm ===
+% CLAIM: In a randomised experiment with 123 students, those who worked with ChatGPT or Google
+%   did better at once on lower-order tasks, and three weeks later no better than those with an
+%   e-textbook.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3a/arxiv (place 33); A1/arxiv (place 605); S3/s2 (place 2176); S2/s2
+%   (place 2802); C2/s2 (place 5690); S1/s2 (place 6761)
+% PICKED: Randomised, with a test three weeks later and a comparison with a search engine and a
+%   book.
+% QUOTE (PDF p. 1): "their advantage diminished over time, with retention test scores aligning
+%   with those of the e-textbook group"
+% QUOTE (PDF p. 6): "all students completed the Moodle-based assessment independently, without
+%   access to any external tools"
+% VERIFIED: full-text read of the arXiv version (accepted at AIED 2025). Design: randomised to
+%   four groups, 123 students; population: students at one university; measured: quiz without
+%   tools at once, and a test three weeks after the last task.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Contractor2026Experimental finds that a smaller gain remains after one week
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Akgun2025ShortTerm,
+  author = {Akgun, Mahir and Toker, Sacip},
+  title = {Short-Term Gains, Long-Term Gaps: The Impact of {GenAI} and Search Technologies on Retention},
+  booktitle = {Artificial Intelligence in Education (AIED)},
+  year = {2025},
+  eprint = {2507.07357},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2507.07357},
+}
+
+% === provenance: Kumar2025Math ===
+% CLAIM: In two pre-registered experiments with 1,818 adults who practised mathematics problems
+%   and were then tested without help, explanations from a language model improved learning
+%   compared with seeing only the right answer, especially when people had first tried the
+%   problem themselves.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): C2/openalex (place 97); C2/scopus (place 271); C2/wos (place 361);
+%   S1/scopus (place 383); S1/openalex (place 433); S1/wos (place 1085)
+% PICKED: The largest randomised experiments found that vary whether people try first, with a
+%   test without help.
+% QUOTE (abstract): "LLM explanations improved learning, especially when participants first
+%   attempted problems on their own"
+% QUOTE (abstract, passage 2): "participants first practiced math problems with different forms
+%   of assistance and then answered new but similar test questions without any help"
+% VERIFIED: abstract only, used as corroboration until the paper has been read: closed at the
+%   publisher and refused at SSRN (HTTP 403). Design: pre-registered randomised experiments;
+%   population: US adults, not students; measured: new similar problems without help, directly
+%   afterwards.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds no benefit of a compulsory start without AI
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Kumar2025Math,
+  author = {Kumar, Harsh and Rothschild, David M. and Goldstein, Daniel G. and Hofman, Jake M.},
+  title = {Math Education With Large Language Models: Peril or Promise?},
+  booktitle = {Artificial Intelligence in Education},
+  series = {Lecture Notes in Computer Science},
+  year = {2025},
+  pages = {60--75},
+  doi = {10.1007/978-3-031-98459-4_5},
+  abstract = {The widespread availability of large language models (LLMs) has provoked both fear and excitement in education. On one hand, there is the concern that students will offload their coursework to LLMs, limiting what they themselves learn. On the other hand, there is the hope that LLMs might serve as scalable, personalized tutors. To investigate how LLM-based explanations affect learning, we conducted two large, pre-registered experiments with U.S. adults (N = 1,818). In both studies, participants first practiced math problems with different forms of assistance and then answered new but similar test questions without any help. Experiment 1 compared the effects of providing participants with only correct answers versus correct LLM explanations, revealing that LLM explanations improved learning, especially when participants first attempted problems on their own. Experiment 2 was similar, but included incorrect LLM explanations with arithmetic errors that produced incorrect final answers. Learning gains from these incorrect explanations were higher than from receiving only the correct answer but lower than from receiving correct explanations. These results suggest that LLM explanations can foster learning gains, although their effectiveness depends not only on the capabilities of the underlying models, but also on how the technology is designed and used to support productive educational experiences.},
+}
+
+% === provenance: Jiang2026How ===
+% CLAIM: In an experiment with 107 students in physics, a chatbot that became available after a
+%   delay led to better results than one available at once, whereas it made no difference
+%   whether it gave open or guided answers.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S6/wos (place 15); S5/wos (place 30); C2/wos (place 47); S6/scopus (place
+%   54); S5/scopus (place 87); S4/wos (place 139)
+% PICKED: Varies the timing and the set-up of the AI in the same experiment.
+% QUOTE (abstract): "delayed support led to higher learning outcomes than immediate support,
+%   whereas chatbot response design had no significant effect on learning outcomes"
+% VERIFIED: abstract only, used as corroboration until the article has been read: no open copy.
+%   Design: 2 x 2 groups, 107 students; the abstract does not say whether they were randomised
+%   or whether the test was taken without AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds the opposite for a compulsory period of reading
+%   before AI access
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Jiang2026How,
+  author = {Jiang, Yuchen and Feng, Xiu-Mei and Liu, Yifei and Liu, Bowen and Bao, Lei},
+  title = {How does generative {AI} affect self-regulated learning in learners with varying knowledge levels? The role of chatbot design and support timing},
+  journal = {Interactive Learning Environments},
+  year = {2026},
+  volume = {34},
+  number = {10},
+  pages = {7690--7706},
+  doi = {10.1080/10494820.2026.2691907},
+  abstract = {Generative AI (GenAI) chatbots can provide on-demand support, but their educational value hinges on how learners regulate its use. Guided by self-regulated learning (SRL) theory, this study examined how two design dimensions of GenAI support shaped students’ learning outcomes, interaction behaviors, and subjective perceptions in physics learning tasks. The sample included 107 students in a 2 × 2 design crossing support timing (immediate vs. delayed) and chatbot response design (open vs. scaffolded), with prior knowledge modeled as a continuous variable. Interaction logs during GenAI use were coded according to SRL phases and analyzed using lag sequential analysis. Results showed that delayed support led to higher learning outcomes than immediate support, whereas chatbot response design had no significant effect on learning outcomes. At the process level, immediate support was associated with more direct transitions from initial prompting to answer adoption, whereas delayed support created more opportunities for questioning, evaluation, and revision. Higher prior knowledge was associated with stronger perceived interactivity and, in the delayed support and open response condition, higher perceived ease of use. These findings suggest that effective GenAI learning support may depend on how support timing and response structure engage learners in self-regulated processing of content generated by GenAI.},
+}
+
+% === provenance: Alkhresheh2026Effects ===
+% CLAIM: In a ten-week experiment with 90 learners of English, randomised to three groups,
+%   reading comprehension improved most with AI support that came after a delay, less with
+%   support at once, and least without support.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/wos (place 72); S12/scopus (place 244); S12/s2 (place 340);
+%   S12/openalex (place 441)
+% PICKED: Randomises the timing of AI support and has a group without AI.
+% QUOTE (abstract): "learners receiving delayed AI support achieved significantly higher
+%   post-test reading comprehension scores than learners in both the immediate support and no
+%   support conditions"
+% VERIFIED: full-text read (PubMed Central). Design: randomised, 90 learners, 30 in each group;
+%   population: undergraduates learning English; measured: reading test of ten points directly
+%   after ten weeks (means 7.51 with support at once, 8.43 with delayed support, 6.32 without).
+%   The text does not say in so many words that the test was taken without ChatGPT, and the
+%   group without support fell from its first test.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds the opposite for a compulsory period of reading
+%   before AI access
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Alkhresheh2026Effects,
+  author = {Al-khresheh, Mohammad Hamad and Demirkol Orak, Suheyla and Alharbi, Wael and Almayez, Mayez},
+  title = {The Effects of Immediate Versus Delayed Timing of {AI} Support on {EFL} Learners' Reading Comprehension Performance: An Experimental Study},
+  journal = {Journal of Intelligence},
+  year = {2026},
+  volume = {14},
+  number = {9},
+  pages = {199},
+  doi = {10.3390/jintelligence14090199},
+}
+
+% === provenance: Rotter2026Access ===
+% CLAIM: Among 105 students, those who could always use an AI while reading scored lower on the
+%   test afterwards than those for whom a program decided when it was available, and the latter
+%   did about as well as those who never had it.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S4/arxiv (place 41); S8/arxiv (place 141); S5/arxiv (place 147);
+%   S5/openalex (place 757); A1/arxiv (place 802); S8/s2 (place 940)
+% PICKED: Compares free, timed and no access in one experiment.
+% QUOTE (PDF p. 10): "participants in the RL condition significantly outperformed those in the
+%   Always condition regarding objective post-test scores, t(71) = 2.51, p = .014, d = 0.59"
+% QUOTE (PDF p. 10, passage 2): "there was no significant difference in post-test scores between
+%   the RL and the Never condition"
+% VERIFIED: full-text read (preprint, not refereed). Design: whole sessions (nine) were given
+%   one condition each, so not individually randomised; population: higher education students;
+%   measured: test directly afterwards (0 to 8 points; means 4.03, 5.11 and 5.25); the text does
+%   not say in so many words that it was taken without AI.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Fischer2025Learning finds that free access did better than restricted access
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Rotter2026Access,
+  author = {Rotter, Janne and Benazet i Montobbio, Pau and Hernández-Leo, Davinia},
+  title = {Access Timing as Scaffolding: A Reinforcement Learning Approach to {GenAI} in Education},
+  year = {2026},
+  eprint = {2605.15850},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2605.15850},
+}
+
+% === provenance: Asher2026Turning ===
+% CLAIM: In a pre-registered experiment, 400 adults practised setting up equations; those whose
+%   errors were followed by a Socratic dialogue with a language model scored 0.24 standard
+%   deviations higher on the test than those who got explanations, in nearly twice the time, and
+%   explanations did not reliably beat seeing the right answer.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S4/arxiv (place 14); S4/openalex (place 378); S3/openalex (place 864);
+%   S3/s2 (place 2057); S4/s2 (place 2969)
+% PICKED: Randomises what the AI does after an error: explain, or make the learner work.
+% QUOTE (PDF p. 2): "scored 0.24 SD higher on practice-aligned posttest questions than those who
+%   received generic or personalized explanations"
+% QUOTE (PDF p. 2, passage 2): "neither type of explanation reliably outperformed simply seeing
+%   the correct answer"
+% VERIFIED: full-text read (preprint, not refereed). Design: pre-registered, randomised;
+%   population: US adults recruited online, not students; measured: test directly afterwards (p
+%   = .048, against the registered prediction of no benefit).
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Cao2026Assessing finds worse results with hints before the answer;
+%   Liding2026Tell finds no gain from Socratic hints in programming
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@misc{Asher2026Turning,
+  author = {Asher, Michael W. and Cao, Meng and Carvalho, Paulo F.},
+  title = {Turning Errors into Successes: Designing {LLM} Tutoring Around Scaffolded Error Correction},
+  year = {2026},
+  eprint = {2611.20061},
+  eprinttype = {arxiv},
+  eprintclass = {cs.HC},
+  doi = {10.48550/arXiv.2611.20061},
+}
+
+% === provenance: Nie2025Surprise ===
+% CLAIM: When 5,831 students in an open online programming course were randomised to be offered
+%   GPT-4 or not, fewer of those who were offered it took the examination, while the authors
+%   estimate higher examination scores for those who used it.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/arxiv (place 69); A1/arxiv (place 232)
+% PICKED: The largest randomised study found on programming students.
+% QUOTE (PDF p. 1): "We estimate positive benefits on exam performance for adopters, the
+%   students who used the tool, but over all students, the advertisement of GPT-4 led to a
+%   significant average decrease in exam participation."
+% VERIFIED: full-text read of the arXiv version (published at L@S 2025,
+%   10.1145/3698205.3733960). Design: randomised offer, 5,831 students; population: volunteers
+%   in a free online course; measured: taking part in an optional examination, and its score.
+%   The gain for users rests on assumptions about who would have used it.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Wang2025Effects finds no meaningful effect of ten chatbots in a course of the
+%   same kind
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Nie2025Surprise,
+  author = {Nie, Allen and Chandak, Yash and Suzara, Miroslav and Malik, Ali and Woodrow, Juliette and Peng, Matt and Sahami, Mehran and Brunskill, Emma and Piech, Chris},
+  title = {The {GPT} Surprise: Offering Large Language Model Chat in a Massive Coding Class Reduced Engagement but Increased Adopters Exam Performances},
+  booktitle = {Proceedings of the ACM Conference on Learning @ Scale (L@S)},
+  year = {2025},
+  eprint = {2407.09975},
+  eprinttype = {arxiv},
+  eprintclass = {cs.CY},
+  doi = {10.48550/arXiv.2407.09975},
+}
+
+% === provenance: Tran2026Pacing ===
+% CLAIM: In an introductory computing course, a slow, Socratic assistant increased learning, a
+%   fast one helped advanced students at first but the gain did not last, and one of medium pace
+%   made no significant difference.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S7/wos (place 1); C1/scopus (place 3); S6/scopus (place 4); S6/wos (place
+%   5); C1/wos (place 10); S1/wos (place 12)
+% PICKED: Compares three set-ups of an assistant with computing students and looks at retention.
+% QUOTE (abstract): "the slower-paced, Socratic-style AI assistant significantly increases
+%   learning, especially for students with less prior knowledge"
+% VERIFIED: abstract only, used as corroboration until the paper has been read: the publisher
+%   refused the full text (HTTP 403). Design: three assistants in a classroom; the abstract
+%   gives neither the number of students nor whether they were randomised.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Liding2026Tell finds no gain from Socratic hints among 178 programming students
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Tran2026Pacing,
+  author = {Tran, Karena and Gao, Ge and Lombard, Angela and Yu, Tyler and Jiang, Haoning and Yeh, Thomas Y.},
+  title = {Pacing for Mastery: Optimizing {LLM} Interactions for Learning},
+  booktitle = {Proceedings of the 57th ACM Technical Symposium on Computer Science Education V.1},
+  year = {2026},
+  pages = {1068--1074},
+  doi = {10.1145/3770762.3772501},
+  abstract = {Large Language Models (LLMs) hold significant potential for transforming computer science education, yet concerns over their possible negative effects on student learning and retention have slowed broader instructor adoption. Evidence on LLM use is mixed. While novices may benefit from the generative capabilities of AI, they also risk developing overreliance. To address these concerns, we investigate how the pace of interaction with AI assistants affects learning in introductory CS courses by deploying three AI assistants (Fast, Medium, and Slow) in a classroom setting. Our results show that the slower-paced, Socratic-style AI assistant significantly increases learning, especially for students with less prior knowledge. Although faster-paced interaction benefits more advanced students initially, learning retention degrades enough to negate those gains. Surprisingly, the medium-paced assistant with typical instructor preprompt elements shows no statistically significant improvements. Given that students may use fast-paced commercial AI tools for coursework regardless of policy, offering a slower-paced, Socratic-style AI alternative could meaningfully improve overall student learning outcomes.},
+}
+
+% === provenance: Liding2026Tell ===
+% CLAIM: In a randomised trial with 178 students of introductory programming, Socratic hints
+%   cost more time and attempts than targeted hints, without evidence of better results in the
+%   long term.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S9/wos (place 5); S11/wos (place 6); S9/scopus (place 11); S11/scopus
+%   (place 18); S6/s2 (place 48); S9/s2 (place 65)
+% PICKED: Randomised comparison of two kinds of hints with programming students over two
+%   semesters.
+% QUOTE (abstract): "this short-term loss in debugging efficiency is not counteracted by any
+%   evidence of an improvement in long-term student outcomes"
+% VERIFIED: abstract only, used as corroboration until the paper has been read: a two-page
+%   poster, closed at the publisher. Design: randomised, 178 students; the abstract does not say
+%   what the long-term outcomes were.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Tran2026Pacing finds more learning with a Socratic assistant
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@inproceedings{Liding2026Tell,
+  author = {Liding, Zhixian Christopher and Osmolovskiy, Michael and Lanka, Harshith and Howard, Ronnie and Roy, Nimisha and Borela, Rodrigo},
+  title = {To Tell or to Ask? Comparing the Effects of Targeted vs. Socratic {AI} Hints},
+  booktitle = {Proceedings of the 57th ACM Technical Symposium on Computer Science Education V.2},
+  year = {2026},
+  pages = {1423--1424},
+  doi = {10.1145/3770761.3777327},
+  abstract = {As enrollment in CS1 courses continues to increase, extensive research has focused on autonomous support to offer personalized assistance for struggling students at scale. However, it is crucial that these intervention techniques do not inadvertently hinder the development of higher-order, computational thinking skills for novice programmers. This poster extends upon the research on LLM-based support by assessing the short- and long-term student outcomes from two carefully prompt-engineered, LLM-generated hint styles: Targeted and Socratic hints. A randomized controlled trial with 178 students was conducted over two semesters in a CS1 course at a large university, allowing students to interact with a hint generation AI agent while attempting course coding assignments. In the short-term, students receiving Socratic hints spent more time, took more attempts, and used more keystrokes to solve coding questions, while committing more repeat errors. Furthermore, this short-term loss in debugging efficiency is not counteracted by any evidence of an improvement in long-term student outcomes. Further research is being conducted to quantify the tradeoff between short-term performance and long-term, higher-order coding skill improvement in the development of educational AI agents.},
+}
+
+% === provenance: Chakraborty2026Effect ===
+% CLAIM: In experiments in a programming course, AI as a tutor did not improve examination
+%   results, and AI as a problem solver improved the tasks solved with it but not the following
+%   tasks without it.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S3/wos (place 65); S3/scopus (place 205); S3/openalex (place 722); S3/s2
+%   (place 1057); C2/s2 (place 2708)
+% PICKED: Tests two roles of the AI in the same programming course, with and without it.
+% QUOTE (abstract): "AI improves performance on programming tasks, but this improvement does not
+%   transfer to subsequent tasks completed without AI assistance"
+% VERIFIED: abstract only, used as corroboration until the article has been read: no open copy.
+%   Design: four experiments; the abstract gives neither the number of students nor whether they
+%   were randomised.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Wu2026How finds a small positive mean on independent results over 35 studies
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Chakraborty2026Effect,
+  author = {Chakraborty, Pinaki},
+  title = {Effect of Using Generative Artificial Intelligence in Different Roles in a Course on Computer Programming},
+  journal = {Computer Applications in Engineering Education},
+  year = {2026},
+  volume = {34},
+  number = {4},
+  pages = {e70223},
+  doi = {10.1002/cae.70223},
+  abstract = {Generative artificial intelligence tools have become widely available in the past 3 years. Generative artificial intelligence is increasingly being adopted across diverse domains including the teaching of computer programming. In this study, four experiments were conducted to examine the effectiveness of generative AI in different roles within a course on programming. The students who used AI as a tutor reported higher motivation, programming self-efficacy and computational thinking of students, but the use of AI does not improve examination performance. When used as a problem solver, AI improves performance on programming tasks, but this improvement does not transfer to subsequent tasks completed without AI assistance. Additionally, AI can be utilized to evaluate and grade programming assignments. Although AI-generated grades are largely consistent with those assigned by a human expert, students exhibit low levels of trust in their accuracy. Furthermore, AI serves effectively as a design partner in complex programming tasks by proposing alternative solution strategies and facilitating discussion of trade-offs. In conclusion, generative artificial intelligence represents a promising technology with significant potential to enrich the teaching-learning process in programming education. However, its benefits can be maximized when applied to open-ended problems supported by well-structured and descriptive prompts.},
+}
+
+% === provenance: Ding2027More ===
+% CLAIM: In a randomised experiment with 130 beginners in a legal decision task, an assistant
+%   that gave the recommendation led to the best decisions and to less improvement of skill than
+%   no AI, whereas assistants that gave analysis or feedback led to gains in skill.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S10/scopus (place 18); S10/openalex (place 43); S11/openalex (place 140);
+%   S10/wos (place 201)
+% PICKED: Randomises how much of the work the assistant takes over.
+% QUOTE (abstract): "it diminished skill development, showing a 7.1% lower accuracy improvement
+%   than the control"
+% VERIFIED: abstract only, used as corroboration until the article has been read: no open copy.
+%   Design: randomised to four groups, 130 participants; population: novices; measured:
+%   improvement in accuracy.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Lira2025Coach finds more learning with less effort when the AI output serves as
+%   an example
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Ding2027More,
+  author = {Ding, Heng and Shen, Yizhi and Chen, Jing and Wang, Ping},
+  title = {More vs. less cognitive offloading from {AI} assistants: impacts on novices' collaborative performance and skill development},
+  journal = {Information Processing \& Management},
+  year = {2027},
+  volume = {64},
+  number = {1},
+  pages = {105046},
+  doi = {10.1016/j.ipm.2026.105046},
+  abstract = {Artificial intelligence agents are increasingly deployed as professional teammates. However, it remains unclear how they can enhance collaborative performance without hindering human skill development, particularly for novices in high-stakes domains. Cognitive offloading, using external resources (in this case, AI assistants) to reduce one’s own cognitive effort, is central to this tension.We conducted a controlled experiment using a custom platform and the CAIL 2018 dataset. 130 participants were randomly assigned to one of four conditions: a no-AI control, high-offloading AI (which provided direct recommendation), moderate-offloading AI (which provided analytical support), or low-offloading AI (which provided evaluative feedback). The results reveal a fundamental trade-off. The high-offloading condition achieved the highest decision accuracy at 68.8\% and the shortest decision time (37.55s). However, it diminished skill development, showing a 7.1\% lower accuracy improvement than the control. In contrast, moderate- and low-offloading conditions fostered skill gains of approximately 5.5\%. Mediation analysis indicated that this impeded skill development was associated with metacognitive miscalibration (a gap between perceived and actual ability) rather than merely reduced behavioral engagement. These findings extend the “AI Competency Paradox” by revealing a critical offloading threshold below which AI can enhance collaborative performance while supporting skill development, and by identifying metacognitive miscalibration (not reduced effort) as a mechanism underlying skill impairment, suggesting that AI assistants for novices should prioritize adaptive cognitive friction and real-time competence calibration over full automation.},
+}
+
+% === provenance: PolancoJimenez2026Tailoring ===
+% CLAIM: In a randomised trial with 2,440 students, a chatbot made for the course raised
+%   learning by 0.126 standard deviations, while a general chatbot had no effect compared with
+%   ordinary teaching.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/wos (place 24); S12/scopus (place 117); S12/openalex (place 1009)
+% PICKED: Large randomised comparison of a course-specific and a general chatbot with ordinary
+%   teaching.
+% QUOTE (abstract): "the tailored tool increases immediate human capital accumulation by 0.126
+%   standard deviations"
+% QUOTE (abstract, passage 2): "the generic tool has no effect relative to traditional
+%   instruction"
+% VERIFIED: abstract only, used as corroboration until the article has been read: the publisher
+%   and SSRN refused the full text (HTTP 403). Design: randomised, 2,440 students, intention to
+%   treat; the abstract does not say whether the test was taken without AI. The difference came
+%   through more students finishing the tasks.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Bassner2026Less finds no difference between a guiding and a general assistant
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{PolancoJimenez2026Tailoring,
+  author = {Polanco-Jiménez, Jaime and De Witte, Kristof},
+  title = {The tailoring premium: {AI} design, behavioral engagement, and human capital formation},
+  journal = {Journal of Economic Behavior \& Organization},
+  year = {2026},
+  volume = {252},
+  pages = {107826},
+  doi = {10.1016/j.jebo.2026.107826},
+  abstract = {The productivity of Artificial Intelligence in education depends critically on technology adoption and user effort. We estimate the causal effect of AI design on student learning, comparing a “curriculum-tailored” chatbot to a “general-purpose” model. In a large-scale randomized controlled trial with 2440 students, we find the primary barrier to AI’s effectiveness is student engagement. The tailored chatbot increases task completion by 13.2 percentage points, while the generic tool has no effect relative to traditional instruction. This increase in engagement translates into learning gains. Conservative Intent-to-Treat estimates show the tailored tool increases immediate human capital accumulation by 0.126 standard deviations. For compliers—students induced to participate by the tailored design—the effects are large and durable, with module completion increasing long-term knowledge retention by 0.309 standard deviations. These findings demonstrate that the returns to educational AI depend fundamentally on design choices that overcome behavioral constraints to participation.},
+}
+
+% === provenance: Fan2026Telling ===
+% CLAIM: In a randomised experiment with 744 undergraduates and four rounds of report writing,
+%   those for whom AI wrote the draft or the revision while they judged it wrote better reports
+%   afterwards without AI than those without AI; those for whom AI only judged their own text
+%   did not.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/scopus (place 83); S12/wos (place 169); S3/wos (place 468);
+%   S12/openalex (place 495); S3/scopus (place 650); S12/s2 (place 770)
+% PICKED: Randomises which part of the work the AI does, with many students, weeks of use,
+%   blinded marking, and all AI withdrawn at the test.
+% QUOTE (abstract): "Both arrangements in which the student judged AI-produced text outperformed
+%   the arrangement in which AI judged student-produced text and the no-AI control"
+% QUOTE (2.4 Procedure): "so it measures performance once AI is withdrawn rather than retention
+%   over time"
+% QUOTE (5 Conclusions): "what has to survive the arrangement is the student’s own evaluative
+%   work on the model’s output"
+% VERIFIED: full-text read (PubMed Central). Design: randomised, four groups of 186, 639
+%   analysed; population: undergraduates in e-commerce at one Chinese university, with a smaller
+%   replication at another; measured: a new report without AI directly after the last round,
+%   marked blind (0 to 24; means 16.01, 14.59, 15.92 and 14.60 without AI); d = 0.35 to 0.36.
+%   The plan was fixed beforehand but not registered.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Contractor2026Experimental finds that gains fade for students who have AI write
+%   for them; there the students were not asked to judge the text
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Fan2026Telling,
+  author = {Fan, Mengmeng and Chang, Pengcheng},
+  title = {Telling Students to Evaluate Does Not Make It Happen: Task Stage, Offloading Tendency, and Error Detection in {AI}-Assisted Student Writing},
+  journal = {Behavioral Sciences},
+  year = {2026},
+  volume = {16},
+  number = {9},
+  pages = {1671},
+  doi = {10.3390/bs16091671},
+}
+
+% === provenance: Gan2024Integrating ===
+% CLAIM: In a randomised trial with medical students, 110 of whom finished, two weeks of
+%   learning orthopaedics with ChatGPT were followed by a better orthopaedics test and by better
+%   final examinations in two of five other subjects at the end of the semester.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S12/openalex (place 17); S2/scopus (place 74); S12/scopus (place 102);
+%   S2/openalex (place 124); S12/wos (place 553); S2/wos (place 644)
+% PICKED: Randomised, with ordinary examinations weeks later as an outcome.
+% QUOTE (abstract): "the ChatGPT group answered more questions correctly than the control group"
+% QUOTE (results): "although the difference was statistically significant only for surgery and
+%   obstetrics and gynecology"
+% VERIFIED: full-text read (NCBI copy of the open article). Design: randomised, 129 students,
+%   110 analysed; population: medical students at one Chinese university; measured: orthopaedics
+%   test after two weeks, final examinations in five other subjects at the end of the semester.
+%   No correction for the number of subjects is stated in what was read, and use of ChatGPT
+%   after the two weeks was not controlled.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Barcaui2025ChatGPT finds a loss after 45 days; Gustafsson2026Integrating no
+%   difference after four weeks
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Gan2024Integrating,
+  author = {Gan, Wenyi and Ouyang, Jianfeng and Li, Hua and Xue, Zhaowen and Zhang, Yiming and Dong, Qiu and Huang, Jiadong and Zheng, Xiaofei and Zhang, Yiyi},
+  title = {Integrating {ChatGPT} in Orthopedic Education for Medical Undergraduates: Randomized Controlled Trial},
+  journal = {Journal of Medical Internet Research},
+  year = {2024},
+  volume = {26},
+  pages = {e57037},
+  doi = {10.2196/57037},
+}
+
+% === provenance: Gustafsson2026Integrating ===
+% CLAIM: In a randomised pilot with 41 medical students who worked in teams, free access to a
+%   language model did not improve decisions, and a quiz four weeks later showed no difference.
+% FOUND-VIA: scholar search, session ai-practice (queries in ai-practice-queries.sh;
+%   label/provider): S2/scopus (place 22); S3/scopus (place 75); S5/wos (place 81); S2/openalex
+%   (place 87); S5/openalex (place 107); S3/openalex (place 118)
+% PICKED: Randomised, with a test after four weeks; small.
+% QUOTE (abstract): "Knowledge retention was high across both groups and did not differ
+%   significantly"
+% VERIFIED: full-text read (NCBI copy of the open article). Design: teams randomised, 41
+%   students; population: final-year medical students at one Finnish university; measured:
+%   decisions with the model, anonymous online quiz of seven questions after four weeks. All
+%   cases were gone through by a teacher afterwards, which the authors say may have evened out
+%   the groups.
+% COUNTER: counter-queries C1 (harm, hinder, dependence, offloading) and C2 (no effect,
+%   limitations, criticism, publication bias) of session ai-practice on openalex, s2, scopus,
+%   wos, ieee -- Gan2024Integrating finds better examinations at the end of the semester
+% DATE: 2026-12-21
+% SCREENED-BY: agent (awaiting human review)
+@article{Gustafsson2026Integrating,
+  author = {Gustafsson, Joona and Lehtonen-Smeds, Erno and Pakkasjärvi, Niklas},
+  title = {Integrating Large Language Models Into Trauma Education for Medical Students: Randomized Controlled Pilot Trial},
+  journal = {JMIR Medical Education},
+  year = {2026},
+  volume = {12},
+  pages = {e79134},
+  doi = {10.2196/79134},
+}

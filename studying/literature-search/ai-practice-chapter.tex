@@ -1,0 +1,781 @@
+% Backing chapter for the question whether practising with generative AI
+% helps or harms learning (slug ai-practice).
+% Author's note (verification and reproduction):
+%   scholar session : ai-practice (searched 21 December 2026)
+%   queries         : literature-search/ai-practice-queries.sh
+%   runs            : literature-search/ai-practice-runs/
+%   screening       : context in ai-practice-context.txt; labels in
+%                     ai-practice-labels-{incl,excl}.tsv; themes in
+%                     ai-practice-labels-themes.tsv
+%   classification  : scholar llm classify --no-tools --no-examples
+%                     --allow-new-tags -n 100 --top 100 (model
+%                     claude-sonnet-5-5); agent corrections through
+%                     scholar sessions decide --source agent
+%   sample          : export --rest-sample 60 --seed 20261221
+%   outside session : ai-practice-complements.md
+%   provenance      : ai-practice.bib (CLAIM/FOUND-VIA/QUOTE/VERIFIED)
+%   hit-list table  : see the note above the \input at the end
+% Status: screened by an AI agent and a language model; no human review yet.
+
+\chapter[Does practising with generative AI help or harm learning?]{Does practising with generative AI help or harm students' learning, as measured without the AI, and on what does the result depend?}
+\label{ai-practice:chapter}
+\chapterprecis{The author has not yet reviewed the results in this
+  appendix in full.
+  An AI agent did the screening, and no person has yet reviewed it.}
+
+The workshop lets students predict whether practising with an AI
+assistant raises or lowers their examination results, and then shows the
+evidence. Two aspects carry that design, and both can be wrong:
+\begin{enumerate}
+\item that performance \emph{with} the AI and performance
+  \emph{afterwards without} it are different outcomes, which may go in
+  different directions;
+\item that the result depends on how the AI is set up and used: whether
+  it answers or guides, whether the student tries first, and who does the
+  thinking.
+\end{enumerate}
+A required sub-question is what is known for students of computing and
+programming, and for assistants that act on files and run commands
+(\emph{agents}) rather than only chat. The strength tested is causal:
+does practice with the AI \emph{change} what the student can later do?
+
+\section{Method}
+\label{ai-practice:method}
+
+\paragraph{Scope.}
+Included are empirical studies from 2022 to 2026 of people who learnt or
+practised a subject or a skill with an assistant built on a large
+language model, with a measured learning outcome. Randomised experiments
+weigh most, then quasi-experiments, then syntheses of such studies, then
+correlational studies, which are marked as such. For the findings that
+carry the argument the text says what kind of study it is, who was studied, and whether the
+outcome was measured with the AI, without it, or without it after a
+delay.
+
+\paragraph{Queries.}
+Every query requires the subject and none requires a finding
+(\cref{ai-practice:words,ai-practice:queries}). The first group, AI, holds wordings for
+generative AI, language models and AI tutors; the second, STUD, words for
+students and learners. The queries S2 to S6 and the counter-queries C1
+and C2 narrow the pair AI~$\times$~STUD by a third group. S1, the broadest, adds only words for
+a learning outcome, in either direction. The counter-queries
+use words for harm (C1) and for no effect or gain (C2), so that both
+directions are reached with the same concept words. S8, S9 and S11 require words
+for assistants that act: agent, agentic, coding agent, vibe coding and
+the names of such tools.
+
+\paragraph{Repairs.}
+Three gaps showed when known studies and a search by meaning were held
+against the first answers, and each was closed by concept, not by
+searching for the missing paper.
+\begin{itemize}
+\item Studies that call their learners novices or participants and their
+  outcome knowledge gain or skill formation were missed; S10 adds these
+  words.
+\item A study of students' understanding after using a coding agent
+  \autocite{Balepur2026Impaired} was missed because S8 required a word
+  for a learning outcome; S11 requires words for understanding, knowledge
+  or skill instead.
+\item Following the cited trials forward found trials whose abstracts
+  say only \enquote{artificial intelligence}, \enquote{AI} or
+  \enquote{chatbot}
+  \autocite{Li2026InstructorDesigned,Lira2025Coach,Wang2025Effects}; S12
+  requires one of these words, a word for students and a word for a
+  randomised study.
+\end{itemize}
+
+\paragraph{Databases and their health.}
+All searches ran on 21~December 2026 through the university network,
+without an upper limit. OpenAlex and Scopus matched title and abstract,
+Web of Science its topic fields, Semantic Scholar answered through its
+bulk search, and IEEE Xplore and arXiv offer no such restriction.
+\begin{itemize}
+\item DBLP answered the health check with a page that stops automated
+  clients and was not searched.
+\item OpenAlex stopped some long queries part of the way because of
+  their size; \cref{ai-practice:queries} gives these cells as the number
+  read of the number reported. Its answers come in order of relevance, so
+  the first places, which were screened, are complete.
+\item arXiv answered most of the long queries with an error, a limit on
+  the rate, or an unlikely zero. Those cells are marked failed. One short
+  query with the same concepts, A1, was sent to arXiv instead.
+\end{itemize}
+
+\begin{table}[tbp]
+  \begin{sidecaption}{The groups of words that the queries combine. The
+    words of a group are alternatives, searched as written here, wordings of
+    several words as phrases. A1 has shorter groups of its own: large language
+    model, LLM, ChatGPT, generative AI, AI tutor, AI assistance, coding agent;
+    students, learners, novices, undergraduates; learning gains, learning
+    outcomes, post-test, randomized, controlled study, unassisted, without AI,
+    understanding, exam scores.}[ai-practice:words]
+    \centering\scriptsize
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.86\linewidth}@{}}
+      \toprule
+      Group & Words \\
+      \midrule
+      AI & generative AI, generative artificial intelligence, GenAI, ChatGPT, GPT-4, GPT-3.5, large language model, large language models, LLM, LLMs, AI tutor, AI tutors, AI tutoring, AI chatbot, AI chatbots, AI assistant, AI assistants, AI assistance \\
+      STUD & student, students, learner, learners, pupil, pupils, undergraduate, undergraduates \\
+      OUT & learning outcome, learning outcomes, learning gain, learning gains, learning performance, learning achievement, academic performance, academic achievement, exam performance, exam scores, test scores, knowledge acquisition, skill acquisition, student achievement, student learning \\
+      EXP & randomized controlled, randomised controlled, randomized experiment, field experiment, controlled experiment, controlled study, quasi-experimental, quasi-experiment, control group, randomly assigned, meta-analysis, natural experiment \\
+      LATER & without AI, without the AI, without assistance, without access, unassisted, unaided, AI-free, closed-book, retention test, knowledge retention, long-term retention, delayed test, delayed post-test, delayed posttest, post-test, posttest, final exam, independent performance, removed access \\
+      SETUP & guardrail, guardrails, hint, hints, Socratic, scaffold, scaffolding, scaffolded, direct answers, full solutions, worked solutions, guided learning, study mode, system prompt, pedagogical prompt \\
+      WHO & retrieval practice, self-explanation, self-explanations, productive failure, productive struggle, attempt first, before using, before consulting, before receiving, think first, initial attempt, delayed access, on-demand, learning by teaching, teachable agent, practice testing, quizzing \\
+      PRIOR & prior knowledge, prior achievement, low-achieving, high-achieving, lower-performing, higher-performing, low-performing, high-performing, low performers, high performers, weaker students, stronger students, struggling students, lower-ability, prior ability, achievement gap \\
+      PROG & programming education, introductory programming, novice programmer, novice programmers, learn to program, learning to program, programming course, programming courses, computing education, computer science education, computer science students, programming students, CS1, learning programming \\
+      ACT & AI agent, AI agents, LLM agents, agentic, coding agent, coding agents, Claude Code, vibe coding, agent mode, Copilot agent, Cursor AI, Cursor IDE \\
+      HARM & harm, harms, harmful, hinder, hinders, impair, impairs, impaired, impairment, undermine, undermines, crutch, learning loss, penalty, deskilling, de-skilling, reduced learning, less learning, worse performance, negative effect, negative effects, cognitive debt \\
+      NULL & no significant difference, no significant differences, no significant effect, no effect, null effect, null results, without harming, learned more, learn more, improved learning, improves learning, enhance learning, positive effect, positive effects \\
+      POP2 & student, students, learner, learners, pupils, undergraduates, novice, novices, beginner, beginners, participants \\
+      OUT2 & knowledge gain, knowledge gains, knowledge test, knowledge examination, skill formation, skill development, skill acquisition, independent performance, independent problem-solving, code comprehension, conceptual understanding, hurt learning, hinder learning, learning new \\
+      UND & understanding, comprehension, learning, knowledge, skill, skills \\
+      EXP2 & experiment, experiments, experimental, randomized, randomised, randomly, trial, controlled study, control group \\
+      AIB & artificial intelligence, AI, chatbot, chatbots \\
+      RCT & randomized controlled trial, randomised controlled trial, randomized trial, randomised trial, randomized experiment, randomised experiment, field experiment, randomly assigned, random assignment, random-assignment \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Queries and hits per database, 21~December 2026,
+    publication years from 2022. S = supporting query, A = the short query
+    for arXiv, C = counter-query; the groups are given in
+    \cref{ai-practice:words}. Databases: OpenAlex (OA; not open access),
+    Semantic Scholar (S2), Scopus (Sc), Web of Science (WoS), IEEE Xplore
+    (IEEE) and arXiv (arX). The numbers are all hits; $n/N$ means that $n$ of
+    $N$ reported hits were read before the database stopped; a star marks a
+    cell where up to 1.2~per cent of the hits could not be read. $\dagger$:
+    the cell failed and was not searched, which is not a zero. A dash: the
+    query was not sent, since A1 stands in for it. $\ddagger$: the first half
+    of the group LATER only; the second half failed.}[ai-practice:queries]
+    \centering\footnotesize
+    \begin{tabular}{@{}llrrrrrr@{}}
+      \toprule
+      & Groups & OA & S2 & Sc & WoS & IEEE & arX \\
+      \midrule
+      S1 & AI, STUD, OUT & 11,603 & 6,832* & 4,944/5,592 & 2,953 & 1,599 & -- \\
+      S2 & AI, STUD, EXP & 800/4,799 & 2,832 & 2,735* & 1,523 & 261 & -- \\
+      S3 & AI, STUD, LATER & 3,786 & 2,207 & 1,364* & 810 & 336 & 68$\ddagger$ \\
+      S4 & AI, STUD, SETUP & 5,813 & 3,184 & 2,532* & 1,594 & 420 & 457 \\
+      S5 & AI, STUD, WHO & 800/1,475 & 2,739 & 379 & 341 & 212 & 337 \\
+      S6 & AI, STUD, PRIOR & 400/923 & 522 & 449 & 306 & 107 & 146 \\
+      S7 & AI, PROG, OUT & 697* & 453 & 481 & 251 & 230 & $\dagger$ \\
+      S8 & ACT, STUD, OUT & 2,926 & 1,592 & 326 & 180 & 103 & 168 \\
+      S9 & ACT, PROG & 677 & 436 & 102 & 43 & 42 & 76 \\
+      S10 & AI, POP2, OUT2 & 3,048 & 1,764 & 1,353* & 735 & 326 & 164 \\
+      S11 & ACT, POP2, UND, EXP2 & 3,000/6,564 & 3,409 & 473* & 307 & 140 & $\dagger$ \\
+      S12 & AIB, STUD, RCT & 2,028 & 999 & 1,080* & 756 & 106 & 79 \\
+      A1 & own short groups & -- & -- & -- & -- & -- & 1,308 \\
+      \midrule
+      C1 & AI, STUD, HARM & 3,800/3,997 & 2,221* & 1,313* & 1,030 & 342 & $\dagger$ \\
+      C2 & AI, STUD, NULL & 3,000/4,458 & 5,758 & 1,378* & 894 & 259 & $\dagger$ \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Known studies.}
+Eight studies had to come back. Before the search, four were named
+\autocite{Bastani2025Generative,Kazemitabaar2023Studying,Kestin2025AI,Lehmann2024AI}.
+Four more were found in other ways than by the words of the queries
+\autocite{Contractor2026Experimental,Shen2026How,Balepur2026Impaired,Liu2026AI}.
+The final queries return seven. The eighth \autocite{Liu2026AI} studied
+adults recruited online, and no query returned it, since nearly every query
+requires a word for students or learners.
+
+\paragraph{Search by meaning.}
+Six questions of 50 works each were put to OpenAlex's search by meaning:
+harm, benefit, set-up, order of trying and asking, programming with
+agents, and randomised tutoring. Of the 300 places, 96 held a work that
+the queries had not returned. Most tested a model on examinations, or
+came before generative AI, or held no learning outcome. The exceptions
+led to the repairs above.
+
+\paragraph{Following sources forward.}
+For ten load-bearing studies, the works that cite them and have a word
+for a trial in title or abstract were listed in OpenAlex (480 places) and
+compared with the session. This gave the three trials named above and a
+long trial with professionals \autocite{Autor2026Does}. The newest trial,
+\textcite{Li2026InstructorDesigned}, had not been cited yet.
+
+\paragraph{Screening.}
+The searches gave 42,258 records, 40,726 of them different works; 40,839
+records have an abstract. A record belongs to the first tier when it is
+among the first hundred answers to a query in a database that orders by
+relevance (OpenAlex, Scopus, Web of Science, arXiv). These 3,085 records
+were all screened on title and abstract, with written
+criteria, by a language model; nine without an abstract were set aside. In the end 952 were kept and 2,133 discarded. The AI agent that wrote this chapter read every decision made with low
+confidence and the reason for every record kept as qualifying, and
+corrected 36~decisions, mostly by discarding studies whose tool was
+not generative AI or which had measured only opinions or no learning outcome. It also decided 19 works that it had
+read or looked up, nearly all of them outside the tier.
+
+Of the rest, a random sample of 60 was screened in the same way. Twelve
+bore on the question: 20~per cent, with a 95~per cent interval of 12 to
+32~per cent. The sample was drawn from 37,963 records, before S12 was
+run, so the roughly 1,300 records that only S12 added outside the first tier are not
+represented. The unread rest, 39,095 records, thus probably holds
+several thousand records with a measured learning outcome. This chapter therefore
+reports what the first tier shows and does not count the literature. In
+all, 981 records are kept, 474 as supporting that learners did better and
+507 as qualifying: no effect, a loss, or a result that depends on
+something. Of the 2,182 discarded, 528 had no evidence of their own, 489
+measured only opinions or use, 404 tested only the model, 307 measured no
+learning outcome, 256 concerned something else, 131 were not about
+generative AI, 44 not about learners, and 24 had no abstract (one record can have two reasons).
+
+\paragraph{Reading.}
+Every source cited below was opened. Most were read in full text. Where
+the publisher refused the full text, only the abstract was read, and the
+text says \emph{abstract only}; such a source supports a statement but
+does not carry one alone.
+
+\section{Results}
+\label{ai-practice:results}
+
+The themes were not fixed beforehand: they were named during the
+screening and merged afterwards (\cref{ai-practice:themes}). The AI agent
+merged and ordered them after reading their meanings and papers. Themes
+that name the same thing at different sizes were joined, such as
+computational thinking with programming, or an assistant's character with
+the design of tutors. The sections below then follow the research question:
+first the outcome without the AI and after a delay, then what it may depend
+on (the set-up, what the student does, who the student is), then what
+students believe, then programming and agents, and last how far the reviews
+can be trusted. Tutor design is treated with the set-up, and over-reliance
+with what the student does. The themes on comparisons with other help, on
+courses, on thinking skills and on data deposits have no section of their
+own. The counts
+are of kept records, mostly judged on the abstract, and a record can have
+several themes. They show where the literature is and not which side is
+right, since a record that qualifies is not a record that refutes.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Themes among the 981 kept records. A supporting
+    record reports that learners with the AI did better; a qualifying one
+    reports no effect, a loss, or a result that depends on something.
+    165 records have no theme, 140 of them supporting.}[ai-practice:themes]
+    \centering\footnotesize
+    \begin{tabular}{@{}lrrr@{}}
+      \toprule
+      Theme & Records & Supporting & Qualifying \\
+      \midrule
+      Computing and programming & 307 & 127 & 180 \\
+      Tutor design & 147 & 93 & 54 \\
+      How the AI is set up & 146 & 32 & 114 \\
+      Who gains & 129 & 42 & 87 \\
+      Tested without the AI or after a delay & 117 & 44 & 73 \\
+      Review or meta-analysis & 65 & 24 & 41 \\
+      Compared with other help & 51 & 16 & 35 \\
+      Over-reliance & 49 & 2 & 47 \\
+      What the learner does & 34 & 9 & 25 \\
+      Belief and result & 29 & 6 & 23 \\
+      Course, cohort or duration & 27 & 9 & 18 \\
+      Thinking skills & 8 & 4 & 4 \\
+      Data deposit & 3 & 0 & 3 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\subsection{With the AI and then without it}
+\label{ai-practice:assisted}
+
+\paragraph{The two outcomes come apart.}
+The clearest case is a field experiment with nearly a thousand
+high-school pupils in mathematics. A chat that gave answers raised the
+grades in practice by 48~per cent, and \enquote{when access is
+subsequently taken away, students actually perform worse than those who
+never had access (17\% reduction in grades for GPT Base)}
+\autocite{Bastani2025Generative}. The examination was the last part of the
+same 90-minute session, so it shows what the pupils could do straight
+afterwards and not what they remembered later. Other randomised studies find a gain
+with the AI and no difference without it.
+\begin{itemize}
+\item In introductory programming, 275 students scored higher on the
+  exercise with either of two assistants, but \enquote{neither AI
+  condition produced greater pre--post knowledge gains or
+  code-comprehension advantages} \autocite[abstract
+  only]{Bassner2026Less}.
+\item Among 257 programming students, explanations of error messages
+  helped while they were shown, but the \enquote{benefits did not sustain
+  once the feedback was removed} \autocite{Zhou2025Impact}.
+\item Students who revised an essay with ChatGPT improved the essay most,
+  \enquote{but their knowledge gain and transfer were not significantly
+  different} \autocite{Fan2024Beware}.
+\item In a mathematics course with 153 students, early access to a chatbot
+  and a feedback tool raised the homework, \enquote{but exam performance
+  did not differ significantly between groups}
+  \autocite{Chen2026Supporting}.
+\end{itemize}
+A meta-analysis of programming education finds the same split between
+studies: when the AI was allowed in the examination the effect was large
+($g=0.76$), when it was not the estimate was near zero ($g=-0.06$, 95\,\%
+CI $-0.36$ to $0.24$), and this was the only significant moderator
+\autocite{Maier2026Metaanalysis}.
+
+\paragraph{The effect without the AI goes both ways.}
+Harm is not the rule. In a randomised experiment with 211
+undergraduates, those with access to AI scored 0.28~standard deviations
+higher on a test without it, and pooling 14 other randomised studies the
+authors find a mean of \enquote{0.19 SD (95 percent confidence interval
+0.08 to 0.29)} \autocite{Contractor2026Experimental}. The largest trial
+found, with about 7,200 students at 19 universities, let teachers design
+AI tools for their own courses, and results on proctored examinations
+rose by 0.26 to 0.32~standard deviations
+\autocite{Li2026InstructorDesigned}. A tutor built on teaching principles
+taught physics students more in less time than an active-learning class
+on the same material, measured directly afterwards
+\autocite{Kestin2025AI}. Smaller positive results without AI are reported
+on a test without aids after AI tutoring
+\autocite{Fischer2025Learning}, for problems on the next topic after
+supervised AI tutoring \autocite{LearnLM2025AI} and after group work with
+AI that the teacher had bounded \autocite{Zhang2026Teacherregulated}.
+On the other side, 572 students in a laboratory showed \enquote{no
+overall effect of AI access on learning outcomes}
+\autocite{Franco2026Does}; two experiments on programming found the same
+\autocite{Lehmann2024AI}; and adults who lost the assistant after some
+minutes of reasoning tasks solved fewer problems than those who never had
+it \autocite{Liu2026AI}.
+
+\subsection{After a delay}
+\label{ai-practice:delay}
+
+Few studies test again after days or weeks, and they disagree.
+\begin{itemize}
+\item \emph{Loss.} Undergraduates who had studied with unrestricted
+  ChatGPT scored 57.5~per cent on a surprise test 45~days later, against
+  68.5~per cent for the others \autocite[abstract
+  only]{Barcaui2025ChatGPT}; about 30~per cent of the 120 participants seem
+  to be missing from that comparison. Pupils of 14 to 15 years remembered and
+  understood a text better three days later when they had taken notes,
+  alone or with a language model, than when they had used the model alone
+  \autocite[abstract only]{Kreijkes2026Effects}. In a quasi-experiment,
+  152 programming students who had debugged with an assistant did as well
+  as the others at once and worse seven weeks later
+  \autocite{Albadarin2026Short}. Sixty medical students guided by ChatGPT
+  did better with it and slightly worse without it a month later
+  \autocite{Errifaiy2026Guided}.
+  Fifty-five computing students who had solved
+  tasks with ChatGPT recalled less of their own solutions two days later
+  (39 against 52~per cent) than those who had used web search
+  \autocite{Bergh2026Your}.
+\item \emph{Gain or no difference.} In the experiment with 211
+  undergraduates, \enquote{a smaller gain persists a week later}
+  \autocite{Contractor2026Experimental}, although that later estimate
+  alone is uncertain ($p=0.068$). Adults who had practised letters with AI
+  still wrote better ones a day later \autocite{Lira2025Coach}. Fifty-two
+  language students who had practised with a chatbot for eight weeks knew
+  more words two weeks later \autocite{Zhang2024Impact}. Of 110 medical
+  students, those who had learnt orthopaedics with ChatGPT for two weeks did
+  better in the test, and at the end of the semester in the final
+  examinations of two of five other subjects
+  \autocite{Gan2024Integrating}.
+  After supervised retrieval practice with ChatGPT, 253 medical students
+  kept their gains for three months, but no group practised retrieval
+  without AI \autocite{Daniel2026Integrating}. Beginners
+  in programming showed no significant difference after a week
+  \autocite{Kazemitabaar2023Studying}, and neither did
+  33 medical students, although those with ChatGPT had scored highest while
+  they could use it \autocite{Kalam2025ChatGPT}. Forty-one medical students
+  who trained in teams with or without a language model did not differ in a
+  quiz four weeks later \autocite{Gustafsson2026Integrating}. Among 123 students the
+  lead that ChatGPT and a search engine had given was gone three weeks
+  later \autocite{Akgun2025ShortTerm}.
+\item \emph{Undecided.} Among 272 vocational students the estimate after
+  three weeks was negative, but the tests that respect the class
+  randomisation \enquote{did not confirm the delayed cost}
+  \autocite[abstract only]{Li2026Scaffold}.
+\end{itemize}
+In the meta-analysis of programming education with most studies,
+\enquote{no included study conducted a delayed test}
+\autocite{Wu2026How}.
+
+\subsection{How the AI is set up}
+\label{ai-practice:setup}
+
+\paragraph{Guiding can remove a harm.}
+In the mathematics experiment a second version of the same model gave
+hints that teachers had written. Practice grades rose by 127~per cent,
+and the \enquote{negative learning effects are largely mitigated by the
+safeguards in GPT Tutor} \autocite{Bastani2025Generative}: the loss
+disappeared, but no gain on the examination took its place. In a
+cluster-randomised trial with 604 pupils in physics, guided use of ChatGPT
+gave better understanding and better delayed retention than open use of
+the same model \autocite[abstract only]{Alsarayreh2027Impact}. Ninety-five
+engineering students learnt more with prompts that guided them than from
+slides, while AI without them \enquote{remains comparable to slide-based
+learning} \autocite{Hou2026Role}. A tutor that chose each pupil's next
+exercise gave 0.15~standard deviations more on a written examination than
+the same tutor with a fixed order \autocite{Chung2026Effective}. In a trial
+with 2,440 students, a chatbot made for the course raised learning by
+0.126~standard deviations and a general one had \enquote{no effect relative
+to traditional instruction} \autocite[abstract
+only]{PolancoJimenez2026Tailoring}.
+
+\paragraph{Guiding is not enough.}
+Two randomised studies with programming students found no difference in
+learning between an assistant that guides and one that answers
+\autocites[abstract
+only]{Bassner2026Less}{Eastwood2026Guardrails}, and the second warns that
+\enquote{guardrailed AI TAs are not automatically better for learning}.
+Hints in the form of questions, the Socratic manner, have gone all ways.
+They helped 400 adults who had made an error in setting up equations, by
+0.24~standard deviations and in nearly twice the time
+\autocite{Asher2026Turning}, and students in an introductory computing
+course \autocite[abstract only]{Tran2026Pacing}. They cost 178 programming
+students time without any long-term gain \autocite[abstract
+only]{Liding2026Tell}. And among 199 college students, encouragement and
+hints before the answer led to \enquote{significantly poorer learning
+outcomes} than an explanation at once \autocite{Cao2026Assessing}.
+The trial at 19 universities let the teachers choose among many designs,
+so it shows that suitable tools can help but not which design does
+\autocite{Li2026InstructorDesigned}.
+
+\subsection{What the student does with it}
+\label{ai-practice:use}
+
+\paragraph{Letting it do the work goes with less learning.}
+The pattern returns in most studies that looked at the use.
+\begin{itemize}
+\item Gains \enquote{remain for students who use AI as a tutor
+  (\enquote{augmentation}) and fade for students who have AI write for
+  them (\enquote{automation})} \autocite{Contractor2026Experimental}.
+\item Letting the assistant produce solutions went with less
+  understanding, asking it for explanations with more
+  \autocite{Lehmann2024AI}.
+\item The students who pasted most questions into the chatbot scored
+  16~per cent below the control group \autocite{Franco2026Does}.
+\item The loss after removal was found among those who had asked for
+  direct answers \autocite{Liu2026AI}.
+\item Accepting answers directly went with lower results, and asking
+  questions that go deeper with higher ones \autocite{Dietrich2026What}.
+\item Among 24 programming students, \enquote{both over-reliance and
+  minimal use result in weaker knowledge gains overall}
+  \autocite{Chen2025Examining}.
+\end{itemize}
+None of the comparisons in this list is randomised: the students chose how to use
+the AI, and those who chose to ask for explanations may have learnt more
+anyway. How strong such a choice can be is shown by 589 programming
+students: the users of an AI help tool had better results, but the
+advantage \enquote{disappeared} once their earlier work was taken into
+account \autocite{CruzCastro2026SelfRegulation}.
+
+\paragraph{Randomising how much the AI does.}
+Two experiments point the same way as the correlations, and a third
+shows what the pattern does not mean. Seventy-eight beginners
+built a web application, by hand or with an assistant in the editor. A bug
+was then planted in their own program and the AI was taken away. Of those
+who had written by hand 18 of 26 could repair it, of those with the free
+assistant 6 of 26, and of those who had to explain each piece of code
+before it was put into the file 16 of 26. The two groups with AI had got
+equally far \autocite{Sankaranarayanan2026Mitigating}. The study is small
+and has one author. The paper itself names as limits that the participants
+knew that they were being monitored, and that there was one task in one
+session. Among 130 beginners in a legal decision
+task, an assistant that gave the recommendation led to a smaller gain in
+skill than no AI, while assistants that gave analysis or feedback led to
+gains \autocite[abstract only]{Ding2027More}.
+
+In the third, 744 undergraduates wrote four reports, with the work divided
+by lot, and then a new one with all AI withdrawn. Those who had let
+the AI write the draft or the revision, but had to judge its text
+themselves, wrote better than those who had worked without AI ($d$ about
+$0.36$). Those who had written themselves and let the AI do the judging
+did no better than those without AI. The authors conclude that what has to
+remain is \enquote{the student's own evaluative work on the model's
+output}, and that students inclined to depend on the AI passed that work on
+to it as well \autocite{Fan2026Telling}. The test came directly after the
+last round. So the question is not whether the AI produces text but whether
+the student still has to think about it.
+
+\paragraph{Letting the AI ask and the student answer.}
+When the student does the retrieval, the AI can help. In two randomised
+online experiments, \enquote{LLM-generated short-answer tests with
+personalized feedback significantly improved 7-day recall of an
+educational video relative to rewatching it}
+\autocite{ModirroustaGalian2026Large}, with a small to medium effect
+($d=0.36$ and $0.60$). In two others, multiple-choice questions with
+fixed feedback did not help. The studies differed in more than the kind
+of question, so the authors ask that this contrast be read with care. The
+comparison was watching again, not questions from a person: what helps
+here is being tested, and the AI makes it easy to arrange. Over seven
+weeks, 89 undergraduates practised with the same AI agent: those whom it
+questioned, adapting to their answers, scored higher at the end than those
+who asked it what they liked ($d=0.92$). For fixed questions without
+feedback the lead was smaller and not significant
+\autocite{Akgun2026Gains}.
+
+\paragraph{Changing the use: mixed results.}
+Two randomised studies change how students ask and then look at an
+ordinary examination. In econometrics, encouragement to use the course's chatbot
+did nothing, while guidance on using it to learn \enquote{improves final
+exam performance by 0.21 standard} deviations
+\autocite{Gallegos2026Guiding}. In introductory programming, short
+instruction in asking for learning rather than for solutions still changed
+how 431 students asked six weeks later, but \enquote{final examination
+performance did not differ between conditions} \autocite[abstract
+only]{Xiao2026Brief}; there, every group got some instruction.
+
+\paragraph{Try first, then ask: mostly in favour.}
+Several studies vary whether the student meets the problem before the
+AI, and most favour trying first.
+\begin{itemize}
+\item In a statistics course, 29 students who had to attempt the task
+  before they could ask ChatGPT scored 91.85 on the final test, against
+  78.59 for 31 students who could ask at once
+  \autocite{Akgun2025Struggle}. The effect is unusually large.
+\item Among 1,818 adults, explanations from a language model improved
+  learning in mathematics, \enquote{especially when participants first
+  attempted problems on their own} \autocite[abstract
+  only]{Kumar2025Math}.
+\item AI support that came after a delay beat support at once for 107
+  physics students \autocite[abstract only]{Jiang2026How} and for 90
+  learners of English \autocite{Alkhresheh2026Effects}.
+\item Among 105 students, those with free access while reading did worse
+  than those for whom a program decided when the AI was available, who did
+  as well as those without AI \autocite{Rotter2026Access}.
+\item Among 496 medical students, those whose reasoning was first prompted by
+  questions were more accurate without AI than those who had an answering
+  assistant from the start, a week after all AI had been withdrawn
+  \autocite{Fan2026Humanfirst}. After the draw, 107 of the 496 were
+  excluded.
+\end{itemize}
+One study points the other way: university students with free access did better than
+those who first had to \emph{read} for ten minutes without AI, by
+0.21~standard deviations, a difference that is \enquote{marginally
+significant (F-test $p=0.066$)} \autocite{Fischer2025Learning}. Reading is
+not the same as attempting a problem, so the two results can both hold.
+Most of these studies are small, preprints or read only as abstracts. For
+four of them \autocite{Akgun2025Struggle,Rotter2026Access,Jiang2026How,Alkhresheh2026Effects}
+what was read does not say outright that the test was taken without AI. Of
+those in favour, only the study with medical students is known to test after
+as much as a week. Another experiment with a test after about a week found no
+gain: adults who judged the evidence on a health claim before they saw the
+AI's answer did no better than those who saw the answer first
+\autocite{Trattner2026Deciding}.
+
+\paragraph{Less effort is not always less learning.}
+Adults who practised cover letters with AI worked less and still wrote
+better letters without it (2,238 participants), and seeing one letter
+improved by the AI helped as much as practising with it
+\autocite{Lira2025Coach}. The AI there served as an example of principles
+that had just been taught. Reflection, too, helped 112 computing students
+in an examination two weeks later whether an AI or a questionnaire asked
+the questions \autocite{Kumar2024Supporting}.
+
+\subsection{Who gains}
+\label{ai-practice:who}
+
+The studies that split by earlier knowledge disagree. AI tutoring
+helped most those with lower earlier knowledge
+\autocite{Fischer2025Learning}; free use of an assistant widened
+\enquote{the gap between students with low and high prior knowledge}
+\autocite{Lehmann2024AI}; and in physics, hints helped low achievers
+while help on demand helped high achievers, with no significant effect on the
+whole group \autocite{Dai2025How}. Among 133 patent lawyers who worked
+with an assistant for three months, the senior ones did better afterwards
+without it and the junior ones on average did not
+\autocite{Autor2026Does}; they are professionals and not students.
+
+\subsection{What students believe}
+\label{ai-practice:beliefs}
+
+Students are poor judges of what the AI did to their learning. The pupils
+who did worse without the answering chat \enquote{did not perceive that
+they performed worse or learned less} \autocite{Bastani2025Generative}.
+Most pupils preferred the language model to taking notes and
+\enquote{perceived it as more helpful}, although notes gave the better
+result \autocite[abstract only]{Kreijkes2026Effects}. The error can go
+the other way too: asked to forecast the experiment with cover letters,
+most people expected practice alone to teach more than practice with AI,
+and it taught less \autocite{Lira2025Coach}.
+
+\subsection{Programming students}
+\label{ai-practice:programming}
+
+For programming, the average effect on what students can do without the AI
+is small or none, and the two meta-analyses disagree on which. Over ten
+studies there is \enquote{no statistically significant effect of GenAI
+assistance on learning outcomes} \autocite{Maier2026Metaanalysis}; over 35
+studies there is a small positive one on independent results, about 0.2~standard deviations, measured at the
+end of the teaching and never later \autocite{Wu2026How}. The randomised
+studies with beginners fit that picture: no difference
+\autocite{Bassner2026Less,Lehmann2024AI,Kazemitabaar2023Studying,Zhou2025Impact},
+no \enquote{meaningful impact on student performance in the course} from
+any of ten chatbots among 6,515 students of an open online course
+\autocite[abstract only]{Wang2025Effects}, or, in one with 30 students, a worse test after a better task
+\autocite{TalandronFelipe2025Efficiency}. In a course where AI improved
+the tasks solved with it, \enquote{this improvement does not transfer to
+subsequent tasks completed without AI assistance} \autocite[abstract
+only]{Chakraborty2026Effect}. The offer itself can have a cost: among 5,831
+students of an open online course, those who were offered GPT-4 took the
+examination less often, although the authors estimate higher scores for
+those who used it \autocite{Nie2025Surprise}. Among 52 mostly professional
+programmers who learnt a library new to them, those with an assistant
+scored 17~per cent lower on a quiz, but three ways of using it that kept
+them thinking \enquote{preserve learning outcomes}
+\autocite{Shen2026How}.
+
+\subsection{Agents that act}
+\label{ai-practice:agents}
+
+The evidence on learning with tools that act on the files is very thin:
+two small experiments with a comparison and a test without AI, both
+preprints or conference papers read as preprints.
+\begin{itemize}
+\item One compares an agent that edits the files
+  with a chatbot that gives only generic snippets, among 54 computing
+  students. With the agent they finished more of the task, but answered
+  fewer questions about their own code correctly; when they then had to
+  extend the code without help, the two groups did about equally well.
+  Those who accepted the agent's changes without looking understood least
+  \autocite{Balepur2026Impaired}. The authors note that this is not yet
+  learning: \enquote{learning tests if users acquire generalizable
+  skills, but understanding tests if users can reason about and work with
+  their own code}.
+\item The other is the study with a planted bug in \cref{ai-practice:use}
+  \autocite{Sankaranarayanan2026Mitigating}. Its assistant wrote into the
+  files at the press of a button but did not carry out a chain of steps on
+  its own, so it stands between a chatbot and an agent. Free use led to
+  few successful repairs; having to explain the code first removed most of
+  the loss.
+\item One self-published trial with 48 students reports larger learning
+  gains with an agentic editor \autocite{Yaeesh2025Students}. It cannot
+  carry a claim: its text and its figure give different correlations, its
+  test value does not follow from its means, and it does not say whether
+  the test was taken without AI.
+\item Two trials are registered without results: one on guidance for an
+  agent in an analytics course with a closed-book examination
+  \autocite{Bapna2025Agentic}, and one on a coding agent with a delayed
+  test without AI \autocite{Ahmad2026Performance}.
+\end{itemize}
+How thin this is can be counted. The three queries that require a word for
+an acting assistant (S8, S9 and S11) returned 8,062 records. In the whole
+collection, 214 records name a coding agent, agentic programming, vibe coding or an
+editor of that kind in title or abstract. The titles of all 214 were
+read, and the abstracts or reasons of those that could report a learning outcome.
+Beyond the works above, most measure opinions, propose a way of teaching or
+test the tool. The other studies with a measured outcome compare whole teaching
+forms, relate behaviour to results, or measure only what was done with the tool; one, with 52 pupils who worked
+with code written by AI, found better understanding when they had to
+explain, predict, test and correct it, but was read only as an abstract and
+is not used here.
+
+\subsection{How far the averages can be trusted}
+\label{ai-practice:quality}
+
+Large average gains are often cited, and should not be. An umbrella review
+of the meta-analyses rates almost all of them as of critically low quality
+and concludes that generative AI \enquote{reliably improves what learners
+produce with it, whereas its effect on what they can do without it
+remains uncertain} \autocite{Cetin2026Large}. A meta-analysis of 49 STEM
+studies finds a large effect ($g=0.84$) that \enquote{disappears} after
+correction for publication bias, and large effects \enquote{only because
+the cognitive activities of the students in the intervention and control
+groups were not comparable} \autocite{Boolzen2026Evidence}. The most cited
+meta-analysis on ChatGPT shrank by a factor of two to three when
+reanalysed in the same way \autocite{Bartos2025Adjusting}, and has since
+been retracted. The reanalysis stresses that this does not show
+\enquote{that there is no positive effect}.
+
+At the scale of a population, the time students spent on problems that AI
+can solve fell by 27~per cent on one mathematics platform after ChatGPT
+was released, and the odds of a correct answer on supervised retention
+questions fell by 25~per cent. Whether the same students used AI is not known, and the authors
+say that the chain of causes \enquote{cannot be established with current
+data} \autocite{Rismanchian2026Faster}.
+
+\section{Discussion and limitations}
+\label{ai-practice:discussion}
+
+The two aspects of the workshop's design stand, with different strength.
+That results with the AI say little about results without it rests on
+several randomised studies and on a meta-analysis. That the set-up
+matters rests on randomised comparisons which do not agree on what a good
+set-up is. That the use matters rests on many correlations and on a few
+experiments, most of them small, which mostly point the same way.
+\begin{itemize}
+\item \emph{Refereeing.} Many of the strongest studies are preprints or
+  working papers, among them the largest trial and the pooled estimate of
+  0.19. Their numbers may change.
+\item \emph{Time.} Most tests come minutes or hours after the practice.
+  An examination comes weeks later, and the few studies with such a delay
+  disagree.
+\item \emph{Tools.} The studies used models from Codex of 2022
+  \autocite{Kazemitabaar2023Studying} to GPT-5.4
+  \autocite{ModirroustaGalian2026Large}; the loss in mathematics was
+  measured with GPT-4 in 2023 \autocite{Bastani2025Generative}. In the
+  full texts read, the models of late 2026 appear only as the
+  researchers' tools for sorting and grading, never as the assistant that
+  the learners used.
+\item \emph{Comparison.} Some studies compare AI with no help, others with
+  web resources, notes, a class or a human tutor. A null result against
+  notes and one against nothing mean different things.
+\item \emph{Abstracts.} Sources marked \emph{abstract only} could not be
+  opened in full.
+\item \emph{Search.} Three repairs were needed, which shows that other
+  wordings may still hide studies. By the sample in \cref{ai-practice:method}, about a fifth
+  of the unscreened rest measures a learning outcome, so many studies were
+  not read.
+\item \emph{Screening.} The screen is a language model's, checked in part
+  by an AI agent. No human has reviewed it.
+\end{itemize}
+
+\section{Conclusion}
+\label{ai-practice:conclusion}
+
+Practising with generative AI can both help and harm what students can
+then do without it: the average in randomised studies is small and
+positive, but unrestricted, answer-giving use has lowered the results of an
+examination taken straight afterwards. Three things follow for the workshop.
+\begin{itemize}
+\item A better result \emph{with} the AI is no sign of a better result
+  \emph{without} it.
+\item What the student does matters: letting the AI do the thinking goes
+  with less learning; trying first, explaining, being questioned and judging
+  what the AI wrote go with more. This rests on many correlations and on a
+  few experiments, most of them small.
+\item For tools that act on files, there are two small experiments with
+  learners. In one, free use left them understanding their own code less
+  well; in the other it left them less able to repair it, and there having
+  to explain the code first removed most of the loss. Neither tests what
+  was learnt weeks later.
+\end{itemize}
+
+\section{Future work}
+\label{ai-practice:future}
+
+This search left undone:
+\begin{itemize}
+\item reading in full the studies cited from their abstracts, above all
+  \textcite{Barcaui2025ChatGPT}, \textcite{Kreijkes2026Effects} and
+  \textcite{Bassner2026Less};
+\item the long queries on arXiv, and the records outside the first tier;
+\item a human review of a sample of the screening.
+\end{itemize}
+The field lacks a randomised study that lets students learn with a
+tool-using agent and tests them weeks later without it, a test of trying
+first with a delay of weeks, and larger experiments that randomise the way
+of use rather than the access. If students who worked with agents did as
+well in a delayed test, the workshop's caution about agents would have to
+be softened; if they did worse, it could be stated as a finding.
+
+\section{The list of records}
+\label{ai-practice:hits}
+
+The 981 kept records are 947 different works, since a work can come back
+from several databases under different numbers.
+Of them, 462 were marked as supporting and 485 as qualifying, and 65 are
+cited here.
+In all the searches gave 40,726 works, of which 37,684 were never
+classified.
+The whole list is too long to print here.
+It is a document of its own, \emph{The records behind Studying effectively
+with agents}, whose source lies with the source of these
+notes\footnote{\url{https://github.com/dbosk/introagents/tree/main/studying}}.
+It gives the decision on each kept record, who made it and why, and counts
+the discarded ones by criterion.
+% The table: hits.tex, which inputs literature-search/ai-practice-full.
+% Regenerate: see ai-practice-report.md, "How to regenerate the table".

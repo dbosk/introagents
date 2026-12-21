@@ -1,0 +1,691 @@
+% Backing chapter for the question whether students hand over thinking to
+% generative AI, and what reduces it (slug ai-offloading).
+% Author's note (verification and reproduction):
+%   scholar session : ai-offloading (searched 21 December 2026)
+%   queries         : literature-search/ai-offloading-queries.sh
+%                     (--print LABEL gives a query verbatim);
+%                     ai-offloading-arxiv-parts.sh for the arXiv parts
+%   runs            : literature-search/ai-offloading-runs/
+%   screening       : context in ai-offloading-context.txt; labels in
+%                     ai-offloading-labels.tsv, -labels-excl.tsv and
+%                     (themes, with the variants merged) -themes.tsv
+%   classification  : scholar llm classify --no-examples --no-tools
+%                     --allow-new-tags --top 100, model claude-sonnet-5-5;
+%                     agent decisions through scholar sessions decide
+%                     --source agent (ai-offloading-runs/verdicts.tsv)
+%   theme counts    : ai-offloading-runs/themes.py
+%   sample          : seed 20261221, 60 of 49,779
+%   provenance      : ai-offloading.bib (CLAIM/FOUND-VIA/QUOTE/VERIFIED)
+% The chapter refers once to the companion chapter ai-practice:chapter.
+% Status: screened by a language model and an AI agent; no human review yet.
+
+\chapter[Do students hand over their thinking to generative AI?]{Do students who use generative AI hand over thinking to it, rely on it without checking, or put in less effort, and what reduces this?}
+\label{ai-offloading:chapter}
+\chapterprecis{The author has not yet reviewed the results in this
+  appendix in full.
+  An AI agent did the screening, and no person has yet reviewed it.}
+
+The code of honour of KTH's school of electrical engineering and computer
+science tells students not to use generative AI \enquote{if it diminishes
+your own learning} \autocite{KTHEECSHonourAI}. That presupposes that it can
+do so, and that the student can tell when. The workshop turns this into a
+claim about mechanisms: students who use generative AI may hand over the
+thinking that the task was meant to train, take over answers without
+checking them, put in less effort, or believe that they have understood
+more than they have; and there are ways of working that reduce this. The
+opposite hypothesis is that handing over is harmless or useful, since it
+frees attention for what matters, and that the remedies in circulation
+are only good intentions. This chapter tests both. Whether learning
+\emph{on the whole} rises or falls with AI is the subject of
+\cref{ai-practice:chapter}; here the question is by which route a loss
+arises, and what has been shown to close it.
+
+The strength asked for is causal. For each mechanism the chapter
+separates what experiments show from what people say about themselves,
+and for each remedy whether it was tested on a result \emph{without} the
+AI, or only while the AI was there.
+
+\section{Method}
+\label{ai-offloading:method}
+
+\paragraph{Scope.}
+The review covers empirical work from 2022 to 2026 on people who use
+generative AI: students first, and other adults and knowledge workers
+where the mechanism is the same, which is then said. It covers data on
+handing over, relying without checking, effort, self-judgement and loss
+of skill, and tests of anything meant to reduce them. Work on AI before
+the language models is cited only where the newer studies build on it.
+
+\paragraph{Databases and their health.}
+All searches ran on 21 December 2026 through the university network, in
+OpenAlex, Semantic Scholar (its bulk search), Scopus, Web of Science,
+IEEE Xplore and arXiv, on titles and abstracts, from 2022 on and without
+an upper limit.
+\begin{itemize}
+\item DBLP answers automated clients with a stop page and was \emph{not
+  searched}.
+\item Scopus ended ten of its thirteen answers slightly early: at most
+  30 records, or 0.8\,\%, are missing from any of them.
+\item arXiv failed on one query (C2) and gave a false zero on another
+  (M2). Both were run again in parts, which together cover the query.
+\end{itemize}
+
+\paragraph{Queries.}
+\Cref{ai-offloading:queries} lists the thirteen queries. Each combines a
+group of words for generative AI with one group for the mechanism, the
+outcome or the remedy, and most add a group for students or people. Each
+concept has several wordings, taken from passages read beforehand. The
+supporting queries (S) name a mechanism, the counter-queries (C) name
+benefit, absence of an effect or results without the tool, the queries M
+name remedies, without a word for their success, and R1 names reviews.
+Every query went to every database with the same words. C1 and C2 do
+contain words for the direction of a result, which a query should not;
+the bare subject is covered by S1 to S3.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Queries and hits per database, 21 December 2026.
+    S = supporting query, C = counter-query, M = query for remedies, R =
+    query for reviews.  OA = OpenAlex (not open access), S2 = Semantic
+    Scholar, WoS = Web of Science.  Every query also has a group of words
+    for generative AI; S5 and C4 have only \enquote{AI} or
+    \enquote{artificial intelligence} there.  \emph{Parts}: the whole
+    query failed or gave a false zero, and was run in parts whose answers
+    overlap, so that no single count exists.}[ai-offloading:queries]
+    \centering\footnotesize
+    \begin{tabular}{@{}lp{0.27\linewidth}rrrrrr@{}}
+      \toprule
+      & Other groups & OA & S2 & Scopus & WoS & IEEE & arXiv \\
+      \midrule
+      S1 & offloading, outsourcing, deskilling $\times$ thinking,
+           learning & 3,535 & 1,639 & 1,202 & 786 & 386 & 468 \\
+      S2 & students $\times$ over-reliance, dependence
+           & 8,494 & 4,959 & 2,685 & 1,636 & 392 & 244 \\
+      S3 & students $\times$ effort, engagement, shortcut
+           & 7,123 & 3,831 & 2,819 & 1,836 & 942 & 415 \\
+      S4 & people $\times$ overconfidence, illusions, self-judgement
+           & 1,500 & 817 & 541 & 394 & 97 & 194 \\
+      S5 & people or experiment $\times$ any of the mechanisms
+           & 10,939 & 6,040 & 3,713 & 2,524 & 1,932 & 899 \\
+      S6 & students $\times$ verifying, fact-checking
+           & 8,416 & 4,422 & 2,113 & 1,473 & 588 & 477 \\
+      \midrule
+      C1 & offloading $\times$ benefit, strategic, no effect
+           & 1,153 & 1,574 & 305 & 221 & 100 & 382 \\
+      C2 & over-reliance $\times$ benefit, strategic, no effect
+           & 5,579 & 7,606 & 1,647 & 1,219 & 281 & \emph{parts} \\
+      C3 & students $\times$ retention, results without AI, skill
+           & 3,723 & 2,042 & 1,532 & 813 & 325 & 151 \\
+      C4 & people or experiment $\times$ retention, results without AI,
+           skill & 7,797 & 4,218 & 3,191 & 1,728 & 1,067 & 507 \\
+      \midrule
+      M1 & students $\times$ hints, friction, own attempt first,
+           self-explanation & 2,405 & 1,233 & 942 & 542 & 216 & 280 \\
+      M2 & over-reliance $\times$ warnings, training, explanations
+           & 7,365 & 4,368 & 2,943 & 2,184 & 761 & \emph{parts} \\
+      R1 & mechanism $\times$ review, meta-analysis
+           & 1,953 & 1,072 & 630 & 359 & 61 & 36 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Known studies and the check by meaning.}
+Eleven studies were named as ones that the search must return. The first
+queries missed three. A check by meaning, with ten questions in plain
+language and fifty works for each, showed why: studies of
+\enquote{AI advice} often do not say \enquote{generative}, and no query
+had words for checking. Queries S5, S6 and C4 were added for these
+concepts. Ten of the eleven then came back; the last concerns rule-based
+AI \autocite{Darvishi2024Impact} and was added by hand. The check was
+repeated, and what it returned that the search lacked was mostly
+irrelevant; ten works were added from it. The studies that carry the
+argument were followed forward through the works that cite them.
+
+\paragraph{Screening.}
+The queries returned 53,504 records of 50,871 different works. They were
+not all screened.
+\begin{itemize}
+\item \emph{First tier}, screened in full: every record with a place
+  among the first 100 of an answer ordered by relevance (3,720 records).
+\item \emph{Sample of the rest}: 60 of the other 49,779 records, drawn at
+  random with a fixed seed.
+\item \emph{A pass by words over the rest}: among the unscreened
+  records, those whose abstract names generative AI, an experiment and a
+  test without the AI (892) were filtered in two steps to 207, whose
+  abstracts were read. This found eleven more of the studies cited
+  below. It is no screening and has no error rate.
+\end{itemize}
+A language model classified the records from a written statement of the
+question and the criteria. An AI agent then read the model's reason for
+every record that it had kept and for the 174 discards of which it was
+least sure, and decided 91 records itself, among them the studies cited
+below that the model had not reached. It overturned five of the model's
+keeps, among them a study that has been retracted and the notice that
+retracts it.
+
+A record was kept if it reports data on a mechanism or a remedy, and
+marked as \emph{supporting} (the mechanism occurs, or the remedy works)
+or \emph{qualifying} (no loss, a benefit, a remedy that fails, or a
+result that depends on use). The others were discarded with a labelled
+criterion; \cref{ai-offloading:hits} gives the number for each. Thirty works have no abstract in any database asked and were
+excluded for that reason alone, not judged. Themes were not fixed
+beforehand: the model named them while it screened, and the agent defined
+them and merged those that meant the same. The agent also grouped them for
+the results, in the order in which a loss would arise: handing over
+(with the comparisons of results with and without the tool, which show
+its cost), relying without checking, effort, self-judgement, and then
+dependence together with critical thinking, which share the weakest kind
+of evidence. Scaffolds, friction and AI literacy come last, as the
+remedies. Help-seeking, calibrated handing over and ownership are small
+and have no section of their own.
+
+No human has yet reviewed any of these decisions, and their error rate is
+unknown. Every source cited below was opened by the agent. Those of which
+only the abstract could be read are marked with an asterisk (*) after the
+citation. Quotations are verbatim.
+
+\section{Results}
+\label{ai-offloading:results}
+
+\paragraph{The screen.}
+In all, 1,108 works bear on the question: 600 support the claim and 508
+qualify it. These numbers count records and not evidence: many are
+surveys, and a study is often a preprint. Of the sample of the rest,
+twelve of the 58 that could be judged bear on the question (21\,\%; 95\,\%
+interval 12 to 33\,\%). Several thousand relevant records are thus
+probably unscreened, and \enquote{none found} below means none among
+those that were read. \Cref{ai-offloading:themes} shows the themes.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Themes among the 1,108 works that bear on the
+    question, with the number that support and qualify the claim. A work
+    can have several themes. Four works whose records were judged both
+    ways are counted in \emph{all} only.}[ai-offloading:themes]
+    \centering\footnotesize
+    \begin{tabular}{@{}p{0.6\linewidth}rrr@{}}
+      \toprule
+      Theme and meaning & all & supp. & qual. \\
+      \midrule
+      \emph{Over-reliance and checking}: following output that is wrong;
+      whether it is checked & 486 & 272 & 211 \\
+      \emph{Handing over}: having the tool think, solve or write
+      & 251 & 155 & 96 \\
+      \emph{Scaffolds and friction}: designs or ways of working that leave
+      the thinking to the student & 197 & 126 & 71 \\
+      \emph{Dependence and lost skill}: not managing without the tool, in
+      study or at work & 188 & 117 & 71 \\
+      \emph{Effort and engagement}: time, mental effort, load
+      & 175 & 80 & 94 \\
+      \emph{With and without}: results with the tool against results
+      without & 126 & 64 & 61 \\
+      \emph{Self-judgement}: overconfidence, illusions of competence
+      & 118 & 76 & 42 \\
+      \emph{Critical thinking}, reported or tested & 99 & 44 & 54 \\
+      \emph{AI literacy}: teaching how the tools work and fail
+      & 64 & 31 & 32 \\
+      \emph{Help-seeking}: when and how students ask & 37 & 14 & 23 \\
+      \emph{Calibrated handing over}: limited, chosen or harmless
+      & 26 & 4 & 21 \\
+      \emph{Ownership}: whether the work feels like one's own
+      & 13 & 8 & 5 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\subsection{Handing over the thinking}
+\label{ai-offloading:handing-over}
+
+\paragraph{It can cost what the task was meant to teach.}
+Several randomised experiments compare people who practised with AI with
+people who did not, on a test without it.
+\begin{itemize}
+\item About a thousand pupils practised mathematics. With an unrestricted
+  chat they did worse on an examination straight afterwards than those who
+  had none, a \enquote{17\% reduction in grades}; with a tutor that gave hints
+  instead of answers the loss was largely gone
+  \autocite{Bastani2025Generative}. Since classes were assigned at random
+  to the two versions, this is the best evidence that the design matters.
+\item In experiments with 1,222 adults, about a quarter of an hour of
+  solving tasks with an assistant was enough: \enquote{people perform
+  significantly worse without AI and are more likely to give up}
+  \autocite{Liu2026AI}. The loss was found among those who took
+  answers directly.
+\item 52 programmers learnt a new library. Those with an assistant scored
+  17\,\% lower on a quiz directly afterwards, and were not significantly
+  faster \autocite{Shen2026How}. The authors work at an AI company.
+\item 86 first-year engineering students solved a mathematics problem
+  equally well with and without AI, but those who had used it explained
+  it less well straight afterwards \autocite{Crocco2026Quantifying}.
+\item 120 undergraduates were given a surprise test 45 days after they had
+  studied: 57.5\,\% correct with ChatGPT and 68.5\,\% without
+  \autocite{Barcaui2025ChatGPT}*. About 30\,\% of the participants seem to
+  be missing from that comparison.
+\end{itemize}
+Weaker designs agree. First-year programming students remembered less of
+code that they had written with ChatGPT, also after two days
+\autocite{Bergh2026Your}. In a first programming course, those who
+debugged with a model did as well at once and remembered less after seven
+weeks \autocite{Albadarin2026Short}. After a semester with AI
+assistants, computer science students did worse on algorithm tasks alone
+\autocite{Fataliyeva2026Dual}. These two did not assign students at
+random.
+
+\paragraph{Having the tool is not enough to cause a loss.}
+\begin{itemize}
+\item 211 undergraduates studied a new topic. Those who could use ChatGPT
+  knew \emph{more} without it, by 7.2 percentage points at once and 3.9 a
+  week later, the latter uncertain ($p=0.068$)
+  \autocite{Contractor2026Experimental}.
+\item 334 university students prepared for a test. Those with free access
+  to an AI tutor scored 0.34 standard deviations higher without it than
+  those with only the textbook \autocite{Fischer2025Learning}.
+\item Of 109 psychology students, those who wrote an assignment with a
+  model knew more of its content afterwards
+  \autocite{Slade2024Transforming}*. In a trial with 7,200 students, tools
+  that instructors had made for their own courses raised results on
+  proctored examinations \autocite{Li2026InstructorDesigned}.
+\item No difference without the tool was found for 193 people in
+  reasoning, in the planned analysis \autocite{Ratajczyk2026Thinking},
+  for 1,174 adults in a workplace task \autocite{Cruces2026Gaps}, in a
+  university course on proof, described in two papers
+  \autocite{Chen2025Generative,Chen2026Supporting}, for 92 people after
+  two weeks \autocite{Yang2024Easy}, for school mathematics pooled over
+  studies in a preprint by one author \autocite{Kuznetsov2026Independent}, or
+  between a course section that allowed AI and one that did not, with 57
+  students \autocite{Rojas2025Allowing}.
+\end{itemize}
+In five other studies, results were better with the tool, and the
+advantage was simply gone without it
+\autocite{Zhou2025Impact,Akgun2025ShortTerm,Fan2024Beware},
+\autocite{Chakraborty2026Effect,Mahmoud2026Fast}*. That is no loss, but the
+better homework is then no sign of learning.
+Three smaller results point downwards, two of them only slightly
+\autocite{Errifaiy2026Guided}, \autocite{Li2026Scaffold}*. In the third, essays two
+weeks later were as good as others', but reference lists were much worse
+\autocite{Yano2025Generative}.
+
+\paragraph{What is handed over seems to decide.}
+Within the studies, those who had the AI do the work did worst.
+\begin{itemize}
+\item Of the undergraduates who gained from ChatGPT, the gains
+  \enquote{remain for students who use AI as a tutor} and
+  \enquote{fade for students who have AI write for them}
+  \autocite{Contractor2026Experimental}.
+\item Programmers who only had the AI write the code scored lowest; those
+  who asked it to explain kept up with those without AI
+  \autocite{Shen2026How}.
+\item Heavy users did worse without the tool than comparable people, and
+  light users did not \autocite{Wu2026Usage}; those who worked more by
+  themselves gained most
+  \autocite{Wu2026Assistance,Cruces2026Gaps}.
+\end{itemize}
+In all of these the participants chose their own way of working, so that
+weaker or less interested people may have chosen to ask for answers. The
+pattern is therefore a correlation. Two experiments assigned the way of
+working. People told to adopt the AI's answer reasoned worse on the next
+task than people without AI ($d=-0.28$), and people told to write their
+own answer first did not \autocite{Liu2026Borrowed}, though many dropped
+out. Students told to judge the AI's drafts wrote better alone than
+students without AI, while having the AI judge theirs gave nothing
+\autocite{Fan2026Telling}.
+
+A review of 26 studies reaches the same thought, as a hypothesis:
+handing over \enquote{supports learning when the tool takes over
+preparatory work but may undermine it when the tool takes over the
+thinking the task should exercise} \autocite{Yurt2026Whether}*. How
+\emph{often} students use AI is, according to a review of 174 studies,
+\enquote{an inadequate indicator of learning}
+\autocite{Samala2026Frequency}*.
+
+\subsection{Relying without checking}
+\label{ai-offloading:over-reliance}
+
+That people follow wrong output is shown by experiments, while the tool is
+in use.
+\begin{itemize}
+\item 3,132 adults were asked questions that the AI got wrong. With its
+  advice they were \enquote{correct about a third as often}, and
+  \enquote{their confidence nearly doubled} \autocite{Marcoccia2026Advice}.
+  The questions were chosen for that purpose, so the size says nothing
+  about everyday use.
+\item Training in AI does not make immune: physicians who had it
+  reached an accuracy of 84.9\,\% when all recommendations were correct,
+  and of 73.3\,\% when some were wrong \autocite{Qazi2025Automation}.
+\item People follow advice labelled as AI even against their own
+  information \autocite{Klingbeil2024Trust}*; that advice did not come
+  from a language model.
+\item People who say that they depend on generative AI tell right from
+  wrong health information less well, and highlighting the relevant text
+  did not help \autocite{Ahmed2026Trust}. The dependence is self-reported.
+\end{itemize}
+Whether checking helps \emph{learning} is less studied. Among 137
+physiotherapy students, those who said that they cross-checked did better
+on an examination, whereas the amount of use made no difference
+\autocite{Kurc2026Verification}. This is a cross-sectional self-report. In
+an experiment, an assistant that was sometimes wrong made people check
+more, but not judge better without it after twelve days or four weeks
+\autocite{Trattner2026Accurate}. Judging AI solutions instead of solving
+the problems gave examination results that did not differ significantly
+\autocite{Dickey2026Solving}.
+
+\subsection{Effort}
+\label{ai-offloading:effort}
+
+That people put in less effort is well supported. Students who researched
+a question with ChatGPT found it less demanding, and gave weaker reasons
+\autocite{Stadler2024Cognitive}. After ChatGPT came, students spent less
+time on the mathematics problems that it can solve, and did worse on
+proctored questions about them \autocite{Rismanchian2026Faster}; their use
+of AI is inferred, not observed. A much-discussed study with brain
+measurements \autocite{Kosmyna2025Brain} found that connectivity
+\enquote{systematically scaled down with the amount of external support}.
+It had 54 participants, 18 in the last session, and shows no lasting
+harm.
+
+Less effort is, however, not in itself less learning. Adults who practised
+rewriting letters with an AI tool worked less and wrote \emph{better}
+letters without it, also a day later \autocite{Lira2025Coach}; seeing one
+good example did as well as the tool. People advised by a model in a
+simulation made less effort, felt more confident, and did no worse once
+the advice was gone \autocite{Welsch2026Tailorshop}. In this theme more
+works qualify the claim than support it (\cref{ai-offloading:themes}).
+
+\subsection{Judging one's own understanding}
+\label{ai-offloading:self-judgement}
+
+The loss can go unnoticed. The pupils who did 17\,\% worse
+\enquote{did not perceive that they performed worse or learned less}
+\autocite{Bastani2025Generative}. In seven experiments with 3,946 people,
+those with a language model \enquote{overestimated their own accuracy more
+than participants without LLM access did}
+\autocite{Walters2026Overconfidence}*. Fluent explanations made students
+believe that they had learnt more, without better test results
+\autocite{Zhang2026Learning}. Most of 405 pupils preferred a language
+model to taking notes and thought that it helped more, although it helped
+less \autocite{Kreijkes2026Effects}*. Over a year, students who handed over
+more than they usually did became more confident and did worse on
+supervised tasks \autocite{Shi2026Within}*, an observational result known
+only from the description of its data.
+
+Not every study agrees. University students who solved a creative problem
+with ChatGPT judged their result as accurately as those without
+\autocite{Urban2024ChatGPT}, and teacher-regulated support did not affect
+self-judgement \autocite{Zhang2026Teacherregulated}. In a third study, people with
+AI estimated their own scores only loosely \autocite{Fernandes2026Confident},
+but the groups were not assigned at random.
+
+\subsection{Dependence, lost skill and critical thinking}
+\label{ai-offloading:dependence}
+
+The gravest claims, that people lose the ability to think or come to depend
+on the tool, rest mostly on what people say about themselves at one point
+in time. Knowledge workers with more trust in the tool report less critical
+thinking \autocite{Lee2025Impact}, as do STEM students
+\autocite{Choudhuri2026Thinking}; people who report more use score lower on
+critical thinking \autocite{Gerlich2025Tools}*; and those who let AI do
+the core thinking, in contrast to those who use it as a support, report poorer outcomes \autocite{Zhu2026Offloading}. Such data cannot tell
+whether the tool changes the person or the person chooses the tool.
+
+Closer to a test is a study of 67 people whose unassisted judgement of news
+declined over a month of discussing it with an AI
+\autocite{Rani2026Dialogues}, but it had no group without AI. Chess
+students who could ask whenever they wanted leaned on the tool more and
+more, and improved less than half as much as those who were helped at
+moments that the system chose \autocite{Poulidis2026Self}*. With earlier,
+rule-based AI, 1,625 students wrote poorer feedback once its prompts were
+removed \autocite{Darvishi2024Impact}. No experiment was found that shows a
+loss of \emph{general} thinking ability, or that follows people for years.
+
+\subsection{What reduces it}
+\label{ai-offloading:remedies}
+
+\Cref{ai-offloading:remedy-table} sorts the tested remedies by what they
+were tested on.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Remedies that were tested, by the result. \emph{Later}
+    = a test without AI after at least a week; \emph{at once} = a test
+    without AI directly afterwards; \emph{with AI} = only while the AI was
+    at hand. All were randomised unless marked $\dagger$. An asterisk (*)
+    marks sources of which only the abstract was
+    read.}[ai-offloading:remedy-table]
+    \centering\footnotesize
+    \begin{tabular}{@{}p{0.41\linewidth}lp{0.39\linewidth}@{}}
+      \toprule
+      Remedy & Tested & Result \\
+      \midrule
+      Hints instead of answers \floatcite{Bastani2025Generative}
+        & at once & loss gone, no gain \\
+      Judging and revising AI text \floatcite{Fan2026Telling}
+        & at once & better than no AI; not for those inclined to hand over \\
+      Finding errors in AI explanations$\dagger$
+        (Agastine~A and Badhri Narayanaa~P,
+        \citeyear{Agastine2026Learning})
+        & later & better than ordinary teaching \\
+      Reviewing one's own judgement, or going to the cited passage
+        \floatcite{Xiong2026Evidence} & later & better \\
+      Explaining the code before using it
+        \floatcite{Sankaranarayanan2026Mitigating}
+        & at once & 39\,\% failed, against 77\,\% \\
+      Taking notes \floatcite{Kreijkes2026Effects}* & after 3 days
+        & better than the model alone \\
+      Own reasoning first \floatcite{Fan2026Humanfirst} & later & better \\
+      Deciding before seeing the answer \floatcite{Trattner2026Deciding}
+        & later & no better \\
+      Reading alone for ten minutes first \floatcite{Fischer2025Learning}
+        & at once & no better than the textbook alone \\
+      Feedback on how much one hands over \floatcite{Maier2026Designing}
+        & at once & less handed over; better, barely certain \\
+      \midrule
+      Written reason for each suggestion accepted \floatcite{Tao2026Think}
+        & with AI & fewer flawed ones accepted, as many sound \\
+      Warning and visible sources \floatcite{Xing2026Source}*
+        & with AI & wrong answers accepted 45\,\% $\to$ 21\,\% \\
+      \midrule
+      Short text on how AI fails \floatcite{Puppart2025Brief}
+        & with AI & no better; more right answers rejected \\
+      Disclaimer with error rate \floatcite{Zellner2026Disclaimer}
+        & with AI & right and wrong advice rejected alike \\
+      Lessons in prompting \floatcite{Xiao2026Brief}*
+        & later exam & better prompts, same results \\
+      Questions instead of direct hints \floatcite{Liding2026Tell}*
+        & later & more time, no gain \\
+      Compulsory reflection on feedback \floatcite{Asher2026Benefit}*
+        & at once & less practice, no gain \\
+      Reward for using less help \floatcite{Maier2026Designing}
+        & at once & no effect \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Keeping the thinking with the student.}
+The remedies that worked without the AI have in common that the student
+does the part that matters. This is an interpretation made here, across
+studies that tested different things.
+\begin{itemize}
+\item \emph{Judge the AI instead of being judged by it.} 744 undergraduates
+  wrote four reports. Those who judged and revised AI drafts then wrote
+  better without AI ($d=0.35$ to $0.36$) and caught more planted errors.
+  But \enquote{\textins*{a}ssignment to the evaluative role did not make
+  evaluation happen}: some passed the judging back to the AI
+  \autocite{Fan2026Telling}.
+\item \emph{Explain before you use it.} Of 78 beginners with a programming
+  assistant, those who had to explain its code before it was inserted
+  were as productive as those who did not, and half as many failed a later
+  task without it \autocite{Sankaranarayanan2026Mitigating}. In another
+  experiment, being led step by step to the code gave the best match between
+  what beginners thought they could do and what they could
+  \autocite{Kazemitabaar2025Exploring}; the gain in their own coding was
+  not significant.
+\item \emph{Check your own judgement and the source.} Medical students
+  given a routine for either resisted misleading advice better, and were
+  more often right without AI two weeks later
+  \autocite{Xiong2026Evidence}; 30\,\% were lost to that test.
+\item \emph{Test yourself without it.} A brief attempt to recall without AI
+  reduced students' overconfidence \autocite{Zhang2026Learning}.
+\item \emph{Set up the tool and the course.} Feedback while writing did more
+  than feedback on the finished draft \autocite{Wu2026Product}, a writing
+  environment that asks questions did slightly more than ordinary AI
+  \autocite{Huang2026Designing}*, and in intact classes a routine of
+  drafting, diagnosing, revising and reflecting gave a gain that remained
+  after twelve weeks \autocite{Zhang2026Scaffolded}, and compulsory
+  reflection an uncertain one \autocite{Chen2026Layer}.
+\end{itemize}
+
+\paragraph{Trying first is promising, not proven.}
+In favour: medical students whose own reasoning was supported before they
+met an assistant diagnosed better a week after it was gone
+\autocite{Fan2026Humanfirst}, though many were excluded after the draw; doctors
+in training who first wrote down hypotheses did better on an examination
+\autocite{Wang2026Teacher}, though the whole teaching differed; and
+explanations of mathematics problems helped adults \enquote{especially when
+participants first attempted problems on their own}
+\autocite{Kumar2025Math}*. Against: people who decided
+before they saw the AI's answer judged no better a week later, 67.2\,\%
+against 70.0\,\% \autocite{Trattner2026Deciding}, and students who had to
+read alone before they got the tutor did no better than those without it
+\autocite{Fischer2025Learning}. In a third study the order of the two
+depended on time: starting alone was better when there was enough of it,
+and worse under pressure \autocite{Zhi2026Investigating}. The studies
+differ in what comes first: an own \emph{solution} in most of those in
+favour, reading or a quick verdict in those against.
+\Cref{ai-practice:chapter} reports further small experiments in favour
+of a delay.
+
+\paragraph{Knowing about the risk is not enough.}
+A short text on how language models fail did not make 36 pupils accept
+fewer wrong answers \autocite{Puppart2025Brief}; the study is very small.
+A disclaimer with the error rate made people \enquote{more skeptical of
+all AI advice and their decision accuracy did not improve}
+\autocite{Zellner2026Disclaimer}, and an experiment with 400 people found
+the same of warnings and similar measures: they reduce reliance, but
+\enquote{are generally not effective at improving appropriate reliance}
+\autocite{Bo2025Rely}. Hedged wording together with a display of
+confidence made matters worse \autocite{Ojewale2026More}*. Lessons in
+asking for help instead of solutions changed how 431 programming students
+wrote prompts, also after six weeks, but not their examination results
+\autocite{Xiao2026Brief}*; every group had some instruction. More
+substantial teaching did better on behaviour: a two-hour workshop for
+pupils \autocite{Clerc2026Teaching}, in classes that were not drawn at
+random, a one-page guide to questioning ChatGPT
+\autocite{Nazir2026Beyond}*, and a decision routine for vocational
+students, whose lasting effect was not established
+\autocite{Xiong2026Teaching}*.
+
+\paragraph{Friction has a price.}
+Forcing people to think before they see a recommendation reduced
+over-reliance already with earlier, simulated AI, and people liked these
+designs least \autocite{Bucinca2021Trust}. In a related experiment, people
+who saw a recommendation after their own choice decided better but learnt
+nothing; those who got only an explanation did learn
+\autocite{Gajos2022People}. With language models, limited or delayed help
+raised critical thinking among 68 students \autocite{Fei2027Convenience}*,
+with the AI still at hand. But detailed guidance held advanced programming
+students back \autocite{Yusuf2026Helps}*, AI help placed after a mistake
+gave at most small gains \autocite{Oreopoulos2026Making}, and compulsory
+reflection took time from practice \autocite{Asher2026Benefit}*. Hints in
+the form of questions, which took time without a gain in
+\cref{ai-offloading:remedy-table}, helped in other studies
+(\cref{ai-practice:setup}).
+
+\section{Discussion and limitations}
+\label{ai-offloading:discussion}
+
+The mechanisms are not equally well supported. That handing over
+answers can lower results without the AI, and that people follow wrong output, is
+shown by experiments. So is overconfidence, though not in every study.
+Reduced effort is also shown, but does not by itself predict a loss. Lasting
+dependence and loss of critical thinking rest on self-reports and
+correlations.
+
+For a student, this makes the distinction of the workshop defensible: the
+question is not \emph{whether} the AI was used but \emph{which part} of the
+work it did. It also shows a limit of the rule not to use AI when it
+diminishes one's learning. A student who loses may not notice, so the rule
+needs a test without the AI, not a feeling.
+
+The limitations are considerable.
+\begin{itemize}
+\item \emph{Screening.} Only the first tier was screened, and the sample
+  suggests that several thousand relevant records remain among the rest.
+  They may change the balance between supporting and qualifying results.
+  A language model made most decisions, and no human has checked them.
+\item \emph{Which studies are cited.} The studies above were chosen for
+  their design, with a preference for tests without the AI. The choice was
+  made by an agent and is not a systematic appraisal. The number of studies
+  on each side is no measure of the size of an effect.
+\item \emph{Access.} Studies marked with an asterisk were read only as
+  abstracts, and their figures could not be checked against the paper.
+  Many others are preprints from 2026, not yet refereed.
+\item \emph{Time.} Most tests were taken directly afterwards or within
+  weeks. None cited here follows a student through a degree.
+\item \emph{Tools.} The experiments used chat windows or tutors from
+  different years, from the first ChatGPT to models of 2026; the
+  much-quoted 17\,\% comes from GPT-4 in 2023. One used an assistant built
+  into a programming editor \autocite{Sankaranarayanan2026Mitigating}. The
+  chapter therefore says next to nothing about agents that carry out a
+  whole task by themselves.
+\item \emph{People.} Many experiments used adults recruited online and
+  tasks of less than an hour. Whether the results carry over to a course
+  that a student cares about is open.
+\item \emph{Queries.} DBLP was not searched, and two counter-queries
+  contain words for the direction of the result.
+\end{itemize}
+
+\section{Conclusion}
+\label{ai-offloading:conclusion}
+
+Yes, many do, and it can cost them learning, but not merely because they
+use generative AI: in experiments the loss appears when the AI supplies the
+answer or does the thinking that the task was meant to train, and it is
+absent, or turned into a gain, in several experiments where the AI
+explained, gave hints or was itself judged by the student. That people
+accept wrong output and overestimate themselves is also shown by
+experiments; that they lose the ability to think is not. What reduces the
+loss is to keep the decisive part of the work with the student: hints
+instead of answers, explaining or judging what the AI produced, and
+checking against the source. Trying first is promising, with results on
+both sides. Warnings, disclaimers and advice on prompting have not been
+shown to be enough.
+
+\section{Future work}
+\label{ai-offloading:future}
+
+This search left undone a human review of a sample of the decisions, the
+screening of the records outside the first tier, and the reading in full of
+the studies marked with an asterisk, first those that a slide would lean on
+\autocite{Barcaui2025ChatGPT,Kreijkes2026Effects,Walters2026Overconfidence,Xiao2026Brief}.
+The field needs experiments that assign the \emph{way} of using AI and not
+only access, since most evidence that the way decides is correlational;
+tests after months; tests of what a student can do alone, without a
+specially built tool; and studies of agents.
+
+\section{The list of records}
+\label{ai-offloading:hits}
+
+Of the 50,871 works, 1,108 were kept: 86 of the 90 cited here, and 1,022
+others.
+Among the kept, 600 were marked as supporting and 508 as qualifying.
+The rest were not kept:
+\begin{itemize}
+\item 47,190 were never classified;
+\item 654 are on neighbouring subjects, and 720 have nothing to do with the
+  question;
+\item 465 give an opinion or a concept and no data, 199 are about models
+  only, 193 about attitudes only, 141 report a learning outcome only, 89 are
+  not about generative AI, 69 have no results yet, and 2 have been
+  retracted;
+\item 30 have no abstract, 7 were left out for other reasons, and 4 were
+  discarded but are cited in this chapter.
+\end{itemize}
+The whole list is too long to print here.
+It is a document of its own, \emph{The records behind Studying effectively
+with agents}, whose source lies with the source of these
+notes\footnote{\url{https://github.com/dbosk/introagents/tree/main/studying}}.
+It gives the decision on each kept record, who made it and why.
+% The table: hits.tex, which inputs literature-search/ai-offloading-full.
+% Regenerate: ai-offloading-export.sh (scholar sessions export ai-offloading
+% -f table --bearing-only --themes --cited-from ai-offloading.bib);
+% decided rows as CSV: ai-offloading-decided.csv.

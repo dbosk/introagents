@@ -1,0 +1,590 @@
+% Backing chapter for the question which ways of studying lead to learning
+% that lasts (slug study-techniques).
+% Author's note (verification and reproduction):
+%   scholar session : study-techniques (searched 21 December 2026)
+%   queries         : literature-search/study-techniques-queries.sh
+%   runs            : literature-search/study-techniques-runs/ (context.txt,
+%                     labels-*.tsv, themes.tsv, show.log, search-records.json)
+%   classification  : NOT scholar llm classify: claude-sonnet-5-5 through the
+%                     llm command (screen_brief.py, screen_run.py), sheets of 50,
+%                     written with scholar sessions decide --source agent --strict
+%   samples         : sheets/rest60.tsv (seed 20261221), sheets/counter60.tsv
+%                     (seed 20261222); own check of 40 discards (seed 20261223)
+%   by meaning      : check/1.json ... 12.json; not in the session: check/missing.json
+%   forward         : forward.py, forward.tsv
+%   raw export      : literature-search/study-techniques.csv (decided rows);
+%                     runs/study-techniques-raw.csv.gz (all 86,379 records)
+%   provenance      : study-techniques.bib (CLAIM/FOUND-VIA/QUOTE/VERIFIED)
+% Status: screened by an AI agent and a language model; no human review yet.
+
+\chapter[Which ways of studying lead to learning that lasts?]{Which ways of studying lead to learning that lasts, and how strong is the evidence for each?}
+\label{study-techniques:chapter}
+\chapterprecis{The author has not yet reviewed the results in this
+  appendix in full.
+  An AI agent did the screening, and no person has yet reviewed it.}
+
+The workshop asks students to compare their own ways of studying with
+what research says about them. A much used review of ten techniques gives
+the starting point: it rates testing oneself and spreading out practice
+highly, explaining to oneself and mixing kinds of problems as moderate,
+and summarising, highlighting and rereading as of low utility
+\autocite{Dunlosky2013Improving}. This chapter asks whether that ranking
+holds. It has a second question: do students' judgements of how well a
+way of studying works differ from how well it works? The strength tested
+is causal and lasting: does the way of studying \emph{change} what is
+remembered or understood a day or more later?
+
+\section{Method}
+\label{study-techniques:method}
+
+\paragraph{Scope.}
+Seven ways of studying are included: testing oneself, spacing, mixing
+(interleaving), explaining to oneself, rereading, highlighting and
+summarising. Reviews and meta-analyses come first, then experiments that
+carry a review's claim or limit it. Any year and any age count, but
+university students are preferred, and other populations are named.
+
+\paragraph{Queries.}
+\Cref{study-techniques:queries} lists the queries. S1 to S6 require one
+way of studying and a word for learning; S7 uses general names such as
+\enquote{study strategies}; S8 looks for syntheses; M1 and M2 look for
+learners' judgements. The counter-queries C1 and C2 join the same
+techniques to words for limits, failures and replication, and to words
+for transfer, classrooms and delay. No query requires a positive result.
+All searches ran on 21~December 2026, without an upper limit, on title
+and abstract.
+
+\paragraph{Repairs.}
+Two checks showed gaps, and each was closed by concept, not by searching
+for the missing paper.
+\begin{itemize}
+\item A search by meaning (below) found older studies that say only
+  \enquote{underlining} or \enquote{summarising}, and studies that say
+  \enquote{cumulative review} or \enquote{intervening tests}. R1 to R3
+  add these words.
+\item One of the known studies, on spacing and the learning of categories
+  \autocite{KornellBjork2008Learning}, was not returned under its own
+  identifier. R4 joins spacing and mixing to words for category learning,
+  and returned it.
+\end{itemize}
+
+\begin{table}[tbp]
+  \begin{sidecaption}{Queries and hits per database, 21~December 2026.
+    S = supporting query, M = query on learners' judgements, C =
+    counter-query, R = repair. Databases: OpenAlex (OA; not open access),
+    Semantic Scholar (S2), Scopus (Sc), Web of Science (WoS), IEEE Xplore
+    (IEEE) and arXiv (arX). The numbers are the hits each database
+    reported; a star marks a cell from which up to 1.6~per cent of the
+    records could not be read. $\dagger$: sum of searches by year, with
+    records from 2026 searched phrase by phrase, so that works can count
+    twice; one of thirteen phrases (\enquote{perceived learning}) failed for
+    2026 and was not searched.}[study-techniques:queries]
+    \centering\footnotesize
+    \begin{tabular}{@{}lp{0.36\linewidth}rrrrrr@{}}
+      \toprule
+      & Keywords & OA & S2 & Sc & WoS & IEEE & arX \\
+      \midrule
+      S1 & testing effect, retrieval practice, practice tests \dots & 10,238* & 8,292 & 3,997* & 3,391 & 450 & 343 \\
+      S2 & spacing effect, distributed practice, cramming \dots & 7,676 & 6,077 & 2,745* & 2,609 & 311 & 684 \\
+      S3 & interleaved, mixed or blocked practice \dots & 1,253 & 1,002 & 675 & 555 & 23 & 49 \\
+      S4 & self-explanation, elaborative interrogation \dots & 1,771 & 1,444 & 1,046* & 1,244 & 87 & 223 \\
+      S5 & highlighting, underlining, rereading \dots & 2,512 & 1,913 & 703* & 699 & 16 & 10 \\
+      S6 & summary writing, summarising strategy \dots & 1,109* & 846* & 244 & 194 & 15 & 14 \\
+      S7 & study strategies, desirable difficulties \dots & 9,700 & 7,501* & 2,643* & 1,689 & 142 & 28 \\
+      S8 & any technique, and a word for synthesis & 622 & 473 & 226 & 184 & 7 & 1 \\
+      \midrule
+      M1 & judgements of learning, and any technique & 286 & 230 & 163 & 181 & 5 & 0 \\
+      M2 & judgements of learning, and students & 10,347* & 8,184* & 4,694* & 3,569$\dagger$ & 222 & 55 \\
+      \midrule
+      C1 & any technique, and replication, null effect, boundary condition, moderator \dots & 735 & 2,061 & 343 & 379 & 10 & 56 \\
+      C2 & any technique, and transfer, classroom, delayed test \dots & 3,248 & 2,340 & 1,042* & 1,005 & 48 & 13 \\
+      \midrule
+      R1 & underlining, highlighting, and text & 8,448 & 5,200 & 750* & 2,174 & 1,391 & 252 \\
+      R2 & summarising, summaries, and learners & 7,507 & 5,756 & 1,317* & 1,496 & 276 & 21 \\
+      R3 & cumulative practice, mixed review, intervening tests \dots & 3,321 & 3,395* & 444* & 274 & 38 & 35 \\
+      R4 & spaced, massed, mixed or blocked, and category learning & 2,184 & 2,321 & 176 & 250 & 123 & 243 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\paragraph{Databases and their health.}
+DBLP answered with a page that stops automated clients and was not
+searched. The single 0 in \cref{study-techniques:queries} is taken as
+real: arXiv answered both parts of that query in other queries (M2 and
+S1).
+
+\paragraph{Known studies.}
+Twenty-six studies known from reviews, or found by a search of the open
+web, were looked up in the answers. Twenty-five were there before the
+repairs and the last one after R4. Three of them had been found by
+meaning before any query was written
+\autocite{Spirgel2014Writing,Rea2022Students,VanGog2015Complexity}.
+
+\paragraph{Search by meaning.}
+Twelve questions in plain words, 50 works each, were put to OpenAlex's
+search by meaning. After the repairs, 352 of the works were among the
+answers to the queries and 215 were not. Of the latter, the 124 with an
+abstract were read as well: 17 bore on the question, among them older studies
+of highlighting and rereading. Judged by their abstracts they add no new
+direction, and they are not in the hit list.
+
+\paragraph{Following sources forward.}
+For fifteen central sources, the citing works whose titles name a
+replication, a meta-analysis, a review or a failure were listed: 267
+works. Two of them were added to the sources read
+\autocite{Yuriev2026Steming,Feenstra2024Awareness}.
+
+\paragraph{Screening.}
+The searches gave 81,724 different works, too many to read. A first tier was screened: every
+work among the first 100 in some answer ordered by relevance, and the
+works found by meaning. A language model read title and
+abstract against written criteria, in batches of 50, and an AI agent
+stored its decisions and read the reasons for all works that qualify the
+claim and all kept with low confidence. In all, 5,222 records were
+decided.
+\begin{itemize}
+\item \emph{Kept:} 1,438 records, which are 1,380 different works: 813
+  support the claim that the review by \textcite{Dunlosky2013Improving}
+  suggests, and 567 qualify or contradict it.
+\item \emph{Discarded:} 3,784 records, most on a neighbouring subject or
+  another field. For 304 no abstract could be found; they were not judged.
+\item \emph{Consistency.} The same model read 217 of the records a second
+  time without its first answers. It agreed with itself on whether to keep
+  or discard 210 of them (Cohen's $\kappa=0.92$). The agent settled the other seven. This shows stability and not
+  correctness. Of 40 discards on neighbouring subjects drawn at random and
+  read by the agent, one was wrong, now corrected, and one doubtful.
+\item \emph{The rest.} Of 60 works drawn at random from the 78,652 then outside
+  the first tier, 55 could be judged and 3 of them bore on the question
+  (5~per cent; 95\,\% interval 1.5 to 15). Among works that
+  the counter-queries had returned outside the tier, the share was far
+  higher: 16 of 54. Relevant works were therefore left unread, and
+  counts below describe what was screened, not the whole literature.
+\end{itemize}
+
+\paragraph{Themes.}
+Fifteen themes were fixed before the screen from passages read
+beforehand; the model gave each kept record one or more of them. It could
+propose new ones, and proposed one, for a single work, which was dropped. A
+sixteenth, \emph{feedback}, came out of the kept works themselves. An AI agent
+noticed it after the screen, read what the 200 kept abstracts that use the
+word say about it, and gave the theme to 75 records, among them three
+meta-analyses and reviews that it had read in full.
+\Cref{study-techniques:themes} gives the themes with their meanings. The
+agent grouped them: first the seven ways of studying, one section each, then
+the themes that cut across them, and last what students believe. The
+results below are written from the sources that were opened, not from the
+counts.
+
+\paragraph{Reading.}
+Every source cited was opened. Where the publisher refused the full text,
+only the abstract was read, and the text says \emph{abstract only}. Such a
+source supports a statement but does not carry one alone. Effect sizes are
+given as standardised differences ($g$ or $d$), where 0 means no
+difference; the square brackets hold 95\,\% intervals.
+
+\begin{table}[tbp]
+  \begin{sidecaption}{The sixteen themes and the number of kept records
+    per theme. A record can have several themes. Supports: agrees with
+    the claim that testing and spacing work best, that mixing and
+    explaining help under conditions, that rereading, highlighting and
+    summarising help least, and that judgements often err. Qualifies:
+    limits or contradicts it.}[study-techniques:themes]
+    \centering\footnotesize
+    \begin{tabular}{@{}lp{0.46\linewidth}rrr@{}}
+      \toprule
+      Theme & Meaning & All & Supports & Qualifies \\
+      \midrule
+      Self-testing & testing oneself against restudy or no testing & 678 & 481 & 197 \\
+      Spacing & practice spread out against massed, or gaps compared & 311 & 217 & 94 \\
+      Self-explaining & explaining the material to oneself & 204 & 107 & 97 \\
+      Interleaving & kinds of problems or examples mixed against blocked & 172 & 115 & 57 \\
+      Summarising & writing summaries of the material & 138 & 35 & 103 \\
+      Rereading & reading or studying the same text again & 121 & 61 & 60 \\
+      Highlighting & highlighting or underlining, one's own or given & 83 & 34 & 49 \\
+      Judgement gap & beliefs or predictions set against learning & 226 & 179 & 47 \\
+      \midrule
+      Delayed test & learning measured a day or more later & 562 & 371 & 191 \\
+      Real course & tested in a real course or classroom & 405 & 278 & 127 \\
+      Material & the effect depends on material or format & 375 & 147 & 228 \\
+      Learners & the effect depends on age, knowledge or ability & 324 & 147 & 177 \\
+      Feedback & answers or comments on the learner's own attempt & 75 & 47 & 28 \\
+      Transfer & measured by inference, application or new problems & 296 & 176 & 120 \\
+      Synthesis & meta-analysis or review with a stated method & 133 & 100 & 33 \\
+      Replication & repetition of an earlier study & 74 & 34 & 40 \\
+      \bottomrule
+    \end{tabular}
+  \end{sidecaption}
+\end{table}
+
+\section{Results}
+\label{study-techniques:results}
+
+\subsection{All techniques compared}
+\label{study-techniques:all}
+
+Two sources compare all seven. The review by
+\textcite{Dunlosky2013Improving} asked whether each technique helps
+different learners, with different materials, on different tests and in
+real courses. Testing oneself and spreading out practice \enquote{received
+high utility assessments because they benefit learners of different ages
+and abilities}. A meta-analysis of the same ten techniques, 242 studies
+with learners of all ages, also puts these two first
+\autocite{Donoghue2021Meta}. It differs on the rest: every technique had
+a positive average, also highlighting, rereading and summarising. Its
+main weakness is the measure: \enquote{74\% completed in 1 day or less}
+is said of the final tests, and most outcomes were facts. A low rating thus
+means that something else works better, not that the technique is
+useless.
+
+\subsection{Testing oneself}
+\label{study-techniques:testing}
+
+\paragraph{For.}
+This is the best studied technique.
+\begin{itemize}
+\item Against restudying, a meta-analysis of experiments finds
+  $g=0.50$, and more when the final test comes at least a day later
+  (0.69) than sooner (0.41) \autocite{Rowland2014Effect}.
+\item In classrooms from elementary school to university, 222 studies give
+  $g=0.50$ overall and 0.49 at university \autocite{Yang2021Testing}. In a
+  systematic review of 50 classroom experiments, most effects were medium
+  or large \autocite{Agarwal2021Retrieval}.
+\item The classic experiment shows why delay matters. Students who read a
+  text again recalled more after five minutes; after a week those who had
+  tested themselves recalled 56~per cent against 42
+  \autocite{Roediger2006Test}.
+\item Six months after four weekly sessions, medical students did best on
+  topics they had tested themselves on: 36 to 40~per cent, against
+  29 for explaining and 20 for reviewing
+  \autocite[abstract only, 47 students]{Larsen2013Comparative}.
+\end{itemize}
+
+\paragraph{Against, or limiting.}
+\begin{itemize}
+\item \emph{Compared with what?} Against restudying, the gain in classrooms
+  is smaller ($g=0.33$), and against other active work close to nothing
+  (0.10) \autocite{Yang2021Testing}. A second meta-analysis finds the same
+  small lead over active work (0.14). It depends on feedback: with it, testing
+  leads (0.36); without it, the other active work is slightly better
+  ($-0.14$) \autocite{Goncalves2025Retrieval}.
+\item \emph{Transfer.} New kinds of questions gain too on average
+  ($d=0.40$), but the model predicts \enquote{no positive transfer} when
+  practice and final test have little in common
+  \autocite{PanRickard2018Transfer}.
+\item \emph{Mathematics.} Seven studies give $g=0.18$, with an interval
+  that includes zero \autocite{Murray2025Spaced}.
+\item \emph{Complex material.} One review holds that the effect
+  \enquote{may even disappear} when the material is very complex
+  \autocite{VanGog2015Complexity}; a reply disputes the choice of studies
+  and the conclusion \autocite{KarpickeAue2015Alive}. The question is
+  open.
+\item \emph{Form.} In a university lecture, short-answer questions helped
+  on unannounced tests up to 23~weeks later, for material the students
+  could retrieve; multiple-choice questions did not
+  \autocite{Greving2018Lecture}.
+\item \emph{Failures.} A system that quizzed learners in an open online
+  course had \enquote{no significant effect}, though few took the later
+  test \autocite{Davis2018Halflife}. Two online experiments with paid
+  adults found no difference either \autocite{Sigayret2026Testing}.
+\end{itemize}
+
+\subsection{Spreading out practice}
+\label{study-techniques:spacing}
+
+\paragraph{For.}
+In the central meta-analysis, \enquote{only 12 of 271 comparisons of
+massed and spaced performance showed no effect or a negative effect from
+spacing}, and the best gap grows with the time until the test
+\autocite{Cepeda2006Distributed}. These are mostly laboratory studies of
+verbal recall. In classrooms the average is $d=0.54$ [0.31, 0.77], with
+larger effects at longer delays and higher levels of education
+\autocite{Mawson2025Distributed}. Spacing and testing combine well:
+self-tests that are spread out beat self-tests in a row ($g=0.74$), and
+it makes no significant difference whether the gaps grow or stay equal
+\autocite{Latimier2021Spacing}.
+
+\paragraph{Against, or limiting.}
+\begin{itemize}
+\item In real courses the effect is smaller and uneven. In mathematics it
+  is $g=0.24$ within courses \autocite{Murray2025Spaced}, and in primary
+  and secondary classrooms 0.20 \autocite{Ruitenburg2026Meta}. In nine
+  introductory university courses in science and engineering,
+  \enquote{significant positive effects of spacing on the criterial test
+  were found in only two courses}, and the joint effect vanished without
+  the calculus course \autocite{Bego2024Spaced}.
+\item Spreading out \emph{reading} is not enough. Three experiments with
+  seventh-graders found no gain, not even after a week
+  \autocite{Greving2019Distributed,Greving2021Beyond}.
+\end{itemize}
+
+\subsection{Mixing kinds of problems}
+\label{study-techniques:interleaving}
+
+\paragraph{For.}
+The average over 59 studies is $g=0.42$, largest when similar visual
+categories are to be told apart \autocite{Brunmair2019Similarity}. The
+strongest single test is a preregistered trial in 54 seventh-grade
+classes: on an unannounced mathematics test a month later, the pupils
+who had mixed problems outscored the others, \enquote{61\% versus 38\%}
+\autocite{Rohrer2020Randomized}. Mixing also spreads the problems out, and
+the teachers reported that it took more time, so this is not the effect of
+mixing alone.
+
+\paragraph{Against, or limiting.}
+The same meta-analysis finds a small effect in mathematics (0.34), none
+for expository texts, and a disadvantage for words
+\autocite{Brunmair2019Similarity}. The replications in class are weaker
+(all \emph{abstract only}).
+\begin{itemize}
+\item A replication of the trial with 813 pupils found a much smaller
+  gain ($g=0.18$) \autocite{Barrett2026Systematic}.
+\item Two classroom experiments on angle relations report a
+  \enquote{repeated failure to detect} any effect of mixing itself
+  \autocite{Rowlandson2025Interleaving}.
+\item Among 596 students in introductory psychology, mixing the topics of
+  practice tests made no difference \autocite{Park2026Interleaved}.
+\end{itemize}
+
+\subsection{Explaining to oneself}
+\label{study-techniques:explaining}
+
+\paragraph{For.}
+Prompts to explain give a medium average gain, $g=0.55$ [0.45, 0.65] over
+69~effects \autocite{Bisra2018Inducing}. In digital learning environments
+the average is 0.46, and 0.35 on delayed tests
+\autocite{Tan2025Enhancing}.
+
+\paragraph{Against, or limiting.}
+What lasts is less certain. In mathematics, the evidence that explaining
+\enquote{promotes learning within a classroom context or retention of
+knowledge over a delay is much more limited}
+\autocite{RittleJohnson2017Promoting}. Among 199 college students in
+statistics it improved first learning but \enquote{did not benefit
+retention} a semester later \autocite[abstract only]{Ryan2022Prompted}. For
+isolated facts it was no better than rereading, at once or after two weeks
+\autocite[abstract only]{Harders2026Causal}.
+
+\subsection{Rereading}
+\label{study-techniques:rereading}
+
+Rereading is better than reading once. Among 186 psychology students,
+rereaders did better on a test a week later than those who had read once,
+but worse than those who had read several texts on the same subject, and
+they were overconfident \autocite{Seban2024Comparing}. Against testing
+oneself it can win when the test comes within minutes, but it loses when
+the test comes later \autocite{Roediger2006Test,Rowland2014Effect}.
+The low rating rests on such comparisons: the review advises
+self-testing in its place \autocite{Dunlosky2013Improving}.
+
+\subsection{Highlighting}
+\label{study-techniques:highlighting}
+
+Highlighting by learners themselves \enquote{improved memory but not
+comprehension}, with average effects of 0.36 and 0.20
+\autocite{Ponce2022Study}. In one experiment with 184 university students,
+those who had highlighted remembered somewhat more a week later, but
+those who believed in highlighting \enquote{did not benefit at all}
+\autocite{Yue2014Highlighting}. In another, with 170 university students
+reading on screen, highlighting had no main effect at once or later
+\autocite[abstract only]{Mason2023Highlighting}. The review adds a
+warning: highlighting \enquote{may actually hurt performance} on tasks
+that require inference \autocite{Dunlosky2013Improving}.
+
+\subsection{Summarising}
+\label{study-techniques:summarising}
+
+Five experiments with psychology students found no \enquote{evidence that
+summary writing was better than merely restudying the text}, also after
+several days \autocite{Spirgel2014Writing}. In school, a meta-analysis of
+19 studies found summaries as good as questions or notes on average
+\autocite[abstract only]{Hebert2013Comparing}. The picture is
+more mixed than the low rating suggests: 103 of the 138 records on
+summarising qualify it, most of them reports that pupils or language learners
+who were \emph{trained} to summarise understood texts better. These were
+screened by abstract and are often small or without a control group. They
+agree with the condition in the review, that summarising works for
+\enquote{learners who are already skilled at summarizing}
+\autocite{Dunlosky2013Improving}.
+
+\subsection{What the benefit depends on}
+\label{study-techniques:conditions}
+
+The themes that cut across the techniques give the same message from
+several sides.
+\begin{description}
+\item[Delay] Testing oneself gains with delay
+  \autocite{Rowland2014Effect,Roediger2006Test}, and so does spacing
+  \autocite{Mawson2025Distributed}. A comparison made at once can point
+  the wrong way.
+\item[Real courses] The effects remain in classrooms but are smaller or
+  uneven \autocite{Yang2021Testing,Murray2025Spaced,Bego2024Spaced}. A
+  review of 65 articles on university courses in science, technology,
+  engineering and mathematics is favourable, but notes
+  \enquote{methodological limitations and a lack of longitudinal data}
+  \autocite{Yuriev2026Steming}.
+\item[Feedback] Testing oneself helps more when the right answer follows:
+  $g=0.73$ against 0.39 without, where the comparison is restudying
+  \autocite{Rowland2014Effect}, and 0.54 against 0.37 in classrooms
+  \autocite{Yang2021Testing}. An earlier meta-analysis, as reported in the
+  classroom one, found no such difference. For questions that ask the learner
+  to apply or infer, the bare right answer did not improve transfer; feedback
+  that explains, or a chance to study the text again, did
+  \autocite{PanRickard2018Transfer}.
+\item[Material and transfer] Practice must resemble what is to be done
+  later \autocite{PanRickard2018Transfer,Brunmair2019Similarity}. The newest
+  meta-analysis of school classrooms concludes that the effects
+  \enquote{only occur reliably if their underlying cognitive processes are
+  elicited during practice} \autocite{Ruitenburg2026Meta}.
+\item[Learners] Averages for testing are positive from elementary school
+  to university \autocite{Yang2021Testing}, but only
+  6~per cent of the classroom experiments in one review come from outside
+  Western, industrialised countries
+  \autocite{Agarwal2021Retrieval}.
+\item[Replication] Of the 74 records that repeat an earlier study, 40
+  qualify it. Replications of testing and mixing
+  have failed in some settings
+  \autocite{Sigayret2026Testing,Rowlandson2025Interleaving}, and held in
+  others \autocite{Verkoeijen2014Spacing,Barrett2026Systematic}.
+\end{description}
+
+\subsection{What students believe}
+\label{study-techniques:judgements}
+
+\paragraph{Judgements err.}
+\begin{itemize}
+\item When people learnt to recognise painters' styles, 78~per cent did
+  better with mixed examples, \enquote{but 78\% of the participants said
+  that massing was as good as or better than spacing}
+  \autocite{KornellBjork2008Learning}. An exact replication of a second
+  experiment found the same \autocite{Verkoeijen2014Spacing}.
+\item Those who restudied a text were more confident than those who tested
+  themselves, and remembered less a week later
+  \autocite{Roediger2006Test}.
+\item In a neighbouring question, students in introductory physics
+  \enquote{perceived that they learned less, while in reality they learned
+  more} with active teaching than in lectures
+  \autocite{Deslauriers2019Measuring}.
+\end{itemize}
+
+\paragraph{But not always.}
+\begin{itemize}
+\item What students \emph{know} has two sides. Around 2010, undergraduates
+  were \enquote{largely unaware of several specific strategies}
+  \autocite{McCabe2011Metacognitive}. In newer surveys they recognise
+  most of them: 91.6~per cent of 95 students called spacing better than
+  cramming \autocite{Feenstra2024Awareness}, and students at another
+  university knew of testing, spacing and explaining, but less of mixing,
+  and overrated highlighting and rereading
+  \autocite{Carpenter2025Closer}.
+\item What they \emph{do} differs from what they know. Students recognise
+  effective ways but are \enquote{still unlikely to report using these
+  strategies themselves} \autocite{Rea2022Students}; the reasons they give
+  are time, effort and anxiety \autocite{Carpenter2025Closer}. In an often
+  cited survey 84~per cent reread and 11~per cent practised recall
+  \autocite{Karpicke2009Metacognitive}. Asked in more detail, few reread
+  whole texts, and almost all turn to testing late
+  \autocite[abstract only]{Kuhbandner2019Students}.
+\item How one asks matters. Judgements can reflect the benefit of testing
+  \enquote{under judicious conditions}
+  \autocite{Tullis2013Metacognition}, for instance when students think of a
+  test in one or two weeks
+  \autocite[abstract only]{Weissgerber2023Accurate}. A review concludes
+  that learners without support see testing as a check and not as a way to
+  learn, but that they \enquote{can and do hold correct beliefs about
+  strategy effectiveness} in some contexts
+  \autocite{Rivers2021Metacognition}.
+\end{itemize}
+
+\subsection{Does this carry over to an AI agent?}
+\label{study-techniques:agents}
+
+The literature reviewed here supports the techniques, not their delivery
+by an AI agent. The searches did not ask for AI, and only two sources
+opened come near. An automatic quiz system in an online course gave no
+significant gain \autocite{Davis2018Halflife}. Feedback from a generative
+AI on students' own explanations improved comprehension in one
+experiment, while a second, on prompts given before explaining, found
+\enquote{no significant differences in critical reading comprehension}
+\autocite{Liu2026Genai}. That an agent can quiz a student, check an
+explanation or plan spaced practice is therefore a reasonable use of the
+techniques, and not a result shown here.
+
+\section{Discussion and limitations}
+\label{study-techniques:discussion}
+
+The ranking holds at the top. Testing oneself and spacing are supported by
+several independent syntheses, by classroom studies and by tests after a
+delay. What changes is the size: effects shrink in real courses, in
+mathematics, and when the alternative is also active. The middle of the
+ranking is less certain than the word \emph{moderate} suggests, since
+mixing has weak replications and explaining has little evidence of
+lasting gains. The bottom is more nuanced than \emph{low}: these
+techniques are often better than doing nothing more, but something else
+is usually better for the same time.
+
+The second question has no simple answer. Feeling and result go apart when students
+judge from how studying \emph{feels}. Many still know, when asked, what works, and
+do not do it. \emph{Students do not know how to study} is not what the
+newer evidence says.
+
+The limitations are these.
+\begin{itemize}
+\item No human has reviewed the screening, and the sample from the
+  counter-queries shows that relevant works remain unread.
+\item Ten cited sources were read as abstracts only. Several weigh on
+  the limiting side, in particular the weak replications of mixing.
+\item Several known works could not be opened in full, among them a
+  meta-analysis of practice tests from 2017, an experiment from 2008 with
+  gaps of up to 3.5~months, and a review of spacing and testing from 2022.
+  Nothing here rests on them.
+\item Few studies measure learning after months, and most syntheses mix ages.
+  Published studies of testing show larger effects than unpublished ones,
+  a difference its authors read with caution
+  \autocite{Rowland2014Effect}.
+\end{itemize}
+
+\section{Conclusion}
+\label{study-techniques:conclusion}
+
+Testing oneself and spreading out practice are the ways of studying with
+the strongest evidence for learning that lasts; mixing kinds of problems
+and explaining to oneself help under some conditions; and rereading,
+highlighting and summarising usually give less than testing oneself does.
+The evidence for the first two is strong that they help on average, and
+moderate for how much they help in a given university course. Students'
+judgements can differ from what works, above all when they judge by the
+feeling while studying, but many students know which ways are effective
+and do not use them.
+
+\section{Future work}
+\label{study-techniques:future}
+
+For this review, a human should check a sample of the decisions, read the
+remaining answers to the counter-queries, and open the works listed above
+that were closed. For the field, more preregistered studies in university
+courses with tests after months are needed, above all of mixing and of
+explaining to oneself, and comparisons between testing oneself and other
+active work with equal time. Whether the techniques keep their effect when
+an AI agent asks the questions or plans the practice has to be tested as
+its own question.
+
+\section{The list of records}
+\label{study-techniques:hitlist}
+
+Of the 81,724 works, 1,380 were kept, 813 marked as supporting and 567 as
+qualifying, and 76,678 were never classified.
+The decisions were made by a language model and an AI agent from titles and
+abstracts, so to be on the list does not mean that a work has been read or
+cited.
+The whole list is too long to print here.
+It is a document of its own, \emph{The records behind Studying effectively
+with agents}, whose source lies with the source of these
+notes\footnote{\url{https://github.com/dbosk/introagents/tree/main/studying}}.
+It gives the decision on each kept record, who made it and why, and counts
+the discarded ones by criterion.
+% The table: hits.tex, which inputs literature-search/study-techniques-full.
+% Regenerate:
+%   scholar sessions export study-techniques -f table --bearing-only --lang en
+%   --themes --label study-techniques:hits --track "ways of studying that last"
+%   --truncate-reasons -o literature-search/study-techniques-full

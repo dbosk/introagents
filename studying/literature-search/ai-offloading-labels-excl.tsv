@@ -1,0 +1,7 @@
+no-abstract	The record has no abstract, and none could be found from its identifier or title.
+opinion-or-concept	An essay, theory, framework, design proposal or narrative review without data of its own or a stated review method.
+no-results-yet	A registration, protocol, data deposit or announcement without results.
+model-only	Evaluates the models or a system without measuring anything in people.
+attitudes-only	Asks only about adoption, attitudes, acceptance or general perceptions, with no question on offloading, reliance, effort or understanding.
+learning-outcome-only	Measures only whether AI helps grades or learning, with nothing on the mechanism (offloading, reliance, effort, self-judgement) or on a design that changes it.
+not-generative-ai	The tool is not generative AI (a classifier, decision aid, older chatbot or other automation).

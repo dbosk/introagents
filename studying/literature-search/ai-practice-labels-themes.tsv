@@ -1,0 +1,20 @@
+computing-programming	Learners of programming or another computing subject, or an assistant for writing code
+computational-thinking	Outcome is computational thinking, mostly among school pupils; read together with computing-programming
+unaided-retention	The outcome was measured without the AI, after a delay, or both
+setup-dependence	The result depends on how the AI is set up: guiding or answering, open or limited, when it is available
+tutor-design	Compares or tests a designed tutor: its feedback, its adaptation, its grounding in the course
+agent-personality	Compares characters, voices or roles of the AI; read together with tutor-design
+pedagogical-agent-moderators	What makes the effect of a teaching agent larger or smaller; read together with tutor-design
+agent-design-learning	Students learn by building an AI agent themselves; read together with tutor-design
+learner-choice	The result depends on how the learners chose to use the AI, or how much
+over-reliance	Letting the AI do the work, dependence on it, or offloading of thinking
+learner-prior-skill	The effect differs between learners with more and less earlier knowledge or skill
+belief-vs-performance	What learners believe about their learning is held against a measured result
+tool-comparison	The AI is compared with a person, a search engine, a book or another AI tool
+assisted-performance	The outcome was measured while the AI was available; read together with tool-comparison
+course-dependence	The effect differs between courses, cohorts, subjects or lengths of use
+cognitive-skills-review	The outcome is a general skill of thinking: critical, creative or higher-order; primary studies and reviews
+review-of-interventions	Systematic review or meta-analysis of studies with a learning outcome
+dataset-record	The record is a deposit of data, code or materials, with a finding stated in it if it is kept
+computable-data	A result could be computed from a deposited data set; read together with dataset-record
+no-abstract-nor-fulltext	No longer used: replaced by no-abstract

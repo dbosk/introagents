@@ -1,0 +1,4 @@
+supports-claim	Reports data showing that people who use generative AI hand over thinking to it, rely on it without checking, put in less effort or overestimate what they understand, or lose skill or learning because of that; or that a tested design, instruction or way of using the AI reduces this.
+qualifies-claim	Reports data against or narrowing the claim: no offloading, over-reliance, loss of effort or loss of learning; offloading that is benign or useful; a mitigation that fails or has a cost; or a condition or group that decides which way it goes.
+adjacent-subtopic	About generative AI in learning or work, but reports nothing about handing over thinking, relying without checking, effort, judging one's own understanding, or a way to reduce these.
+off-topic-false-hit	Another field or question; only the words overlap (for example computation offloading to edge servers, or overconfidence of the models themselves).

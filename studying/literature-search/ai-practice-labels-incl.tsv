@@ -1,0 +1,2 @@
+supports-claim	Reports that learners who learnt or practised with an LLM-based tool did better on a measured learning outcome than a comparison group or than before.
+qualifies-claim	Reports no effect, a worse result, a gain that vanishes once the AI is gone, or a result that depends on the setup or use of the AI, the learner, the subject or the task.
