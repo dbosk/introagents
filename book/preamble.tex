@@ -1,0 +1,213 @@
+% The book's preamble: the decks' preamble, what the decks' notes-body.tex
+% adds to it, and the macros that bind the decks.
+
+% The edition's language, as in the decks' notes.tex.
+\PassOptionsToPackage{main=british}{babel}
+\PassOptionsToPackage{swedish,english,capitalise}{cleveref}
+% A minted cache of the book's own name.  minted looks its cache files up
+% as ltxobj/<cachedir>/<file> with \IfFileExists, which under \subimport
+% tries the deck's directory first, so with the decks' name, _minted, a
+% deck built standalone would lend the book its cache (see the Makefile's
+% check-minted-cache).
+\PassOptionsToPackage{cachedir=_minted-book}{minted}
+
+% ------------------------------------------------------------------------
+% The decks' preamble.
+% ------------------------------------------------------------------------
+% The book reads the preamble of security/, not a copy of it: that
+% preamble holds everything that the other decks' preambles hold, except
+% what is added below, so a change there reaches the book by itself.  The
+% decks list their bibliography files in their preambles with
+% \addbibresource, relative to the deck, and the book reads those files
+% where they are.  A key that two files share must be the same entry in
+% both (check_bib.py).
+\newcommand{\preambledeck}{../security}
+\AddToHook{package/biblatex/after}{%
+  \let\bookaddbibresource\addbibresource
+  \renewcommand{\addbibresource}[1]{%
+    \bookaddbibresource{\preambledeck/#1}}%
+}
+\input{../security/preamble.tex}
+
+% What agents/ and studying/ add.  Their transcripts and skills hold an
+% arrow that the fonts lack.  Their \codebycodesetup is for the slides
+% only, and their \transcript is a simpler form of the one in security/.
+\renewcommand{\preambledeck}{../agents}
+\addbibresource{ltnotes.bib}
+% Uncomment with the deck's line in book-body.tex.
+% \renewcommand{\preambledeck}{../studying}
+% \addbibresource{ltnotes.bib}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+% They also set a table where it stands in the text, or else at the foot
+% of a page, which security/ does not: so this is for \deck's optional
+% argument.
+\makeatletter
+\newcommand{\tablesinplace}{\def\fps@table{hb}}
+\makeatother
+
+
+% ------------------------------------------------------------------------
+% What the decks' notes-body.tex adds to the preamble.
+% ------------------------------------------------------------------------
+\usepackage[noamsthm,notheorems]{beamerarticle}
+% The chunks of the woven files; keep the cross-references, hide noweb's
+% ASCII-only identifier index (dbosk/noweb#13).
+\usepackage[minted]{noweb}
+\noweboptions{breakcode}
+\def\nwidentdefs#1{}
+\def\nwidentuses#1{}
+
+
+% ------------------------------------------------------------------------
+% Binding the decks.
+% ------------------------------------------------------------------------
+% A table of contents per chapter.  The security appendices have whole
+% questions for titles: set the entries ragged right, or a line of one
+% runs into the page numbers.
+\usepackage{etoc}
+\setrmarg{2.55em plus 1fil}
+
+% The relative paths of \runpython and \codebycode, and Mentipy's store
+% and QR directory, resolve against the deck's directory, which both
+% packages take from \subimport's path.  mentipy.sty is written by the
+% Makefile from the book's own Mentipy.
+\runbasedir{auto}
+\usepackage{mentipy}
+\mentipybasedir{auto}
+
+% The numbered environments restart in every chapter and carry the chapter
+% number, "Exercise 2.3".  Each has a counter of its own, named after it.
+% The hyperlink targets must name the chapter too, or two "Exercise 1"
+% collide.
+\makeatletter
+\@for\book@ctr:={exercise,example,question,activity,definition,idea,%
+    assumption,theorem,lemma,corollary}\do{%
+  \ifcsname c@\book@ctr\endcsname
+    \counterwithin{\book@ctr}{chapter}%
+    \expandafter\xdef\csname theH\book@ctr\endcsname{%
+      \noexpand\theHchapter.\noexpand\arabic{\book@ctr}}%
+  \fi
+}
+\makeatother
+% The learning objectives restart in every chapter with their standalone
+% numbers, so only their hyperlink targets name the chapter.
+\AtBeginDocument{\def\theHlo{\theHchapter.\arabic{lo}}}
+
+% Without page breaks inside the chapters, the margin notes of the densest
+% pages do not fit beside their markers.  The book sets them (footnotes,
+% citations and \ltnote's alike) one size smaller than the decks, and lets
+% the margin column run into the bottom margin, which is empty: the page
+% number is in the running head.
+\renewcommand{\foottextfont}{\scriptsize\mpjustification}
+\marginheightadjustment=48pt
+
+% A deck's appendices are chapters standalone.  In the book they are the
+% sections of one chapter: \chapter becomes \section, and so on, and each
+% keeps its letter (A, B, ...).  Everything is local to the environment.
+%
+% A chapter prints the floats that wait before it starts, and a section
+% does not: a table of one appendix would print in the next.  So the
+% environment prints them before each appendix.  It restores \clearpage
+% for that, which \deck and \book@appendixchapter disable.
+\usepackage{placeins}
+\makeatletter
+\let\book@clearpage\clearpage
+\newcommand{\book@printfloats}{%
+  \begingroup\let\clearpage\book@clearpage\FloatBarrier\endgroup}
+\newenvironment{deckappendices}{%
+  \begin{subappendices}%
+  \renewcommand{\setthesection}{\Alph{section}}%
+  \crefalias{section}{appendix}%
+  \let\book@section\section
+  \let\book@subsection\subsection
+  \let\book@subsubsection\subsubsection
+  \def\chapter{\book@printfloats\book@section}%
+  \let\section\book@subsection
+  \let\subsection\book@subsubsection
+  \let\subsubsection\paragraph
+  % Number the deck's subsections, now one level down, as standalone.
+  \setcounter{secnumdepth}{3}%
+  % Print an appendix's precis under its heading, without memoir's pull-up
+  % (meant for a chapter heading) and without a line in the contents.
+  \let\chapterprecis\chapterprecishere
+  \prechapterprecisshift=0pt
+}{%
+  \book@printfloats
+  \setcounter{secnumdepth}{2}%
+  \end{subappendices}%
+}
+
+% What a deck's notes-body.tex inputs between the design appendix and
+% search-appendices.tex, if anything: redefined in \deck's optional
+% argument.
+\newcommand{\deckextraappendices}{}
+
+% \deck[<setup>]{<directory>}{<title>}: one deck as one chapter.  The
+% chapter is a biblatex refsection (so the verbose citations start afresh
+% and the chapter ends with its own bibliography) and thereby a TeX group
+% (so the deck's \newcommand's and <setup> stay in its chapter).  <setup>
+% is for the settings that differ between decks.  \deck queues the deck's
+% appendices for \appendixpart.
+\let\book@appendixchapters\@empty
+\NewDocumentCommand{\deck}{O{}mm}{%
+  \begin{refsection}%
+  \chapter{#3}%
+  \label{book:#2}%
+  #1%
+  \ifcsname c@lo\endcsname\setcounter{lo}{0}\fi
+  % The overview, learning objectives and prerequisites; then the
+  % chapter's own table of contents, starred since it needs no line in the
+  % book's; then the text.  An unnumbered section, not memoir's abstract
+  % environment, whose centred title and narrowed text block break the
+  % flush-left typography.
+  \section*{\abstractname}
+  \subimport{../#2/}{abstract.tex}%
+  \clearpage
+  \localtableofcontents*
+  \clearpage
+  % A page break in a deck is placed for the pages of its standalone
+  % notes; in the book it would only leave a short page.
+  \let\clearpage\par
+  \subimport{../#2/}{contents.tex}%
+  \book@printfloats
+  \printbibliography[heading=subbibintoc]%
+  \end{refsection}%
+  \g@addto@macro\book@appendixchapters{\book@appendixchapter{#1}{#2}{#3}}%
+}
+
+% One deck's appendices as one chapter, named after the deck: the same
+% files in the same order as in its notes-body.tex, so that they get the
+% same letters.  Labels are global, so the chapters' \cref's to their
+% appendices hold.
+\newcommand{\book@appendixchapter}[3]{%
+  \begin{refsection}%
+  \chapter{#3}%
+  #1%
+  This chapter holds the appendices to \cref{book:#2}, \emph{#3}.
+  % The contents list the appendices as standalone: as deep, and indented
+  % as the chapters, sections and subsections that they are there.
+  \etocsetnexttocdepth{subsubsection}%
+  \setlength{\cftsubsubsectionindent}{\cftsubsectionindent}%
+  \setlength{\cftsubsectionindent}{\cftsectionindent}%
+  \setlength{\cftsectionindent}{0pt}%
+  \localtableofcontents*
+  \let\clearpage\par
+  \begin{deckappendices}%
+    % For the teacher: how the deck's teaching is designed.
+    \ifbool{ltnote}{\subimport{../#2/}{design.tex}}{}%
+    \deckextraappendices
+    \subimport{../#2/}{search-appendices.tex}%
+  \end{deckappendices}%
+  \printbibliography[heading=subbibintoc]%
+  \end{refsection}%
+}
+
+% \appendixpart{<title>}: the last part, with the appendices of every
+% deck.  It is the book's only part, so it has no number.
+\newcommand{\appendixpart}[1]{%
+  \part*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{part}{#1}%
+  \book@appendixchapters
+}
+\makeatother

@@ -1,0 +1,58 @@
+% The book, shared by both editions (book.tex, book-teacher.tex): one
+% chapter per deck, in reading order.  The Makefile and the check scripts
+% read the decks from the \deck lines, so keep each on a form they match:
+% \deck{<directory>}{<title>} at the start of a line, or the optional
+% argument over several lines with the closing ]{<directory>}{<title>} at
+% the start of a line.
+\begin{document}
+\frontmatter
+
+\title{%
+  The Life Agentic
+}
+\author{Daniel Bosk}
+\date{%
+  KTH Royal Institute of Technology%
+  \ifbool{ltnote}{\\[1ex]Teacher edition, with instructor notes}{}%
+}
+\maketitle
+
+\chapter*{About this book}
+
+Each chapter of this book is the notes of one workshop or lecture, and is
+printed from the same source files as the notes that go with its slides.
+The appendices to the chapters are gathered at the end of the book.
+The source files are in the repository
+\href{https://github.com/dbosk/introagents}{\texttt{dbosk/introagents}} on
+GitHub.
+
+\clearpage
+% Parts and chapters only: every chapter opens with its own table of
+% contents.
+\etocsetnexttocdepth{chapter}
+\tableofcontents*
+
+\mainmatter
+
+% No \part's for the chapters: with one chapter per workshop or lecture, a
+% part would hold a single chapter.
+
+% The deck sets its tables where they stand in the text, or else at the
+% foot of a page.
+\deck[%
+  \tablesinplace
+]{agents}{Getting started with agents and skills}
+
+% Uncomment when the deck's text is written, it is still a scaffold; and
+% uncomment its bibliography in preamble.tex.
+% \deck[\tablesinplace]{studying}{Studying effectively with agents}
+
+% The support bot's own literate source is an appendix of this deck.
+\deck[%
+  \renewcommand{\deckextraappendices}{\subimport{../security/chatbot/}{chatbot.tex}}%
+]{security}{LLMs, agents and security: who checks?}
+
+% The decks' appendices, one chapter per deck, in the order above.
+\appendixpart{Appendices}
+
+\end{document}

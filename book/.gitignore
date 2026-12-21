@@ -1,0 +1,17 @@
+book.pdf
+book-teacher.pdf
+ltxobj/
+# symlinked from the makefiles submodule by the build
+latexmkrc
+# written by the Makefile from the book's Mentipy
+mentipy.sty
+# the virtualenv PythonTeX imports mentipy from
+.venv/
+# PythonTeX
+*.pytxcode
+pythontex-files-*
+# written beside the sources by a LaTeX run outside the Makefile
+*.unq
+py_default_default_*.stdout
+py_default_default_*.stderr
+__pycache__/
