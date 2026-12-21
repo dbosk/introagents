@@ -164,6 +164,15 @@
 % column gives wide gaps and hyphenated words.
 \newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
 
+% A bulleted list takes its colour from the block it stands in, and the
+% yellow of an exercise cannot be read on a projector.  Use the theme's
+% own colour everywhere.
+\makeatletter
+\@ifclassloaded{beamer}{%
+  \setbeamercolor*{item}{use=structure,fg=structure.fg}%
+}{}
+\makeatother
+
 % Mentipy sets the poll's address under its QR code through this hook;
 % \url breaks the address so that it fits the narrow QR column.
 \newcommand{\mentipyqrcaption}[1]{{\tiny\url{#1}}}
