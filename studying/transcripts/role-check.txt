@@ -1,0 +1,6 @@
+Part of your answer is right, but not all of it.
+- Right: the first line is 8, and `y` is indeed whatever
+  `double` gives back.
+- Check again: what does `double` in the exercise actually
+  give back? Compare it line by line with the `double` in the
+  lecture 2 notes. They look alike but do different things. [...]

@@ -1,0 +1,6 @@
+Question 1: Look at this
+function from exercise 2:
+[...]
+When you call `double(4)`, what
+does the function do with the
+result of `2 * x`?

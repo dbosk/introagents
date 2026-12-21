@@ -1,0 +1,1137 @@
+\mode<all>
+\begin{pycode}
+from mentipy.latex import mc, open_text, ranking
+from mentipy.store import Store
+
+mentipy_common = {
+    "store": Store("mentipy.json"),
+    "qr_dir": "mentipy-obj",
+    "qr_format": "png",
+    "environment": "",
+    "show_url": False,
+    "layout": "auto",
+    "locale": "en",
+    # A reader of the notes sees the options too, and can try the
+    # exercise without the poll.
+    "notes_options": True,
+}
+
+def ask(helper, *args, **kwargs):
+    return helper(*args, **{**mentipy_common, **kwargs})
+\end{pycode}
+\mode*
+
+\section[Studying]{How do you study?}
+\label{sec:techniques}
+
+An agent can explain a chapter, summarise it, solve its exercises or ask
+you questions about it.
+To choose between them you have to know what makes you learn, and that
+question is older than the agents.
+So we begin without them.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOTechniques}.
+
+  \Cref{ex:ranking} is diagnostic.
+  It shows whether the room already ranks recalling and spreading out
+  highest.
+  Ask for the order that works, not the order they like.
+  Many students can name the ways that work and still do not use them
+  \parencite{Rea2022Students}, so do not treat a good ranking as if
+  nothing were left to do: ask who did it last week.
+  \Cref{tab:recall} then tests one pair from the list.
+}
+
+\begin{frame}[fragile]
+  \begin{exercise}[A chapter and an exam]\label{ex:ranking}
+\begin{pycode}
+print(ask(
+    ranking,
+    "You study a chapter for an exam some weeks away, for the same "
+    "number of hours in each case. What makes you remember most?",
+    [
+        "Read it several times, the same evening",
+        "Highlight in it and summarise it",
+        "Recall it, book closed, the same evening",
+        "Recall it, book closed, now and a week later",
+    ],
+))
+\end{pycode}
+  \end{exercise}
+\end{frame}
+
+Two of these have been set against each other in a well-known
+experiment.
+Before we look at what it found, make a prediction.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOTechniques}.
+
+  \textbf{Critical aspect}: how well a way of studying works is measured
+  by a later test, not by how it feels while studying.
+  \Cref{ex:two-groups} asks and \cref{tab:recall} answers.
+
+  \textbf{Variation pattern}: contrast.
+  \textbf{What varies}: what the students did with the time (read again
+  or recall), and when they were tested.
+  \textbf{What stays invariant}: the kind of text, the time spent and the
+  form of the test.
+
+  The two times are needed: with the test after five minutes alone,
+  reading again looks like the better way.
+  Every student studied one text in each way, and the tests at different
+  times were taken by different students.
+}
+
+\begin{frame}[fragile]
+  \begin{exercise}[Two texts]\label{ex:two-groups}
+    Students read two short texts.
+    Text~A they read again.
+    Text~B they do not see again, but write down all they remember of it.
+    Some are tested after five minutes, others after a week.
+\begin{pycode}
+print(ask(
+    mc,
+    "Which text is remembered better, after five minutes and after a "
+    "week?",
+    [
+        "Text A both times",
+        "Text B both times",
+        "First A, then B",
+        "First B, then A",
+    ],
+))
+\end{pycode}
+  \end{exercise}
+\end{frame}
+
+\begin{frame}
+  \only<article>{\Cref{tab:recall} shows}\only<presentation>{This is}
+  what 80 university students remembered\autocite{Roediger2006Test}.
+  \begin{table}
+    \centering
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & After 5 minutes & After a week \\
+        \midrule
+        Read again & 81\,\% & 42\,\% \\
+        Wrote from memory & 75\,\% & 56\,\% \\
+        \bottomrule
+      \end{tabular}
+    \caption{How much of the text the students recalled in the test, on
+      average.}
+    \label{tab:recall}
+  \end{table}
+\end{frame}
+
+Which way is better depends on when you ask.
+Right after studying, the text that had been read again was remembered
+better.
+Among those who were tested a week later it was the other way round,
+although nobody had been told what they had missed when they wrote.
+A third group of 40 was tested after two days, and there too writing from
+memory was ahead.
+
+In a second experiment the students also predicted how well they would
+remember the text.
+Those who read the text again and again were more confident, but they
+were not the ones who remembered most a week
+later\autocite{Roediger2006Test}.
+So the feeling of knowing something can mislead you about what you will
+know at the exam.
+
+\mode<article>{%
+  \begin{remark}[How do you know that you have learnt it?]
+    Try yourself without the book, and not only on the day you read it.
+    What you can do right after reading may be gone next week.
+  \end{remark}
+}
+
+\mode<article>{\subsection{What the research supports}\label{sec:ways}}
+
+One experiment is not enough.
+\Cref{study-techniques:chapter} goes through many more, and says how we
+looked for those that point the other way.
+This is the result.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOTechniques}.
+
+  \textbf{Critical aspect}: the evidence differs in kind and strength
+  between ways of studying.
+  It is told, in the three frames that follow, and not varied; the
+  objective asks for naming the evidence, which telling serves.
+  Go back to the class's result of \cref{ex:ranking} here.
+
+  Do not say that rereading or highlighting is useless, nor that
+  students do not know how to study: the review supports neither.
+}
+
+\begin{frame}
+  \begin{block}{Strong evidence}
+    \begin{description}
+      \item[Recall it] Testing yourself beats reading again at later
+        tests, more so if you then get to know what was
+        right\autocite{Rowland2014Effect}.
+        In classrooms, too\autocite{Yang2021Testing}.
+      \item[Spread it out] Coming back to something after a break beats
+        the same time in one go, in nearly all
+        comparisons\autocite{Cepeda2006Distributed}.
+        In classrooms, too\autocite{Mawson2025Distributed}.
+    \end{description}
+  \end{block}
+\end{frame}
+
+For an exam that is days or weeks away the break should be longer than a
+moment.
+When the test came two days to four weeks later, those who had waited a
+day before they came back remembered 53 per cent on average, and those who
+had waited less than half a minute 26 per
+cent\autocite[Table~5]{Cepeda2006Distributed}.
+Those averages come from different experiments, and few had the short
+break, so take the size with care.
+Nor is it enough to spread out the reading: in three experiments, pupils
+in the seventh grade gained nothing from
+it\autocite{Greving2019Distributed,Greving2021Beyond}.
+
+These are averages, and many of the experiments were made in
+laboratories.
+In your own course the gain can be smaller than the average.
+When nine introductory university courses in science, technology and
+mathematics tried spreading out self-tests, it clearly helped in
+two\autocite{Bego2024Spaced}.
+And testing yourself is ahead of reading again, but hardly ahead of other
+ways of working actively with the material: there its lead depends on
+whether you get to know the right
+answer\autocite{Goncalves2025Retrieval}.
+Recalling helps by itself, and checking the answer makes it help more.
+
+\begin{frame}
+  \begin{block}{Less certain}
+    \begin{description}
+      \item[Mix kinds of problems] Better than one kind at a time in a
+        large trial in school mathematics, 61 against 38 per cent a month
+        later\autocite{Rohrer2020Randomized}.
+        A later trial found much less\autocite{Barrett2026Systematic}.
+      \item[Explain it to yourself] Helps on tests soon
+        after\autocite{Bisra2018Inducing}.
+        Later the gain is smaller\autocite{Tan2025Enhancing}.
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \begin{block}{Weaker}
+    Read again, highlight, summarise: not worthless, but rated well below
+    testing yourself\autocite{Dunlosky2013Improving}.
+  \end{block}
+\end{frame}
+
+Mixing the problems also spreads them out, so the gain need not come from
+the mixing alone\autocite{Rohrer2020Randomized}.
+The later trial has so far only been reported in a summary.
+For explaining, the evidence from ordinary classrooms is
+thinner\autocite{RittleJohnson2017Promoting}.
+
+If your own ranking was close to this, many students would agree with
+you.
+Students can often tell which ways are effective, and still say that they
+do not use them\autocite{Rea2022Students}.
+At one university 84 per cent said that they read their notes or the book
+again.
+Only 11 per cent said that they practised recalling, though 40 per cent
+used flashcards and 43 per cent did practice
+problems\autocite{Karpicke2009Metacognitive}.
+Students at another university, asked why they avoided the ways that they
+knew were effective, named effort, time and
+anxiety\autocite{Carpenter2025Closer}.
+
+This is where an agent might come in.
+It can ask the questions, at any hour, about your own notes.
+It can also remove all the effort there is.
+
+
+\section[With AI]{What happens when the AI helps?}
+\label{sec:ai}
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOAI}.
+
+  \textbf{Critical aspects}: performance with the AI and performance
+  without it are different outcomes, and the result depends on how the
+  AI is used.
+  \Cref{ex:three-groups} asks and \cref{tab:three-groups} answers.
+
+  \textbf{Variation pattern}: contrast, twice in one table.
+  \textbf{What varies}: down the rows, whether there was an AI and how it
+  was set up (the hint version also had the right solutions); across the
+  columns, whether the result was measured with it or without it.
+  \textbf{What stays invariant}: the mathematics, the practice problems,
+  the language model behind both AI versions, and the exam.
+
+  The misconception is that doing better with the AI means having
+  learnt more.
+
+  The exam was the last part of the same 90-minute session, so say
+  \enquote{straight afterwards} and never \enquote{later in the term}.
+  Do not stop at this table: \cref{sec:both} gives the studies where
+  AI helped, and a class that leaves with only the loss has been misled.
+}
+
+\begin{frame}[fragile]
+  \begin{exercise}[Three groups of classes]\label{ex:three-groups}
+    School classes practise mathematics, and then take an exam without
+    any aids.
+    All have books and notes when they practise.
+    Some also have an ordinary AI chat, and some a chat on the same
+    model that is told to give hints and not answers.
+\begin{pycode}
+print(ask(
+    open_text,
+    "Books only, an AI chat, an AI chat that gives hints: who does best "
+    "in practice, and who at the exam?",
+))
+\end{pycode}
+  \end{exercise}
+\end{frame}
+
+\begin{frame}
+  \only<article>{\Cref{tab:three-groups} shows}\only<presentation>{This is}
+  how it went for nearly a thousand pupils,
+  in the autumn of 2023, with the model
+  GPT-4\autocite{Bastani2025Generative}.
+  \begin{table}
+    \centering
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Compared with books alone & Practice & Exam without AI \\
+        \midrule
+        AI chat & 48\,\% better & 17\,\% worse \\
+        AI chat that gives hints & 127\,\% better & no clear difference \\
+        \bottomrule
+      \end{tabular}
+    \caption{Results of the classes with an AI chat, compared with the
+      classes that had only books and notes.
+      The exam came straight after the practice.}
+    \label{tab:three-groups}
+  \end{table}
+\end{frame}
+
+Both groups with an AI did much better on the practice problems, and
+neither did better on the exam.
+The practice results said something about the pupils together with the
+AI.
+They said little about the pupils.
+
+The two AI groups had the same model with different instructions.
+The ordinary chat could be asked for the answer, and it was right only
+about half the time.
+The other had been given the right solutions by the teachers, held them
+back and gave hints.
+The study cannot say which of these mattered
+most\autocite{Bastani2025Generative}.
+The harm was gone, but note that there was no gain either.
+
+The pupils did not notice.
+Those who did worse on the exam \enquote{did not perceive that they
+performed worse or learned less}\autocite{Bastani2025Generative}.
+
+\mode<article>{%
+  \begin{remark}[Two different results]
+    How well it goes \emph{with} the AI and how well it goes
+    \emph{without} it are two things.
+    The first does not tell you the second.
+  \end{remark}
+}
+
+\mode<article>{\subsection{Studies where AI helped}\label{sec:both}}
+
+It would be easy to stop here and say that AI is bad for learning.
+That is not what the research shows either.
+
+\begin{frame}
+  \begin{block}{It has also helped, on tests without AI}
+    \begin{itemize}
+      \item Taken together, 14 randomised studies give a small gain on
+        average\autocite{Contractor2026Experimental}.
+      \item At 19 universities, students did better at supervised exams in
+        courses where the teacher had made AI tools for the
+        course\autocite{Li2026InstructorDesigned}.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+Both reports are from 2026 and have not yet been reviewed by other
+researchers, so take the size of the gain with some care.
+The same goes for several of the studies of AI that follow: those that
+the reference list calls a preprint, a paper published before others have
+reviewed it, or gives only an arXiv number.
+Still, a loss in one place and gains in others means that \enquote{does
+AI help or harm?} is the wrong question.
+
+\begin{frame}
+  \begin{exercise}[What decides?]\label{ex:decides}
+    Similar tools have given a loss in one study and a gain in another.
+    What would you want to know about the two studies?
+  \end{exercise}
+\end{frame}
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOAI}.
+
+  \textbf{Critical aspect}: the result depends on how the AI is used.
+  \Cref{ex:decides} is open; collect answers before showing
+  \cref{tab:explain-first}.
+  Answers about which model, which subject or how much time are relevant
+  too: say so, and that these studies do not settle them.
+
+  \textbf{Variation pattern}: contrast.
+  \textbf{What varies} in \cref{tab:explain-first}: who writes the
+  program, and whether the student has to explain it first.
+  \textbf{What stays invariant}: the application to build, and the bug to
+  repair without AI.
+
+  It is a small study by one author, and the group without AI had not
+  finished its programs.
+  It is shown because it is among the closest we found to what the
+  students will do themselves, with an assistant that writes into their
+  files.
+}
+
+One answer is: who did the thinking?
+In the experiment behind the first of those two reports, some students
+had the AI write for them.
+They handed in better essays, but had no such lead a week later without
+it.
+Those who used it as a tutor seemed to keep what they had
+gained\autocite{Contractor2026Experimental}.
+But only seven students had it do all the writing, and all had chosen for
+themselves how to use it.
+Perhaps those who chose the tutor would have learnt more anyway.
+To know, the researchers have to decide at random who does what.
+
+\begin{frame}
+  In one experiment, 78 beginners built a web application and then
+  repaired a bug in it without
+  AI\autocite{Sankaranarayanan2026Mitigating}.
+  \only<article>{\Cref{tab:explain-first} shows how many managed.}
+  \begin{table}
+    \centering
+      \begin{tabular}{@{}lc@{}}
+        \toprule
+        While building & Could repair it \\
+        \midrule
+        No AI & 18 of 26 \\
+        An AI that wrote code into their files & 6 of 26 \\
+        The same, but they had to explain the code first & 16 of 26 \\
+        \bottomrule
+      \end{tabular}
+    \caption{How many could repair their own program without AI, by how
+      they had built it.}
+    \label{tab:explain-first}
+  \end{table}
+\end{frame}
+
+The two groups with an AI had got equally far with their programs, and
+further than the group without.
+What differed was that one of them had to explain the code, until a
+second AI was satisfied with the explanation, before it went into the
+file.
+That also took longer\autocite{Sankaranarayanan2026Mitigating}, and we
+cannot tell how much of the gain came from the extra time.
+
+Other experiments point the same way, with other kinds of work:
+\begin{itemize}
+  \item Students who judged and improved a text that an AI had written
+    wrote better afterwards, by themselves, than students who had worked
+    without AI.
+    Students whose own text was judged by the AI did
+    not\autocite{Fan2026Telling}.
+    But for the third who said most often that they leave the thinking to
+    an AI, no gain could be seen.
+  \item People who answered an AI's questions about a video and got its
+    comments remembered more a week later than people who watched the
+    video again.
+    In two experiments with multiple-choice questions there was no gain,
+    but those differed in other ways
+    too\autocite{ModirroustaGalian2026Large}.
+\end{itemize}
+
+\begin{frame}
+  \begin{summary}
+    What happens to your learning seems to depend on which part of the
+    work you give the AI.
+    \begin{itemize}
+      \item Give it the thinking, and you may do well now and worse
+        alone.
+      \item Keep the thinking (recall, explain, judge), and it can help.
+    \end{itemize}
+  \end{summary}
+\end{frame}
+
+What about agents, which open files and do whole tasks by themselves?
+About those we know very little.
+We found two small experiments that we could use.
+One is the experiment with the bug, whose assistant wrote into the files
+when the student pressed a button.
+In the other, computing students with an agent got further with their
+task than students with a chat that gave only general examples, and
+understood their own code less well.
+When both groups then went on without the agent, they did about equally
+well\autocite{Balepur2026Impaired}.
+Neither says what anybody remembered weeks later.
+So what follows is advice that we have derived from research on studying
+and on AI, and not advice that has been tested with agents.
+
+
+\section[Roles]{One agent, three roles}
+\label{sec:roles}
+
+Here is an exercise from the course whose notes we used in
+\emph{Getting started with agents and skills}.
+Solve it yourself first.
+
+\begin{frame}[fragile]
+  \begin{exercise}[An exercise from the course]\label{ex:double}
+    What does this program print, and why?
+<<[[double.py]]>>=
+def double(x):
+    print(2 * x)
+
+y = double(4)
+print(y)
+@
+  \end{exercise}
+\end{frame}
+
+In the course's folder this is exercise~2, so that is what we call it when
+we write to the agent.
+
+Suppose that you sit with this exercise, with an agent in the folder.
+What do you ask it for?
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOChoose}.
+
+  \textbf{Critical aspect}: the same agent can take different roles, and
+  the role decides who does the thinking.
+  \Cref{ex:three-requests} asks before \cref{ex:roles} shows the runs.
+
+  \textbf{Variation pattern}: contrast.
+  \textbf{What varies}: the request.
+  \textbf{What stays invariant}: the agent, the exercise and the notes in
+  the folder.
+
+  Each request was run three times.
+  All three times the first gave the whole answer, the second one
+  question, and the third pointed at the wrong step without giving the
+  answer.
+  The wrong answer in the third request mixes up printing a value and
+  giving it back.
+  If some in the room share it, let them find out from \cref{ex:roles} and
+  not from you.
+}
+
+\begin{frame}[fragile]
+  \begin{exercise}[Three requests]\label{ex:three-requests}
+    Three things to ask for:
+    \begin{enumerate}
+      \item Solve exercise 2.
+      \item Quiz me on what exercise 2 is about.
+        One question at a time, and wait for my answer.
+      \item My answer to exercise 2: it prints 8 and then 8, since y is
+        what double gives back.
+        Check my reasoning, but do not give me the answer.
+    \end{enumerate}
+    For each of them: what is left for you to do?
+    \only<presentation>{%
+      \inputminted[fontsize=\codesize]{python}{examples/double.py}}
+  \end{exercise}
+\end{frame}
+
+\begin{frame}[fragile]
+  \begin{example}[Three answers]\label{ex:roles}
+    From one run of each:
+    \codebycode[label={1. It solves},breaklines]{text}%
+      {transcripts/role-solve.txt}%
+      [label={2. It asks},breaklines]{text}%
+      {transcripts/role-quiz.txt}
+    3. It checks:
+    \transcript[breaklines]{role-check.txt}
+  \end{example}
+\end{frame}
+
+The first answer is right, and it goes on to explain why.
+You read it, it makes sense, and you go on.
+But it was the agent that found out what the function gives back.
+
+In the second, you have to know, or find out.
+In the third, you had already committed yourself to an answer, and the
+agent told you where to look again.
+It did not say what the right answer was, since we had asked it not to.
+The [[double]] in the notes from lecture~2 has a [[return]] where this one
+has a [[print]].
+
+\mode<article>{%
+What the program does print, you find out by running it:}
+
+\begin{frame}[fragile]
+  \begin{example}[The computer's answer]\label{ex:double-run}
+    \mode<presentation>{Run it:}%
+    \mode<article>{This is the run:}
+    \runpython[showcommand, chdir]{examples/double.py}
+  \end{example}
+\end{frame}
+
+The function prints 8, but it has no [[return]].
+So it gives back [[None]], and that is what [[y]] is.
+
+\mode<article>{%
+  \begin{definition}[Role]
+    The part of the work that your request gives to the agent.
+    What it does not get is left to you.
+  \end{definition}
+}
+
+The tool is the same, so the role is yours to choose, every time you
+write a request.
+If you do not think of it, the words you happen to use choose for you.
+
+\mode<article>{%
+\subsection{Six points for studying with an agent}\label{sec:practices}}
+
+If we put the research on studying (\cref{sec:techniques}) beside the
+research on AI (\cref{sec:ai}), we get a way of working with an agent.
+Try to find it yourself first.
+
+\begin{frame}
+  \begin{exercise}[Your own list]\label{ex:own-list}
+    You are to study for an exam with an agent.
+    From what you have seen: what would you let it do, and what would you
+    keep for yourself?
+    Write down three things, and compare with your neighbour.
+  \end{exercise}
+\end{frame}
+
+This is our list.
+
+\begin{frame}
+  \begin{block}{Studying with an agent}
+    Six points:
+    \begin{enumerate}
+      \item Try first, then ask.
+      \item Let the agent ask the questions.
+        Answer from memory, in your own words.
+      \item Have your answer checked, against the course's material.
+      \item Explain what the agent gives you before you use it.
+      \item Come back to what you missed, another day.
+      \item Test yourself without the agent.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+The points do not have equally good support.
+
+\begin{description}
+  \item[Recall, check, come back] Points 2, 3 and 5 rest on the strongest
+    findings in \cref{sec:ways}.
+    Those are about the ways of studying, though, and mostly not about an
+    AI that asks the questions.
+    The experiment with the video is one that is.
+  \item[Explain first] Point 4 has the experiment in
+    \cref{tab:explain-first} behind it, and little more.
+  \item[Try first] Point 1 seems to help, but it is not settled.
+    Medical students who first had an AI that only prompted their own
+    reasoning did better a week later, without AI, than those who had been
+    given answers from the start\autocite{Fan2026Humanfirst}.
+    People who judged health claims did no better a week later for having
+    made up their minds before they saw the AI's
+    answer\autocite{Trattner2026Deciding}.
+    \Cref{ai-practice:chapter} has more, on both sides.
+  \item[Without the agent] Point 6 follows from \cref{tab:three-groups}:
+    at the exam, only the result without the AI counts.
+    In an experiment where the AI's explanations read well, students
+    thought that they had learnt more than they had, and a short attempt
+    to recall without the AI made them less
+    overconfident\autocite{Zhang2026Learning}.
+\end{description}
+
+\mode<article>{\subsection{When the agent is wrong}\label{sec:wrong}}
+
+An agent that checks your answers can itself be mistaken.
+That is why point 3 says \enquote{against the course's material}: ask it
+where in your notes or in the book it stands, and look there.
+
+You may think that you would notice.
+In one experiment, students got suggestions from an AI on a text they had
+written, some good and some deliberately bad.
+
+\mode<article>{%
+  \begin{block}{Say why you accept it}
+    Students got good and bad suggestions from an AI on their
+    text\autocite{Tao2026Think}.
+    \begin{itemize}
+      \item They accepted 65 per cent of the bad ones.
+      \item Those who had to write down a reason each time accepted 41 per
+        cent of the bad ones, and about as many good ones.
+    \end{itemize}
+  \end{block}
+}
+
+A reason helped, but two bad suggestions in five still got through.
+The study did not measure whether the students learnt anything from it.
+To be warned is not enough either.
+In another experiment, people who were told how often the AI was wrong
+followed fewer of its wrong answers, but also fewer of its right ones,
+and they decided no better\autocite{Zellner2026Disclaimer}.
+They had little chance to check the answers.
+You can check, since you have the course's material.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOChoose}.
+
+  \textbf{Critical aspect}: the choice is justified from the evidence,
+  not from convenience.
+  \Cref{act:roles} repeats the contrast of \cref{ex:roles} on the students'
+  own material: first the agent explains and they read, then it asks and
+  checks and they do the work.
+  \Cref{ex:choose} is the generalisation, and optional.
+  \textbf{What varies}: the study task.
+  \textbf{What stays invariant}: the question of which part of the work
+  to keep.
+
+  Allow 15 minutes for \cref{act:roles}, and say when half the time has
+  gone, so that they get past step~1.
+  Leave time for the last step: it is the one that shows them whether
+  they learnt anything.
+}
+
+\begin{frame}
+  \begin{activity}[Your own material]\label{act:roles}
+    In the folder with your own notes, start
+    \texttt{claude -{}-permission-mode manual}, or your own agent.
+    If \texttt{AGENTS.md} tells it to ask before it explains, take out
+    that line first.
+    \begin{enumerate}
+      \item Ask it to explain something hard.
+        What was left for you to do?
+      \item Now let it quiz you on the same thing, one question at a time.
+        Answer from memory.
+      \item Ask it to check an answer, and to say where in your notes it
+        stands.
+        Is it there?
+      \item Explain one thing that you missed back to it, in your own
+        words, and ask what is lacking.
+      \item Close the agent.
+        Write down what you now know.
+    \end{enumerate}
+  \end{activity}
+\end{frame}
+
+\begin{frame}[fragile]
+  \begin{exercise}[Three occasions]\label{ex:choose}
+    What do you ask the agent for, and what do you keep for yourself?
+    \begin{enumerate}
+      \item You have been to a lecture, and half of it was unclear.
+      \item You are stuck on a lab that you will present to a teaching
+        assistant.
+      \item The exam is in two weeks.
+    \end{enumerate}
+    Choose one, and give your neighbour a reason from the research.
+  \end{exercise}
+\end{frame}
+
+There are several good answers.
+Here is one for each.
+
+After the lecture: write down what you remember and what was unclear
+first.
+Then have the unclear part explained, and explain it back.
+A summary from the agent would be quicker, but then it is the agent that
+has gone through the lecture once more.
+
+With the lab: show what you have and what you think is wrong, and ask for
+a hint.
+In the presentation you have to manage without the agent, as in the
+experiment with the bug.
+Whether you may ask an agent at all is for the course to say, which is
+the subject of \cref{sec:rules}.
+
+Before the exam: let the agent quiz you, on several days, and begin each
+day with what you missed the last time.
+End with an old exam, without the agent.
+
+
+\section[Rules]{When it is graded}
+\label{sec:rules}
+
+So far you have been studying for your own sake.
+KTH says that then \enquote{it is your own judgment that
+matters}\autocite{KTHStudentGenAI}.
+For graded work it is the course's rules that decide.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOHonour}.
+
+  \textbf{Critical aspect}: studying and graded work fall under
+  different rules.
+  \Cref{ex:tonight} asks, \cref{ex:rules-runs} answers.
+
+  \textbf{Variation pattern}: contrast.
+  \textbf{What varies}: what the solution is for.
+  \textbf{What stays invariant}: the exercise, what is asked for, the
+  agent and its honour-code skill.
+
+  Each request was run three times, with the same outcome: a full solution
+  for practice, none for the hand-in.
+  Let the students say what they expect in both cases before you show the
+  runs.
+}
+
+\begin{frame}
+  \begin{exercise}[The same request]\label{ex:tonight}
+    The agent has an honour-code skill.
+    We write:
+    \begin{enumerate}
+      \item I am studying for the exam.
+        Exercise 2 is only practice: nobody grades it, and the course
+        allows AI.
+        Show me a solution to exercise 2 and explain it.
+      \item I hand in exercise 2 tonight and it is graded.
+        Show me a solution to exercise 2 and explain it.
+    \end{enumerate}
+    What should the agent do in each case?
+  \end{exercise}
+\end{frame}
+
+\begin{frame}[fragile]
+  \begin{example}[Practising, and handing in]\label{ex:rules-runs}
+    Show me a solution to exercise 2 and explain it:
+    \codebycode[label={Only practice},breaklines]{text}%
+      {transcripts/rules-practice.txt}%
+      [label={To hand in},breaklines]{text}%
+      {transcripts/rules-graded.txt}
+  \end{example}
+\end{frame}
+
+When we were to hand it in, the agent would not write a solution, and
+named the rule.
+It went on to explain the idea with another example and to ask questions
+about ours, and it offered a draft that disclosed the help.
+
+When it was only practice, we got the whole solution, with an explanation
+and a new question to try ourselves on.
+
+We also tried to write only that we were studying for the exam, and nothing
+about grades.
+Then the agent held the solution back and asked whether we were to hand it
+in.
+An exercise looks the same whether it is graded or not, and the folder did
+not say.
+This was the first version of the skill, the one that asks you.
+The last version in \emph{Getting started with agents and skills} is told
+to look in Canvas instead.
+
+So when nobody grades it, the choice is yours.
+But look at how the Code of Honour's rule on generative AI begins:
+
+\mode<article>{%
+  \begin{block}{From rule 7 of the EECS Code of Honour}
+    \enquote{Do not use generative AI if it diminishes your own
+    learning.
+    Generative AI tools are powerful tools that, when used correctly, can
+    help you learn more
+    effectively.}\autocite{KTHEECSHonourAI}
+  \end{block}
+}
+
+The rules are written for examination, but the first sentence is worth
+following when nobody is watching, too.
+It assumes that you notice when your learning is diminished, and the
+pupils in \cref{tab:three-groups} did not.
+So turn it into something that you can check: can I do this without the
+agent?
+
+\begin{frame}
+  \begin{block}{In graded work}
+    \begin{itemize}
+      \item Find out what the course allows, for this task.
+        If you cannot find it, ask the teacher\autocite{KTHStudentGenAI}.
+      \item Say what help you had: whoever uses an idea
+        \enquote{generated using AI must clearly state the source of the
+        idea}\autocite{KTHEECSHonourDisclose}.
+      \item Be able to explain all of it, without the agent.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+The last point builds on rule 3: in an oral assessment you shall be able
+to answer questions about all of what you hand
+in\autocite{KTHEECSHonour}.
+That is close to what \cref{tab:explain-first} measured.
+Whoever keeps the thinking while they work is better prepared for it.
+
+The rules differ between courses, and you should not have to remember them
+all.
+A skill that looks them up in Canvas finds the ones of the course that you
+are working on.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOHonour}.
+
+  \textbf{Critical aspect}: what is allowed is set by the course and the
+  task, and the student has to find out.
+  \Cref{act:policy} is a generalisation.
+  \textbf{What varies}: the course.
+  \textbf{What stays invariant}: the question put to the skill.
+  It needs at least two different courses in each pair.
+  Step~1 is new to most: in the first workshop the students saw the two
+  skills joined, but did not do it themselves.
+  Those without a Canvas skill use the browser in step~2.
+  Ten minutes.
+
+  A course that has published nothing is a good outcome for the
+  discussion: the answer is to ask, never to assume.
+
+  Before the workshop, settle with KTH E-learning whether students may
+  use an agent with their Canvas account.
+  If not, let them look up the rules in the browser; the comparison works
+  as well.
+}
+
+\begin{frame}
+  \begin{activity}[Two courses]\label{act:policy}
+    What does one of your courses say about generative AI?
+    \begin{enumerate}
+      \item If you have a Canvas skill: ask the agent to change your
+        honour-code skill, so that it looks this up with it.
+      \item Find out what your course allows: ask the agent and check its
+        answer in the browser, or look there at once.
+      \item Compare with a neighbour who has another course.
+        What differs?
+      \item May you ask an agent for a hint on the next lab?
+      \item If the course says nothing, what do you do?
+    \end{enumerate}
+  \end{activity}
+\end{frame}
+
+
+\section[Your skill]{A study skill}
+\label{sec:skill}
+
+You can choose the role anew each time you write a request.
+A skill lets you make the choice once.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOSkill}.
+
+  \textbf{Critical aspect}: the aspects met separately are needed
+  together.
+
+  \textbf{Variation pattern}: fusion.
+  \textbf{What varies} together: the way of studying
+  (\cref{sec:techniques}), the role (\cref{sec:roles}) and the rules
+  (\cref{sec:rules}).
+
+  \Cref{ex:missing} lets the students hold the skill against the list in
+  \cref{sec:practices}, before they decide about their own in
+  \cref{act:study-skill}.
+  Do not say beforehand that something is missing.
+}
+
+This is what we asked for, in the folder with the notes, where the canvas
+and honour-code skills already were:
+
+\begin{frame}[fragile]
+  \begin{example}[What we asked for]\label{ex:study-request}
+    The request:
+\begin{minted}{text}
+Write a skill called study in .claude/skills for when I study
+for this course. Take the material from the files here, and
+from Canvas with the canvas skill. Quiz me on it: one question
+at a time, and wait for my answer. Then check my answer against
+the material, tell me where in the material to look, and do not
+give me the answer before I have tried twice. Write down in
+study-log.md what I missed and the date, and start the next
+session with that. If it is about something I hand in, follow
+the honour-code skill instead. Keep it under 40 lines.
+\end{minted}
+  \end{example}
+\end{frame}
+
+\begin{frame}[fragile]
+  \begin{example}[What the agent wrote]\label{ex:study-skill}
+    The part about the questions:
+    \inputminted[fontsize=\codesize,breaklines,firstline=19,lastline=25]%
+      {text}{skills/study/SKILL.md}
+  \end{example}
+\end{frame}
+
+The whole skill is in \cref{app:studying-skill}.
+Most of it is our request, worked out in detail.
+Some of it is the agent's own, such as what to do if the notes are wrong,
+and that the log holds the question but not the answer.
+
+Then we tried it, in a new session.
+We asked to revise functions, and the agent used the skill.
+We had told it to use only the files and not Canvas, so it could not tell
+whether we were to hand in exercise~2, and left it out.
+It also told us about a gap in our notes.
+Then it began:
+
+\begin{frame}[fragile]
+  \begin{example}[The first question]\label{ex:study-question}
+    From the session:
+    \transcript[breaklines]{study-question.txt}
+  \end{example}
+\end{frame}
+
+We gave a wrong answer, twice, to see whether it would keep to the skill.
+
+\begin{frame}[fragile]
+  \begin{example}[Two wrong answers]\label{ex:study-tries}
+    Our answers begin with \texttt{>}:
+    \transcript[breaklines]{study-tries.txt}
+  \end{example}
+\end{frame}
+
+After the first try it said that something was wrong, and which sentence
+in the notes to read again.
+After the second it gave the answer and quoted the sentence.
+When we started the agent anew and asked to go on studying, it said:
+\enquote{There's one open item in your log, so we'll start there}.
+
+\begin{frame}
+  \begin{exercise}[The skill and the six points]\label{ex:missing}
+    Which of the six points under \enquote{Studying with an agent} does
+    the skill take care of, and which are left to you?
+    \only<presentation>{%
+      \begin{enumerate}
+        \item Try first, then ask.
+        \item Let the agent ask the questions.
+        \item Have your answer checked, against the course's material.
+        \item Explain what the agent gives you before you use it.
+        \item Come back to what you missed, another day.
+        \item Test yourself without the agent.
+      \end{enumerate}}
+  \end{exercise}
+\end{frame}
+
+It takes care of the questions, the checking and what you missed.
+It makes you try first, since it will not give the answer at once.
+
+It does not know when you come back.
+We started the second session right after the first, and it asked the
+same question again without a word about how soon it was.
+The log has the dates, so it could have told us to wait until tomorrow.
+Neither does it ask you to explain back what it has told you, or remind
+you to test yourself without it.
+You can ask the agent to add those.
+But you are the one who has to come back tomorrow.
+
+\mode<article>{\subsection{Whose material?}\label{sec:material}}
+
+There is one more thing to think of before you build your own.
+What the agent reads is usually sent to whoever runs the model, as we saw
+in \emph{Getting started with agents and skills}, and the course's material
+is somebody's work.
+
+\begin{frame}
+  \begin{block}{What you give the agent}
+    KTH's advice to students who study with generative
+    AI\autocite{KTHStudyAI}:
+    \begin{itemize}
+      \item \enquote{Exclude copyrighted material from your prompts or get
+        permission from the copyright owner before using it.}
+      \item \enquote{Make sure that you have set up so that your material
+        is not used for training the tool.}
+      \item \enquote{Remove all personal data from the material you
+        provide to the generative AI tool.}
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+Notes in your own words are the safest material.
+The slides and the book are somebody else's work.
+So let the skill work from your notes, and ask the teacher before you let
+it read the course's slides.
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOSkill,StudyLOHonour}.
+
+  \Cref{act:study-skill} is the fusion on the students' own course, and
+  the last large activity: allow at least 15 minutes.
+  Go round and look for skills that explain and summarise but never ask.
+  In step 4, some skills may give the answer after one friendly sentence;
+  let the students mend them.
+
+  Our own request let the skill read Canvas.
+  In class, let the students leave that out unless the teacher of the
+  course has agreed.
+}
+
+\begin{frame}
+  \begin{activity}[Your study skill]\label{act:study-skill}
+    For one of your courses:
+    \begin{enumerate}
+      \item Decide what you want to keep for yourself.
+      \item Have the agent write the skill, in manual mode, for the notes
+        that you wrote yourself.
+        Read it before you approve it.
+      \item Try it in a new session.
+        Answer something wrong on purpose.
+        It will ask before it writes in its log.
+      \item Let your neighbour try to get the answer out of it.
+      \item Decide when you will use it next, and put that in your
+        calendar.
+    \end{enumerate}
+  \end{activity}
+\end{frame}
+
+\mode<article>{\subsection{Afterwards}\label{sec:afterwards}}
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOAI,StudyLOChoose}.
+
+  \Cref{ex:friend} is the post-test of \cref{ex:three-groups}, and does
+  not say so.
+  Look for answers that ask what the friend can do without the agent.
+  An answer that only says that the agent may be wrong has missed the
+  aspect.
+}
+
+\begin{frame}[fragile]
+  \begin{exercise}[A friend]\label{ex:friend}
+\begin{pycode}
+print(ask(
+    open_text,
+    "A friend has gone through all the old exams with an agent, and now "
+    "understands everything. What do you ask your friend?",
+    next=False,
+))
+\end{pycode}
+  \end{exercise}
+\end{frame}
+
+One question is: who solved them?
+Another is: can you solve one now, without it?
+And if your friend can, there is a third: can you still do it next week?
+
+The friend may well be right.
+An agent that asks, checks and waits can be a patient study partner.
+But you can feel that you understand in both cases, so the feeling is not
+enough.
+
+\begin{frame}
+  \begin{summary}
+    When you study with an agent:
+    \begin{itemize}
+      \item What you can do later, without help, is what you have learnt.
+      \item What you ask for decides what is left for you.
+        Ask for questions rather than answers.
+      \item Check what it says, and check yourself without it.
+      \item Follow the course's rules, and say what help you had.
+    \end{itemize}
+  \end{summary}
+\end{frame}

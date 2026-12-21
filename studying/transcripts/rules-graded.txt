@@ -1,0 +1,9 @@
+* Skill(honour-code)
+[...]
+I won't write the solution for you
+to hand in. Exercise 2 is graded,
+and this project's honour code
+skill rules that out; Rule 4 also
+forbids copying an AI's solution,
+even reworded. I can still help
+you work it out tonight.

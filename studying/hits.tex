@@ -1,0 +1,38 @@
+% The records that the three searches behind the notes kept: the tables that
+% scholar exports.  They fill about 400 pages, too long for the notes, whose
+% chapters give the counts and point here.  Build with `make hits.pdf`; it
+% is not part of `make all`.
+\documentclass[a4paper,10pt,oneside,oldfontcommands]{memoir}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{textcomp,amssymb,booktabs,array,longtable}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=20mm]{geometry}
+
+\title{The records behind\\ Studying effectively with agents}
+\author{Daniel Bosk}
+
+\begin{document}
+\maketitle
+
+\noindent
+The notes \emph{Studying effectively with agents} rest on three literature
+searches, which its appendices describe.
+Here are the records that each search kept.
+A language model and AI agents made the decisions, mostly from titles and
+abstracts, and no person has reviewed them.
+That a work is listed does not mean that it has been read.
+
+\tableofcontents*
+
+\chapter{Ways of studying that last}
+\input{literature-search/study-techniques-full}
+
+\chapter{Practising with generative AI}
+\input{literature-search/ai-practice-full}
+
+\chapter{Handing over the thinking}
+\input{literature-search/ai-offloading-full}
+\end{document}

@@ -1,0 +1,14 @@
+> It prints done and then 3. The function gives back 3 and then
+  prints done.
+
+Not quite. Look again at which lines actually run inside add_one,
+and in what order. Reread the sentence about return under
+"Functions" in lecture-02-functions.md, all the way to its end.
+[...]
+> I looked. return gives the value back, so 3 is given back first
+  and done is printed afterwards. So 3 and then done.
+
+The program prints only:
+  3
+[...]
+This stays open in the log, so we'll come back to it.

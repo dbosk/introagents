@@ -1,0 +1,162 @@
+% The appendices for the students: how the notes' claims were checked,
+% the three literature searches behind them, and how the recordings were
+% made (recordings.tex).
+%
+% The three search chapters live in literature-search/.  Their tables of
+% hits (<slug>-full.tex) fill about 400 pages, so they are a document of
+% their own, hits.tex.  The chapters' titles are whole questions, so
+% each \chapter has a short form of the question for the table of contents
+% and the running head: a head of two lines makes every page 12pt too tall.
+
+% A source named inside a float, by author and year.  \autocite there
+% would lose the float, and \parencite prints the whole reference in this
+% verbose style.  The bibliography has the reference.
+\providecommand{\floatcite}[1]{(\citeauthor{#1}, \citeyear{#1})}
+
+\chapter{Checking a claim}
+\label{app:studying-checking}
+\chapterprecis{The author has not yet reviewed the results in this
+  appendix in full.}
+
+These notes tell you to check what an agent writes.
+Much of their own text was drafted with an agent, and the searches behind
+it were made by agents.
+So here is how its claims were checked, in steps that you can use on a
+claim of your own.
+
+\section{What kind of claim is it?}
+\label{sec:studying-kinds}
+
+What settles a claim depends on what it is about.
+\begin{description}
+  \item[What a program does] is settled by running it.
+    The output in \cref{ex:double-run} is produced when these notes are
+    built, by the program in \cref{ex:double}.
+    The conversations with the agent are excerpts of recorded runs, and
+    \cref{app:studying-recordings} says what they do not show.
+  \item[What a source says] is settled by opening the source.
+    The rules in \cref{sec:rules} were read on KTH's own pages, and the
+    quoted words were looked up there.
+  \item[What is true in general] takes more.
+    That testing yourself works better than reading again, or that an AI
+    can make you do worse at an exam, cannot be settled by one run, nor by
+    one source that agrees.
+\end{description}
+The rest of this chapter is about the third kind.
+Three such questions carry these notes, and each has a chapter of its
+own:
+\begin{itemize}
+  \item which ways of studying work, in \cref{sec:techniques}, is
+    answered in \cref{study-techniques:chapter};
+  \item what practising with AI does to learning, in \cref{sec:ai}, is
+    answered in \cref{ai-practice:chapter};
+  \item why it can go wrong, and what helps, in
+    \cref{sec:ai,sec:roles}, is answered in
+    \cref{ai-offloading:chapter}.
+\end{itemize}
+
+\section{Turn the claim into a question}
+\label{sec:studying-question}
+
+\enquote{AI harms learning} cannot be checked as it stands.
+Which use of AI, compared with what, and learning measured when?
+The question in \cref{ai-practice:chapter} therefore says that the result
+is measured \emph{without} the AI.
+That matters, since the pupils in \cref{tab:three-groups} did better with
+the AI and worse without it.
+Before you search, say what you would have to find to give the claim up.
+
+\section{Search so that you can be wrong}
+\label{sec:studying-search}
+
+Whoever searches for studies that show harm finds studies that show harm.
+So each question was searched in both directions, with the same words for
+the subject: once for studies that support the claim, and once for
+studies that contradict or limit it.
+This changed what the notes say.
+\begin{itemize}
+  \item Testing yourself is clearly ahead of reading again.
+    The search for limits found that it is hardly ahead of other active
+    ways of studying\autocite{Yang2021Testing,Goncalves2025Retrieval}, so
+    \cref{sec:ways} says so.
+  \item The study with the largest loss is easy to
+    find\autocite{Bastani2025Generative}.
+    So are studies in which students with AI did better on a test without
+    it\autocite{Contractor2026Experimental,Li2026InstructorDesigned}, and
+    \cref{sec:both} gives both.
+\end{itemize}
+The search words name the subject and not the authors one already knows.
+Each search was also held against a few studies known beforehand.
+Some of them did not come back, which showed that words were missing, and
+more were added.
+
+\section{Open the source}
+\label{sec:studying-open}
+
+A hit is not evidence, and neither is an abstract that seems to agree.
+For every source cited in \cref{study-techniques:chapter,%
+ai-practice:chapter,ai-offloading:chapter} the paper was opened, or
+else the text says that only the abstract could be read.
+A few examples show what can be missed.
+\begin{description}
+  \item[When was it measured?] The abstract of the study with the school
+    classes says that pupils did worse \enquote{when access is
+    subsequently taken away}\autocite{Bastani2025Generative}.
+    That can be read as weeks later.
+    The paper itself says that the exam was the last part of the same
+    90-minute session.
+  \item[Which version?] One study was first described with 1,200
+    participants, and with 1,818 when it was
+    published\autocite{Kumar2025Math}.
+    We quote the published one.
+  \item[Is it one study or two?] Two papers on a course in mathematical
+    proof, with 148 and 153 students, describe the same experiment as far
+    as we can tell\autocite{Chen2025Generative,Chen2026Supporting}.
+    They count as one.
+  \item[Does it still stand?] A much cited summary of studies on ChatGPT
+    and learning reported large gains.
+    When others analysed the same studies again, the gains shrank by a
+    factor of two to three\autocite{Bartos2025Adjusting}, and the summary
+    has since been retracted.
+    We do not use it.
+\end{description}
+
+\section{Say no more than the evidence does}
+\label{sec:studying-strength}
+
+A study in which students choose for themselves how to use the AI can show
+that two things go together, but not that one causes the other.
+So \cref{sec:both} says that the students had chosen their way of working
+themselves, before it turns to experiments with random assignment.
+Many of the studies on AI are from 2026 and have not been reviewed by
+other researchers, and most tested what students could do straight
+afterwards.
+Hardly any is about agents.
+That is why \cref{sec:practices} calls its six points advice that we have
+derived, and not advice that has been tested.
+
+\section{Who did the checking}
+\label{sec:studying-who}
+
+The searches gave far more hits than anyone could read.
+AI agents and a language model sorted a first part of them, and the agents
+opened the sources that are cited and copied the passage that each one is
+cited for.
+Each chapter says how many hits were read and how many were not.
+No person has yet gone through that work, so you have the same reason to
+check it as with any other answer from an agent.
+Pick a claim that matters to you, open its source, and see whether it says
+what we say that it does.
+
+
+% ---------------------------------------------------------------------
+% One chapter per question, each written by its search.
+\input{literature-search/study-techniques-chapter}
+
+\input{literature-search/ai-practice-chapter}
+
+\input{literature-search/ai-offloading-chapter}
+
+
+% ---------------------------------------------------------------------
+\input{recordings.tex}
