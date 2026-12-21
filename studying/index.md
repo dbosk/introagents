@@ -31,6 +31,7 @@ made, and say how the examples were recorded.
 1. Do the first workshop, or have an agent that runs in a folder of your
    own notes, and an honour-code skill.
    The Canvas skill is useful, but not needed.
+   The running exercise is a short Python program with a function.
 2. Bring notes that you wrote yourself, from a course that you are taking
    now. Leave out other people's material and personal data.
 
