@@ -62,7 +62,8 @@ decks:
 	$(foreach d,${DECK_DIRS},${MAKE} -C ${d} contents.tex examples &&) true
 
 DECK_SRC=	$(foreach d,${DECK_DIRS},$(wildcard ${d}/abstract.tex \
-		  ${d}/design.tex ${d}/search-appendices.tex ${d}/preamble.tex \
+		  ${d}/design.tex ${d}/search-appendices.tex ${d}/recordings.tex \
+		  ${d}/preamble.tex \
 		  ${d}/*.bib ${d}/literature-search/*.bib \
 		  ${d}/literature-search/*.tex ${d}/figs/* \
 		  ${d}/transcripts/*.txt ${d}/skills/*.md ${d}/skills/*/SKILL.md))

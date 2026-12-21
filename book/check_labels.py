@@ -33,7 +33,8 @@ SIDECAPTION = re.compile(r"\\begin\{sidecaption\}\s*(?:\[[^\]]*\])?\s*\{")
 # The deck's sources as the book reads them: the woven contents.tex carries
 # the deck's own labels and noweb's, and so does security/'s support bot.
 SOURCES = ["abstract.tex", "contents.tex", "design.tex",
-           "search-appendices.tex", "literature-search/*.tex", "figs/*.tex",
+           "search-appendices.tex", "recordings.tex",
+           "literature-search/*.tex", "figs/*.tex",
            "chatbot/chatbot.tex"]
 
 
