@@ -35,11 +35,13 @@ that the agent wrote.
    [VSCodium](https://vscodium.com/).
 3. Make a folder with some notes that you wrote yourself in a course, as
    text files or PDF files. Leave out other people's material and
-   personal data.
+   personal data. Put it somewhere easy to find, such as `my-course` in
+   your `Documents` folder: you will go there in the terminal.
 4. If you want to try the part on Canvas yourself: install
-   [`canvaslms`](https://github.com/dbosk/canvaslms), which needs
-   Python 3.10 or later. Wait with giving it access to your Canvas
-   account until we have talked about it in the workshop.
+   [`canvaslms`](https://github.com/dbosk/canvaslms) with
+   [pipx](https://pipx.pypa.io/); it needs Python 3.10 or later.
+   Wait with giving it access to your Canvas account until we have talked
+   about it in the workshop.
 
 KTH advises great caution with AI agents. Read
 [KTH's recommendations](https://intra.kth.se/en/utbildning/e-larande/e-larande-nyheter/ai-agenter-tank-pa-riskerna-och-folj-kth-s-rekommendationer-1.1464834)

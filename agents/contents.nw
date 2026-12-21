@@ -227,6 +227,13 @@ reviews actions instead of you}\autocite{ClaudeCodeModes}.
 We want to be the ones who decide, at least until we know what the agent
 does.
 
+The choice lasts for one session.
+When we later say \enquote{start a new session}, leave the agent with
+[[/exit]] and start it with the same line again, [[--permission-mode
+manual]] included.
+If you want manual mode every time, Claude Code's documentation shows
+the setting for it\autocite{ClaudeCodeModes}.
+
 \ltnote{%
   Relevant learning objectives: \cref{AgentLOTerminal}.
 
@@ -322,8 +329,8 @@ outputs} and more\autocite{ClaudeCodeWorks}.
   The rules in \cref{sec:leaves} are how the workshop lives with the
   advice; it does not argue against it, and does not say that the rules
   are enough.
-  Ask KTH E-learning before the workshop, not after: the page does not
-  say which uses break the terms.
+  Ask KTH E-learning before the workshop, not after: the page names the
+  terms that matter, but not which uses of an agent break them.
 }
 
 KTH advises caution, and you should know that before you go on.
@@ -342,8 +349,14 @@ The page also says this:
   \item In Canvas, \enquote{AI agents are prohibited for
     administrators}\autocite{KTHAgents2026}.
 \end{itemize}
-The page does not say which uses break the terms.
-If you are unsure about yours, ask before you do it.
+It points to two of the terms: that an account \enquote{may only be used
+by authorized account holders}, and that material may be copied and
+distributed only where \enquote{it is clearly stated that materials may be
+disseminated}\autocite{KTHAgents2026}.
+The first matters when an agent uses your account, the second when it
+reads what others have written.
+The page does not go through which uses of an agent break them, so if you
+are unsure about yours, ask before you do it.
 
 The reason for the caution is the one we have just seen, that the tool
 \enquote{gets the same access to the systems as
@@ -536,7 +549,8 @@ before you explain anything from my notes.
   \end{activity}
 \end{frame}
 
-The test is to leave the agent, with [[/exit]], and start it again.
+The test is to start a new session: leave the agent, and start it again
+in manual mode.
 In the old session it had the request in its conversation; in the new
 one it has only the file.
 
@@ -621,19 +635,20 @@ folder, and the agent reads the folder.
 \begin{frame}
   \begin{table}
     \centering\footnotesize
-      \begin{tabular}{@{}R{0.24\linewidth}R{0.34\linewidth}%
-                      R{0.28\linewidth}@{}}
+      \begin{tabular}{@{}R{0.18\linewidth}R{0.46\linewidth}%
+                      R{0.25\linewidth}@{}}
         \toprule
         Where & How to start & Good for \\
         \midrule
         A terminal
-          & \texttt{claude}
+          & \texttt{claude -{}-permission-mode manual}
           & any folder \\
         The editor's terminal
-          & \texttt{Ctrl-\textasciigrave}, then \texttt{claude}
+          & menu Terminal, New Terminal; then the same line
           & the same, beside your files \\
         The editor's panel
-          & install the extension, open the panel
+          & install the extension, open the panel, set the mode to
+            Manual
           & seeing changes in the editor \\
         \bottomrule
       \end{tabular}
@@ -662,8 +677,8 @@ well\autocite{OpenCodeIDE}.
   \begin{activity}[Move to the editor]\label{act:editor}
     Open your folder in VS Code or VSCodium.
     \begin{enumerate}
-      \item Start the agent in the editor's terminal and ask about a
-        lecture.
+      \item Start the agent in the editor's terminal, in manual mode, and
+        ask about a lecture.
       \item If you want the panel, install the extension, set the mode to
         manual and ask there.
       \item Did your instruction come along?
@@ -874,12 +889,13 @@ course.
   \textbf{What stays invariant}: the skill's name and body, the folder
   and the model.
 
-  Expect most to guess that version A is hardly ever used.
+  Look for guesses that version A is hardly ever used.
   It was used nine times out of ten, so do not oversell the count: the
   difference that shows is the first step, none against ten.
   The skill lay outside the folder.
-  When it lay inside, the agent read its file on the way whatever the
-  description said, and there was no difference to see.
+  When it lay inside, the first step differed in the same way, none of
+  five against five of five, but with version A the agent then found the
+  skill's file while it looked through the folder.
 
   The second request is in the table because a test needs it: a skill
   that is always used would pass the first.
@@ -900,7 +916,7 @@ B   description: Use when I am about to hand in an
     Anything left to do?
 2   What is a while loop?
 \end{minted}
-    How often is each version used?
+    How often is each version used, and what does the agent do first?
   \end{exercise}
 \end{frame}
 
@@ -927,8 +943,8 @@ B   description: Use when I am about to hand in an
   \end{table}
 \end{frame}
 
-Both versions were used nearly every time, and neither when we asked
-about loops.
+\Cref{tab:descriptions} shows that both versions were used nearly every
+time, and neither when we asked about loops.
 Nine and ten are too close to say that one is used more often, and
 another model may do better or worse.
 What differs is how the agent got there.
@@ -941,15 +957,16 @@ B says when it is wanted, in words close to those we use at that moment.
 Claude Code's documentation asks for both: \enquote{\textins*{w}hat the
 skill does and when to use it}\autocite{ClaudeCodeSkills}.
 
-The tenth run with version A never used the skill.
+One of the ten runs with version A never used the skill.
 It answered that there were no lab instructions in the folder, and
 mentioned at the end that there was a skill \enquote{that writes a
 paragraph about help, if the course asks for one}.
-That is what A says, and it left the decision to us.
+But A does not say when it applies, so the agent supplied a condition of
+its own, and left the decision to us.
 
 This is also why one try proves little.
 Had we tried version A once, we would most likely have seen it work, and
-might have met the tenth run on the evening when it mattered.
+might have met the other outcome on the evening when it mattered.
 
 We keep version B.
 
@@ -1059,12 +1076,15 @@ The agent can write that skill, if we give it the rules.
   \textbf{What stays invariant}: the rules, and the demand for a skill
   that quotes them.
 
-  The two runs were not made in exactly the same way: the first ran
-  without a person to approve its actions, the second in an ordinary
-  session.
-  The text says so, since it is half of the reason for the outcome.
-  What the pair shows is what each agent could say about its own quotes,
-  not how often fetching goes wrong.
+  The two runs differ in more than that: the first ran without a person
+  to approve its actions, the second in an interactive session, and the
+  first request also asked for links and set no limit on the length.
+  So do not present the pair as proof that files work and the web does
+  not.
+  A third run had the files and nobody at the keyboard, and it quoted
+  only part of each rule; the text tells it, since it carries the point:
+  files make exact quotes possible, and only a comparison shows whether
+  you got them.
 }
 
 \begin{frame}[fragile]
@@ -1106,8 +1126,16 @@ out.
 In the second it had the text at hand, copied it, and compared its copy
 with the files.
 
-That is still the agent's word.
-We made the comparison ourselves as well, with a short program that
+Files are not enough by themselves.
+We had made the same request with the same files once before, that time
+with nobody there to approve anything.
+The agent then quoted only the opening statements of the rules, and
+reported: \enquote{I copied the quotes from the page text, but my
+automated word-for-word check didn't run.}
+
+And even a report that everything matches is the agent's word.
+For the skill we kept, we made the comparison ourselves as well, with a
+short program that
 looks for each quoted rule in the page as we had saved it, and all seven
 were there.
 You can do the same by eye: open the page, and read one rule beside the
@@ -1254,9 +1282,8 @@ A token made by hand is meant for one's own testing: to ask \enquote{any
 other user to manually generate a token and enter it into your
 application is a violation of Canvas' API
 Policy}\autocite{CanvasTokens}.
-So make a token only for a program that you have chosen to run yourself,
-only if your university allows it, and never because an application asks
-you for one.
+So make a token only for a program that you have chosen yourself and run
+on your own computer, and only if your university allows it.
 
 Then we asked for the skill.
 The source this time is the program's own description of itself.
@@ -1449,8 +1476,8 @@ Only after that came \enquote{I can't yet tell whether the course allows
 more than that}.
 The same question and the same skills gave another first word.
 
-That is also what KTH tells you to do: if the information is missing or
-unclear, \enquote{ask your teacher or the course
+To ask is also what KTH tells you to do, if the information is missing or
+unclear: \enquote{ask your teacher or the course
 responsible}\autocite{KTHStudentGenAI}.
 
 \begin{frame}
@@ -1518,8 +1545,9 @@ We have now built three skills in the same way.
   \end{activity}
 \end{frame}
 
-A model answer for the lab report could start from the course's own
-template and instructions, saved in the folder.
+A model answer for the lab report could start from a template of your
+own, or from the course's template if you may use it like that, saved in
+the folder.
 The description would name the moment: \enquote{Use when I write or
 revise a lab report}.
 Tests would be a request to start a report, which should use the skill,

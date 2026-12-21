@@ -40,9 +40,10 @@ What these notes advise rests on what is shown here.
 That a description should say \emph{when} follows Claude Code's own
 documentation, and \cref{tab:descriptions} is a small test of it with one
 model.
-That you should give the agent the source as a file rests on the two
-runs in \cref{ex:source-runs}: they show that it can matter, not how
-often it does.
+That you should give the agent the source as a file rests on the runs
+told in \cref{sec:honour}, one from the web and two from files.
+With files one run quoted the rules in full and one did not, so files
+made exact quotes possible but did not ensure them.
 
 
 \chapter{How the recordings were made}
@@ -79,10 +80,12 @@ The recordings were made on 21 December 2026.
       & ten of each for the first request, five for the second \\
     \Cref{ex:source-runs}
       & Claude Code, writing the honour-code skill
-      & one from the web, one from files \\
+      & one from the web; two from files, of which one is shown and the
+        text tells the other \\
     \Cref{ex:canvas-skill}
       & Claude Code, writing the Canvas skill
-      & one \\
+      & two; the first was not allowed to write the file and is not
+        shown \\
     \Cref{ex:policy-runs}
       & Claude Code with both skills, on two courses
       & two of each, one shown; the text says how the other run on
@@ -109,17 +112,32 @@ own, so that only what was in the folder could matter.
 
 \section{Modes and approvals}
 \label{sec:agents-modes}
-Three kinds of recording were made in a terminal, by hand: the first
-start and the two modes (\cref{ex:trust,ex:modes-runs}), the skill
-written from files (\cref{ex:source-runs}, right) and the Canvas skill.
-In \cref{ex:modes-runs} the mode was chosen when the agent was started,
-and commands that only read had been approved in advance.
+In the interactive sessions and in the runs of \cref{ex:policy-runs},
+some commands that only read had been approved in advance, so that the
+agent would not stop at each of them: for files in the folder, for the
+help texts of \texttt{canvaslms}, and for its commands that list and
+view.
+In the test of the two descriptions, and in the other runs that only ask
+a question about the folder, nothing had been approved in advance.
 
-The others were made without a person at the keyboard, by giving the
+Three kinds of recording were made in an interactive session in a
+terminal, in manual mode or, for one half of \cref{ex:modes-runs}, in
+plan mode: the first start and the two modes
+(\cref{ex:trust,ex:modes-runs}), the skill written from files
+(\cref{ex:source-runs}, right) and the Canvas skill together with the
+change to the honour-code skill.
+The agent that helped to prepare this workshop typed the requests and
+gave the approvals there.
+
+The others were made without anybody at the keyboard, by giving the
 agent one question on the command line.
-Such a run starts in manual mode, but nobody can answer: an action that
-needs an approval is refused, and the agent goes on without it.
-That happened in the runs of \cref{ex:policy-runs}, and in
+Then nobody can answer, so an action that needs an approval is refused,
+and the agent goes on without it.
+These runs were in manual mode, with one exception: the runs in which
+the agent wrote a skill by itself (\cref{ex:source-runs}, left, and the
+two that are told but not shown) were allowed to edit files in the
+folder without asking, and the one from the web to fetch pages.
+Actions were refused in the runs of \cref{ex:policy-runs}, and in
 \cref{ex:source-runs}, left.
 
 \section{The test of the two descriptions}
@@ -134,9 +152,14 @@ those runs it also asked about the help received.
 
 The test was first made with the skill in the folder, five runs of each
 description.
-There the agent came across the skill's file when it looked through the
-folder, and asked about the help received in all ten runs.
-Those runs could not tell the descriptions apart, and are not counted.
+With version B the agent went straight to the skill in all five, as in
+the table.
+With version A it did so in none: it looked through the folder and came
+across the skill's file there.
+It asked about the help received in all ten runs, so they could not show
+whether version A is found when the file does not lie in the way.
+That is why the test was made again, and the first ten runs are not
+counted in the table.
 \Cref{ex:skill-runs} shows one of them.
 Before that, some other descriptions were tried, also in the folder, and
 are not counted either.
@@ -149,9 +172,13 @@ the symbol in front of a menu's marked choice is written as
 \texttt{>}, and a cut is marked with \texttt{[...]}.
 The line under a menu that says which keys to press is left out.
 In \cref{ex:policy-runs} the name of the course is replaced by
-\texttt{[course A]} and \texttt{[course B]}.
+\texttt{[course A]} and \texttt{[course B]}, and in the Canvas skill in
+\cref{app:skills} a real course code, which the agent gave as an example,
+is replaced by \texttt{AB1234}.
 Each stretch of text between two such marks was looked up in the
 recording.
+The first line in \cref{ex:two-files-runs,ex:editor-run}, after the sign
+\texttt{>}, is the question we gave, which the recordings do not hold.
 
 \section{What the recordings do not show}
 \label{sec:agents-limits}
@@ -165,7 +192,8 @@ uses.
 
 The courses in \cref{ex:policy-runs} were read with a teacher's account,
 which sees unpublished pages that a student does not.
-Both answers rest on published pages.
+The page on course B is published; for course A the recording does not
+say.
 The room of course B was for a round that had not started.
 In those runs some of the agent's lookups were stopped, since nobody was
 there to approve them, so it had not seen everything in the course when
