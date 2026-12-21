@@ -1,0 +1,7 @@
+> What is lecture 2 about?
+[...]
+* Read(lecture-02-functions.md)
+Here's my question about lecture 2, which covers functions:
+
+If a function has no `return` statement, what does a call to it
+give back to the caller?

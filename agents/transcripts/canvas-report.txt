@@ -1,0 +1,2 @@
+The read-only rule is an instruction Claude follows, not a
+technical block: your Canvas token can still write.

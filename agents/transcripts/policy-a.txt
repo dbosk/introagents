@@ -1,0 +1,11 @@
+* Skill(honour-code)
+* Skill(canvas)
+[...]
+* Bash(canvaslms pages view -c
+  '[course A]' -p 'Limited use of
+  generative AI tools allowed')
+[...]
+Yes, but only to help you when
+you're stuck [...]
+The first and second points pull
+against each other. [...]

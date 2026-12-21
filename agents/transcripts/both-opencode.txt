@@ -1,0 +1,6 @@
+> What is lecture 2 about?
+[...]
+Lecture 2 is about defining
+functions with names, parameters,
+and a body, and using `return` to
+send a value back to the caller.

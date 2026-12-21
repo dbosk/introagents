@@ -1,0 +1,8 @@
+- Only headings are quoted. You
+  get the seven rule headings and
+  one sentence from Rule 7. [...]
+  The fetch tool wouldn't return
+  long quotes, and downloading the
+  pages with `curl` needed an
+  approval I didn't get.
+[...]

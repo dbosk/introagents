@@ -1,0 +1,6 @@
+> What is lecture 2 about?
+[...]
+* Bash(cat CLAUDE.md AGENTS.md)
+In lecture 2, what two things does
+`return` do in a function like
+`double(x)`?
