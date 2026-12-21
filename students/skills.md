@@ -132,6 +132,13 @@ For example, deployment or commit skills are often better as manual-only
 commands, while explanation or review skills often benefit from automatic
 invocation.
 
+You do not have to write the file by hand. You can ask the agent to write the
+skill, read what it wrote before you approve it, and then try it in a new
+session. The workshop
+[Getting started with agents and skills](../agents/) does this with a skill for
+the EECS Code of Honour and one for Canvas, and
+[Studying effectively with agents](../studying/) with one that quizzes you.
+
 ## Be careful with third-party skills
 
 Public skill directories can be useful, but read skills before you install

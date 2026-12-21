@@ -72,6 +72,10 @@ We'll write skills for:
 2. getting info out of Canvas,
 3. studying effectively for the coming exam period.
 
+This part has since grown into two workshops with slides and notes:
+[Getting started with agents and skills](../agents/) and
+[Studying effectively with agents](../studying/).
+
 ## 3. Trying our new skills
 
 We'll try the skills as we develop them. We'll also refine them as we go. 
