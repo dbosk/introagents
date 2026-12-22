@@ -153,3 +153,30 @@ whether a way of studying works: a review showing that concept maps help is
 - Trial on 100 reviews: 22 read against their abstracts by the
   orchestrating agent, no error found. The number of studies, the effect and
   the quote are checked by script against the abstract.
+- Run: 17 batches, 1,924 rows, 10.84 US dollars at list price, all by
+  Sonnet 5.6. Every review was answered. The check listed 12 rows: 11 numbers
+  of studies that are a sum or a number in words (kept), and one quote with
+  words left out (corrected).
+- Read against the abstracts after the run: 24 random rows (no wrong
+  direction), and part of the 51 rows with "worse" or a fading effect. "Worse"
+  mostly means worse than another active way, not harmful.
+- 151 of the 1,622 have no finding on learning in the abstract. The other
+  **1,471 reviews** gave the 1,924 findings, `review-findings.tsv`.
+
+What the abstracts can and cannot show:
+
+- 1,649 of 1,924 findings (86 per cent) say "better", 124 mixed, 72 no
+  difference, 35 worse, 44 nothing.
+- 1,421 (74 per cent) do not say what the way was compared with. 179 compare
+  with usual teaching, 113 with a version of itself, 75 with another active
+  way, 72 with passive study, 64 with nothing.
+- The harder the comparison, the fewer gains: better in 57 of 64 against
+  nothing, 63 of 72 against passive study, 47 of 75 against another active way.
+- 93 (5 per cent) say anything about a delayed test: 71 lasted, 6 grew, 16
+  faded.
+
+So the abstracts show **where** there is evidence, not **which way is best**.
+A ranking needs the full texts of reviews that compare ways with each other
+or with rereading, and that report delayed tests. The table by group is
+`groups-table.md` (a review counts once per group; groups in `groups.tsv`,
+made by the orchestrating agent), and per way `ways-table.tsv`.
