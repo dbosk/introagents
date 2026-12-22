@@ -180,3 +180,33 @@ A ranking needs the full texts of reviews that compare ways with each other
 or with rereading, and that report delayed tests. The table by group is
 `groups-table.md` (a review counts once per group; groups in `groups.tsv`,
 made by the orchestrating agent), and per way `ways-table.tsv`.
+
+### 5.2 Central reviews in full text (22 December, from 17:30)
+
+- **Choice.** 42 reviews for 15 ways of studying that a student can choose
+  (testing to highlighting, studying with others, planning and checking) and
+  for feedback as a condition. Rule: pooled reviews of broad groups of
+  learners and material; first those that compare ways with each other or
+  tested later, then the broadest or newest; two to four per way. Chosen by
+  the orchestrating agent from the 1,471, approved as a selection by the
+  author. No pooled review of **rereading** alone was found: it is covered
+  through the reviews of testing and of ten techniques.
+- **Getting the texts.** Open copies, the university's subscriptions through
+  its network, university repositories, authors' pages and preprints. A bot
+  check was a stopping point. 27 of the 42 were obtained.
+- **Not obtained: 15** (`reviews-not-obtained.tsv`), among them all three on
+  note-taking in lectures and preparing to teach by Kobayashi (2005, 2006,
+  2019), outlining (Ponce 2023), practice tests (Adesope 2017) and writing to
+  learn (Graham 2020). They are used from their abstracts only and marked so.
+  Nine others were added so that every way has at least one full text: 36
+  reviews in all (`reviews-read.tsv`).
+- **A search gap found this way.** The review of problem posing by Zhang and
+  others (2024, 10.1186/s40594-024-00507-1) is in no answer of the searches.
+- **Reading.** Agents (Claude Sonnet 5.6) with scholar's own tools (outline,
+  search, regular expressions, passages, sections) from one shared server
+  that only reads. Nine agents with about four papers each, the reviews of
+  one way spread over different agents. Brief: `reading-brief.md`. Per
+  review: the effect in all, by comparison, by delay, by kind of test, by
+  learners, material and setting, what it depends on, reversals, publication
+  bias, quality, and what learners believe. "Not reported" is an answer and
+  names what was searched for.
