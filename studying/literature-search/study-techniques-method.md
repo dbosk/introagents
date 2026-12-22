@@ -247,3 +247,22 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   chapter cites is to be looked up in the same way.
 - **Caution.** PDF extraction loses minus signs in some papers. An interval
   printed as [0.005, 0.194] beside p = .062 is [-0.005, 0.194].
+
+### 5.3 Closing the gap (22 December, from 17:45)
+
+- **Query O8** (`study-techniques-queries.sh`): synthesis words, learners and
+  words for the result (achievement, performance, comprehension, recall,
+  retention, vocabulary, knowledge, problem solving), without any form of
+  "learn". O4 and O8 together are one query. Requested by the author, who had
+  earlier stopped the screening.
+- Hits: OpenAlex 3,317; Semantic Scholar 2,566; Web of Science 1,774; Scopus
+  1,749 (one could not be read; Scopus refuses a bare NOT, so O8n says AND
+  NOT); arXiv 4. IEEE: its daily quota was spent; run after 01:00.
+- **4,283 works new to the session** (181,111 records in all); 2,563 have the
+  title of a synthesis and are screened. The other 1,720 are not: 1,092 name a
+  meta-analysis only in the abstract. 25 of those were read by title: none on
+  a way of studying.
+- 567 of the 2,563 had no abstract; after the look-up 205 (68 of them wait for
+  IEEE).
+- Same screener, brief and checks as in section 4; the brief's list of themes
+  grew by the 103 of round 3.

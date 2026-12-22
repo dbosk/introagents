@@ -156,10 +156,22 @@ Q[O7]="$WAYM AND $STUD2 AND $LAST"
 # Education", 2026, DOI stored as the number 10.219689044). It is not in the
 # session.
 Q[O2w]="${Q[O2]} NOT \"Instagram account\""
+# O8 (added 2026-12-22, evening): repair of O4, whose group LRN requires a form
+# of "learn". Many syntheses name the result instead: achievement, performance,
+# comprehension, retention, vocabulary, knowledge. OpenAlex alone has 1,963 with
+# the first words tried (study-techniques-method.md, 5.2). O8 has those words in
+# LRN's place; NOT LRN leaves out what O4 has already fetched, so O4 and O8
+# together are one query: MA AND PPL AND (LRN OR ACH). No way of studying and no
+# direction of a finding is named.
+ACH='("academic achievement" OR "academic performance" OR "student achievement" OR "students achievement" OR "student performance" OR "school performance" OR "course performance" OR "test scores" OR "exam scores" OR "exam performance" OR "test performance" OR grades OR GPA OR comprehension OR recall OR retention OR vocabulary OR "knowledge acquisition" OR "knowledge gain" OR "problem solving" OR "problem-solving")'
+PPL8='(student OR students OR learner OR learners OR pupils OR undergraduates)'
+Q[O8]="$MA AND $PPL8 AND $ACH NOT $LRN"
+# O8n: O8 for Scopus only, which refuses a bare NOT (HTTP 400).
+Q[O8n]="$MA AND $PPL8 AND $ACH AND NOT $LRN"
 ORDER="S1 S2 S3 S4 S5 S6 S7 S8 M1 M2 C1 C2 R1 R2 R3 R4"
 # The open queries, for reference; the variants for single providers (O1s, O3s:
 # S2; O1a, O1b, O3a, O3b: arXiv; O2w: WoS 2026-) replace O1, O2 or O3 there.
-ORDER_OPEN="O1 O2 O3 O4 O5 O6 O7"
+ORDER_OPEN="O1 O2 O3 O4 O5 O6 O7 O8"
 
 if [ "$1" = "--print" ]; then shift
   for l in ${@:-$ORDER}; do echo "$l: ${Q[$l]}"; echo; done; exit 0; fi
