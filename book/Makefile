@@ -3,9 +3,9 @@ all: book-teacher.pdf book.pdf
 
 # The decks that the book binds, read from the \deck lines of
 # book-body.tex, so that there is one list: a \deck{<directory>}{...}
-# line, or, when \deck has an optional argument over several lines, its
-# closing ]{<directory>}.
-DECKS:=		$(shell sed -n 's/^\(\\deck\|\]\){\([^}]*\)}.*/\2/p' \
+# line, with or without an optional argument on the same line, or, when
+# that argument takes several lines, its closing ]{<directory>}.
+DECKS:=		$(shell sed -n 's/^\(\\deck\(\[[^]]*\]\)*\|\]\){\([^}]*\)}.*/\3/p' \
 		  book-body.tex)
 DECK_DIRS=	$(addprefix ../,${DECKS})
 
