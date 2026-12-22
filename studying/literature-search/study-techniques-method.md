@@ -310,3 +310,26 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   tables of results agreed with their sources.
 - Not printed: the 7,337 kept records. They are in
   `study-techniques-protocol/kept-records.tsv` (author's decision).
+
+### 5.5 Signs lost in the text of PDFs (23 December, 00:18)
+
+- **Why.** A test of another tool showed that the text of some PDFs lacks
+  "=", "<" and minus signs. A lost minus shows a harmful effect as a helpful
+  one, and a check of quotes against the same text cannot see it.
+- **How.** The 40 PDFs behind the full-text findings were read by a second
+  program (`pdftotext`), and every number with a minus there was looked for
+  with a minus in our text. The remaining paper (10.3390/bs15060771) was read
+  from XML. The recorded estimates were also compared with their intervals.
+- **Found.** "=" is missing or garbled in four papers (10.1037/bul0000309,
+  10.1037/a0037559, 10.1037/0033-2909.132.3.354, 10.3389/feduc.2021.581216),
+  and minus signs in the first three of them.
+- **Effect: none of the 1,024 facts changes direction.** Two facts rest on a
+  number whose minus was garbled, both the lower end of an interval, and both
+  had been recorded with the minus: testing against other active ways, 0.095
+  [-0.005, 0.194], and testing after at most 50 % success without feedback,
+  0.03 [-0.21, 0.27] (the second also seen on the PDF's page). In the third
+  paper the lost signs are in two tables of gains, which the reader had not
+  copied; the two t values taken from there favour the longer gap, as
+  recorded (6.4 against 17.5; 1.5 against 10.3).
+- **Not covered:** a sign that both programs lose, and the findings taken
+  from abstracts, which come from the databases and not from PDFs.
