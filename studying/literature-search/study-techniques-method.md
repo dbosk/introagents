@@ -198,10 +198,26 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   note-taking in lectures and preparing to teach by Kobayashi (2005, 2006,
   2019), outlining (Ponce 2023), practice tests (Adesope 2017) and writing to
   learn (Graham 2020). They are used from their abstracts only and marked so.
-  Nine others were added so that every way has at least one full text: 36
-  reviews in all (`reviews-read.tsv`).
-- **A search gap found this way.** The review of problem posing by Zhang and
-  others (2024, 10.1186/s40594-024-00507-1) is in no answer of the searches.
+  Others were added so that ways with few texts got more
+  (`reviews-read.tsv`).
+- **A mistake, corrected.** A review of problem posing (Zhang, Stylianides and
+  Stylianides 2024, 10.1186/s40594-024-00507-1) was first added in place of one
+  not obtained, from its title, and called a relevant work that the searches
+  had missed. Its criteria admit only studies of how to get better *at* posing
+  problems, not of learning *by* posing them, so it does not bear on the
+  question. It is not used.
+- **A search gap found this way.** Asking why the searches did not return it
+  showed a real fault. O4, the broad query for syntheses, requires a form of
+  "learn"; many syntheses say "achievement", "performance" or "comprehension"
+  instead. OpenAlex holds 1,963 works with a word for meta-analysis, one for
+  students and one for achievement or comprehension, but none for learning
+  (22 December; 1,941 different titles). The session has 198 of them; 1,743
+  are missing, 1,480 of these with an abstract. Most are on other subjects
+  (parents, school policy, health). By their titles, 59 name a way of
+  studying in this review, 43 of them as syntheses; read by title, about 20
+  to 25 look relevant (homework, peer tutoring, strategy instruction, concept
+  maps, one on mnemonics). None is on spacing, and one on quizzes (Kahoot).
+  Neither the nine known studies nor the checks by meaning had shown this.
 - **Reading.** Agents (Claude Sonnet 5.6) with scholar's own tools (outline,
   search, regular expressions, passages, sections) from one shared server
   that only reads. Nine agents with about four papers each, the reviews of
