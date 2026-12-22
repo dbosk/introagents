@@ -280,13 +280,31 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   another active way. A delayed test: 107 (5 per cent); 80 lasted, 6 grew, 21
   faded. These replace the numbers in 5.1.
 - **Did the gap matter?** For testing (2 more reviews), spacing (1) and mixing
-  (1) no. **For notes by hand against typed it did:** a meta-analysis of 24
-  studies found by O8 (10.1007/s10648-024-09914-w) finds an advantage for
-  handwriting (g = 0.25, and 0.42 when the notes are reviewed before the
-  test), where the one read before, with 8 studies, finds none (g = 0.04).
-  Both are to be reported.
+  (1) no. For notes by hand against typed it made the answer less certain: a
+  meta-analysis of 24 studies found by O8 (10.1007/s10648-024-09914-w) finds
+  a small advantage for handwriting (g = 0.25), where the one read before,
+  with 8 studies, finds none (g = 0.04). Its table of earlier syntheses has
+  two more that find a small advantage (0.25 and 0.14) and one more that
+  finds none (0.01). All are reported.
 - Five of the new reviews were chosen to be read in full and four obtained
   (the fifth, on procrastination, 10.3390/educsci14030323, was refused by the
   publisher). Read by one agent from the text files, since `scholar` was in
   use elsewhere; 88 of 88 quotes found by script; not judged by a second
   agent. In all **41 reviews read in full, 1,024 facts**.
+
+### 5.4 Writing and reviewing the chapter (22 December, evening)
+
+- Written by the orchestrating agent from the findings. A script checked that
+  every number beside a citation in the results and the discussion is printed
+  in the cited source (178 numbers; two are our own counts).
+- **Independent review** by another agent, told to assume errors, against all
+  1,024 findings: 25 points, nearly all accepted. It found overstatements that
+  no check of numbers could find. Among them: the newest synthesis on notes
+  had been called the largest; the gain from planning had been said not to
+  fade, though three abstracts in our own table say that it does in part;
+  corrected effects had been left out for two favourable results (transfer of
+  testing 0.17, mixing 0.29); and a slide said that ways beat reading again
+  that had been compared with something else. The method counts and both
+  tables of results agreed with their sources.
+- Not printed: the 7,337 kept records. They are in
+  `study-techniques-protocol/kept-records.tsv` (author's decision).
