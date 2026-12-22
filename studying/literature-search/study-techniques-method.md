@@ -1,0 +1,155 @@
+# study-techniques: how the review was done
+
+The record from which the chapter's Method section is written. Every step
+that decided what the chapter can say is here, in order, with its numbers,
+its checks and what went wrong. Working files are named relative to
+`study-techniques-runs/v2/` (not in git, for size); what a reader needs to
+repeat the work is in git: `study-techniques-queries.sh`, and the briefs and
+scripts in `study-techniques-protocol/`.
+
+## 1. Question
+
+Which ways of studying lead to learning that lasts, and how strong is the
+evidence for each? A way of studying is anything a learner can choose to do
+with the material or with the study time in order to learn. Second part: do
+learners' judgements of how well a way works differ from how well it works?
+
+The review is **exploratory**: the themes (ways of studying) are the result.
+A claim to test stands beside the question (testing oneself and spacing work
+best, and so on), so that evidence against it is also marked.
+
+## 2. Why the review was redone
+
+The first review (21 December 2026, daytime) searched for seven named ways
+of studying: 15 of its 16 queries named one of them. It could therefore not
+say that no other way does as well. Its screening rested on the same seven.
+The author asked for open searches and an open screening context. The first
+review's queries were kept, in the same session (author's decision).
+
+## 3. Searches (21 December 21:03 to 22 December 01:17)
+
+- Seven open queries, O1 to O7, that name no expected way of studying and no
+  direction of a finding; text, reasons and variants per database in
+  `study-techniques-queries.sh`. Words were first read from what authors
+  write (seven plain questions to OpenAlex's search by meaning).
+- Databases: OpenAlex, Semantic Scholar, Scopus, Web of Science, IEEE Xplore,
+  arXiv, on title and abstract, all years, no limit on the number of hits.
+  DBLP answered with a page that stops automated clients: not searched.
+- Hits per query and database: `study-techniques-protocol/hits-per-query.md`. Queries over a database's paging
+  limit were split by year. Semantic Scholar drops the stop words of a phrase
+  and arXiv refuses long queries, so both got variants.
+- **Known studies.** Nine meta-analyses on ways outside the seven, found by
+  meaning and not by the queries' words. O1 to O3 returned seven; O4 was added
+  for the other two (note-taking). All nine are returned by an open query.
+- **Check by meaning**, twice, five questions each. Repairs by concept: O5
+  (strategy training, self-study), O6 (Spanish and Portuguese), O7 (study
+  methods, meta-cognitive, learning to learn). 51 works judged relevant are
+  still in no answer (`check/missing.json`).
+- One Web of Science record could not be read by the tool and is missing.
+- Result: **176,828 records** in the session, 90,446 of them found only by
+  the open queries. The number is high on purpose (no limit, all years) and
+  because "to learn" (O3) and "meta-analysis" with "learning" (O4) match much
+  that has nothing to do with studying.
+
+## 4. Screening
+
+### 4.1 Who screened
+
+AI agents: Claude Sonnet 5.6 (`claude-sonnet-5-6`, effort medium), started
+as separate processes that could only read and write files, with no web
+access and no other settings. Each got 100 records or fewer in parts of 20,
+and had to write one part before reading the next. Every process's own usage
+report was checked for the model that really ran. **No person has reviewed
+the decisions.**
+
+### 4.2 Criteria
+
+Context, label meanings, rules and themes: `study-techniques-protocol/
+screening-brief.md`. In short: kept if the title and abstract report a
+review or a comparison of a way of studying measured on learning, or
+learners' judgements set against evidence; an unexpected way is never a
+reason to discard; a criterion about what a paper reports is used only when
+the abstract says so; every decision has its own reason, and quotes in it are
+verbatim. Themes were given as a list and screeners coined new ones;
+near-duplicates were merged after each round (`agents/map.tsv`).
+
+### 4.3 Choice of model and rules (trial)
+
+- 200 records were screened by Sonnet 5.5 and by 5.6. They agreed on keep or
+  discard for 83 per cent and on the category for 71. The 57 disagreements
+  were judged by the orchestrating agent and, without seeing its answers, by
+  a second agent (54 close calls). 5.6 missed fewer relevant records (5
+  against 10) and kept more doubtful ones (17 against 2): 5.6 was chosen,
+  since a wrong keep can be removed later and a wrong discard is not seen.
+- The disagreements came from borderline kinds of record, so rules a to g
+  were added (six approved by the author, g by the agent). With them 5.6 kept
+  41 of the 200 instead of 62. Rule b at first threw out two relevant studies
+  and was reworded before the full run.
+- Two early trial runs were discarded: agents asked for one model had run on
+  another. Hence the check in 4.1.
+
+### 4.4 Rounds
+
+The 5,222 decisions of the first review were reset and made again.
+
+| Round | Records | Kept | Discarded |
+|---|---:|---:|---:|
+| 1. Every record among the first 100 of some answer sorted by relevance, all records decided before, and 69 found by meaning or known | 8,071 | 2,962 | 5,109 |
+| 2. Random sample of the rest, 200 per rank group (seed 20261222) | 600 | 92 | 508 |
+| 3. All records ranked 101 to 300, and reviews (by title words) ranked 301 to 1000 | 15,393 | 3,987 | 11,406 |
+| **Sum** | **24,064** | **7,041** | **17,023** |
+
+- The sample decided round 3. Share kept: 27 per cent at ranks 101 to 300,
+  17 per cent at 301 to 1000, 2.5 per cent below that or without a rank.
+- 325 records of round 3 are **held**: they have no abstract, and the look-up
+  was not finished (daily quota of IEEE). Not decided yet.
+- 152,439 records were never screened. From the sample, about 7,000 of them
+  would probably have been kept: **about half of what the agents would keep
+  has been found**, and the unscreened half is mostly single studies, since
+  round 3 took the reviews down to rank 1000.
+- Screening stopped there (author's decision, 22 December): the chapter is
+  built from reviews and meta-analyses, for which the coverage is best.
+- Cost at list price: 41.5 + 3.6 + 90.4 = about 136 US dollars.
+
+### 4.5 Checks
+
+- Mechanical, before anything was saved: every record answered once, only
+  defined labels, own reasons, varied confidence, quotes verbatim. Records
+  that failed were screened again; near-verbatim quotes lost their quote
+  marks (`agents/import/repairs.tsv`, `agents/round2/repairs.tsv`).
+- After saving: a fresh export compared with the agents' files, all 24,064
+  decisions equal.
+- Read by the orchestrating agent: round 1, 40 keeps (5 doubtful) and 40
+  discards (1 wrong or doubtful); round 3, 30 keeps (4 doubtful) and 30
+  discards (none). About one keep in eight is doubtful.
+
+### 4.6 What the kept records are
+
+1,679 reviews or meta-analyses and 5,362 single studies; 357 themes, 94 of
+them on one study only. 661 kept records say nothing about the result in the
+abstract ("full text needed"). 4,137 discarded records bear on the question
+but meet an exclusion criterion: 2,216 something only a teacher or a course
+can do, 1,000 without own data, 536 motor skills, 210 reading fluency, 94
+clinical, 81 on mechanism only. 820 records on the subject have no abstract.
+
+## 5. From records to findings
+
+### 5.1 Reviews (22 December, from 16:15)
+
+"Supports" and "qualifies" are relative to the claim, so they do not say
+whether a way of studying works: a review showing that concept maps help is
+"qualifies". The direction was therefore extracted from every review.
+
+- Input: the 1,679 reviews, 57 repeats of a title removed, **1,622**, in
+  random order (seed 20261222), 17 batches. Same model and set-up as in 4.1.
+- Per review and way of studying: kind of review, number of studies, **what
+  the way was compared with** (nothing, usual teaching, passive study,
+  another active way, a version of itself, not stated), direction on learning
+  (better, no difference, worse, mixed, not stated), pooled effect as
+  written, result on a delayed test, a verbatim quote, the main limit. Brief:
+  `study-techniques-protocol/extraction-brief.md`.
+- Why the comparison: effects from different comparisons cannot be ranked. A
+  gain over no intervention is easier to get than a gain over rereading.
+- Trial on 100 reviews: 22 read against their abstracts by the
+  orchestrating agent, no error found. The number of studies, the effect and
+  the quote are checked by script against the abstract.
