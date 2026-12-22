@@ -266,3 +266,27 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   IEEE).
 - Same screener, brief and checks as in section 4; the brief's list of themes
   grew by the 103 of round 3.
+- **Screen.** 2,563 records, 15.04 US dollars. 2,495 imported: **296 kept**,
+  2,199 discarded; an export matched every decision. The other 68 wait for the
+  look-up in IEEE. Read by the orchestrating agent: 20 keeps (about 3
+  doubtful) and 25 discards (none wrong). In the session now: 26,559 decided,
+  7,337 kept, 1,974 of them reviews or meta-analyses.
+- **Findings** of the 286 new reviews extracted as in 5.1 (1.79 US dollars; 4
+  numbers of studies not found as written by the script, no other problem).
+  In all 1,908 reviews, 1,736 with a finding on learning, 2,218 findings:
+  1,891 better (85 per cent), 146 mixed, 88 no difference, 45 worse, 48
+  nothing. Not said what it was compared with: 1,638 (74 per cent). Better in
+  62 of 69 against nothing, 65 of 75 against passive study, 55 of 89 against
+  another active way. A delayed test: 107 (5 per cent); 80 lasted, 6 grew, 21
+  faded. These replace the numbers in 5.1.
+- **Did the gap matter?** For testing (2 more reviews), spacing (1) and mixing
+  (1) no. **For notes by hand against typed it did:** a meta-analysis of 24
+  studies found by O8 (10.1007/s10648-024-09914-w) finds an advantage for
+  handwriting (g = 0.25, and 0.42 when the notes are reviewed before the
+  test), where the one read before, with 8 studies, finds none (g = 0.04).
+  Both are to be reported.
+- Five of the new reviews were chosen to be read in full and four obtained
+  (the fifth, on procrastination, 10.3390/educsci14030323, was refused by the
+  publisher). Read by one agent from the text files, since `scholar` was in
+  use elsewhere; 88 of 88 quotes found by script; not judged by a second
+  agent. In all **41 reviews read in full, 1,024 facts**.

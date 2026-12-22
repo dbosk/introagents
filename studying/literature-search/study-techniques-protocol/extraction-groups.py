@@ -5,7 +5,7 @@ key=lambda s:re.sub(r'\W+',' ',s.lower()).strip()
 G=[l.rstrip('\n').split('\t') for l in open(H+'/groups.tsv')]; W=set(json.load(open(H+'/ways.json')))
 for n,w in G: assert set(w.split())<=W,(n,set(w.split())-W)
 r=list(csv.reader(open(H+'/reviews.tsv',encoding='utf8'),delimiter='\t',quoting=csv.QUOTE_NONE))[1:]
-S=[x for x in csv.DictReader(open(H+'/../agents/import/export-4.csv',newline='')) if x['status']=='kept' and 'evidence-synthesis' not in x['tags']]
+S=[x for x in csv.DictReader(open(H+'/../agents/import/export-5.csv',newline='')) if x['status']=='kept' and 'evidence-synthesis' not in x['tags']]
 print('| Way of studying | Reviews (pooled) | Better | Mixed | No difference | Worse | Compared with passive or other active way: better/all | Delayed test: lasted or grew/faded | Single studies (delayed test) |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|')
 allr=set(); inn=set()
 for n,w in G:

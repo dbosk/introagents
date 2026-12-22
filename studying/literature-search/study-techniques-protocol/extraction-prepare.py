@@ -1,4 +1,4 @@
-"""prepare.py: the kept syntheses of export-4.csv, one per title, in seeded
+"""prepare.py: the kept syntheses of export-5.csv, one per title, in seeded
 order, as working folders runs/bNN with a brief and parts of 20 records."""
 import csv,os,re,random,json
 csv.field_size_limit(10**9)
@@ -8,7 +8,7 @@ MARK={'supports-claim','qualifies-claim','bears-on-claim','evidence-synthesis',
  'replication','judgement-gap','test-dependence','strategy-quality'}
 key=lambda s:re.sub(r'\W+',' ',s.lower()).strip()
 one=lambda s:re.sub(r'\s+',' ',s).strip()
-rows=[x for x in csv.DictReader(open(f'{H}/../agents/import/export-4.csv',newline='')) if x['status']=='kept']
+rows=[x for x in csv.DictReader(open(f'{H}/../agents/import/export-5.csv',newline='')) if x['status']=='kept']
 seen={};dup={}
 for x in rows:
     x['T']=[t.strip() for t in x['tags'].split(';') if t.strip()]
@@ -16,8 +16,12 @@ for x in rows:
     k=key(x['title'])
     if k in seen: dup[x['paper_id']]=seen[k]['paper_id']; continue
     seen[k]=x
-S=list(seen.values()); random.Random(20261222).shuffle(S)
-json.dump(dup,open(f'{H}/duplicates.json','w'),indent=1)
+import glob
+done={l.split('\t')[0] for f in glob.glob(f'{H}/runs/b*/in-*.tsv') for l in open(f,encoding='utf8')}
+donet={key(l.split('\t')[1]) for f in glob.glob(f'{H}/runs/b*/in-*.tsv') for l in open(f,encoding='utf8') if '\t' in l}
+old=json.load(open(f'{H}/duplicates.json'))
+S=[x for x in seen.values() if x['paper_id'] not in done and x['paper_id'] not in old and key(x['title']) not in donet]; random.Random(20261227).shuffle(S)
+json.dump({**old,**dup},open(f'{H}/duplicates.json','w'),indent=1)
 # theme meanings from the screening brief and the round-2 list
 mean={}
 for l in open(f'{H}/../brief.md',encoding='utf8'):
@@ -37,7 +41,7 @@ json.dump({t:mean.get(t,'') for t in ways},open(f'{H}/ways.json','w'),indent=1)
 wl='\n'.join(f'{t} = {mean[t]}' for t in ways if t in mean)
 brief=open(f'{H}/brief.template.md',encoding='utf8').read().replace('@@WAYS@@',wl)
 for i in range(0,len(S),B):
-    d=f'{H}/runs/b{i//B+1:02d}'; os.makedirs(d,exist_ok=True); p=S[i:i+B]
+    d=f'{H}/runs/b{i//B+18:02d}'; os.makedirs(d,exist_ok=True); p=S[i:i+B]
     ks=range(0,len(p),N)
     for j,q in enumerate(ks,1):
         with open(f'{d}/in-{j}.tsv','w',encoding='utf8') as f:

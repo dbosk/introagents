@@ -5,7 +5,7 @@ import csv,glob,os,json,collections as C,re
 csv.field_size_limit(10**9)
 H=os.path.dirname(os.path.abspath(__file__)); D=set(json.load(open(H+'/duplicates.json')))
 key=lambda s:re.sub(r'\W+',' ',s.lower()).strip()
-rows=[x for x in csv.DictReader(open(H+'/../agents/import/export-4.csv',newline='')) if x['status']=='kept']
+rows=[x for x in csv.DictReader(open(H+'/../agents/import/export-5.csv',newline='')) if x['status']=='kept']
 M={x['paper_id']:x for x in rows}; T=lambda x:{t.strip() for t in x['tags'].split(';')}
 O=[l.split('\t') for f in sorted(glob.glob(H+'/runs/b*/out-*.tsv')) for l in open(f,encoding='utf8').read().split('\n') if l.strip()]
 R=C.defaultdict(list); none=set(); seen=set()
