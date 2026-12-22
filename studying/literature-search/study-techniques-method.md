@@ -232,9 +232,9 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   quote and its place. Reading and checking cost 16.39 US dollars at list
   price.
 - **Check 1, by script.** For the first 35 reviews, 863 facts: 84 say "not
-  reported"; of the other 779, every quote was found in the text except one,
-  where the reader had added two words. One printed number was not found by
-  the script (a lost minus sign).
+  reported"; of the other 779, every quote is in the text word for word (four of
+  them run across a page break). One printed number was not
+  found by the script; it is a rounding (0.05581 as 0.056).
 - **Check 2, by other agents.** Each of the 779 facts was judged against the
   text around its quote by an agent told to assume errors
   (`checking-brief.md`): 227 fully shown there, 500 with something in the row
