@@ -153,8 +153,7 @@ know at the exam.
 One experiment is not enough.
 \Cref{study-techniques:chapter} goes through many more, and says how we
 looked for those that point the other way.
-It compares seven ways of studying, and we did not search for others: one
-of them could do better.
+It also asks whether some way that we did not think of does better.
 This is the result.
 
 \ltnote{%
@@ -162,8 +161,11 @@ This is the result.
 
   \textbf{Critical aspect}: the evidence differs in kind and strength
   between ways of studying.
-  It is told, in the three frames that follow, and not varied; the
+  It is told, in the four frames that follow, and not varied; the
   objective asks for naming the evidence, which telling serves.
+  The second frame, on other active ways, is there so that nobody leaves
+  with the idea that only testing and spacing work: what matters is what a
+  way is compared with.
   Go back to the class's result of \cref{ex:ranking} here.
 
   Do not say that rereading or highlighting is useless, nor that
@@ -208,6 +210,43 @@ ways of working actively with the material: there its lead depends on
 whether you get to know the right
 answer\autocite{Goncalves2025Retrieval}.
 Recalling helps by itself, and checking the answer makes it help more.
+
+So the other active ways deserve a frame of their own.
+
+\begin{frame}
+  \begin{block}{Other active ways seem to help too}
+    \begin{description}
+      \item[Teach it] Helps if you studied it in order to teach
+        it\autocite{Kobayashi2024Interactive}.
+      \item[Map it] Making your own concept map helps more than a
+        lecture\autocite{Schroeder2018Studying}.
+      \item[Plan and check] University students who were trained to steer
+        their own studying did
+        better\autocite{Theobald2021Selfregulated}.
+    \end{description}
+  \end{block}
+\end{frame}
+
+Mind what they were compared with.
+Teaching beats simple study, but making a map has no certain lead over
+reading the text, and those who learnt to steer their studying were
+compared with students who got no training.
+Few of the tests came weeks later.
+Compared with another active way, teaching has no clear
+lead\autocite{Kobayashi2024Interactive}, just as testing has a small one.
+So they seem to help, but we know less about for how long.
+Others can help you too.
+University students who were tutored by other students did better than
+those who were not\autocite{Zhang2025Impact}, and pupils and students who
+tutor younger
+pupils learn from it themselves\autocite{Chang2025Examining}.
+
+What about your notes?
+Whether you write them by hand or type seems to matter little.
+The newest study of studies finds that those who write by hand do a little
+better\autocite{Flanigan2024Typed}.
+Of four earlier ones, two agree and two find no difference, one of them
+after repeating a well-known experiment\autocite{Urry2021Dont}.
 
 \begin{frame}
   \begin{block}{Less certain}
