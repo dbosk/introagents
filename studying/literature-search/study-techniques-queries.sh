@@ -60,7 +60,7 @@ Q[R3]='("cumulative practice" OR "cumulative review" OR "mixed review" OR "mixin
 # "massing" without any of the names in S2 and S3.
 Q[R4]='("spacing" OR "spaced" OR "massing" OR "massed" OR interleaving OR interleaved OR blocking OR blocked) AND ("inductive learning" OR "category learning" OR "category induction" OR "concept learning" OR "learning of categories" OR "learning concepts" OR "learning categories")'
 # Open queries O1-O3 (added 2026-12-21, evening). Why: the question is open (a
-# way of studying that nobody expected may be the one that works best), but 15
+# way of studying that nobody expected may be the one that works best), but 14
 # of the 16 queries above name one of the seven expected techniques, so studies
 # of other ways (concept maps, learning by teaching, drawing, note-taking) were
 # mostly never fetched. These require only the open subject, a way of studying

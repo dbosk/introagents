@@ -21,7 +21,7 @@ best, and so on), so that evidence against it is also marked.
 ## 2. Why the review was redone
 
 The first review (21 December 2026, daytime) searched for seven named ways
-of studying: 15 of its 16 queries named one of them. It could therefore not
+of studying: 14 of its 16 queries named one of them. It could therefore not
 say that no other way does as well. Its screening rested on the same seven.
 The author asked for open searches and an open screening context. The first
 review's queries were kept, in the same session (author's decision).
@@ -100,7 +100,7 @@ The 5,222 decisions of the first review were reset and made again.
 | **Sum** | **24,064** | **7,041** | **17,023** |
 
 - The sample decided round 3. Share kept: 27 per cent at ranks 101 to 300,
-  17 per cent at 301 to 1000, 2.5 per cent below that or without a rank.
+  16.5 per cent at 301 to 1000, 2.5 per cent below that or without a rank.
 - 325 records of round 3 are **held**: they have no abstract, and the look-up
   was not finished (daily quota of IEEE). Not decided yet.
 - 152,439 records were never screened. From the sample, about 7,000 of them
@@ -298,7 +298,9 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   every number beside a citation in the results and the discussion is printed
   in the cited source (178 numbers; two are our own counts).
 - **Independent review** by another agent, told to assume errors, against all
-  1,024 findings: 25 points, nearly all accepted. It found overstatements that
+  1,024 findings: 25 points, nearly all accepted
+  (`study-techniques-protocol/chapter-review.md`; its line numbers are those
+  of the draft). It found overstatements that
   no check of numbers could find. Among them: the newest synthesis on notes
   had been called the largest; the gain from planning had been said not to
   fade, though three abstracts in our own table say that it does in part;
