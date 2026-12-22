@@ -226,3 +226,24 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   learners, material and setting, what it depends on, reversals, publication
   bias, quality, and what learners believe. "Not reported" is an answer and
   names what was searched for.
+
+- **Result.** 37 reviews read in full by ten agents, 921 facts
+  (`study-techniques-protocol/full-text-findings.tsv`), each with a verbatim
+  quote and its place. Reading and checking cost 16.39 US dollars at list
+  price.
+- **Check 1, by script.** For the first 35 reviews, 863 facts: 84 say "not
+  reported"; of the other 779, every quote was found in the text except one,
+  where the reader had added two words. One printed number was not found by
+  the script (a lost minus sign).
+- **Check 2, by other agents.** Each of the 779 facts was judged against the
+  text around its quote by an agent told to assume errors
+  (`checking-brief.md`): 227 fully shown there, 500 with something in the row
+  not shown in that passage (mostly a number of studies or an interval that
+  stands in a table), 47 not shown there, **5 wrong**. The five, and three
+  imprecise rows, are corrected. The two reviews on problem posing were
+  checked by script only.
+- **Check 3, by the orchestrating agent.** The 20 numbers that carry the main
+  comparison were looked up in the papers: all agree. Every number the
+  chapter cites is to be looked up in the same way.
+- **Caution.** PDF extraction loses minus signs in some papers. An interval
+  printed as [0.005, 0.194] beside p = .062 is [-0.005, 0.194].
