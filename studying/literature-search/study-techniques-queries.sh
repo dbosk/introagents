@@ -59,18 +59,122 @@ Q[R3]='("cumulative practice" OR "cumulative review" OR "mixed review" OR "mixin
 # learning categories by induction, whose abstracts say "spacing" and
 # "massing" without any of the names in S2 and S3.
 Q[R4]='("spacing" OR "spaced" OR "massing" OR "massed" OR interleaving OR interleaved OR blocking OR blocked) AND ("inductive learning" OR "category learning" OR "category induction" OR "concept learning" OR "learning of categories" OR "learning concepts" OR "learning categories")'
+# Open queries O1-O3 (added 2026-12-21, evening). Why: the question is open (a
+# way of studying that nobody expected may be the one that works best), but 15
+# of the 16 queries above name one of the seven expected techniques, so studies
+# of other ways (concept maps, learning by teaching, drawing, note-taking) were
+# mostly never fetched. These require only the open subject, a way of studying
+# done by a learner, in the words authors use for it (read in
+# study-techniques-runs/v2/words/), and at most a group for the learner and one
+# for learning or retention, to keep the answers workable; never an expected
+# technique and never the direction of a finding. Totals probed first
+# (study-techniques-runs/v2/probe/).
+# WAYS: a way of studying, in study words (they imply a learner).
+WAYS='("study strategy" OR "study strategies" OR "study technique" OR "study techniques" OR "study habit" OR "study habits" OR "study skill" OR "study skills" OR "study tactics" OR "study behavior" OR "study behaviour" OR "study behaviors" OR "study behaviours" OR "studying strategies" OR "ways of studying" OR "how students study" OR "exam preparation" OR "examination preparation" OR "exam revision" OR "revising for exams" OR "studying for exams" OR "studying for tests")'
+# WAYL: a way of studying, in learning words. "learning technique(s)" and
+# "encoding strategy" are left out: "machine learning techniques" and video
+# encoding made the group 434,000 works on OpenAlex.
+WAYL='("learning strategy" OR "learning strategies" OR "learning tactics" OR "self-regulated learning strategies" OR "generative learning" OR "generative activity" OR "generative activities" OR "generative strategy" OR "generative strategies" OR "learner-generated" OR "student-generated")'
+# FRAME: the frames syntheses use for a way of studying ("learning by
+# teaching", "drawing-to-learn", "learning with concept maps").
+FRAME='("learning by" OR "learned by" OR "learnt by" OR "learn by" OR "learning with" OR "to learn")'
+# OUTC: learning measured in any way the question admits (retention, transfer,
+# comprehension, exams, grades).
+OUTC='(retention OR retained OR recall OR remembering OR remembered OR forgetting OR "long-term" OR delay OR delayed OR durable OR transfer OR comprehension OR understanding OR exam OR exams OR examination OR examinations OR grades OR GPA OR "test scores" OR "exam scores" OR "test performance" OR "exam performance" OR "course performance" OR "academic performance" OR "academic achievement" OR "learning outcome" OR "learning outcomes")'
+# LAST: learning that lasts (the question's own concept); narrows O2, whose
+# words are the noisier ones (WAYL AND STUD2 alone: 86,000 works on OpenAlex).
+LAST='(retention OR retained OR recall OR remembering OR remembered OR forgetting OR "long-term" OR delay OR delayed OR durable OR transfer)'
+STUD2='(student OR students OR learner OR learners OR undergraduates OR pupils)'
+SYNTH='("meta-analysis" OR "meta-analytic" OR "meta-analyses" OR "systematic review" OR "research synthesis")'
+Q[O1]="$WAYS AND $OUTC"
+Q[O2]="$WAYL AND $STUD2 AND $LAST"
+Q[O3]="$SYNTH AND ($WAYS OR $WAYL OR $FRAME)"
+# O3s: O3 for Semantic Scholar only. Its bulk search drops the stop words of a
+# phrase ("learning by" returned 17,346 works with "meta-analysis", as many as
+# the bare word learning), so FRAME there means "learning" and O3 grew to
+# about 70,000 works; S2 gets O3 without FRAME.
+Q[O3s]="$SYNTH AND ($WAYS OR $WAYL)"
+# O1s: O1 for Semantic Scholar only, for the same reason: its stop-word
+# phrases ("how students study" becomes "students study") made O1 about 42,055
+# works there (16,486 without them); the first O1 run on S2 (12,920 of 42,055,
+# rate limited) is retired.
+WAYSNS='("study strategy" OR "study strategies" OR "study technique" OR "study techniques" OR "study habit" OR "study habits" OR "study skill" OR "study skills" OR "study tactics" OR "study behavior" OR "study behaviour" OR "study behaviors" OR "study behaviours" OR "studying strategies" OR "exam preparation" OR "examination preparation" OR "exam revision")'
+Q[O1s]="$WAYSNS AND $OUTC"
+# O1a+O1b and O3a+O3b: O1 and O3 for arXiv only, each sent in two parts whose
+# union is the query: arXiv answers HTTP 500 to the whole query (911 and 967
+# characters), even with -l 1, and answers each part.
+OUTCA='(retention OR retained OR recall OR remembering OR remembered OR forgetting OR "long-term" OR delay OR delayed OR durable OR transfer OR comprehension OR understanding OR exam)'
+OUTCB='(exams OR examination OR examinations OR grades OR GPA OR "test scores" OR "exam scores" OR "test performance" OR "exam performance" OR "course performance" OR "academic performance" OR "academic achievement" OR "learning outcome" OR "learning outcomes")'
+Q[O1a]="$WAYS AND $OUTCA"
+Q[O1b]="$WAYS AND $OUTCB"
+Q[O3a]="$SYNTH AND $WAYS"
+Q[O3b]="$SYNTH AND ($WAYL OR $FRAME)"
+# O4 (added 23:20, after the known-study check): the two meta-analyses of
+# note-taking (Kobayashi 2005, 2006) came back from no open query, since their
+# abstracts name the way of studying only by its own name. O4 is the bare
+# synthesis query: meta-analyses of learning in learners, nothing about the
+# way of studying. OpenAlex: 15,331, run as YEARS=-2018, 2019-2022, 2023-;
+# Scopus: 7,396, run as -2019, 2020-2023, 2024-.
+MA='("meta-analysis" OR "meta-analytic" OR "meta-analyses")'
+LRN='(learning OR learn OR learned OR learnt)'
+PPL='(student OR students OR learner OR learners OR pupils OR undergraduates OR participants)'
+Q[O4]="$MA AND $LRN AND $PPL"
+# O5 and O6 (added 23:50): repair queries after the check by meaning
+# (study-techniques-runs/v2/check/). Works on the open question that no
+# session held used words no open query had: metacognitive or self-regulation
+# strategies and strategy training, self-generated learning, self-study and
+# independent study (O5, the words of WAYL's place, with O2's groups); and
+# Spanish and Portuguese words for study habits and techniques (O6), the
+# language of most of the missing works on study habits and grades.
+# "learning activities" (teacher-designed activities) and "self-learning"
+# (machine learning) were tried and left out: 11,513 works with them, 3,768
+# without, on OpenAlex.
+WAYN='("metacognitive strategy" OR "metacognitive strategies" OR "self-regulation strategy" OR "self-regulation strategies" OR "self-regulatory strategy" OR "self-regulatory strategies" OR "strategy training" OR "strategy instruction" OR "encoding strategy" OR "encoding strategies" OR "self-generated" OR "self-generation" OR "self-study" OR "self-studying" OR "independent study" OR "study activity" OR "study activities")'
+Q[O5]="$WAYN AND $STUD2 AND $LAST"
+WAYES='("hábitos de estudio" OR "técnicas de estudio" OR "estrategias de estudio" OR "métodos de estudio" OR "estrategias de aprendizaje" OR "hábitos de estudo" OR "técnicas de estudo" OR "estratégias de estudo" OR "métodos de estudo" OR "estratégias de aprendizagem")'
+OUTES='(rendimiento OR desempeño OR desempenho OR calificaciones OR notas OR retención OR retenção OR memoria OR memória OR comprensión OR compreensão)'
+Q[O6]="$WAYES AND $OUTES"
+# O7 (added 00:25 on 22 December): repair after the second check by meaning
+# (v2/check2/): a study of self-referencing ("compared 2 study methods",
+# 10.1207/s15328023top2704_05) and works on "meta-cognitive" (hyphenated)
+# strategies and on "learning to learn". "study method(s)" was left out of
+# WAYS because OpenAlex matches it across a sentence break ("this study.
+# Methods:"); with O2's groups it is 1,938 works there.
+WAYM='("study method" OR "study methods" OR "studying method" OR "studying methods" OR "methods of studying" OR "learning to learn" OR "meta-cognitive strategy" OR "meta-cognitive strategies" OR "meta-cognitive learning strategy" OR "meta-cognitive learning strategies")'
+Q[O7]="$WAYM AND $STUD2 AND $LAST"
+# Hyphenated words (long-term, meta-analysis, self-regulated, learner-generated)
+# are not given open spellings: the providers read a hyphen as a space in a
+# phrase (scholar lint notes it).
+# O1 exceeds OpenAlex's paging cap of 10,000 (22,257): there run with
+# YEARS=-2013, 2014-2020, 2021-2023 and 2024- and PROVS='-p openalex'; on
+# Scopus it exceeds the cap of 5,000 (7,120): YEARS=-2010, 2011-2018, 2019-.
+# The first O1 run on Scopus (4,960 of 7,120) is retired.
+# O2 on WoS crashes scholar (a record whose DOI is a number, scholarcli #869):
+# there run by year; -2025 runs as O2, 2026- as O2w, which leaves out the one
+# record that crashes it (found in scholar's WoS cache: "Educational Impact of
+# an Instagram Account on Histology Teaching: Mixed Methods Approach in Medical
+# Education", 2026, DOI stored as the number 10.219689044). It is not in the
+# session.
+Q[O2w]="${Q[O2]} NOT \"Instagram account\""
 ORDER="S1 S2 S3 S4 S5 S6 S7 S8 M1 M2 C1 C2 R1 R2 R3 R4"
+# The open queries, for reference; the variants for single providers (O1s, O3s:
+# S2; O1a, O1b, O3a, O3b: arXiv; O2w: WoS 2026-) replace O1, O2 or O3 there.
+ORDER_OPEN="O1 O2 O3 O4 O5 O6 O7"
 
 if [ "$1" = "--print" ]; then shift
   for l in ${@:-$ORDER}; do echo "$l: ${Q[$l]}"; echo; done; exit 0; fi
 OUT="$1"; shift; mkdir -p "$OUT"
 PROVS=${PROVS:--p openalex -p s2 -p scopus -p wos -p ieee -p arxiv}
+LOCKED="$(dirname "$0")/study-techniques-runs/locked.sh"
+[ -x "$LOCKED" ] || LOCKED=
 for l in ${@:-$ORDER}; do
   echo "=== $l $(date -u +%FT%TZ) $PROVS" >&2
   if [ -n "$TOTALS" ]; then
     scholar search "${Q[$l]}" -l 1 --in title-abstract $PROVS -f csv > "$OUT/$l.csv" 2> "$OUT/$l.err"
   else
-    scholar search "${Q[$l]}" -n study-techniques -l 0 ${YEARS:+-y $YEARS} --in title-abstract $PROVS -f csv > "$OUT/$l.csv" 2> "$OUT/$l.err"
+    # writes the session: through the lock and disk floor of locked.sh, a local
+    # wrapper that is not in the repository; without it, scholar runs directly
+    $LOCKED scholar search "${Q[$l]}" -n study-techniques -l 0 ${YEARS:+-y $YEARS} --in title-abstract $PROVS -f csv > "$OUT/$l.csv" 2> "$OUT/$l.err"
   fi
   echo "    exit $? $(grep -m1 '^# Results' "$OUT/$l.csv") $(grep -m1 '^# Total' "$OUT/$l.csv")" >&2
 done
