@@ -621,3 +621,10 @@ classify-tier2b.log).
   title 10; short document 2).
 - Session backup before these decisions:
   `insecure-code-recent-fulltext.json.pre-grep2-20261209T005112Z.bak.gz`.
+
+**The zero of arXiv for NR1, checked 23 December, 14:10.** scholar can
+record 0 hits when arXiv refused a request or sent a broken page (scholar
+#921). NR1 was therefore sent to arXiv's API directly, whole and in eight
+parts by model name: every request was answered (HTTP 200) with 0, while
+six of the model names alone return 308. The zero stands. The other arXiv
+zeros of this review's broad sessions were already treated as failures.
