@@ -133,6 +133,9 @@ Suggested slide wording (every line backed above):
   known-item query (session `insecure-code-zerotest`: "coding agents" AND
   vulnerabilities AND "code bases" returned Sun2026Propagate), but S4, of
   which C5 is a subset, returned 882, so the zero is not credible.
+  (Corrected 23 December: that a broader query has hits proves nothing. But
+  C5 itself, asked again at arXiv's API, returned 834, four times the same,
+  so the zero was false: a passing failure, scholar #921.)
 - **Known studies that had to come back**: Perry2023Users, Sandoval2023LostC,
   Pearce2022Asleep, Spracklen2025Package: all returned by several queries
   and databases.

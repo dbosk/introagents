@@ -382,6 +382,6 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   broken page (scholar #921).
 - **How.** M1 and O6, the two cells with 0 for arXiv, were sent to arXiv's
   API directly, whole and in shorter parts that together cover the query (6
-  parts for M1, 4 for O6), since long queries had given false zeros before.
+  parts for M1, 4 for O6).
 - **Found.** Every request was answered (HTTP 200) with a total of 0, and a
   query known to match returned 11. Both zeros stand.
