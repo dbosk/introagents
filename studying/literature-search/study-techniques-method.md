@@ -331,8 +331,21 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   paper the lost signs are in two tables of gains, which the reader had not
   copied; the two t values taken from there favour the longer gap, as
   recorded (6.4 against 17.5; 1.5 against 10.3).
-- **Not covered:** a sign that both programs lose, and the findings taken
-  from abstracts, which come from the databases and not from PDFs.
+- **Second check, 23 December, 07:20.** Some fonts lose the minus in both
+  programs. So the characters drawn on the pages were read instead: every one
+  before a number that the PDF does not name was listed for all 40 PDFs
+  (`check_lost_signs.py` of the `backing-claims` skill, with PyMuPDF). It
+  finds the three papers above and one more, 10.1002/rev3.3266, with six lost
+  minus signs. Five are in tests for publication bias, recorded only as not
+  significant (pages 19 to 21); the sixth is an effect of -0.39 that it cites
+  from 10.1037/bul0000209 (seen on page 24), which we recorded from the
+  original, with its minus. The other places are in formulas. **Still no fact
+  changes.**
+- The same list was made for 98 more PDFs of works cited in the three decks
+  (`ltnotes.bib`): no number cited from them has a lost minus. For 80 cited
+  works no PDF was found in scholar's store.
+- **Not covered:** signs inside pictures, and the findings taken from
+  abstracts, which come from the databases and not from PDFs.
 
 ### 5.6 The last records (23 December, from 01:07)
 
