@@ -72,7 +72,7 @@ concept, not by searching for the missing paper.
     numbers are the hits each database reported; a star marks a cell from
     which up to 1.6~per cent of the records could not be read. $\dagger$: sum
     of searches by year; works can count twice, and one of thirteen phrases
-    failed for 2026. A dash: not yet searched.}[study-techniques:queries]
+    failed for 2026.}[study-techniques:queries]
     \centering\footnotesize
     \begin{tabular}{@{}lp{0.34\linewidth}rrrrrr@{}}
       \toprule
@@ -102,7 +102,7 @@ concept, not by searching for the missing paper.
       O5 & strategy training, self-study \dots & 3,768 & 2,783* & 1,121 & 958 & 176 & 41 \\
       O6 & Spanish and Portuguese words & 6,156* & 3,830* & 59* & 5 & 0 & 0 \\
       O7 & study methods, learning to learn \dots & 1,938 & 5,648 & 550 & 342 & 38 & 54 \\
-      O8 & meta-analysis, achievement, learners & 3,317 & 2,566 & 1,749* & 1,774 & -- & 4 \\
+      O8 & meta-analysis, achievement, learners & 3,317 & 2,566 & 1,749* & 1,774 & 7 & 4 \\
       \bottomrule
     \end{tabular}
   \end{sidecaption}
@@ -115,7 +115,7 @@ since both databases answered similar queries that were known to have
 hits. One record in Web of Science could not be read by the search tool.
 
 \paragraph{Screening.}
-The searches gave 181,111 records, far too many to read. Most have nothing
+The searches gave 181,113 records, far too many to read. Most have nothing
 to do with studying, since \enquote{learning} and \enquote{meta-analysis}
 are common words. AI agents (Claude Sonnet~5.6) judged title and abstract
 in batches of at most 100, with written criteria: a record is kept if it
@@ -131,12 +131,11 @@ studying was unexpected was never a reason to discard.
 \item \emph{Then a random sample} of 600 of the rest. Of those ranked 101 to
   300 in some answer, 27~per cent were kept, of those ranked 301 to 1,000 16.5~per cent,
   and of the remaining ones 2.5~per cent.
-\item \emph{So the screen went further down:} 15,393 records, namely all
-  ranked 101 to 300 and the reviews ranked 301 to 1,000. O8 added 2,495
+\item \emph{So the screen went further down:} 15,718 records, namely all
+  ranked 101 to 300 and the reviews ranked 301 to 1,000. O8 added 2,564
   reviews.
-\item \emph{Result.} Of 26,559 records judged, 7,337 were kept, 1,974 of them
-  reviews or meta-analyses. Another 393 wait for a search for their
-  abstracts.
+\item \emph{Result.} Of 26,953 records judged, 7,338 were kept, 1,975 of them
+  reviews or meta-analyses. For 1,460 of the discarded no abstract was found.
 \item \emph{What was left.} By the sample, about as many relevant records
   remain unread as were found. They are mostly single studies, since the
   reviews were followed further down. This is why the chapter is built on
@@ -826,15 +825,16 @@ its own question.
 \label{study-techniques:hitlist}
 
 \Cref{study-techniques:read} lists the 41 reviews read in full and the nine
-cited from their abstracts. The 7,337 records that were kept are too many to print.
-They are all in one file in the repository of these notes, with the decision,
-the themes and the reason for
-each.\footnote{\url{https://github.com/dbosk/introagents/blob/main/studying/literature-search/study-techniques-protocol/kept-records.tsv}}
+cited from their abstracts. The 26,953 records that were judged are too many to print.
+They are all in one file in the repository of these notes, the 7,338 kept ones
+first and then the discarded, with the decision, the criteria or themes and the
+reason for
+each.\footnote{\url{https://github.com/dbosk/introagents/blob/main/studying/literature-search/study-techniques-protocol/screened-records.tsv}}
 The instructions given to the agents, their findings with quotations, and a full
 account of the method are there
 too.\footnote{\url{https://github.com/dbosk/introagents/tree/main/studying/literature-search}}
 The decisions were made by AI
-agents from titles and abstracts, so to be on that list does not mean that a work
-has been read.
+agents from titles and abstracts, so a work marked as kept there has not
+necessarily been read.
 
 \input{literature-search/study-techniques-read}

@@ -102,7 +102,7 @@ The 5,222 decisions of the first review were reset and made again.
 - The sample decided round 3. Share kept: 27 per cent at ranks 101 to 300,
   16.5 per cent at 301 to 1000, 2.5 per cent below that or without a rank.
 - 325 records of round 3 are **held**: they have no abstract, and the look-up
-  was not finished (daily quota of IEEE). Not decided yet.
+  was not finished (daily quota of IEEE). Decided on 23 December (5.6).
 - 152,439 records were never screened. From the sample, about 7,000 of them
   would probably have been kept: **about half of what the agents would keep
   has been found**, and the unscreened half is mostly single studies, since
@@ -257,7 +257,7 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   earlier stopped the screening.
 - Hits: OpenAlex 3,317; Semantic Scholar 2,566; Web of Science 1,774; Scopus
   1,749 (one could not be read; Scopus refuses a bare NOT, so O8n says AND
-  NOT); arXiv 4. IEEE: its daily quota was spent; run after 01:00.
+  NOT); arXiv 4. IEEE: its daily quota was spent; run on 23 December, 7 hits (5.6).
 - **4,283 works new to the session** (181,111 records in all); 2,563 have the
   title of a synthesis and are screened. The other 1,720 are not: 1,092 name a
   meta-analysis only in the abstract. 25 of those were read by title: none on
@@ -308,8 +308,8 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   testing 0.17, mixing 0.29); and a slide said that ways beat reading again
   that had been compared with something else. The method counts and both
   tables of results agreed with their sources.
-- Not printed: the 7,337 kept records. They are in
-  `study-techniques-protocol/kept-records.tsv` (author's decision).
+- Not printed: the kept records (author's decision). They are in a file, since
+  23 December together with the discarded ones (5.6).
 
 ### 5.5 Signs lost in the text of PDFs (23 December, 00:18)
 
@@ -333,3 +333,32 @@ made by the orchestrating agent), and per way `ways-table.tsv`.
   recorded (6.4 against 17.5; 1.5 against 10.3).
 - **Not covered:** a sign that both programs lose, and the findings taken
   from abstracts, which come from the databases and not from PDFs.
+
+### 5.6 The last records (23 December, from 01:07)
+
+- **O8 on IEEE:** 7 hits, 2 new to the session (181,113 in all). The few hits
+  are right: without the exclusion IEEE has 84, and 77 of them use a form of
+  "learn", which O4 had fetched. One of the two has the title of a synthesis
+  (10.1109/TE.2022.3159765); it was screened as in section 4 and kept, on the
+  borderline (confidence 0.5). The other was not screened, as in 5.3. The new
+  keep came after the extraction of findings and is not in those numbers.
+- **The 393 held records** (325 + 68) were looked up once more. None gained an
+  abstract. For 196 every database answered. For the other 197 all but IEEE
+  did: its quota of 200 look-ups ran out again. None of the 393 has a DOI with
+  IEEE's own prefix (10.1109, 4,457 of the 4,762 records that IEEE gave this
+  session), and the four prefixes that occur in both groups stand for other
+  journals and books. So a missing abstract at IEEE is unlikely, and the 393
+  were decided from their titles as `no-abstract`, 197 of them with scholar's
+  option `--without-abstract`.
+- **Import:** 394 decisions, 1 kept and 393 discarded; an export matched every
+  one, and no other record changed.
+- **Final numbers:** 26,953 decided: 7,338 kept (1,975 with the theme
+  evidence-synthesis) and 19,615 discarded, 1,460 of them without an abstract;
+  154,160 never screened. 26,953 = 8,071 + 600 + (15,393 + 325) + (2,495 + 68
+  + 1). These replace the numbers in 5.3.
+- **The author's sample** was drawn after this import, seed 20261223: 50 of the
+  7,338 kept and 50 of the 19,615 discarded, not yet reviewed.
+- **Every decision** is in `study-techniques-protocol/screened-records.tsv`:
+  the kept records first, then the discarded, with the criteria or themes, the
+  reason and who decided. It replaces `kept-records.tsv`.
+- scholar fc2477e.
