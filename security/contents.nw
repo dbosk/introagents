@@ -1080,23 +1080,26 @@ All of these studies were made with the AI of their year, and
 \begin{frame}<presentation>
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
+    \setlength{\tabcolsep}{3pt}%
+    \setlength{\abovecaptionskip}{2pt}%
+    \begin{tabular}{@{}P{0.27\linewidth}lP{0.2\linewidth}P{0.25\linewidth}@{}}
       \toprule
       Study & Data from & AI used & Newest then \\
       \midrule
       \whenrowsearly
       \bottomrule
     \end{tabular}
-    \caption{The four oldest studies: when they collected their data,
-      which AI their participants used, as far as each study says, and
-      the newest model its maker then had.}
+    \caption{The four oldest studies, their AI, and the newest model
+      then.}
   \end{table}
 \end{frame}
 
 \begin{frame}<presentation>
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
+    \setlength{\tabcolsep}{3pt}%
+    \setlength{\abovecaptionskip}{2pt}%
+    \begin{tabular}{@{}P{0.27\linewidth}lP{0.2\linewidth}P{0.25\linewidth}@{}}
       \toprule
       Study & Data from & AI used & Newest then \\
       \midrule
@@ -2558,15 +2561,16 @@ worked and were secure\autocite{Zhao2026VibeCoding}.
     \begin{itemize}
       \item Saying which security is needed helped more than choosing
         among the newest models; a general reminder helped
-        less\autocite{Sethi2026SOC2,Androcec2026SecPrompts400,Kadam2026BeyondTests}.
+        less\autocite{Sethi2026SOC2,Androcec2026SecPrompts400,%
+        Kadam2026BeyondTests}.
     \end{itemize}
   \end{example}
 \end{frame}
 
 The models that were newest at the time of the lecture
-(\cref{ex:code-newest}) have been measured only in 2026, mostly in small studies, most of them
-not yet through peer review, and in posts by companies that sell
-security tools (\cref{insecure-code-newer:chapter}).
+(\cref{ex:code-newest}) have been measured only in 2026, mostly in small
+studies, most of them not yet through peer review, and in posts by
+companies that sell security tools (\cref{insecure-code-newer:chapter}).
 How much of their code is vulnerable depends on the model, but more on
 the task and the prompt.
 On 450 tasks for coding agents built from real vulnerabilities,
@@ -2583,19 +2587,21 @@ had asked for\autocite{Nascimento2026WebAgents}; and stating the
 security that was needed, in one sentence or in a list of requirements,
 changed the result more than the choice among the newest models, whereas
 a generic instruction about quality helped less or not at
-all\autocite{Sethi2026SOC2,Annadurai2026Skill,Androcec2026SecPrompts400,Li2026TalkCode,Kadam2026BeyondTests}.
+all\autocite{Sethi2026SOC2,Annadurai2026Skill,Androcec2026SecPrompts400,%
+Li2026TalkCode,Kadam2026BeyondTests}.
 Five coding agents, among them Claude Code with Opus~5 and~5.5 and Codex
 with GPT-6 Astra, wrote secure code 25 to 49\% less often when the code
 already in the project was insecure\autocite{Sun2026Propagate}.
 The makers of the models do not report this at all: the system cards of
 Opus~5.5, Fable~5.2 and GPT-6.2 measure how well the models find and
 exploit vulnerabilities, not how secure the code is that they
-write\autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,OpenAI2026GPT62Card}.
+write\autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,%
+OpenAI2026GPT62Card}.
 Over the generations before them, a comparison of 32 models, which has
-not yet been through peer review, found that \enquote{\textins*{n}ewer models do
-become safer in absolute terms, although no family closes the
-gap}\autocite{SantosdeMoura2026Newer}, the gap being that between code
-that works and code that is also secure.
+not yet been through peer review, found that
+\enquote{\textins*{n}ewer models do become safer in absolute terms,
+although no family closes the gap}\autocite{SantosdeMoura2026Newer}, the
+gap being that between code that works and code that is also secure.
 Better is not the same as safer, either: an earlier comparison found
 that \enquote{\textins*{m}odels that are more capable at coding tend to be more
 prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
