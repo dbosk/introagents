@@ -370,8 +370,10 @@ The ordinary chat could be asked for the answer, and it was right only
 about half the time.
 The other had been given the right solutions by the teachers, held them
 back and gave hints.
-The study cannot say which of these mattered
-most\autocite{Bastani2025Generative}.
+The researchers looked for harm from the wrong answers, and found no sign
+of it at the exam.
+Their explanation is that many pupils used the chat as a \enquote{crutch}:
+they asked for the solution and copied it\autocite{Bastani2025Generative}.
 The harm was gone, but note that there was no gain either.
 
 The pupils did not notice.
@@ -425,7 +427,8 @@ AI help or harm?} is the wrong question.
   \Cref{ex:decides} is open; collect answers before showing
   \cref{tab:explain-first}.
   Answers about which model, which subject or how much time are relevant
-  too: say so, and that these studies do not settle them.
+  too: say so, and that these studies do not settle them; the model comes
+  back in \cref{sec:newer-model}.
 
   \textbf{Variation pattern}: contrast.
   \textbf{What varies} in \cref{tab:explain-first}: who writes the
@@ -499,6 +502,62 @@ Other experiments point the same way, with other kinds of work:
     too\autocite{ModirroustaGalian2026Large}.
 \end{itemize}
 
+\mode<article>{\subsection{And with a newer model?}\label{sec:newer-model}}
+
+The AI in \cref{tab:three-groups} was GPT-4, in 2023.
+Models \enquote{have significantly improved in performance since then}, as
+the researchers write themselves\autocite{Bastani2025Generative}, and yours
+is probably newer than most of those in the studies above.
+Does that change the answer?
+
+\ltnote{%
+  Relevant learning objectives: \cref{StudyLOAI}.
+
+  \Cref{ex:right-answers} is there because a student can dismiss all of
+  \cref{sec:ai} with \enquote{but that was an old model}.
+  Take the objection seriously: it may be right.
+  The example answers one half of it, that the harm came from wrong answers.
+
+  \textbf{Variation pattern}: contrast.
+  \textbf{What varies}: whether they had GPT-5 beside them in practice.
+  \textbf{What stays invariant}: the problems, being shown the right solution
+  after a mistake, and the last three problems without AI.
+
+  Ask for a show of hands on who did best before showing the numbers.
+  The difference is small, and it was measured minutes later.
+}
+
+\begin{frame}
+  \begin{example}[A newer model that had the right answers]%
+    \label{ex:right-answers}
+    585 adults practised fractions.
+    About half of them had GPT-5 beside them, and it had been given the
+    right solutions.
+    Then it was taken away\autocite{Liu2026AI}.
+    \begin{itemize}
+      \item Those who had practised with GPT-5 solved 71\,\% of the last
+        problems.
+      \item Those who had never had it solved 77\,\%.
+    \end{itemize}
+  \end{example}
+\end{frame}
+
+So an AI that is right is not enough.
+The loss was found among those who said that they had used it to get the
+answers, though they had chosen that themselves\autocite{Liu2026AI}.
+But a newer model can also go well: adults who had solved a task from
+working life with GPT-4.1 did no worse than others
+afterwards\autocite{Cruces2026Gaps}.
+
+We found no study that lets students learn with an older and a newer model
+and compares the two.
+So we do not know what the newest ones change.
+They will probably give you fewer wrong answers, and that is a help, since
+wrong explanations teach less than right ones\autocite{Kumar2025Math}.
+But if the researchers are right that the harm came from letting the chat do
+the work, a better model does not take it away.
+It can do more of the work.
+
 \begin{frame}
   \begin{summary}
     What happens to your learning seems to depend on which part of the
@@ -507,6 +566,9 @@ Other experiments point the same way, with other kinds of work:
       \item Give it the thinking, and you may do well now and worse
         alone.
       \item Keep the thinking (recall, explain, judge), and it can help.
+      \item Most of the studies used older models than today's.
+        A newer model may change the size of the effect, but it can still do
+        the thinking for you.
     \end{itemize}
   \end{summary}
 \end{frame}
