@@ -1482,7 +1482,9 @@
 %   sign-test p = 0.289; McNemar p = 0.13)."
 % VERIFIED: full-text (the journal's PDF); small, one implementation per task,
 %   the human code from public GitHub repositories.
-% COUNTER: see Asare2023Copilot
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Improta2026Difference, which reports
+%   the opposite for Python and Java
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @article{Gandah2026Zimbabwe,
@@ -1511,7 +1513,9 @@
 % VERIFIED: full-text (arXiv, 2609.12708, preprint). Findings of static
 %   analysis; the low rate of one model in C is partly due to code that could
 %   not be parsed, as the authors say.
-% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Belozerov2026Repair and Hamer2024Copy,
+%   which report the opposite
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @misc{Improta2026Difference,
@@ -1534,7 +1538,9 @@
 % QUOTE (abstract): "AI-generated code also contains more high-risk security
 %   vulnerabilities"
 % VERIFIED: full-text (arXiv 2508.21634); three models, static analysis.
-% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Belozerov2026Repair and Hamer2024Copy,
+%   which report the opposite
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @inproceedings{Cotroneo2025Large,
@@ -1559,7 +1565,9 @@
 %   secure than code written by human programmers." ... "Our results
 %   contradict a previous study on a similar, albeit smaller dataset."
 % VERIFIED: abstract (the publisher refuses automated access).
-% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Belozerov2026Repair and Hamer2024Copy,
+%   which report the opposite
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @inproceedings{Toran2026QAEval,
@@ -1586,7 +1594,9 @@
 % VERIFIED: full-text (arXiv 2604.20779, conference version, COLM 2026).
 %   Observational: early adopters of one tool, public projects; one rule on
 %   build actions gives 33 % of the findings.
-% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Belozerov2026Repair and Hamer2024Copy,
+%   which report the opposite
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @inproceedings{Baumann2026SWEchat,
@@ -1608,7 +1618,9 @@
 % QUOTE (abstract): "AI-generated code exhibits 91 % more vulnerabilities on
 %   average"
 % VERIFIED: abstract (closed access).
-% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Belozerov2026Repair and Hamer2024Copy,
+%   which report the opposite
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @inproceedings{Bukenbayev2026Python,
@@ -1630,7 +1642,9 @@
 % QUOTE (abstract): "Experimental evaluation has revealed 51 vulnerabilities
 %   for AI-generated code and 14 for human-generated code."
 % VERIFIED: abstract (closed access).
-% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% COUNTER: scholar search C3, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Belozerov2026Repair and Hamer2024Copy,
+%   which report the opposite
 % SCREENED-BY: agent (awaiting human review)
 % DATE: 2026-12-24
 @inproceedings{Joshi2026Static,
@@ -1640,4 +1654,179 @@
   pages     = {1--8},
   year      = {2026},
   doi       = {10.1109/NMITCON70171.2026.11754421},
+}
+
+% === provenance: Khan2026Dependency ===
+% CLAIM: In 71,677 pull requests opened by coding agents on GitHub, 0.13 % of
+%   the added packages that a registry could resolve do not exist.
+% FOUND-VIA: scholar session insecure-code, 24 December 2026, IEEE Xplore
+%   (insecure-code-queries-rest.sh)
+% PICKED: the only study found that counts invented packages in the changes
+%   agents submit rather than in answers to test questions.
+% QUOTE (abstract): "0.13 percent of registry-resolvable additions name a
+%   non-existent third-party package"
+% QUOTE (abstract, next sentence): "this is an observed rate for submitted changes, not the
+%   agents’ hallucination rate"
+% VERIFIED: abstract (IEEE Xplore through scholar; the publisher gave no PDF);
+%   one author; internal packages, test fixtures and private feeds excluded.
+% COUNTER: see Spracklen2025Package
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Khan2026Dependency,
+  author       = {Khan, Tanzim Islam},
+  title        = {Dependency Hygiene in Agent-Authored Pull Requests: An Empirical Study of How {AI} Coding Agents Add, Pin, and Update Third-Party Packages on {GitHub}},
+  journal      = {IEEE Access},
+  year         = {2026},
+  note         = {Early access},
+  doi          = {10.1109/ACCESS.2026.3764482},
+}
+
+% === provenance: Khanmohammadi2026WildCode ===
+% CLAIM: Code from 82,843 real conversations with ChatGPT has security findings
+%   in every class examined, at rates from 0.47 % (weak random numbers) through
+%   14.85 % (unsafe C and C++ functions) and 20.61 % (hash functions) to 29.4 %
+%   (regular expressions); 14.4 %
+%   of the different Python modules and 3.5 % of the JavaScript packages in it
+%   do not exist.
+% FOUND-VIA: scholar session insecure-code, 24 December 2026, Semantic Scholar
+%   (insecure-code-queries-rest.sh); an earlier version was in the session
+%   since 27 November, outside the first tier and not screened
+% PICKED: the largest study found of code that people really got from a
+%   chatbot, not of answers to a benchmark.
+% QUOTE (sect. 8): "our analysis leverages 82,843 authentic conversations in
+%   which ChatGPT generates code"
+% QUOTE (sect. 4.3.5): "14.85% of the C/C++ programs contain at least 1 violation"
+% QUOTE (sect. 4.3.1): "representing a vulnerability rate of 20.61%"
+% QUOTE (sect. 4.3.3): "only 0.47% of the code snippets contained this specific"
+% QUOTE (sect. 4.5.2, Python): "285 distinct hallucinated Python modules among 1,984
+%   modules used in ChatGPT responses (approximately 14.4%)"
+% QUOTE (sect. 4.4): "about a third of the regex present in the code in our
+%   dataset is susceptible to ReDoS attacks"
+% QUOTE (sect. 4.5.2, JavaScript): "21 distinct JavaScript packages were hallucinated out of
+%   606 (approximately 3.5%)"
+% VERIFIED: full-text (arXiv 2512.04259v2, 3 June 2026, extends a paper of FPS
+%   2025); mostly GPT-3.5; rules, not exploits. The paper also says that newer
+%   models invent fewer names; its numbers do not carry that (47 of 403 Python
+%   modules "with 132 appearing only once"; 21 of 325 JavaScript packages is a
+%   larger share than before), so it is not cited for it.
+% COUNTER: scholar search C3, C6, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Schreiber2025GitHub (87.9 % of files
+%   without a finding)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{Khanmohammadi2026WildCode,
+  author       = {Khanmohammadi, Kobra and Roy, Pooria and Khoury, Rapha{\"e}l and Hamou-Lhadj, Abdelwahab and Konan, Wilfried Patrick and Da Re, Alexander and Rebelo Melo, Nicholas},
+  title        = {{WildCode} Revisited: A Comprehensive Empirical Study on the Security of {LLM}-Generated Code},
+  year         = {2026},
+  howpublished = {arXiv preprint 2512.04259},
+  doi          = {10.48550/arXiv.2512.04259},
+  url          = {https://arxiv.org/pdf/2512.04259},
+}
+
+% === provenance: Farhad2026LLMVul ===
+% CLAIM: Of 21,430 C and C++ functions attributed to AI tools in 226 public
+%   projects, 7.2 % were labelled vulnerable by at least two of three methods.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept as adjacent
+%   only); its second title found on 24 December, Semantic Scholar
+%   (insecure-code-queries-rest.sh)
+% PICKED: field data on C and C++, which most studies of real projects leave out.
+% QUOTE (abstract): "LLMVul comprises 21,430 unique functions from 226
+%   repositories"
+% QUOTE (sect. I): "1,540 functions (7.2%) are labeled vulnerable across 17 CWE
+%   categories"
+% QUOTE (sect. III): "Functions flagged by at least two of the three approaches
+%   are assigned vuln_label = 1 (vulnerable)"
+% VERIFIED: full-text (arXiv 2609.10945v2, 11 December 2026; preprint); static
+%   tools on single functions; no comparison with human code.
+% COUNTER: scholar search C3, C6, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Schreiber2025GitHub (87.9 % of files
+%   without a finding)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{Farhad2026LLMVul,
+  author       = {Farhad, Mohammad and Dass, Shuvalaxmi},
+  title        = {A Vulnerability-Labeled Dataset of {AI}-Assisted {C/C++} Functions from Real Production Repositories},
+  year         = {2026},
+  howpublished = {arXiv preprint 2609.10945},
+  doi          = {10.48550/arXiv.2609.10945},
+  url          = {https://arxiv.org/pdf/2609.10945},
+}
+
+% === provenance: Cogurcu2026Robot ===
+% CLAIM: Checks flagged 89.2 to 98.8 % of generated robot programs, but a
+%   comparison without a language model shows that this mostly reflects the
+%   rules and the prompt.
+% FOUND-VIA: scholar session insecure-code, 24 December 2026, IEEE Xplore
+%   (insecure-code-queries-rest.sh)
+% PICKED: the only study found that tests its own rate of flaws against a
+%   program not written by a language model.
+% QUOTE (abstract): "the checks flag 89.2% to 98.8% of valid outputs, but a
+%   non-LLM comparator shows that this rate largely reflects the rule set and
+%   the prompt"
+% VERIFIED: abstract (IEEE Xplore through scholar; the publisher gave no PDF);
+%   preregistered; three open-weight models, one robot language, simulation.
+% COUNTER: see Pearce2022Asleep
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Cogurcu2026Robot,
+  author       = {Cogurcu, Yunus Emre and Akbarzadeh, Aida and Spathoulas, Georgios},
+  title        = {Evaluating the Code Security of Open-Weight {LLM}-Generated Industrial Robot Programs},
+  journal      = {IEEE Access},
+  year         = {2026},
+  note         = {Early access},
+  doi          = {10.1109/ACCESS.2026.3763808},
+}
+
+% === provenance: Gutierrez2026Inclusive ===
+% CLAIM: A sentence asking for inclusive input checks raised the exploitable
+%   ones of one model from 0 of 239 to 32 of 240.
+% FOUND-VIA: scholar session insecure-code, 24 December 2026, Semantic Scholar
+%   (insecure-code-queries-rest.sh); a deposit of the same study was kept in
+%   November
+% PICKED: shows that a wish that has nothing to do with security changes it.
+% QUOTE (abstract): "the same sentence raised confirmed ReDoS-vulnerable
+%   validators from 0/239 to 32/240"
+% VERIFIED: abstract (through scholar; the publisher refused the PDF, HTTP 403);
+%   1,920 JavaScript validators, four models; the figure is for GPT-5 mini.
+% COUNTER: scholar search C3, C6, C9 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found Schreiber2025GitHub (87.9 % of files
+%   without a finding)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Gutierrez2026Inclusive,
+  author       = {Gutierrez, Rommel and Govea, Jaime},
+  title        = {Inclusive or Exploitable? {Cultural} Exclusion and {ReDoS} Vulnerabilities in {LLM}-Generated Input Validation Code},
+  journal      = {Future Internet},
+  volume       = {18},
+  number       = {12},
+  pages        = {666},
+  year         = {2026},
+  doi          = {10.3390/fi18120666},
+}
+
+% === provenance: Nie2025SeCodePLT ===
+% CLAIM: The coding assistant Cursor passed the dynamic safety tests in 52.8 %
+%   of the tasks, and in 67.4 % when given a security policy.
+% FOUND-VIA: scholar session insecure-code, 24 December 2026, Semantic Scholar
+%   (insecure-code-queries-rest.sh); earlier versions were in the session since
+%   27 November, outside the first tier and not screened
+% PICKED: a peer-reviewed benchmark that runs the code and tests a complete
+%   coding assistant with and without a policy.
+% QUOTE (app. D): "passing on average 62% (86.7%) rule-based tests and 52.8%
+%   (67.4%) Pass@1 for dynamic safety tests without (with) security policy
+%   across all CWE and tasks"
+% VERIFIED: full-text (NeurIPS 2025, Datasets and Benchmarks Track); tasks
+%   chosen because a vulnerability is possible, so no base rate.
+% COUNTER: scholar search C5 (insecure-code-queries.md) on wos, ieee,
+%   openalex, scopus, s2, arxiv -- found ChenJiang2025Agents (most patches by
+%   agents avoid new vulnerabilities)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Nie2025SeCodePLT,
+  author       = {Nie, Yuzhou and Wang, Zhun and Yang, Yu and Jiang, Ruizhe and Tang, Yuheng and Davies, Xander and Gal, Yarin and Li, Bo and Guo, Wenbo and Song, Dawn},
+  title        = {{SECODEPLT}: A Unified Benchmark for Evaluating the Security Risks and Capabilities of Code {GenAI}},
+  booktitle    = {Advances in Neural Information Processing Systems 38},
+  pages        = {14835--14877},
+  year         = {2025},
+  doi          = {10.52202/085713-0447},
 }

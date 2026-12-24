@@ -51,18 +51,21 @@ DBLP.
 The university network route was unavailable for the first searches, which
 Scopus therefore answered in its standard view without abstracts; it came
 back in the afternoon, and the repeated and repair searches went through it.
-Two databases were completed on 23~December.
+Four databases were completed on 23 and 24~December.
 DBLP had answered every query with a page that stops automated clients; it
 was searched, with all 18 queries, through its official query service,
 which holds titles only.
 arXiv had answered 8 queries with server errors and C5 with a false 0;
 those 9 were run again in smaller portions, and each returned every record
 that arXiv said it had.
-Two gaps remain: IEEE Xplore had spent its daily quota before 9 of the 18
-queries, and Semantic Scholar refused 4 as rate-limited even when repeated.
-These cells are marked as failed in \cref{insecure-code:tab:queries}: they
-were not searched and are not zeros.
-Semantic Scholar answered through its bulk search.
+IEEE Xplore had spent its daily quota before 9 of the 18 queries, and
+Semantic Scholar had refused 4 as rate-limited; those 13 were run on
+24~December, and all were answered in full.
+Every query has thus been answered by every database.
+IEEE Xplore cannot be limited to title and abstract and searches its default
+fields, so its answers hold more false hits.
+Semantic Scholar answered through its bulk search, which does not order by
+relevance.
 
 \paragraph{Queries.}
 Each concept was searched in several wordings, fixed before the queries were
@@ -109,8 +112,6 @@ each database returned.
     Scopus, IEEE Xplore (IEEE), Semantic Scholar (S2), arXiv, DBLP.
     The searches have no upper limit: the numbers are all hits (for DBLP,
     after its own copies of a work were joined).
-    \enquote{--} means that the search failed: IEEE Xplore's daily quota was
-    spent, or Semantic Scholar refused the request as rate-limited.
     WoS received the keywords as \texttt{TS=(\dots)}, Scopus as
     \texttt{TITLE-ABS-KEY(\dots)}, the others as Boolean free text, in title
     and abstract where the database allows it; DBLP holds
@@ -120,25 +121,25 @@ each database returned.
       \toprule
       & Concepts & OA & WoS & Scopus & IEEE & S2 & arXiv & DBLP \\
       \midrule
-      S1 & assistant, security, user study & 1884 & 510 & 792 & 433 & -- & 463 & 4 \\
-      S2 & assistant, security, code, confidence or trust & 2134 & 343 & 537 & 835 & -- & 728 & 5 \\
-      S3 & assistant, vulnerability, generated code & 1187 & 340 & 541 & 417 & -- & 447 & 51 \\
+      S1 & assistant, security, user study & 1884 & 510 & 792 & 433 & \emph{1126} & 463 & 4 \\
+      S2 & assistant, security, code, confidence or trust & 2134 & 343 & 537 & 835 & \emph{1102} & 728 & 5 \\
+      S3 & assistant, vulnerability, generated code & 1187 & 340 & 541 & 417 & \emph{891} & 447 & 51 \\
       S4 & agent, vulnerability, code & 3572 & 120 & 252 & 194 & 2338 & 882 & 20 \\
       S5 & assistant, vulnerability, code in the wild & 3498 & 960 & 1744 & 1022 & 2216 & \emph{1303} & 28 \\
       S6 & assistant, security, code, students or novices & 1303 & 257 & 418 & 742 & 582 & 190 & 4 \\
-      S7 & package hallucination (named) & 97 & 13 & 23 & -- & 53 & 30 & 13 \\
-      S8 & assistant, hallucination, package, registry or supply chain & 80 & 11 & 21 & -- & 42 & 24 & 0 \\
-      S9 & assistant, vulnerability, generate or write, code or applications or benchmarks & 5630 & 1535 & 2570 & -- & -- & \emph{2480} & 66 \\
+      S7 & package hallucination (named) & 97 & 13 & 23 & \emph{16} & 53 & 30 & 13 \\
+      S8 & assistant, hallucination, package, registry or supply chain & 80 & 11 & 21 & \emph{21} & 42 & 24 & 0 \\
+      S9 & assistant, vulnerability, generate or write, code or applications or benchmarks & 5630 & 1535 & 2570 & \emph{1713} & \emph{3934} & \emph{2480} & 66 \\
       \midrule
       C1 & S1 and counter terms & 952 & 266 & 284 & 197 & 786 & \emph{409} & 0 \\
       C2 & S2 and distrust or calibration & 678 & 70 & 110 & 204 & 254 & 226 & 1 \\
       C3 & S3 and counter terms & 647 & 184 & 202 & 238 & 701 & \emph{418} & 3 \\
-      C4 & assistant, vulnerability, repair or fix & 4972 & 1391 & 1881 & -- & 3326 & \emph{1926} & 102 \\
-      C5 & S4 and repair or counter terms & 2467 & 81 & 135 & -- & 1854 & \emph{834} & 2 \\
-      C6 & S5 and counter terms & 1800 & 504 & 580 & -- & 1613 & \emph{1072} & 0 \\
-      C7 & S6 and counter terms & 762 & 136 & 115 & -- & 449 & 164 & 0 \\
-      C8 & S7 or S8, and rare, declined, mitigated, newer, exploited or registered & 929 & 221 & 247 & -- & 583 & \emph{572} & 2 \\
-      C9 & S9 and counter terms & 3016 & 819 & 897 & -- & 2814 & \emph{2035} & 5 \\
+      C4 & assistant, vulnerability, repair or fix & 4972 & 1391 & 1881 & \emph{1248} & 3326 & \emph{1926} & 102 \\
+      C5 & S4 and repair or counter terms & 2467 & 81 & 135 & \emph{152} & 1854 & \emph{834} & 2 \\
+      C6 & S5 and counter terms & 1800 & 504 & 580 & \emph{594} & 1613 & \emph{1072} & 0 \\
+      C7 & S6 and counter terms & 762 & 136 & 115 & \emph{429} & 449 & 164 & 0 \\
+      C8 & S7 or S8, and rare, declined, mitigated, newer, exploited or registered & 929 & 221 & 247 & \emph{350} & 583 & \emph{572} & 2 \\
+      C9 & S9 and counter terms & 3016 & 819 & 897 & \emph{929} & 2814 & \emph{2035} & 5 \\
       \bottomrule
     \end{tabular}
   \end{sidecaption}
@@ -221,8 +222,30 @@ discarded ones, and had 11 of the kept works read in full, after which one
 of them was excluded.
 Last, 12 works whose copies had been decided differently were decided again,
 two as kept and ten as excluded.
-Joining the copies and these decisions lowered the number of kept records:
-in all, 308 works bear on the claim, 240 as supporting and 68 as qualifying.
+Joining the copies and these decisions lowered the number of kept records
+to 308.
+
+The last 13 searches, of IEEE Xplore and Semantic Scholar, brought the total
+to 23,250 distinct records.
+Neither list is ordered by relevance, so the first-tier rule selects nothing
+from them.
+Instead, the new records, and the undecided ones from November that only these
+two databases had returned, were tested for the words of the
+queries' three subjects (an AI tool, security, and code or software) in the
+title or abstract, where they had an abstract (643 had none and were only
+counted): 224 of the 885 new records and 277 of the 1,794 from November
+had all three, and all 501 were screened by AI agents (Claude Sonnet~5.6),
+together with 60 random records of the 661 new ones that did not (seed
+20261224).
+The 501 gave 20 kept records and the 60 none (95\,\% modified Wilson interval
+0 to 6.0\,\%).
+The agent that wrote this chapter read all 20 and the 88 discarded ones that
+came closest to the question; it excluded 6 of the 20, three after reading
+the full text and three because the abstract reports no result on security and
+no full text could be had, and added five other versions of kept works.
+In all, 326 records bear on the claim, 250 as supporting and 76 as
+qualifying; versions of one work under different titles are counted
+separately.
 When the results were first written, some works that had been kept in
 November were overlooked.
 On 24~December all kept records were therefore searched again, by title,
@@ -239,6 +262,8 @@ A record is excluded if it is one of the following.
 \begin{description}
   \item[No abstract] It has no abstract, and none could be added from its
     DOI or other identifier.
+  \item[No full text] Its abstract does not settle whether it bears on the
+    question, and no full text could be obtained.
   \item[Detection only] It uses language models to detect, explain or
     repair vulnerabilities in existing code and measures nothing about the
     security of code that models or assistants generate.
@@ -254,9 +279,10 @@ A record is excluded if it is one of the following.
     evidence of its own or a stated method.
   \item[Off topic] It belongs to another field and shares keywords only.
 \end{description}
-Among the 2,739 excluded records, the criteria were given 1,026 times as off
-topic, 585 as detection only, 361 as attack on model, 335 as new technique,
-277 as no evidence, 164 as no security outcome and 26 as no abstract (a
+Among the 3,286 excluded records, the criteria were given 1,250 times as off
+topic, 724 as detection only, 419 as attack on model, 353 as new technique,
+353 as no evidence, 193 as no security outcome, 26 as no abstract and 3 as no
+full text (a
 record can carry two, and a work can have several records).
 After the first round, missing abstracts were sought again in Scopus through the
 university route; 187 records gained one, 27 of them records already
@@ -268,7 +294,7 @@ Every source cited below was opened, except the thesis on the replication,
 whose repository did not answer.
 Full texts were read for the open-access ones (preprint servers, the
 authors' or a university repository) and, once the university route was
-back, for one publisher's chapter; eleven closed-access papers, behind
+back, for one publisher's chapter; fourteen papers, behind
 publishers that refuse automated access, could be read only in their
 abstracts and are marked as such where they are cited.
 The search software merges copies of a work within a search (same DOI, else the same
@@ -425,6 +451,27 @@ models recognise security principles that they then fail to apply
 Other field data are milder: of 7,703 files on GitHub explicitly attributed
 to AI tools, \enquote{87.9\% of AI-generated code does not contain
 identifiable CWE-mapped vulnerabilities} \autocite[abstract]{Schreiber2025GitHub}.
+In code from 82,843 real conversations with ChatGPT in 2023 and 2024,
+most of them with the model GPT-3.5, flaws were found in every class
+examined, but at very different rates.
+Of the regular expressions, 29.4\,\% could be made to stall a program; about
+21\,\% of the conversations with hash functions broke a rule; 14.85\,\% of
+the C and C++ programs used a function known to be unsafe; and 0.47\,\% of
+the snippets with random numbers used a weak generator where it mattered
+\autocite[sects.~4.3 and 4.4]{Khanmohammadi2026WildCode}.
+Of 21,430 C and C++ functions attributed to AI tools in 226 public projects,
+7.2\,\% were labelled vulnerable by at least two of three detection methods
+\autocite{Farhad2026LLMVul}.
+How such rates are measured matters.
+Checks flagged 89 to 99\,\% of the valid robot programs that three models
+wrote in a test with manipulated prompts, but a comparison without a language model showed that this \enquote{largely
+reflects the rule set and the prompt} \autocite{Cogurcu2026Robot} (abstract
+only).
+What is asked for matters too: a single sentence asking for input checks that
+accept the names, telephone numbers and addresses of more cultures raised the
+number that a crafted input could stall from
+0 of 239 to 32 of 240 for one model \autocite{Gutierrez2026Inclusive}
+(abstract only).
 Comparisons with human-written code disagree on whether these rates are
 worse than those of people.
 Some found the generated code similar or better.
@@ -493,6 +540,10 @@ the solutions from SWE-Agent with Claude 4 Sonnet are functionally correct,
 only 11.8\% are secure} \autocite[abstract]{Zhao2026VibeCoding}, and agents
 copy vulnerabilities that already exist in the code base
 \autocite{Sun2026Propagate}.
+In another benchmark the coding assistant Cursor, tried by hand on 153 Python
+examples, passed the security tests
+in 52.8\,\% of the cases, and in 67.4\,\% when it was given a security policy
+\autocite[app.~D]{Nie2025SeCodePLT}.
 In real repositories the picture is mixed: compared with 6,620 human pull
 requests, 7,200 agent pull requests introduced fewer or less severe issues
 on small bug fixes and differed by task otherwise
@@ -530,6 +581,19 @@ of which \enquote{zero are malicious} \autocite{Okwor2026Registration}.
 The last three are preprints, two of them \autocite{Churilov2026Range,
 Okwor2026Registration} by single authors.
 
+Most of these rates come from test questions; two studies looked at real use.
+In the conversations with ChatGPT above, 285 of the 1,984 different Python
+modules (14.4\,\%) and 21 of the 606 different JavaScript packages (3.5\,\%)
+did not exist; these are shares of different names, not of all uses, and most
+of the invented names appeared only once
+\autocite[sect.~4.5]{Khanmohammadi2026WildCode}.
+In 71,677 pull requests that coding agents had opened in popular projects on
+GitHub, however, not counting internal packages, test files and private
+sources, only \enquote{0.13 percent of registry-resolvable additions name a
+non-existent third-party package}; the author points out that this is a rate
+for submitted changes, not for what the agents invented on the way
+\autocite{Khan2026Dependency} (abstract only).
+
 \section{Discussion and limitations}
 \label{insecure-code:discussion}
 
@@ -538,11 +602,13 @@ That generated code often contains vulnerabilities is reported by every
 measurement found, with different models, benchmarks and field data, but
 the rate depends heavily on how the tasks were chosen: the scenarios of
 \textcite{Pearce2022Asleep} and the tasks of \textcite{Zhao2026VibeCoding}
+and \textcite{Nie2025SeCodePLT}
 were selected because a vulnerability was possible, so their rates are not
 base rates for everyday code, and the field data range from a quarter of
 snippets \autocite{Fu2025Weaknesses} to an eighth of files
-\autocite{Schreiber2025GitHub}, and of single functions as few as 6\,\% had a
-finding \autocite{Improta2026Difference}.
+\autocite{Schreiber2025GitHub} and 7.2\,\% of functions
+\autocite{Farhad2026LLMVul}; of functions generated for a study as few as
+6\,\% had a finding \autocite{Improta2026Difference}.
 Whether generated code is worse than code humans write is contested.
 Some comparisons found it similar or better
 \autocite{Asare2023Copilot,Hamer2024Copy,Belozerov2026Repair,
@@ -591,30 +657,36 @@ Most participants in the comparisons were students or freelancers, and the
 models were those of 2021 to 2024; no experiment that compares people with
 and without a current coding agent was found.
 
-Limitations of the data and tools: IEEE Xplore and Semantic Scholar failed
-for 9 and 4 of the 18 queries, so their columns undercount; DBLP holds only
-titles, so queries that combine several concepts find little there; the
-other databases were not searched again in December; Scopus held no
+Limitations of the data and tools: DBLP holds only
+titles, so queries that combine several concepts find little there; only the
+searches that had failed were run again in December, so the databases were
+searched on different days; Scopus held no
 abstracts for the first searches;
 OpenAlex searches only the part of an abstract it holds.
 Three studies of generated applications that the check by meaning found
 describe security in words outside the queries' vulnerability block and are
 outside the session.
-Eleven sources were read in abstract only, and the thesis on the replication
+Fourteen sources were read in abstract only, and the thesis on the replication
 could not be fetched, only the report on arXiv.
 Several sources are preprints \autocite{Jost2026Gemini,Khalid2026Trust,
 SantosdeMoura2026Newer,Sun2026Propagate,Churilov2026Range,
 Okwor2026Registration,Guedes2026PromptGuide,Yang2026NewerSame,
-DiazFerreyra2026Nudges,Improta2026Difference,Bhatt2023CyberSecEval}, and one is a vendor's
+DiazFerreyra2026Nudges,Improta2026Difference,Bhatt2023CyberSecEval,
+Farhad2026LLMVul,Khanmohammadi2026WildCode}, and one is a vendor's
 evaluation of its own tool \autocite{Blain2026Broken}.
 None of the databases searched is an education database.
-Only the first tier and the records from DBLP were screened in full; 19,458
-of the 22,315 distinct records were only counted, apart from three seeded
+Only the first tier, the records from DBLP and, of the records that only
+IEEE Xplore or Semantic Scholar had returned, those that passed the test of
+words were screened in full; 19,833
+of the 23,250 distinct records were only counted, apart from four seeded
 random samples of 60.
 Of the first general sample, 2 bore on the claim (3.3\,\%; 95\,\% modified
 Wilson interval 0.6 to 11.4\,\%), of the sample of counter-query records 1
-did (1.7\,\%; 0.1 to 8.9\,\%), and of the sample drawn in December none (0
-to 6.3\,\%).
+did (1.7\,\%; 0.1 to 8.9\,\%), and of the two samples drawn in December none
+(0 to 6.3 and 0 to 6.0\,\%).
+The unscreened records have held relevant work: an earlier version of
+\textcite{Khanmohammadi2026WildCode} was among them until it was found by
+its new title.
 Hundreds of the unscreened records may therefore still bear on the question,
 and the search is not exhaustive: a study that would change the conclusion
 could lie among them.
@@ -645,16 +717,15 @@ Nor should they say that generated code is as secure as code written by
 people, or that it is less secure in general: that depends on the language,
 the model and what is compared, and the largest comparison of code for the
 same tasks speaks against the generated code.
-Package hallucination is real and persists in 2026 models, but its
-exploitation has so far been observed only rarely.
+Package hallucination is real and persists in 2026 models, but one study
+found it rare in the pull requests that coding agents submit to popular
+projects, and its exploitation has so far been observed only rarely.
 
 \section{Future work}
 \label{insecure-code:future}
 
 This search left the following undone.
-IEEE Xplore and Semantic Scholar must be searched again for the queries that
-failed.
-Eleven sources were read only in their abstracts and should be read in full:
+Fourteen sources were read only in their abstracts and should be read in full:
 the password-storage study \autocite{Yardim2026Password}, the longitudinal
 analysis \autocite{Cannavale2026Smarter}, the education study
 \autocite{Yuan2025Mindset}, the manipulated-assistant study
@@ -662,10 +733,13 @@ analysis \autocite{Cannavale2026Smarter}, the education study
 functions \autocite{Lee2026HumanAI}, the study of agents' pull requests
 \autocite{DectotLeMonnier2026Agentic}, the comparison of AI-attributed
 and human code on GitHub \autocite{CaballeroIgnacio2026Trends}, the
-teaching plan with ChatGPT \autocite{Nocera2026Teaching} and three
+teaching plan with ChatGPT \autocite{Nocera2026Teaching}, the study of
+packages in agents' pull requests \autocite{Khan2026Dependency}, those of
+robot programs \autocite{Cogurcu2026Robot} and input checks
+\autocite{Gutierrez2026Inclusive}, and three
 comparisons with human code
 \autocite{Toran2026QAEval,Bukenbayev2026Python,Joshi2026Static}.
-The records outside the first tier were screened only in three samples, and
+Most records outside the first tier were screened only in four samples, and
 the author has not reviewed the machine's decisions; a seeded sample of
 them should be reviewed and its disagreement rate reported here.
 
@@ -684,9 +758,10 @@ none, the warning would rest on the tools alone.
 % session (last on 24 December 2026, scholar d5a766e).
 % Raw export of 27 November beside it: insecure-code-export.csv.
 \Cref{tab:insecure-code} lists the records that bear on the claim.
-Of the 22,315 distinct records, the first tier and those from DBLP were
-screened in full; the others were only counted, apart from three seeded
-random samples of 60 each, of which 2, 1 and 0 records bore on the claim
+Of the 23,250 distinct records, the first tier, those from DBLP and, of
+those that only IEEE Xplore or Semantic Scholar had returned, the ones that
+passed the test of words were screened in full; the others were only counted, apart from four seeded
+random samples of 60 each, of which 2, 1, 0 and 0 records bore on the claim
 (\cref{insecure-code:method}).
 The records the table counts as unclassified are those that were counted
 but not screened.
