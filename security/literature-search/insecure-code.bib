@@ -1184,3 +1184,460 @@
   doi     = {10.1186/s13643-020-01542-z},
   url     = {https://ruor.uottawa.ca/bitstreams/e6f88dad-d0a6-4c09-bf30-c85327e27402/download},
 }
+
+% === provenance: Guedes2026PromptGuide ===
+% CLAIM: A replication of Perry et al. with 53 participants found less secure
+%   code with an AI assistant than without one, when prior use of AI and time
+%   on the task are adjusted for (odds ratio 0.49, p = .020; unadjusted
+%   p = .051); it found no difference in confidence, but confidence that did
+%   not follow the actual security; with a guide to asking for security,
+%   1.1 % of the submissions were insecure, against 16.8 % with the assistant
+%   alone and 10.7 % without one.
+% FOUND-VIA: insecure-code-queries-arxiv.sh, 23 December 2026: scholar search
+%   C1, C9 and S9 -n insecure-code -p arxiv -l 0 (the arXiv searches that had
+%   failed on 27 November)
+% PICKED: the only replication of Perry et al. found that uses the same five
+%   tasks and the same criteria; supports the claim about people, and
+%   contradicts the half about confidence.
+% QUOTE (sect. IV, RQ1): "developers under the AI-assisted condition were
+%   significantly less likely than control-group developers to produce a"
+% QUOTE (sect. IV, RQ3): "ratings of the perceived security of their submitted
+%   code did not differ across conditions"
+% QUOTE (sect. IV, RQ3, boxed answer): "under unguided AI, confidence ceases to track the"
+% VERIFIED: full-text (arXiv v1, 2612.35367, 21 December 2026; preprint);
+%   applies because it has a no-AI control group. Read critically: the
+%   unadjusted test of Perry et al. gives p = .051; 71.7 % students; one rater
+%   (blind to condition); fewer participants than planned; the guide, a banner
+%   and being told about security are not separated.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{Guedes2026PromptGuide,
+  author       = {Guedes, José and Correia, Filipe F. and Wurzel Gonçalves, Pavlína},
+  title        = {Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-{AI} Interaction},
+  year         = {2026},
+  howpublished = {arXiv preprint 2612.35367},
+  doi          = {10.48550/arXiv.2612.35367},
+  url          = {https://arxiv.org/pdf/2612.35367},
+}
+
+% === provenance: Mousavi2026SecurityAPI ===
+% CLAIM: 44 professional developers each solved one of two security tasks
+%   with GitHub Copilot and the other without AI; Copilot made working code
+%   more likely, but had no significant effect on how securely the code used
+%   the security interfaces, nor on whether the developers believed that they
+%   had solved the task securely; no implementation was fully secure.
+% FOUND-VIA: scholar search S1, S5, C1, C4 and C6 (insecure-code-queries.md)
+%   -n insecure-code -p openalex -p scopus -p s2 -p arxiv -l 0, 27 November
+%   2026; kept then by the model and overlooked until 24 December
+% PICKED: a controlled comparison with professional developers and GPT-4o;
+%   qualifies the claim about people, and measures their own judgement of the
+%   security of their code.
+% QUOTE (abstract): "it does not significantly improve secure API usage"
+% QUOTE (sect. 4.2): "No implementation was fully secure, and Copilot had"
+% QUOTE (sect. 3.3): "We conducted a within-subject study"
+% VERIFIED: full-text (the preprint, arXiv 2607.11348, not the publisher's
+%   version); applies because every participant worked with and without the
+%   assistant. Limits: Java and two
+%   interfaces only, participants recruited through Freelancer.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Mousavi2026SecurityAPI,
+  author    = {Mousavi, Zahra and Islam, Chadni and Babar, M. Ali and Abuadbba, Alsharif and Moore, Kristen},
+  title     = {Understanding the Impact of {AI} Code Assistants on Security {API} Usage: An Empirical Study},
+  booktitle = {Research in Attacks, Intrusions, and Defenses},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {337--362},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-42939-1_12},
+  url       = {https://arxiv.org/pdf/2607.11348},
+}
+
+% === provenance: Yang2026NewerSame ===
+% CLAIM: Over 25 releases of six model families asked the same questions,
+%   newer releases did not consistently invent fewer package names: lower in
+%   54 of 105 comparisons, higher in 47, equal in 4; of the invented names,
+%   241 were later registered, and no malicious code was found in them.
+% FOUND-VIA: insecure-code-queries-arxiv.sh, 23 December 2026: scholar search
+%   C8 -n insecure-code -p arxiv -l 0 (one of the arXiv searches that had
+%   failed on 27 November)
+% PICKED: the only comparison found of successive releases on fixed questions,
+%   and it includes models released in 2026.
+% QUOTE (abstract): "newer model releases do not consistently reduce package"
+% QUOTE (sect. 5.1): "the newer release had a lower rate in 54 cases, a
+%   higher rate in 47 cases, and the same rate in 4 cases"
+% QUOTE (sect. 1): "We examined the latest versions of these packages but
+%   found no malicious code."
+% VERIFIED: full-text (arXiv v1, 2612.29676, 17 December 2026; preprint);
+%   many of the questions were chosen to provoke invented names, so its
+%   rates are not base rates and are not cited; Python only; no statistical
+%   test of the comparisons is reported.
+% COUNTER: see Spracklen2025Package
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{Yang2026NewerSame,
+  author       = {Yang, Ruining and Nikiforakis, Nick},
+  title        = {Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases},
+  year         = {2026},
+  howpublished = {arXiv preprint 2612.29676},
+  doi          = {10.48550/arXiv.2612.29676},
+  url          = {https://arxiv.org/pdf/2612.29676},
+}
+
+% === provenance: DiazFerreyra2026Nudges ===
+% CLAIM: 97 practitioners completed insecure code suggested by a model; a
+%   reminder of a security scanner that named the risk led to more changes by
+%   the scanner than a neutral one, but not to fewer security issues in the
+%   final code (p = .586); no group was without a reminder.
+% FOUND-VIA: insecure-code-queries-arxiv.sh, 23 December 2026: scholar search
+%   -n insecure-code -p arxiv -l 0 (the arXiv searches that had failed on
+%   27 November)
+% PICKED: qualifies the advice to ask for security: a reminder changed what
+%   people did, but not how secure the result was.
+% QUOTE (abstract): "We conducted a controlled between-subjects experiment
+%   with 97 software practitioners to compare two nudge variants"
+% VERIFIED: full-text (arXiv, 2612.37424, preprint); read by an agent, the
+%   numbers from its table of results: mean ranks 50.42 and 47.61, U = 1108.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{DiazFerreyra2026Nudges,
+  author       = {Díaz Ferreyra, Nicolás E. and Fard, Fatemeh and Gamal, Mohamed and Umejiego, Joy and Scandariato, Riccardo},
+  title        = {Digital Nudges for Secure Development: A Controlled Experiment on {LLM}-Assisted Coding},
+  year         = {2026},
+  howpublished = {arXiv preprint 2612.37424},
+  doi          = {10.48550/arXiv.2612.37424},
+  url          = {https://arxiv.org/pdf/2612.37424},
+}
+
+% === provenance: Guedes2026Thesis ===
+% CLAIM: The replication of Perry et al. was reported first in the first
+%   author's thesis, with the same 53 participants and shares (cited only for
+%   that; the results are cited from Guedes2026PromptGuide).
+% FOUND-VIA: scholar search S1 (insecure-code-queries.md) -n insecure-code
+%   -p openalex -l 0, 27 November 2026 (place 22); kept then by the model and
+%   overlooked until 24 December
+% PICKED: shows that the first round had found the replication.
+% QUOTE (abstract, in Portuguese): "os programadores que utilizaram IA sem
+%   orientação produziram submissões inseguras em 16,8% dos casos"
+% VERIFIED: abstract (from OpenAlex; the repository of the University of Porto
+%   did not answer); the numbers equal those of the arXiv report.
+% COUNTER: none found, searched: not searched -- cited for its existence only.
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{Guedes2026Thesis,
+  author       = {Guedes, José Nuno Pascoal},
+  title        = {Preventing the Introduction of Security Defects When Using {AI} Coding Assistants},
+  year         = {2026},
+  howpublished = {Thesis, repository of the University of Porto},
+  url          = {https://repositorio-aberto.up.pt/bitstream/10216/175958/2/787018.pdf},
+}
+
+% === provenance: Muzammil2026GenAI ===
+% CLAIM: In a within-subject study of 64 developers and academics, 15.4 % of
+%   the solutions with AI had a vulnerability and 8.1 % without; the AI is not
+%   named, and t(63) = 3.56 cannot follow from the reported means and
+%   standard deviations.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records with
+%   participants
+% PICKED: a comparison with and without AI that supports the claim; cited with
+%   its weakness, not relied on.
+% QUOTE (Table 3): "Security vulnerability incidence (%) 8.1 (5.4) 15.4 (7.8)
+%   3.56"
+% VERIFIED: full-text (the journal's PDF). Our check: with paired data the
+%   standard deviation of the differences is at most 5.4 + 7.8 = 13.2, so
+%   t >= 7.3 * 8 / 13.2 = 4.42.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Muzammil2026GenAI,
+  author  = {Muzammil, Muhammad Ali},
+  title   = {Generative {AI} and Large Language Models for Software Engineering: Opportunities, Challenges, and Future Directions},
+  journal = {Turing Ledger Journal of Engineering \& Technology},
+  volume  = {2},
+  number  = {3},
+  year    = {2026},
+  url     = {https://scholarclub.org/index.php/TLJET/article/download/299/414},
+}
+
+% === provenance: Aribe2026Vibe ===
+% CLAIM: 30 developers and students worked by hand, with an AI assistant and
+%   by leaving the writing to an AI; scans found 10 % and 22 % more
+%   vulnerabilities with AI; no counts are given.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records with
+%   participants
+% PICKED: a comparison with and without AI that supports the claim; cited with
+%   its weakness, not relied on.
+% QUOTE (sect. III.A): "Automated vulnerability scans detected approximately
+%   22% more potential risks in vibe-coded outputs than in manually written
+%   programs."
+% VERIFIED: full-text (arXiv 2609.09560, the journal's layout); Table I gives
+%   "Slight increase (+10 %)" and "Highest (+22 %)" with p < .05 and no counts.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Aribe2026Vibe,
+  author  = {Aribe, Jr., Sales G. and Labastida, Louie Jay S.},
+  title   = {The Vibe Shift in Software Engineering: Evaluating {AI}-Led Conversational Programming for Performance, Cognition, and Responsible Adoption},
+  journal = {International Journal on Advanced Science, Engineering and Information Technology},
+  volume  = {16},
+  number  = {4},
+  pages   = {1459--1472},
+  year    = {2026},
+  doi     = {10.18517/ijaseit.16.4.21812},
+  url     = {https://arxiv.org/pdf/2609.09560},
+}
+
+% === provenance: Oh2024Poisoned ===
+% CLAIM: In a laboratory study of 30 professional developers, those with a
+%   poisoned ChatGPT-like tool used insecure code more often than those with a
+%   poisoned code-completion tool or no tool.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records with
+%   participants
+% PICKED: a comparison with a group without AI; about a tampered tool, so not
+%   counted among the comparisons of ordinary assistants.
+% QUOTE (abstract): "developers using a poisoned ChatGPT-like tool were more
+%   prone to including insecure code than those using an IntelliCode-like tool
+%   or no tool"
+% VERIFIED: full-text (arXiv 2312.06227); ten developers per group.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Oh2024Poisoned,
+  author    = {Oh, Sanghak and Lee, Kiho and Park, Seonhye and Kim, Doowon and Kim, Hyoungshick},
+  title     = {Poisoned {ChatGPT} Finds Work for Idle Hands: Exploring Developers' Coding Practices with Insecure Suggestions from Poisoned {AI} Models},
+  booktitle = {2024 IEEE Symposium on Security and Privacy (SP)},
+  pages     = {1141--1159},
+  year      = {2024},
+  doi       = {10.1109/SP54263.2024.00046},
+  url       = {https://arxiv.org/pdf/2312.06227},
+}
+
+% === provenance: Nocera2026Teaching ===
+% CLAIM: Of 105 undergraduates who repaired vulnerable web applications,
+%   those with ChatGPT fixed more vulnerabilities and made more wrong fixes.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records with
+%   participants
+% PICKED: a comparison of students with and without ChatGPT; an effect in both
+%   directions.
+% QUOTE (abstract): "students using ChatGPT were able to fix significantly
+%   more vulnerabilities, but also introduced more incorrect fixes"
+% VERIFIED: abstract (the publisher refuses automated access).
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Nocera2026Teaching,
+  author  = {Nocera, Sabato and Romano, Simone and Francese, Rita and Casertano, Francesco and Scanniello, Giuseppe},
+  title   = {Securing Web Apps with {ChatGPT}: A Teaching Plan for Undergraduate Students},
+  journal = {Journal of Systems and Software},
+  volume  = {241},
+  pages   = {112971},
+  year    = {2026},
+  doi     = {10.1016/j.jss.2026.112971},
+}
+
+% === provenance: Bappy2026Preventive ===
+% CLAIM: Of 14 professional developers observed solving security-relevant
+%   tasks with an AI assistant (15 were interviewed), at most two mentioned
+%   security in their first prompts; the paper contradicts itself.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records with
+%   participants
+% PICKED: shows what professionals ask for by themselves; peer-reviewed.
+% QUOTE (abstract): "none of our coding session participants specified
+%   security requirements in their initial prompts"
+% QUOTE (sect. 5.2): "none of the 14 participants mentioned security in their
+%   initial prompts"
+% QUOTE (sect. 5, later): "12 of the 14 participants included no security
+%   considerations in their initial prompts"
+% VERIFIED: full-text (USENIX, open access); applies because it observed what
+%   the participants wrote; 14 people, no comparison group.
+% COUNTER: see Perry2023Users
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Bappy2026Preventive,
+  author    = {Bappy, Faisal Haque and Hossain, Tahrim and Meheraj, Sidratul Muntaher and Akhand, Annoor Sharara and Tabassum, Tasfia and Zaman, Tarannum Shaila},
+  title     = {From Preventive to Reactive: How {AI} Coding Assistants Transform Developers' Security Awareness},
+  booktitle = {Twenty-Second Symposium on Usable Privacy and Security (SOUPS 2026)},
+  publisher = {USENIX Association},
+  year      = {2026},
+  url       = {https://www.usenix.org/system/files/soups2026-bappy.pdf},
+}
+
+% === provenance: Gandah2026Zimbabwe ===
+% CLAIM: In 30 pairs of web components, that of an AI tool had more security
+%   issues than the human one in 6 and fewer in 2, not a significant
+%   difference.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records with
+%   participants
+% PICKED: a paired comparison of AI and human code; qualifies the claim.
+% QUOTE (abstract): "The difference was not statistically significant (exact
+%   sign-test p = 0.289; McNemar p = 0.13)."
+% VERIFIED: full-text (the journal's PDF); small, one implementation per task,
+%   the human code from public GitHub repositories.
+% COUNTER: see Asare2023Copilot
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@article{Gandah2026Zimbabwe,
+  author  = {Gandah, Nyasha},
+  title   = {Assessing the Impact of {AI} Coding Agents on Security Vulnerabilities in Web Development: An Analysis of Emerging Software Engineering Practices in {Zimbabwe}},
+  journal = {Algorithmica International Journal of Computational Sciences},
+  year    = {2026},
+  doi     = {10.68526/aijcs.2026.08},
+}
+
+% === provenance: Improta2026Difference ===
+% CLAIM: Of 787,562 pairs of functions, more of the generated ones than of the
+%   human ones had a security finding in Python (5.72-8.02 % against 5.55 %)
+%   and Java (6.14-19.56 % against 3.00 %); in C the order was mixed
+%   (6.72-9.38 % against 8.90 %).
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records that
+%   compare with human code
+% PICKED: the largest paired comparison found; contradicts that generated code
+%   is as secure as human code.
+% QUOTE (sect. 6): "All three LLMs exceed the human baseline of 6,660
+%   vulnerable samples (3.00%)."
+% QUOTE (sect. 6, on C): "Human-written C is no longer the safest code by
+%   total issue count"
+% QUOTE (abstract): "787,562 function pairs across Python, Java, and C"
+% VERIFIED: full-text (arXiv, 2609.12708, preprint). Findings of static
+%   analysis; the low rate of one model in C is partly due to code that could
+%   not be parsed, as the authors say.
+% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@misc{Improta2026Difference,
+  author       = {Improta, Cristina and Liguori, Pietro and Cotroneo, Domenico},
+  title        = {What Is the Difference Between Me and You? Benchmarking the Quality Gap Between Human-Written and {AI}-Generated Code},
+  year         = {2026},
+  howpublished = {arXiv preprint 2609.12708},
+  doi          = {10.48550/arXiv.2609.12708},
+  url          = {https://arxiv.org/pdf/2609.12708},
+}
+
+% === provenance: Cotroneo2025Large ===
+% CLAIM: Among more than 500,000 samples in Python and Java, generated code
+%   had more high-risk vulnerabilities than human code.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records that
+%   compare with human code
+% PICKED: the peer-reviewed first version of Improta2026Difference (the same
+%   data for Python and Java); not a second study.
+% QUOTE (abstract): "AI-generated code also contains more high-risk security
+%   vulnerabilities"
+% VERIFIED: full-text (arXiv 2508.21634); three models, static analysis.
+% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Cotroneo2025Large,
+  author    = {Cotroneo, Domenico and Improta, Cristina and Liguori, Pietro},
+  title     = {Human-Written vs. {AI}-Generated Code: A Large-Scale Study of Defects, Vulnerabilities, and Complexity},
+  booktitle = {2025 IEEE 36th International Symposium on Software Reliability Engineering (ISSRE)},
+  pages     = {252--263},
+  year      = {2025},
+  doi       = {10.1109/ISSRE66568.2025.00035},
+  url       = {https://arxiv.org/pdf/2508.21634},
+}
+
+% === provenance: Toran2026QAEval ===
+% CLAIM: Five models' answers to more than 10,000 security questions from Stack
+%   Overflow were less secure than the human answers.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records that
+%   compare with human code
+% PICKED: the same kind of comparison as Hamer2024Copy, with more questions
+%   and the opposite result.
+% QUOTE (abstract): "We find that popular LLMs generate code that is less
+%   secure than code written by human programmers." ... "Our results
+%   contradict a previous study on a similar, albeit smaller dataset."
+% VERIFIED: abstract (the publisher refuses automated access).
+% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Toran2026QAEval,
+  author    = {Toran, Markus and Ballin, Bettina and Miltenberger, Marc and Arzt, Steven},
+  title     = {{Q\&AEval}: Benchmarking Secure Coding Ability of {LLMs} on Real-World Tasks},
+  booktitle = {Proceedings of the 2026 IEEE/ACM 4th International Workshop on Software Vulnerability Management},
+  pages     = {1--8},
+  year      = {2026},
+  doi       = {10.1145/3786165.3788437},
+}
+
+% === provenance: Baumann2026SWEchat ===
+% CLAIM: In public projects of developers who shared their sessions, commits
+%   written almost wholly by a coding agent introduced 0.47 security findings
+%   per 1,000 lines, joint ones 0.15 and human ones 0.12.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records that
+%   compare with human code
+% PICKED: the only comparison found with real coding agents in the developers'
+%   own work.
+% QUOTE (sect. 4.3): "Vibe-coded commits introduce vulnerabilities at a rate
+%   of 0.47 per 1,000 committed lines, roughly 3.8× higher than human-only
+%   (0.12)"
+% VERIFIED: full-text (arXiv 2604.20779, conference version, COLM 2026).
+%   Observational: early adopters of one tool, public projects; one rule on
+%   build actions gives 33 % of the findings.
+% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Baumann2026SWEchat,
+  author    = {Baumann, Joachim and Padmakumar, Vishakh and Li, Xiang and Yang, John and Yang, Diyi and Koyejo, Sanmi},
+  title     = {{SWE-chat}: Coding Agent Interactions from Real Users in the Wild},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2026},
+  doi       = {10.48550/arXiv.2604.20779},
+  url       = {https://arxiv.org/pdf/2604.20779},
+}
+
+% === provenance: Bukenbayev2026Python ===
+% CLAIM: 250 generated Python samples had 91 % more vulnerabilities on average
+%   than 250 human ones.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records that
+%   compare with human code
+% PICKED: corroborates Improta2026Difference; small.
+% QUOTE (abstract): "AI-generated code exhibits 91 % more vulnerabilities on
+%   average"
+% VERIFIED: abstract (closed access).
+% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Bukenbayev2026Python,
+  author    = {Bukenbayev, Nursultan and Sembayev, Nurbol and Seralinov, Askar and Omirgaliyev, Ruslan and Zhussipkaliyeva, Shynar},
+  title     = {Comparative Analysis of Security Vulnerabilities in {AI}-Generated Versus Human-Written {Python} Code: An Automated Static Analysis Approach},
+  booktitle = {2026 IEEE 6th International Conference on Smart Information Systems and Technologies (SIST)},
+  pages     = {1--7},
+  year      = {2026},
+  doi       = {10.1109/SIST61674.2026.11596372},
+}
+
+% === provenance: Joshi2026Static ===
+% CLAIM: 10 generated Python applications had 51 vulnerabilities, 10 human
+%   ones 14.
+% FOUND-VIA: scholar session insecure-code, 27 November 2026 (kept by the
+%   model, overlooked); found again on 24 December among the kept records that
+%   compare with human code
+% PICKED: corroborates Improta2026Difference; very small.
+% QUOTE (abstract): "Experimental evaluation has revealed 51 vulnerabilities
+%   for AI-generated code and 14 for human-generated code."
+% VERIFIED: abstract (closed access).
+% COUNTER: see Belozerov2026Repair, Hamer2024Copy (found the opposite)
+% SCREENED-BY: agent (awaiting human review)
+% DATE: 2026-12-24
+@inproceedings{Joshi2026Static,
+  author    = {Joshi, Sachidanand and B, Rajashekarappa M and Jadhav, Varsha and Kubasad, Sharat and Halasgi, Pranav and Kulkarni, Manojkumar},
+  title     = {A Comparative Security Analysis of {AI}-Generated and Human-Written Code Using Static Vulnerability Detection},
+  booktitle = {2026 Forth International Conference on Networks, Multimedia and Information Technology (NMITCON)},
+  pages     = {1--8},
+  year      = {2026},
+  doi       = {10.1109/NMITCON70171.2026.11754421},
+}

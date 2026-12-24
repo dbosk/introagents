@@ -4,6 +4,32 @@
 (an LLM classifier plus the agent's own reading); no decision has been
 reviewed by the author. Sources cited here were all opened in this session.
 
+**Update, 2026-12-24.** The report below is that of 27 November. Since then
+the nine failed arXiv searches were run again and DBLP was searched with all
+18 queries (23 December), 345 records were screened, and 1,117 copies were
+joined. Now 308 of 22,315 distinct records bear on the claim (240 supporting,
+68 qualifying). What changes:
+
+- A replication of Perry et al. exists [Guedes2026PromptGuide]: 53
+  participants, less secure code with an assistant after adjustment (odds
+  ratio 0.49, p = .020; unadjusted p = .051), no higher confidence; 1.1 %
+  insecure submissions with a guide to asking for security, 16.8 % without
+  the guide, 10.7 % without AI.
+- 44 professionals with and without Copilot: no significant effect on secure
+  use of security interfaces [Mousavi2026SecurityAPI].
+- Newer releases do not steadily invent fewer package names
+  [Yang2026NewerSame].
+
+- Whether AI-written code is worse than human code is contested, not "about the
+  same": worse in Python and Java in the largest paired comparison
+  [Improta2026Difference], per line in changes by coding agents
+  [Baumann2026SWEchat] and on 10,000 questions from Stack Overflow
+  [Toran2026QAEval]; similar or better in others.
+- Two more comparisons found less secure code with an assistant, both weakly
+  reported [Muzammil2026GenAI, Aribe2026Vibe].
+
+The chapter (`insecure-code-chapter.tex`) has the current text and counts.
+
 Research question: *Do people who program with an LLM-based coding assistant
 produce less secure code, and are they more confident in its security, than
 people without one?*
