@@ -2267,6 +2267,15 @@ The finding is about the defences tested so far: a few newer ones claim
 to withstand attackers who adapt, and nobody but their authors has
 tested them yet.
 
+Newer models resist better, as Haiku~5.5 did with the shop's rule in the first
+round.
+In a public competition in 2026 with 272\,000 attempts against 13 leading
+models, between 0.5 and 8.5\% of the attempts succeeded, depending on the
+model, but every model was
+broken\autocite{Dziemian2026Competition}.
+The newest models of today were not among them and may do better.
+But an attacker can try many times, and a small chance is still a chance.
+
 \Cref{ex:stopped-design} is what OWASP's 2026 edition calls a defence
 that is architectural.
 It does not stop the attacker's text from reaching the model; it limits
@@ -2508,8 +2517,8 @@ asks who checks.
   \begin{example}[Code written by AI]\label{ex:code}
     What studies of AI-written code have found:
     \begin{itemize}
-      \item AI coding tools often write code with security flaws: up to
-        two fifths of the programs in tests where security
+      \item AI coding tools often write code with security flaws: in 2021,
+        about two fifths of the programs in a test where security
         mattered\autocite{Pearce2022Asleep}.
       \item So do people. Who does it more often is disputed: people in one
         study\autocite{CaballeroIgnacio2026Trends}, the AI in
@@ -2549,6 +2558,13 @@ But in the largest comparison of code for the same tasks, 787\,562 pairs
 of functions, more of the AI's than of the human ones had a possible flaw
 in Python and Java, though not clearly so in C, with models that are by
 now old\autocite{Improta2026Difference}.
+The same researchers tried a newer one, Claude Opus~4.8 of May 2026, on 600
+tasks that had been chosen because older models did badly on them.
+It made about as many mistakes as people, but had a possible security flaw
+in 30.2\% of the tasks and people in 22.7\%; the difference was clear only
+in Python\autocite{Improta2026Difference}.
+On 500 ordinary tasks in Python, on the other hand, a scanner found nothing
+in the same model's code\autocite{Beknazarov2026NotAll}.
 And in the projects of developers who shared their work with coding
 agents, code written almost wholly by the agent brought in 0.47 possible
 flaws per 1\,000 lines, code written by people alone 0.12, though the two
@@ -2624,8 +2640,8 @@ that \enquote{\textins*{m}odels that are more capable at coding tend to be more
 prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
 
 \begin{frame}
-  \begin{example}[With AI, or without?]\label{ex:code-with}
-    Do people write less secure code \emph{with} AI than without?
+  \begin{example}[Is code less secure with AI?]\label{ex:code-with}
+    So far tested only with models older than today's:
     \begin{itemize}
       \item One well-known study said yes, and they trusted it
         more\autocite{Perry2023Users}.
@@ -2666,6 +2682,8 @@ secure\autocite{Perry2023Users}.
 In 2026 the experiment was repeated with a newer model and 53
 participants, again mostly students; the report has not yet been through
 peer review.
+The model, gpt-4o-mini, was not the newest: another study from that spring
+used GPT-5.4-mini\autocite{Churilov2026Range}.
 Those with the assistant wrote less secure code this time too, though
 the difference was clear only after an adjustment for how used they were
 to AI and how long they took.
@@ -2692,7 +2710,13 @@ confidence followed how secure their code really was, although they
 could not tell secure suggestions from insecure
 ones\autocite{Khalid2026Trust}.
 The participants in these studies were mostly students and freelancers,
-and the models were older than today's.
+and the models were older than today's: where a study with a group
+without AI names its model, the newest is
+GPT-4.1\autocite{ZareShahneh2025Copilot}.
+Newer models write safer code in several
+tests\autocite{SantosdeMoura2026Newer,Veracode2026Fall}, though not safe code
+(\cref{ex:code-newest}), so the answer may be another with them.
+We found no study that has tried.
 
 What the person asks for may matter more than whether they use AI, and
 people do not ask by themselves: of 14 professional developers who were
