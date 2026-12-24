@@ -2788,6 +2788,10 @@ months\autocite{Churilov2026Range}.
 Newer models have not solved it: on questions chosen to provoke invented
 names, a newer release did better than the one before it about as often as
 it did worse\autocite{Yang2026NewerSame}.
+In the changes that coding agents submit they seem rare: in one study of
+71\,677 pull requests to popular projects on GitHub, 0.13\% of the added
+packages that could be looked up did not exist\autocite{Khan2026Dependency}.
+That does not count names that the agents invented and corrected on the way.
 
 \subsection{What you can do}
 
