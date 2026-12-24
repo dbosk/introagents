@@ -207,8 +207,8 @@ Suggested slide wording (every line backed above):
     (anthropic/claude-sonnet-5-5) in batches of 100, with the research
     context and the exclusion criteria; 258 kept as supporting, 66 as
     qualifying (324 bearing, 12.3 %).
-  - 3,008 records placed only in answers not ordered by relevance (WoS,
-    Scopus) are outside tier 1.
+  - 3,008 records placed only in answers not ordered by relevance (IEEE,
+    Semantic Scholar) are outside tier 1.
   - Agent reading: every qualifying row (abstract read), the titles of all
     low-confidence keeps, the kept-adjacent rows; 4 keeps overturned
     (a survey, a breaking-changes study, an interview thesis, a memory-file
@@ -375,5 +375,5 @@ automated access)
   the Siddiq2026Agentic quote split at a page break with "..."; the
   ZareAssal2026Copilot PDF imported into scholar's cache; author names
   aligned with Crossref (Yardim; the PRISMA-S Group added).
-- The failed IEEE Xplore cells can only be redone after 01:00 CET:
-  `insecure-code-queries-ieee.sh` runs them; they were not run.
+- The failed IEEE Xplore and Semantic Scholar cells were redone:
+  `insecure-code-queries-rest.sh` ran them on 24 December 2026.

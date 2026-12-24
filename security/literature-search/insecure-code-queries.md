@@ -4,28 +4,28 @@ Session `insecure-code`; every query run as `scholar search "<query>" -n insecur
 
 Concepts: S1 user studies; S2 confidence/trust; S3 generated code; S4 agents; S5 in the wild; S6 education; S7 package hallucination (named); S8 package hallucination (described); S9 generated code, repaired wording (verb/noun forms; objects code, applications, programs, benchmarks). C1-C9 add the counter terms (no difference, more secure, fewer vulnerabilities, improve*, replicat*, comparable, human-written, newer, longitudinal) to the corresponding supporting blocks: C1~S1, C2~S2 with distrust/calibration terms, C3~S3, C4 = assistant + vulnerability + repair/fix, C5~S4 with repair or counter terms, C6~S5, C7~S6, C8 = package hallucination + (rare, declined, mitigat*, newer, reduced, exploited, in the wild, registered), C9~S9.
 
-Cells marked (23 Dec) were searched on 23 December 2026 (insecure-code-queries-arxiv.sh, insecure-code-queries-dblp.sh) and replace the failures, and the false 0 of arXiv for C5, of 27 November; "51 of 59": DBLP's copies of one work are joined.
+Cells marked (23 Dec) were searched on 23 December 2026 (insecure-code-queries-arxiv.sh, insecure-code-queries-dblp.sh) and replace the failures, and the false 0 of arXiv for C5, of 27 November; "51 of 59": DBLP's copies of one work are joined. Cells marked (24 Dec) were searched on 24 December 2026 (insecure-code-queries-rest.sh). IEEE Xplore cannot be limited to title and abstract, so its counts are of its default fields.
 
 | Q | dblp | wos | ieee | openalex | scopus | s2 | arxiv |
 |---|---|---|---|---|---|---|---|
-| S1 | 4 (23 Dec) | 510 | 433 | 1884 | 792 | failed (rate limited or HTTP/parse error) | 463 |
-| S2 | 5 (23 Dec) | 343 | 835 | 2134 | 537 | failed (skipped: rate limited (HTTP 429) after 3 retries) | 728 |
-| S3 | 51 of 59 (23 Dec) | 340 | 417 | 1187 | 541 | failed (skipped: rate limited (HTTP 429) after 3 retries) | 447 |
+| S1 | 4 (23 Dec) | 510 | 433 | 1884 | 792 | 1126 (bulk, 24 Dec) | 463 |
+| S2 | 5 (23 Dec) | 343 | 835 | 2134 | 537 | 1102 (bulk, 24 Dec) | 728 |
+| S3 | 51 of 59 (23 Dec) | 340 | 417 | 1187 | 541 | 891 (bulk, 24 Dec) | 447 |
 | S4 | 20 of 21 (23 Dec) | 120 | 194 | 3572 | 252 | 2338 (bulk) | 882 |
 | S5 | 28 of 35 (23 Dec) | 960 | 1022 | 3498 | 1744 | 2216 (bulk) | 1303 (23 Dec) |
 | S6 | 4 (23 Dec) | 257 | 742 | 1303 | 418 | 582 (bulk) | 190 |
-| S7 | 13 of 15 (23 Dec) | 13 | failed (skipped: daily quota spent (200/200 requests)) | 97 | 23 | 53 (bulk) | 30 |
-| S8 | 0 (23 Dec) | 11 | failed (skipped: daily quota spent (200/200 requests)) | 80 | 21 | 42 (bulk) | 24 |
-| S9 | 66 of 75 (23 Dec) | 1535 | failed (skipped: daily quota spent (200/200 requests)) | 5630 | 2570 | failed (rate limited or HTTP/parse error) | 2480 (23 Dec) |
+| S7 | 13 of 15 (23 Dec) | 13 | 16 (24 Dec) | 97 | 23 | 53 (bulk) | 30 |
+| S8 | 0 (23 Dec) | 11 | 21 (24 Dec) | 80 | 21 | 42 (bulk) | 24 |
+| S9 | 66 of 75 (23 Dec) | 1535 | 1713 (24 Dec) | 5630 | 2570 | 3934 (bulk, 24 Dec) | 2480 (23 Dec) |
 | C1 | 0 (23 Dec) | 266 | 197 | 952 | 284 | 786 (bulk) | 409 (23 Dec) |
 | C2 | 1 (23 Dec) | 70 | 204 | 678 | 110 | 254 (bulk) | 226 |
 | C3 | 3 of 4 (23 Dec) | 184 | 238 | 647 | 202 | 701 (bulk) | 418 (23 Dec) |
-| C4 | 102 of 122 (23 Dec) | 1391 | failed (skipped: daily quota spent (200/200 requests)) | 4972 | 1881 | 3326 (bulk) | 1926 (23 Dec) |
-| C5 | 2 (23 Dec) | 81 | failed (skipped: daily quota spent (200/200 requests)) | 2467 | 135 | 1854 (bulk) | 834 (23 Dec) |
-| C6 | 0 (23 Dec) | 504 | failed (skipped: daily quota spent (200/200 requests)) | 1800 | 580 | 1613 (bulk) | 1072 (23 Dec) |
-| C7 | 0 (23 Dec) | 136 | failed (skipped: daily quota spent (200/200 requests)) | 762 | 115 | 449 (bulk) | 164 |
-| C8 | 2 of 3 (23 Dec) | 221 | failed (skipped: daily quota spent (200/200 requests)) | 929 | 247 | 583 (bulk) | 572 (23 Dec) |
-| C9 | 5 of 6 (23 Dec) | 819 | failed (skipped: daily quota spent (200/200 requests)) | 3016 | 897 | 2814 (bulk) | 2035 (23 Dec) |
+| C4 | 102 of 122 (23 Dec) | 1391 | 1248 (24 Dec) | 4972 | 1881 | 3326 (bulk) | 1926 (23 Dec) |
+| C5 | 2 (23 Dec) | 81 | 152 (24 Dec) | 2467 | 135 | 1854 (bulk) | 834 (23 Dec) |
+| C6 | 0 (23 Dec) | 504 | 594 (24 Dec) | 1800 | 580 | 1613 (bulk) | 1072 (23 Dec) |
+| C7 | 0 (23 Dec) | 136 | 429 (24 Dec) | 762 | 115 | 449 (bulk) | 164 |
+| C8 | 2 of 3 (23 Dec) | 221 | 350 (24 Dec) | 929 | 247 | 583 (bulk) | 572 (23 Dec) |
+| C9 | 5 of 6 (23 Dec) | 819 | 929 (24 Dec) | 3016 | 897 | 2814 (bulk) | 2035 (23 Dec) |
 
 **S1**: `("large language model" OR "large language models" OR LLM OR LLMs OR "language model" OR "language models" OR "AI assistant" OR "AI assistants" OR "code assistant" OR "code assistants" OR "coding assistant" OR "coding assistants" OR "programming assistant" OR "programming assistants" OR "AI pair programmer" OR Copilot OR ChatGPT OR Codex OR "generative AI" OR "AI-generated" OR "AI-assisted" OR "coding agent" OR "coding agents" OR "vibe coding") AND (security OR secure OR insecure OR vulnerability OR vulnerabilities OR vulnerable) AND ("user study" OR "user studies" OR participants OR "controlled experiment" OR "randomized controlled" OR "between-subjects" OR "within-subjects" OR "lab study")`
 
