@@ -1,0 +1,226 @@
+% The appendices for the students: how the notes' claims were checked,
+% how the recordings were made, and the agent-written skills in full.
+% None of the claims took a literature search (see the first chapter).
+
+\chapter{How the claims in these notes were checked}
+\label{app:agents-checking}
+\chapterprecis{The author has not yet reviewed the results in this
+  appendix in full.}
+
+These notes ask you to check what an agent writes.
+Much of their own text was drafted with an agent, so here is how it was
+checked.
+
+\section{What a program does}
+\label{sec:agents-check-programs}
+Where the notes say what an agent did, it was run, and the output shown
+is an excerpt of that run.
+\Cref{app:agents-recordings} says how, and what the runs do not show.
+
+\section{What a source says}
+\label{sec:agents-check-sources}
+Where the notes say what the documentation of a program says, or what
+KTH says, the page was fetched and the quoted words were looked up in
+it.
+The bibliography entry of each source holds the quoted passage and the
+date.
+Documentation of this kind changes with every version of the program, so
+look at the page again if your program does something else.
+
+\section{What is true in general}
+\label{sec:agents-check-general}
+A claim that something helps, or usually works, cannot be settled by one
+run or by one page of documentation.
+It takes a search of the research literature, and these notes make no
+such claim about learning with agents.
+The notes \emph{Studying effectively with agents} do, and report their
+searches.
+
+What these notes advise rests on what is shown here.
+That a description should say \emph{when} follows Claude Code's own
+documentation, and \cref{tab:descriptions} is a small test of it with one
+model.
+That you should give the agent the source as a file rests on the runs
+told in \cref{sec:honour}, one from the web and two from files.
+With files one run quoted the rules in full and one did not, so files
+made exact quotes possible but did not ensure them.
+
+
+\chapter{How the recordings were made}
+\label{app:agents-recordings}
+
+The recordings were made on 21 December 2026.
+\Cref{tab:recordings} lists them.
+
+\begin{table}[!htb]
+  \centering\footnotesize
+  \begin{tabular}{@{}R{0.27\linewidth}R{0.37\linewidth}%
+                  R{0.26\linewidth}@{}}
+    \toprule
+    Recording & What was run & Number of runs \\
+    \midrule
+    \Cref{ex:folder-runs}
+      & Claude Code without tools; Claude Code in the folder
+      & one of each \\
+    \Cref{ex:trust,ex:modes-runs}
+      & Claude Code in a terminal, in manual mode and in plan mode
+      & one of each \\
+    \Cref{ex:two-files-runs}
+      & Claude Code and OpenCode in the folder with both files
+      & one of each \\
+    \Cref{ex:editor-run}
+      & the copy of Claude Code in the VS Code extension, from the
+        command line
+      & one \\
+    \Cref{ex:skill-runs}
+      & Claude Code without the skill, and with version A in the folder
+      & one without; with, one of five \\
+    \Cref{tab:descriptions}
+      & Claude Code, two descriptions and two requests
+      & ten of each for the first request, five for the second \\
+    \Cref{ex:source-runs}
+      & Claude Code, writing the honour-code skill
+      & one from the web; two from files, of which one is shown and the
+        text tells the other \\
+    \Cref{ex:canvas-skill}
+      & Claude Code, writing the Canvas skill
+      & two; the first was not allowed to write the file and is not
+        shown \\
+    \Cref{ex:policy-runs}
+      & Claude Code with both skills, on two courses
+      & two of each, one shown; the text says how the other run on
+        course B differed \\
+    \bottomrule
+  \end{tabular}
+  \caption{The recordings in these notes.}
+  \label{tab:recordings}
+\end{table}
+
+\section{Programs and models}
+\label{sec:agents-programs}
+Claude Code was version 2.1.353 with the model Claude Sonnet 5.5.
+The copy of Claude Code in the VS Code extension was version 2.1.318.
+OpenCode was version 1.18.11 with the model it calls Big Pickle.
+The two agents in \cref{ex:two-files-runs} therefore differ in their
+model as well.
+That does not explain the difference between them: with only one of the
+two files in the folder, each of them followed that file, whichever it
+was.
+
+The agents ran without any settings, skills or memory of the author's
+own, so that only what was in the folder could matter.
+
+\section{Modes and approvals}
+\label{sec:agents-modes}
+In the interactive sessions and in the runs of \cref{ex:policy-runs},
+some commands that only read had been approved in advance, so that the
+agent would not stop at each of them: for files in the folder, for the
+help texts of \texttt{canvaslms}, and for its commands that list and
+view.
+In the test of the two descriptions, and in the other runs that only ask
+a question about the folder, nothing had been approved in advance.
+
+Three kinds of recording were made in an interactive session in a
+terminal, in manual mode or, for one half of \cref{ex:modes-runs}, in
+plan mode: the first start and the two modes
+(\cref{ex:trust,ex:modes-runs}), the skill written from files
+(\cref{ex:source-runs}, right) and the Canvas skill together with the
+change to the honour-code skill.
+The agent that helped to prepare this workshop typed the requests and
+gave the approvals there.
+
+The others were made without anybody at the keyboard, by giving the
+agent one question on the command line.
+Then nobody can answer, so an action that needs an approval is refused,
+and the agent goes on without it.
+These runs were in manual mode, with one exception: the runs in which
+the agent wrote a skill by itself (\cref{ex:source-runs}, left, and the
+two that are told but not shown) were allowed to edit files in the
+folder without asking, and the one from the web to fetch pages.
+Actions were refused in the runs of \cref{ex:policy-runs}, and in
+\cref{ex:source-runs}, left.
+
+\section{The test of the two descriptions}
+\label{sec:agents-descriptions}
+In \cref{tab:descriptions} the skill was given to the agent from outside
+its folder, for that session only, as part of a plugin called
+\texttt{mine}.
+The agent therefore saw it as \texttt{mine:disclosure}.
+A run counts as \emph{used} if the agent opened the skill, and in all
+those runs it also asked about the help received.
+\emph{As its first step} means that it did so before anything else.
+
+The test was first made with the skill in the folder, five runs of each
+description.
+With version B the agent went straight to the skill in all five, as in
+the table.
+With version A it did so in none: it looked through the folder and came
+across the skill's file there.
+It asked about the help received in all ten runs, so they could not show
+whether version A is found when the file does not lie in the way.
+That is why the test was made again, and the first ten runs are not
+counted in the table.
+\Cref{ex:skill-runs} shows one of them.
+Before that, some other descriptions were tried, also in the folder, and
+are not counted either.
+
+\section{What was changed}
+\label{sec:agents-changed}
+The excerpts are the agents' words.
+Lines have been broken to fit, marks for bold text have been dropped,
+the symbol in front of a menu's marked choice is written as
+\texttt{>}, and a cut is marked with \texttt{[...]}.
+The line under a menu that says which keys to press is left out.
+In \cref{ex:policy-runs} the name of the course is replaced by
+\texttt{[course A]} and \texttt{[course B]}, and in the Canvas skill in
+\cref{app:skills} a real course code, which the agent gave as an example,
+is replaced by \texttt{AB1234}.
+Each stretch of text between two such marks was looked up in the
+recording.
+The first line in \cref{ex:two-files-runs,ex:editor-run}, after the sign
+\texttt{>}, is the question we gave, which the recordings do not hold.
+
+\section{What the recordings do not show}
+\label{sec:agents-limits}
+An agent does not answer the same way twice.
+A single recording shows what happened, not what usually happens.
+
+The panel of the VS Code extension was not recorded, and VSCodium was
+not tried.
+The recording in \cref{ex:editor-run} ran the program that the panel
+uses.
+
+The courses in \cref{ex:policy-runs} were read with a teacher's account,
+which sees unpublished pages that a student does not.
+The pages quoted are published in both courses; for course A the
+recording does not say so, and we looked it up afterwards.
+The room of course B was for a round that had not started.
+In those runs some of the agent's lookups were stopped, since nobody was
+there to approve them, so it had not seen everything in the course when
+it answered.
+
+
+\chapter{The skills that the agent wrote}
+\label{app:skills}
+
+The two skills are printed as the agent wrote them.
+They are examples to compare yours with, not finished tools.
+The honour-code skill quotes the EECS Code of Honour as it stood in
+December 2026.
+
+\section{The honour-code skill}
+\label{sec:skill-honour}
+This is the skill after \cref{ex:combine-prompt}.
+The first point under \enquote{How to help} is the only part that
+changed there.
+
+\inputminted[fontsize=\footnotesize,breaklines]{text}%
+  {skills/honour-code/SKILL.md}
+
+\section{The Canvas skill}
+\label{sec:skill-canvas}
+It was written with a teacher's account, so some of its commands are of
+no use to a student.
+
+\inputminted[fontsize=\footnotesize,breaklines]{text}%
+  {skills/canvas/SKILL.md}

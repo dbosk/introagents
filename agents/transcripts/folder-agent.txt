@@ -1,0 +1,11 @@
+[...]
+* Read(plan.md)
+* Read(lecture-01-variables.md)
+[...]
+You have no notes for lecture 4
+(Recursion) and lecture 5 (Files).
+[...]
+Your lecture 2 notes also flag a
+gap: what a function gives back
+without `return`. In Python, it
+returns `None`.

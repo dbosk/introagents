@@ -1,6 +1,8 @@
 % Literature search: insecure-code.
 % Author's note (verification and reproduction), not compiled text:
-%   scholar session "insecure-code" (searched 2026-11-27, 09:51-14:24 UTC);
+%   scholar session "insecure-code" (searched 2026-11-27, 09:51-14:24 UTC;
+%   arXiv again and DBLP 2026-12-23, insecure-code-queries-arxiv.sh and
+%   insecure-code-queries-dblp.sh; copies joined 2026-12-24);
 %   full query strings and the query x provider x hits matrix in
 %   litteratursokning/insecure-code-queries.md (scripts
 %   insecure-code-queries-ph.sh, -redo.sh, -repair.sh); progress and
@@ -22,8 +24,7 @@
 
 The notes warn that code written with an AI assistant may be less secure
 than it looks.
-The claim is most often repeated in the form of one experiment, in which
-participants with an AI assistant wrote significantly less secure code than
+One experiment makes the claim directly: in it, participants with an AI assistant wrote significantly less secure code than
 those without one and were more likely to believe that their code was
 secure \autocite{Perry2023Users}.
 This chapter asks whether that holds as a general statement, in two parts
@@ -43,23 +44,28 @@ a frequency (\enquote{often}), for empirical work from 2021 to 2026.
 \label{insecure-code:method}
 
 \paragraph{Databases and their health.}
-All searches were run on 27~November 2026 through the databases' programming
-interfaces, without an upper limit on the number of results, in
+The searches were first run on 27~November 2026 through the programming
+interfaces of the databases, without an upper limit on the number of results, in
 OpenAlex, Web of Science, Scopus, IEEE Xplore, Semantic Scholar, arXiv and
 DBLP.
-DBLP answered every query with a page that stops automated clients, so it
-could not be searched.
 The university network route was unavailable for the first searches, which
 Scopus therefore answered in its standard view without abstracts; it came
 back in the afternoon, and the repeated and repair searches went through it.
-IEEE Xplore had spent its daily quota before 9 of the 18 queries, Semantic
-Scholar refused 4 as rate-limited even when repeated, and arXiv answered 8
-with server errors on long queries; its answer of 0 to C5 is doubtful,
-since a subset of C5 (S4) returned 882 records, and is treated as not
-searched.
-These cells are marked as failed in \cref{insecure-code:tab:queries}: they
-were not searched and are not zeros.
-Semantic Scholar answered through its bulk search.
+Four databases were completed on 23 and 24~December.
+DBLP had answered every query with a page that stops automated clients; it
+was searched, with all 18 queries, through its official query service,
+which holds titles only.
+arXiv had answered 8 queries with server errors and C5 with a false 0;
+those 9 were run again in smaller portions, and each returned every record
+that arXiv said it had.
+IEEE Xplore had spent its daily quota before 9 of the 18 queries, and
+Semantic Scholar had refused 4 as rate-limited; those 13 were run on
+24~December, and all were answered in full.
+Every query has thus been answered by every database.
+IEEE Xplore cannot be limited to title and abstract and searches its default
+fields, so its answers hold more false hits.
+Semantic Scholar answered through its bulk search, which does not order by
+relevance.
 
 \paragraph{Queries.}
 Each concept was searched in several wordings, fixed before the queries were
@@ -99,44 +105,42 @@ each database returned.
 % Cells copied from the session's search records (scholar sessions show
 % insecure-code); full query strings in insecure-code-queries.md.
 \begin{table}[tbp]
-  \begin{sidecaption}{Queries and hits per database, 27~November 2026.
+  \begin{sidecaption}{Queries and hits per database, 27~November 2026;
+    DBLP and the arXiv numbers in italics, 23~December; the IEEE and S2
+    numbers in italics, 24~December.
     S = supporting query, C = counter-query.
     Databases: OpenAlex (OA; not open access), Web of Science (WoS),
-    Scopus, IEEE Xplore (IEEE), Semantic Scholar (S2), arXiv.
-    The searches have no upper limit: the numbers are all hits.
-    \enquote{--} means that the search failed: IEEE Xplore's daily quota was
-    spent, Semantic Scholar refused the request as rate-limited, or arXiv
-    answered with a server error.
-    \enquote{0*}: an answer of 0 that is treated as not searched (see the
-    text).
-    DBLP failed on every query and could not be searched; it has no column.
+    Scopus, IEEE Xplore (IEEE), Semantic Scholar (S2), arXiv, DBLP.
+    The searches have no upper limit: the numbers are all hits (for DBLP,
+    after its own copies of a work were joined).
     WoS received the keywords as \texttt{TS=(\dots)}, Scopus as
     \texttt{TITLE-ABS-KEY(\dots)}, the others as Boolean free text, in title
-    and abstract where the database allows it.}[insecure-code:tab:queries]
+    and abstract where the database allows it; DBLP holds
+    titles only.}[insecure-code:tab:queries]
     \centering\footnotesize
-    \begin{tabular}{@{}lp{0.36\linewidth}rrrrrr@{}}
+    \begin{tabular}{@{}lp{0.30\linewidth}rrrrrrr@{}}
       \toprule
-      & Concepts & OA & WoS & Scopus & IEEE & S2 & arXiv \\
+      & Concepts & OA & WoS & Scopus & IEEE & S2 & arXiv & DBLP \\
       \midrule
-      S1 & assistant, security, user study & 1884 & 510 & 792 & 433 & -- & 463 \\
-      S2 & assistant, security, code, confidence or trust & 2134 & 343 & 537 & 835 & -- & 728 \\
-      S3 & assistant, vulnerability, generated code & 1187 & 340 & 541 & 417 & -- & 447 \\
-      S4 & agent, vulnerability, code & 3572 & 120 & 252 & 194 & 2338 & 882 \\
-      S5 & assistant, vulnerability, code in the wild & 3498 & 960 & 1744 & 1022 & 2216 & -- \\
-      S6 & assistant, security, code, students or novices & 1303 & 257 & 418 & 742 & 582 & 190 \\
-      S7 & package hallucination (named) & 97 & 13 & 23 & -- & 53 & 30 \\
-      S8 & assistant, hallucination, package, registry or supply chain & 80 & 11 & 21 & -- & 42 & 24 \\
-      S9 & assistant, vulnerability, generate or write, code or applications or benchmarks & 5630 & 1535 & 2570 & -- & -- & -- \\
+      S1 & assistant, security, user study & 1884 & 510 & 792 & 433 & \emph{1126} & 463 & 4 \\
+      S2 & assistant, security, code, confidence or trust & 2134 & 343 & 537 & 835 & \emph{1102} & 728 & 5 \\
+      S3 & assistant, vulnerability, generated code & 1187 & 340 & 541 & 417 & \emph{891} & 447 & 51 \\
+      S4 & agent, vulnerability, code & 3572 & 120 & 252 & 194 & 2338 & 882 & 20 \\
+      S5 & assistant, vulnerability, code in the wild & 3498 & 960 & 1744 & 1022 & 2216 & \emph{1303} & 28 \\
+      S6 & assistant, security, code, students or novices & 1303 & 257 & 418 & 742 & 582 & 190 & 4 \\
+      S7 & package hallucination (named) & 97 & 13 & 23 & \emph{16} & 53 & 30 & 13 \\
+      S8 & assistant, hallucination, package, registry or supply chain & 80 & 11 & 21 & \emph{21} & 42 & 24 & 0 \\
+      S9 & assistant, vulnerability, generate or write, code or applications or benchmarks & 5630 & 1535 & 2570 & \emph{1713} & \emph{3934} & \emph{2480} & 66 \\
       \midrule
-      C1 & S1 and counter terms & 952 & 266 & 284 & 197 & 786 & -- \\
-      C2 & S2 and distrust or calibration & 678 & 70 & 110 & 204 & 254 & 226 \\
-      C3 & S3 and counter terms & 647 & 184 & 202 & 238 & 701 & -- \\
-      C4 & assistant, vulnerability, repair or fix & 4972 & 1391 & 1881 & -- & 3326 & -- \\
-      C5 & S4 and repair or counter terms & 2467 & 81 & 135 & -- & 1854 & 0* \\
-      C6 & S5 and counter terms & 1800 & 504 & 580 & -- & 1613 & -- \\
-      C7 & S6 and counter terms & 762 & 136 & 115 & -- & 449 & 164 \\
-      C8 & S7 or S8, and rare, declined, mitigated, newer, exploited or registered & 929 & 221 & 247 & -- & 583 & -- \\
-      C9 & S9 and counter terms & 3016 & 819 & 897 & -- & 2814 & -- \\
+      C1 & S1 and counter terms & 952 & 266 & 284 & 197 & 786 & \emph{409} & 0 \\
+      C2 & S2 and distrust or calibration & 678 & 70 & 110 & 204 & 254 & 226 & 1 \\
+      C3 & S3 and counter terms & 647 & 184 & 202 & 238 & 701 & \emph{418} & 3 \\
+      C4 & assistant, vulnerability, repair or fix & 4972 & 1391 & 1881 & \emph{1248} & 3326 & \emph{1926} & 102 \\
+      C5 & S4 and repair or counter terms & 2467 & 81 & 135 & \emph{152} & 1854 & \emph{834} & 2 \\
+      C6 & S5 and counter terms & 1800 & 504 & 580 & \emph{594} & 1613 & \emph{1072} & 0 \\
+      C7 & S6 and counter terms & 762 & 136 & 115 & \emph{429} & 449 & 164 & 0 \\
+      C8 & S7 or S8, and rare, declined, mitigated, newer, exploited or registered & 929 & 221 & 247 & \emph{350} & 583 & \emph{572} & 2 \\
+      C9 & S9 and counter terms & 3016 & 819 & 897 & \emph{929} & 2814 & \emph{2035} & 5 \\
       \bottomrule
     \end{tabular}
   \end{sidecaption}
@@ -179,11 +183,12 @@ A ranked list of this kind has no count and no stopping point, so it was
 used only to check the keyword queries.
 
 \paragraph{Screening.}
-The 18 queries returned 21,436 distinct records.
+The screen was done in three rounds.
+In November the 18 queries had returned 21,436 distinct records.
 The first tier, screened in full, was every record at place 100 or better
 in a list that a database ordered by relevance: 2,644 records.
 The 3,008 records placed only in answers that are not ordered by relevance
-(those of Web of Science and Scopus) fall outside it and were reached only
+(those of IEEE Xplore and Semantic Scholar) fall outside it and were reached only
 through the samples.
 A language model (Claude Sonnet~5.5, without examples, against a written
 statement of the question and of the exclusion criteria below) classified
@@ -195,7 +200,8 @@ every source cited below; it overturned four of the model's keeps and
 recorded each cited source with its theme.
 Of the 2,644, 258 were kept as supporting and 66 as qualifying (12.3\,\%
 bearing).
-Of the 20,595 records outside the first tier, two seeded random samples of
+Of the 20,595 records outside the first tier (copies counted separately), two
+seeded random samples of
 60 were screened like it: one from all of them (seed 20261127), screened by
 the model, held 2 bearing records (3.3\,\%; 95\,\% modified Wilson interval
 0.6 to 11.4\,\%); one from the 14,126 returned by a counter-query (seed
@@ -203,6 +209,51 @@ the model, held 2 bearing records (3.3\,\%; 95\,\% modified Wilson interval
 comparison of generated and human-written smart contracts whose abstract
 does not state the direction of the result.
 The rest were not screened.
+
+The searches of December brought the total to 22,315 distinct records.
+AI agents (Claude Sonnet~5.6) screened 345 more by title and abstract: the
+233 undecided records at place 100 or better in one of the new arXiv
+answers (23 kept), the 55 undecided or new records from DBLP that could be
+decided (12 kept; the others were copies, which got the decision of their
+work, or had no abstract), and a third random sample of 60 from the rest (seed
+20261223), of which 3 had no abstract and none of the other 57 was kept
+(95\,\% modified Wilson interval 0 to 6.3\,\%).
+The agent that wrote this chapter read all 35 kept records and 48 of the
+discarded ones, and had 11 of the kept works read in full, after which one
+of them was excluded.
+Last, 12 works whose copies had been decided differently were decided again,
+two as kept and ten as excluded.
+Joining the copies and these decisions lowered the number of kept records
+to 308.
+
+The last 13 searches, of IEEE Xplore and Semantic Scholar, brought the total
+to 23,250 distinct records.
+Neither list is ordered by relevance, so the first-tier rule selects nothing
+from them.
+Instead, the new records, and the undecided ones from November that only these
+two databases had returned, were tested for the words of the
+queries' three subjects (an AI tool, security, and code or software) in the
+title or abstract, where they had an abstract (643 had none and were only
+counted): 224 of the 885 new records and 277 of the 1,794 from November
+had all three, and all 501 were screened by AI agents (Claude Sonnet~5.6),
+together with 60 random records of the 661 new ones that did not (seed
+20261224).
+The 501 gave 20 kept records and the 60 none (95\,\% modified Wilson interval
+0 to 6.0\,\%).
+The agent that wrote this chapter read all 20 and the 88 discarded ones that
+came closest to the question; it excluded 6 of the 20, three after reading
+the full text and three because the abstract reports no result on security and
+no full text could be had, and added five other versions of kept works.
+In all, 326 records bear on the claim, 250 as supporting and 76 as
+qualifying; versions of one work under different titles are counted
+separately.
+When the results were first written, some works that had been kept in
+November were overlooked.
+On 24~December all kept records were therefore searched again, by title,
+abstract and reason, for studies with participants, for comparisons with
+human-written code, for comparisons of newer with older models and for
+studies of coding agents; 14 of the works cited below come from there.
+
 No decision has been reviewed by the author, and no seeded sample of the
 machine's decisions has yet been reviewed, so the machine's error rate is
 unknown.
@@ -212,6 +263,8 @@ A record is excluded if it is one of the following.
 \begin{description}
   \item[No abstract] It has no abstract, and none could be added from its
     DOI or other identifier.
+  \item[No full text] Its abstract does not settle whether it bears on the
+    question, and no full text could be obtained.
   \item[Detection only] It uses language models to detect, explain or
     repair vulnerabilities in existing code and measures nothing about the
     security of code that models or assistants generate.
@@ -227,26 +280,30 @@ A record is excluded if it is one of the following.
     evidence of its own or a stated method.
   \item[Off topic] It belongs to another field and shares keywords only.
 \end{description}
-Among the 2,432 excluded records, the criteria were given 910 times as off
-topic, 477 as detection only, 327 as attack on model, 314 as new technique,
-263 as no evidence, 150 as no security outcome and 26 as no abstract (a
-record can carry two).
-After the screen, missing abstracts were sought again in Scopus through the
+Among the 3,286 excluded records, the criteria were given 1,250 times as off
+topic, 724 as detection only, 419 as attack on model, 353 as new technique,
+353 as no evidence, 193 as no security outcome, 26 as no abstract and 3 as no
+full text (a
+record can carry two, and a work can have several records).
+After the first round, missing abstracts were sought again in Scopus through the
 university route; 187 records gained one, 27 of them records already
 excluded for lack of an abstract, which were re-read and stayed excluded
 under another criterion.
 
 \paragraph{Verification and deduplication.}
-Every source cited below was opened.
+Every source cited below was opened, except the thesis on the replication,
+whose repository did not answer.
 Full texts were read for the open-access ones (preprint servers, the
 authors' or a university repository) and, once the university route was
-back, for one publisher's chapter; seven closed-access papers, behind
+back, for one publisher's chapter; fourteen papers, behind
 publishers that refuse automated access, could be read only in their
 abstracts and are marked as such where they are cited.
 The search software merges copies of a work within a search (same DOI, else the same
 title and authors) and folds a preprint into its published version when the
 match is unambiguous; copies that reached the session from different
-searches were kept as separate records and given the same decision, as
+searches were joined on 24~December where a database links them or the title
+and an author agree, 1,117 in all, and the copies that remain were given the
+same decision and are counted once, as
 PRISMA-S asks a report to describe \autocite{Rethlefsen2021PRISMAS}.
 
 \section{Results}
@@ -261,6 +318,37 @@ wrote significantly less secure code than those without access to an
 assistant} \autocite[abstract]{Perry2023Users}.
 The authors note that the participants \enquote{consisted mainly of
 university students} \autocite[sect.~7.2]{Perry2023Users}.
+A replication from 2026 gave the same five tasks to 53 participants, 72\,\%
+of them students, now with the model gpt-4o-mini.
+Adjusted for earlier use of AI and for time on the task, those with the
+assistant were again \enquote{significantly less likely than control-group
+developers to produce a more-secure outcome} (odds ratio 0.49, $p=0.020$);
+the unadjusted test that the first experiment used gave $p=0.051$
+\autocite[sect.~IV]{Guedes2026PromptGuide}.
+A third group had the same assistant and a guide to asking it for security.
+Of their 95 submissions 1 was graded insecure, the worst grade (1.1\,\%),
+against 16 of 95 (16.8\,\%) with the assistant alone and 10.7\,\% without
+one, and after the same adjustment their code was more secure than that of
+the group without an assistant \autocite[sect.~IV]{Guedes2026PromptGuide}.
+That does not mean that the rest was secure: averaged over the five tasks
+(our calculation from its Table~II), 63\,\% of the submissions without an
+assistant were graded fully secure, 46\,\% with it and 77\,\% with the
+guide.
+Two more comparisons report less secure code with an assistant, but neither
+can carry much weight.
+In one, 64 developers and computer scientists did the same kinds of task
+with and without AI, and 15.4\,\% of the solutions had a vulnerability with
+it, against 8.1\,\% without \autocite{Muzammil2026GenAI}; the report does
+not say which AI was used, and its test ($t=3.56$) cannot follow from the
+means and standard deviations it gives, which would require at least 4.4 (our
+calculation).
+In the other, 30 developers and students worked in three ways, and scans
+found 10\,\% more vulnerabilities than in code written by hand when they
+used an assistant and 22\,\% more when they left the writing to it, a
+difference reported as significant but without the counts
+\autocite{Aribe2026Vibe}.
+Six comparisons found a small difference, no significant one, a benefit on
+one task, or a difference in both directions.
 A randomised study of 58 computer-science students writing a linked list in
 C with an older Codex model found that \enquote{AI-assisted users produce
 critical security bugs at a rate no greater than 10\% more than the
@@ -279,6 +367,24 @@ The largest comparison found, 159 freelance developers assigned to no AI or
 to the free or the paid version of Google's Gemini, observed no significant
 differences in code security between the conditions, while programming
 experience improved security \autocite[abstract]{Jost2026Gemini}.
+Of 44 professional developers, each of whom solved one of two security tasks
+with Copilot and the other without AI, more got working code with Copilot on
+the harder task (20 of 22, against 10 of 22), but it \enquote{does not
+significantly improve secure API usage}, and no solution was fully secure in either condition
+\autocite[abstract and sect.~4]{Mousavi2026SecurityAPI}.
+When the researchers afterwards asked Copilot to review the solutions for
+security, it repaired 13 of 14 cases of one flaw and 42\,\% of the cases of
+another, and did not mention some missing protections at all
+\autocite[sect.~4.2]{Mousavi2026SecurityAPI}.
+Of 97 practitioners who completed insecure code suggested by a model, those
+whose reminder of a security scanner named the risk let the scanner change
+more, but their final code had no fewer security issues than that of those
+with a neutral reminder ($p=0.586$); there was no group without a reminder
+\autocite{DiazFerreyra2026Nudges}.
+Among 105 undergraduates who repaired vulnerable web applications, those
+with ChatGPT \enquote{were able to fix significantly more vulnerabilities,
+but also introduced more incorrect fixes} \autocite{Nocera2026Teaching}
+(abstract only).
 A password-storage study with 21 students and 80 freelancers found that many
 relied on AI-generated code and prioritised convenience, and that
 \enquote{AI tools alone are insufficient without targeted guidance}
@@ -289,11 +395,31 @@ producing insecure programs} in common curriculum tasks
 deliberately poisoned model \enquote{frequently accepted insecure
 LLM-generated code despite prior security coursework and stated skepticism}
 \autocite[abstract]{Park2025Aware}.
+In a laboratory study of 30 professional developers, too, those with a
+poisoned ChatGPT-like tool used insecure code more often than those with a
+code-completion tool, also poisoned, or with none, though not on every task
+\autocite{Oh2024Poisoned}.
+When 14 professionals were watched as they solved security-relevant tasks
+with an assistant, at most two of them mentioned security in their first
+prompts: the paper says none in one place and all but two in another
+\autocite[sect.~5]{Bappy2026Preventive}.
 
 \paragraph{Confidence.}
-Over-confidence has been measured directly in one comparison with a control
-group: participants with an assistant \enquote{were also more likely to
-believe they wrote secure code} \autocite[abstract]{Perry2023Users}.
+Three comparisons with a control condition have asked participants how
+secure they believed their code to be.
+In the first, participants with an assistant \enquote{were also more likely
+to believe they wrote secure code} \autocite[abstract]{Perry2023Users}.
+The other two found no significant difference
+\autocite{Guedes2026PromptGuide,Mousavi2026SecurityAPI}.
+In the replication, however, the belief of those with the assistant alone
+had no relation to how secure their code was ($\rho=0.01$), whereas it had
+one in the group without an assistant ($\rho=0.55$) and in the group with
+the guide ($\rho=0.35$) \autocite[sect.~IV]{Guedes2026PromptGuide}: they
+were not surer than the others, but their sureness said nothing.
+Among the 44 professionals, many \enquote{did not recognize that their final
+implementations remained insecure}, with Copilot and without it; fewer said
+so of their own code with Copilot (3 answers against 8), a difference that
+was not significant \autocite[abstract and sect.~4.3]{Mousavi2026SecurityAPI}.
 A later observational study of 100 participants, all with AI suggestions,
 found that they could not tell the most from the least secure suggestion,
 yet their \enquote{confidence in their code's security correlated with its
@@ -326,7 +452,30 @@ models recognise security principles that they then fail to apply
 Other field data are milder: of 7,703 files on GitHub explicitly attributed
 to AI tools, \enquote{87.9\% of AI-generated code does not contain
 identifiable CWE-mapped vulnerabilities} \autocite[abstract]{Schreiber2025GitHub}.
-Comparisons with human-written code qualify these rates.
+In code from 82,843 real conversations with ChatGPT in 2023 and 2024,
+most of them with the model GPT-3.5, flaws were found in every class
+examined, but at very different rates.
+Of the regular expressions, 29.4\,\% could be made to stall a program; about
+21\,\% of the conversations with hash functions broke a rule; 14.85\,\% of
+the C and C++ programs used a function known to be unsafe; and 0.47\,\% of
+the snippets with random numbers used a weak generator where it mattered
+\autocite[sects.~4.3 and 4.4]{Khanmohammadi2026WildCode}.
+Of 21,430 C and C++ functions attributed to AI tools in 226 public projects,
+7.2\,\% were labelled vulnerable by at least two of three detection methods
+\autocite{Farhad2026LLMVul}.
+How such rates are measured matters.
+Checks flagged 89 to 99\,\% of the valid robot programs that three models
+wrote in a test with manipulated prompts, but a comparison without a language model showed that this \enquote{largely
+reflects the rule set and the prompt} \autocite{Cogurcu2026Robot} (abstract
+only).
+What is asked for matters too: a single sentence asking for input checks that
+accept the names, telephone numbers and addresses of more cultures raised the
+number that a crafted input could stall from
+0 of 239 to 32 of 240 for one model \autocite{Gutierrez2026Inclusive}
+(abstract only).
+Comparisons with human-written code disagree on whether these rates are
+worse than those of people.
+Some found the generated code similar or better.
 Given the contexts in which developers had introduced C/C++
 vulnerabilities, Copilot reproduced the vulnerable code about 33\,\% and the
 fix about 25\,\% of the time, and the authors conclude that it \enquote{is
@@ -339,11 +488,52 @@ ChatGPT in real conversations was \enquote{about as likely to contain
 vulnerabilities as developer-written code}
 \autocite[abstract]{Belozerov2026Repair}; on 72 Python tasks both human and
 GPT-4 code had flaws, the human code more varied ones and the GPT-4 code
-more severe outliers \autocite{Licorish2025Jury}; and human-written Python
-on GitHub had a higher prevalence of security weaknesses than AI-attributed
-Python \autocite{CaballeroIgnacio2026Trends} (abstract only), while
+more severe outliers \autocite{Licorish2025Jury}; in 30 pairs of web
+components the version of an AI tool had more security issues in 6, the
+human one in 2, not a significant difference
+\autocite{Gandah2026Zimbabwe}; and in 253,390 files
+on GitHub attributed to AI tools and 9,544 written by people, more of the
+human Python than of the AI-attributed Python had a security weakness
+(21.1\,\% against 11.2\,\%), with other results for other languages and tools
+\autocite{CaballeroIgnacio2026Trends} (abstract only), while
 language models used security-sensitive functions more often than humans
 but less dangerously \autocite{Lee2026HumanAI} (abstract only).
+Others, among them the largest that compares like with like, found it worse.
+Of 787,562 pairs of functions, one from an open-source project and one
+generated from its description, 5.6\,\% of the human functions in Python had
+a security finding, against 5.7 to 8.0\,\% of those of three language models,
+and in Java 3.0\,\% against 6.1 to 19.6\,\%; in C the order was mixed, 8.9\,\%
+against 6.7 to 9.4\,\%, the lowest number partly because many of that model's
+functions could not be parsed \autocite[sect.~6]{Improta2026Difference}.
+The models are not new: for Python and Java they were GPT-3.5, DeepSeek-Coder
+and Qwen-Coder.
+The authors therefore also gave a newer one, Claude Opus~4.8 of May 2026, 600
+tasks that the older models had found hard.
+It made about as many mistakes of all kinds as the people had (933 findings
+against 947), but had a security finding in 30.2\,\% of the tasks against
+22.7\,\% for the human code; the difference was significant in Python, on the
+border in C and not significant in Java
+\autocite[sect.~7]{Improta2026Difference}.
+Since the tasks were chosen for the failures of the older models, and not of
+the people, these shares say nothing about ordinary code, and the choice may
+favour the human code.
+The part on Python and Java had been published before
+\autocite{Cotroneo2025Large}.
+More than 10,000 security questions from Stack Overflow, put to five models,
+gave code that was \enquote{less secure than code written by human
+programmers}, which, as its authors say, contradicts the smaller study of the
+same kind \autocite{Toran2026QAEval} (abstract only).
+In the open-source projects of developers who shared their sessions with
+coding agents, changes written almost wholly by the agent introduced 0.47
+security findings per 1,000 lines, those written together 0.15 and those
+written by people alone 0.12 \autocite[sect.~4.3]{Baumann2026SWEchat}; this is
+an observation and not an experiment, so the kinds of work may differ, and
+one rule about build scripts gave a third of the findings.
+Two smaller studies agree: 250 generated Python samples had 91\,\% more
+vulnerabilities on average than 250 human ones
+\autocite{Bukenbayev2026Python} (abstract only), and 10 generated
+applications had 51 vulnerabilities, 10 human ones 14
+\autocite{Joshi2026Static} (abstract only).
 
 \paragraph{Newer models and agents.}
 Across 32 models from seven families, \enquote{newer models do become safer
@@ -361,6 +551,10 @@ the solutions from SWE-Agent with Claude 4 Sonnet are functionally correct,
 only 11.8\% are secure} \autocite[abstract]{Zhao2026VibeCoding}, and agents
 copy vulnerabilities that already exist in the code base
 \autocite{Sun2026Propagate}.
+In another benchmark the coding assistant Cursor, tried by hand on 153 Python
+examples, passed the security tests
+in 52.8\,\% of the cases, and in 67.4\,\% when it was given a security policy
+\autocite[app.~D]{Nie2025SeCodePLT}.
 In real repositories the picture is mixed: compared with 6,620 human pull
 requests, 7,200 agent pull requests introduced fewer or less severe issues
 on small bug fixes and differed by task otherwise
@@ -382,9 +576,34 @@ A replication on five 2026 frontier models found rates of 3.6 to 5.0\,\% of
 package mentions; about 1\,\% of the invented names were registered within
 six months, and one was registered with malware
 \autocite{Churilov2026Range}.
+Another studied 25 releases from six model families with the same questions,
+chosen because they provoke invented names, in Python only.
+It found no steady improvement: over 15 pairs of successive releases and
+seven sets of questions, the newer one \enquote{had a lower rate in 54 cases,
+a higher rate in 47 cases, and the same rate in 4 cases}, the rate being the
+share of questions answered with at least one invented name.
+Where the question did not itself name a package, the newer release did
+better in 34 of 60 comparisons.
+Of the invented names, 241 were later registered, and no malicious code was
+found in the latest versions of those packages
+\autocite[sects.~1, 4 and 5]{Yang2026NewerSame}.
 A census of names that had circulated publicly found 22 of 149 registered,
 of which \enquote{zero are malicious} \autocite{Okwor2026Registration}.
-Both are single-author preprints.
+The last three are preprints, two of them \autocite{Churilov2026Range,
+Okwor2026Registration} by single authors.
+
+Most of these rates come from test questions; two studies looked at real use.
+In the conversations with ChatGPT above, 285 of the 1,984 different Python
+modules (14.4\,\%) and 21 of the 606 different JavaScript packages (3.5\,\%)
+did not exist; these are shares of different names, not of all uses, and most
+of the invented names appeared only once
+\autocite[sect.~4.5]{Khanmohammadi2026WildCode}.
+In 71,677 pull requests that coding agents had opened in popular projects on
+GitHub, however, not counting internal packages, test files and private
+sources, only \enquote{0.13 percent of registry-resolvable additions name a
+non-existent third-party package}; the author points out that this is a rate
+for submitted changes, not for what the agents invented on the way
+\autocite{Khan2026Dependency} (abstract only).
 
 \section{Discussion and limitations}
 \label{insecure-code:discussion}
@@ -394,83 +613,202 @@ That generated code often contains vulnerabilities is reported by every
 measurement found, with different models, benchmarks and field data, but
 the rate depends heavily on how the tasks were chosen: the scenarios of
 \textcite{Pearce2022Asleep} and the tasks of \textcite{Zhao2026VibeCoding}
+and \textcite{Nie2025SeCodePLT}
 were selected because a vulnerability was possible, so their rates are not
 base rates for everyday code, and the field data range from a quarter of
 snippets \autocite{Fu2025Weaknesses} to an eighth of files
-\autocite{Schreiber2025GitHub}.
-Whether generated code is worse than code humans write is not established:
-the comparisons with human-written code found it similar or better
-\autocite{Asare2023Copilot,Hamer2024Copy,Belozerov2026Repair}.
+\autocite{Schreiber2025GitHub} and 7.2\,\% of functions
+\autocite{Farhad2026LLMVul}; of functions generated for a study as few as
+6\,\% had a finding \autocite{Improta2026Difference}.
+Whether generated code is worse than code humans write is contested.
+Some comparisons found it similar or better
+\autocite{Asare2023Copilot,Hamer2024Copy,Belozerov2026Repair,
+CaballeroIgnacio2026Trends,Gandah2026Zimbabwe}, but the largest that compares
+functions for the same task found it worse in Python and Java, though not
+clearly in C
+\autocite{Improta2026Difference,Cotroneo2025Large}, and so did the larger of
+the two on questions from Stack Overflow \autocite{Toran2026QAEval} and the
+one on changes by coding agents \autocite{Baumann2026SWEchat}.
+Most of them count the findings of analysis tools, which are not the same as
+exploitable flaws, and the largest judge single functions written by three
+models, not changes made by coding agents.
 That people with an assistant write less secure code than people without one
-rests on one experiment \autocite{Perry2023Users}; five other comparisons
-found a small difference, no significant difference, or a benefit on one
-task \autocite{Sandoval2023LostC,Asare2024UserCentered,
-ZareShahneh2025Copilot,Jost2026Gemini,Yardim2026Password}.
-The over-confidence half is weaker still: one study found it, one found
-calibrated confidence \autocite{Khalid2026Trust}, and the rest measured trust
-in manipulated settings or by self-report.
+has been found in one experiment \autocite{Perry2023Users} and, less
+clearly, in its replication \autocite{Guedes2026PromptGuide}; two more
+report it without the detail needed to judge them
+\autocite{Muzammil2026GenAI,Aribe2026Vibe}.
+Six other comparisons found a small difference, no significant difference,
+a benefit on one task, or both more repairs and more wrong ones
+\autocite{Sandoval2023LostC,Asare2024UserCentered,
+ZareShahneh2025Copilot,Jost2026Gemini,Mousavi2026SecurityAPI,
+Nocera2026Teaching}.
+A seventh could be read only in its abstract, which does not give this
+comparison \autocite{Yardim2026Password}.
+The experiment and its replication share their five tasks, and most of their
+participants were students; two comparisons with professional or freelance developers
+did not find it \autocite{Jost2026Gemini,Mousavi2026SecurityAPI}.
+The replication also suggests what matters: with the same model, the group
+that had a guide to asking for security did best of all.
+The design does not tell whether the guide, a reminder on the screen or
+being told that they were getting advice on security did this; the groups
+(15, 19 and 19 people) were smaller than the 22 planned; and one author, who
+did not know the groups, judged all submissions
+\autocite[sects.~III and V]{Guedes2026PromptGuide}.
+Nor is a request for a security review, or a reminder to scan the code, a
+guarantee
+\autocite{Mousavi2026SecurityAPI,DiazFerreyra2026Nudges}.
+The over-confidence half is weaker still.
+Of three comparisons, only the first found significantly more confidence with
+an assistant;
+the replication found instead that confidence no longer followed the security
+of the code, while an observational study found that it did
+\autocite{Khalid2026Trust}, and the rest measured trust in manipulated
+settings or by self-report.
 Most participants in the comparisons were students or freelancers, and the
-models were those of 2021 to 2024; no comparison of people with and without
-a current coding agent was found.
+models were older than those of late 2026; no experiment that compares people
+with and without a current coding agent was found.
 
-Limitations of the data and tools: DBLP could not be searched; IEEE Xplore,
-Semantic Scholar and arXiv failed for 9, 4 and 9 of the 18 queries, so their
-columns undercount; Scopus held no abstracts for the first searches;
+\paragraph{How old the models are.}
+A study says something about the models it tested, and newer ones may do
+better.
+The two parts of the question stand differently here.
+
+For the \emph{code}, there are measurements over time.
+In each of seven families, the newest generation tested wrote more code that was both
+working and secure than the first one did
+\autocite[sect.~1]{SantosdeMoura2026Newer}, and a newer Copilot had fewer
+vulnerable suggestions than that of 2021, although the tasks and the checking
+tool had also changed \autocite{Majdinasab2024Replication}.
+The rates from 2021 to 2024 may therefore be too high for the models of today:
+those of \textcite{Pearce2022Asleep} come from the Copilot of 2021, those of
+\textcite{Khanmohammadi2026WildCode} from ChatGPT in 2023 and 2024, and
+\textcite{Schreiber2025GitHub} made their searches in February 2024.
+But the improvement is uneven.
+The newest models did worse than their predecessors on some kinds of weakness
+\autocite[sect.~1]{SantosdeMoura2026Newer}; a model of May 2026 still had more
+security findings than people on tasks chosen for the failures of older ones
+\autocite[sect.~7]{Improta2026Difference}, though on ordinary tasks a static
+analyser found next to none in its code \autocite{Beknazarov2026NotAll}; and the changes in which agents
+were found to bring in more flaws than people are from 2026
+\autocite{Baumann2026SWEchat}.
+What the newest models do is the question of \cref{insecure-code-newer:chapter}.
+
+For the \emph{people}, nearly everything rests on older models.
+The well-known experiment used codex-davinci-002 \autocite{Perry2023Users},
+and two others assistants that were also built on OpenAI's Codex models
+\autocite{Sandoval2023LostC,Asare2024UserCentered}.
+The replication ran in the spring of 2026, but with gpt-4o-mini
+\autocite{Guedes2026PromptGuide}, and the study of professionals used Copilot
+with GPT-4o \autocite{Mousavi2026SecurityAPI}.
+The newest model that any of these comparisons names is GPT-4.1
+\autocite{ZareShahneh2025Copilot}.
+One compared two models, the free and the paid version of Gemini, and found
+no significant difference in security between them
+\autocite{Jost2026Gemini}.
+No study found has thus measured whether people write more secure code with
+the models of today than without them.
+One reason to expect it is that the model's own code has become better.
+One reason to doubt it is that agents with the newest models still left out
+controls that nobody had asked for \autocite{Nascimento2026WebAgents}, and that people
+seldom ask \autocite{Bappy2026Preventive}.
+
+Limitations of the data and tools: DBLP holds only
+titles, so queries that combine several concepts find little there; only the
+searches that had failed were run again in December, so the databases were
+searched on different days; Scopus held no
+abstracts for the first searches;
 OpenAlex searches only the part of an abstract it holds.
 Three studies of generated applications that the check by meaning found
 describe security in words outside the queries' vulnerability block and are
 outside the session.
-Seven sources were read in abstract only.
+Fourteen sources were read in abstract only, and the thesis on the replication
+could not be fetched, only the report on arXiv.
 Several sources are preprints \autocite{Jost2026Gemini,Khalid2026Trust,
 SantosdeMoura2026Newer,Sun2026Propagate,Churilov2026Range,
-Okwor2026Registration,Bhatt2023CyberSecEval}, and one is a vendor's
+Okwor2026Registration,Guedes2026PromptGuide,Yang2026NewerSame,
+DiazFerreyra2026Nudges,Improta2026Difference,Bhatt2023CyberSecEval,
+Farhad2026LLMVul,Khanmohammadi2026WildCode}, and one is a vendor's
 evaluation of its own tool \autocite{Blain2026Broken}.
 None of the databases searched is an education database.
-Only the first tier (2,644 of 21,436 distinct records) was screened in full;
-the other records were only counted, apart from two seeded random samples of
-60.
-Of the general sample, 2 bore on the claim (3.3\,\%; 95\,\% modified Wilson
-interval 0.6 to 11.4\,\%), and of the sample of counter-query records 1 did
-(1.7\,\%; 0.1 to 8.9\,\%).
-Since these shares are not near zero, hundreds of the unscreened records may
-bear on the question, and the search is therefore not exhaustive: a study
-that would change the conclusion could lie among them.
+Only the first tier, the records from DBLP and, of the records that only
+IEEE Xplore or Semantic Scholar had returned, those that passed the test of
+words were screened in full; 19,833
+of the 23,250 distinct records were only counted, apart from four seeded
+random samples of 60.
+Of the first general sample, 2 bore on the claim (3.3\,\%; 95\,\% modified
+Wilson interval 0.6 to 11.4\,\%), of the sample of counter-query records 1
+did (1.7\,\%; 0.1 to 8.9\,\%), and of the two samples drawn in December none
+(0 to 6.3 and 0 to 6.0\,\%).
+The unscreened records have held relevant work: an earlier version of
+\textcite{Khanmohammadi2026WildCode} was among them until it was found by
+its new title.
+Hundreds of the unscreened records may therefore still bear on the question,
+and the search is not exhaustive: a study that would change the conclusion
+could lie among them.
+The question also moves fast: the replication reached arXiv on 21~December
+2026, after the first searches (which had found the first author's thesis on
+it \autocite{Guedes2026Thesis}), and only the nine queries that had failed
+there were run again.
 The screen was done by a language model and an AI agent, and the author has
 not reviewed any decision.
 
 \section{Conclusion}
 \label{insecure-code:conclusion}
 
-Partly: code generated by language models and coding agents often contains
-vulnerabilities, and newer models are safer without having closed the gap,
-but whether people who program with an assistant write less secure code
-than people without one, and are more confident in it, is not settled: one
-experiment with mostly students and a 2022 model found both, and later and
-larger comparisons found little or no difference.
+Partly, for the models that have been tested: code generated by language models
+and coding agents often contains vulnerabilities, and newer models are safer
+without having closed the gap, but whether people who program with an
+assistant write less secure code than people without one, and are more
+confident in it, is not settled: one
+experiment with mostly students and an early model found both, its
+replication found the first, after adjustment, but not the second, two weakly
+reported studies found the first, and six other comparisons, the largest
+among them, found a small or no difference, or a benefit in some respect.
+These comparisons of people used models up to GPT-4.1, where they name the
+model; with the models of late 2026 the answer may be another, and no study
+of that was found.
+The rates of vulnerable code from 2021 to 2024 may likewise be too high for
+the newest models, but not so much that their code can go unchecked:
+according to the work published in 2026, the models of late 2026 still write
+insecure code, at rates that depend more on the task and the prompt than on
+the model (\cref{insecure-code-newer:chapter}).
 The notes may therefore say that AI-generated code must be checked for
-security, and that one well-known study found its users both less secure
-and more confident; they should not present that study's finding as the
-general result, nor a single percentage as the current rate of vulnerable
-generated code, nor claim that generated code is less secure than code
-written by people.
-Package hallucination is real and persists in 2026 models, but its
-exploitation has so far been observed only rarely.
+security, that one well-known study found its users both less secure
+and more confident, and that a replication found the first again, less
+clearly; they should not present this as the general result, nor a single
+percentage as the current rate of vulnerable generated code; and they should
+say how old the models in a study were.
+Nor should they say that generated code is as secure as code written by
+people, or that it is less secure in general: that depends on the language,
+the model and what is compared.
+The largest comparison of code for the same tasks speaks against the generated
+code, mostly with old models; one of 2026 also had more security findings than
+the people, on tasks that older models had failed, but clearly so only in
+Python.
+Package hallucination is real and persists in 2026 models, where newer
+releases have not steadily done better, but one study
+found it rare in the pull requests that coding agents submit to popular
+projects, and its exploitation has so far been observed only rarely.
 
 \section{Future work}
 \label{insecure-code:future}
 
 This search left the following undone.
-IEEE Xplore, Semantic Scholar and arXiv must be searched again for the
-queries that failed, and DBLP when it answers automated clients.
-Seven sources were read only in their abstracts and should be read in full:
+Fourteen sources were read only in their abstracts and should be read in full:
 the password-storage study \autocite{Yardim2026Password}, the longitudinal
 analysis \autocite{Cannavale2026Smarter}, the education study
 \autocite{Yuan2025Mindset}, the manipulated-assistant study
 \autocite{Serafini2025Manipulated}, the comparison of security-sensitive
 functions \autocite{Lee2026HumanAI}, the study of agents' pull requests
-\autocite{DectotLeMonnier2026Agentic} and the comparison of AI-attributed
-and human code on GitHub \autocite{CaballeroIgnacio2026Trends}.
-The records outside the first tier were screened only in two samples, and
+\autocite{DectotLeMonnier2026Agentic}, the comparison of AI-attributed
+and human code on GitHub \autocite{CaballeroIgnacio2026Trends}, the
+teaching plan with ChatGPT \autocite{Nocera2026Teaching}, the study of
+packages in agents' pull requests \autocite{Khan2026Dependency}, those of
+robot programs \autocite{Cogurcu2026Robot} and input checks
+\autocite{Gutierrez2026Inclusive}, and three
+comparisons with human code
+\autocite{Toran2026QAEval,Bukenbayev2026Python,Joshi2026Static}.
+Most records outside the first tier were screened only in four samples, and
 the author has not reviewed the machine's decisions; a seeded sample of
 them should be reviewed and its disagreement rate reported here.
 
@@ -478,6 +816,7 @@ The field lacks a controlled comparison of people with and without a current
 coding agent, with participants like the readers of these notes (beginners
 outside computer science), large enough to detect a moderate difference, and
 with security and confidence both measured.
+Best would be to give some of them an older and some a newer model.
 If such a study found more vulnerabilities and higher confidence with the
 agent, the notes could state the claim without reservation; if it found
 none, the warning would rest on the tools alone.
@@ -485,21 +824,14 @@ none, the warning would rest on the tools alone.
 \section{Hits that bear on the claim}
 \label{insecure-code:hits}
 
-% Classified hit list, written by:
-%   scholar sessions export insecure-code -f table --bearing-only --lang en
-%     --label insecure-code --track "Insecure code with AI assistants"
-%     --theme cited-user-study=... --theme cited-confidence=...
-%     --theme cited-prevalence=... --theme cited-model-change=...
-%     --theme cited-agents=... --theme cited-package-halluc=...
-%     -o litteratursokning/insecure-code-full
-% Raw export beside it: litteratursokning/insecure-code-export.csv.
-% Regenerated on 17 December 2026 with scholar main ca8437a, whose table
-% gives each decision's reason and themes; the caption sentence from
-% "Screened in full" onwards is added by hand after each export.
+% Classified hit list, written by insecure-code-table.sh from the scholar
+% session (last on 24 December 2026, scholar d5a766e).
+% Raw export of 27 November beside it: insecure-code-export.csv.
 \Cref{tab:insecure-code} lists the records that bear on the claim.
-Of the 21,436 distinct records, 2,644 (the first tier) were screened in
-full; the others were only counted, apart from two seeded random samples of
-60 each, of which 2 and 1 records bore on the claim
+Of the 23,250 distinct records, the first tier, those from DBLP and, of
+those that only IEEE Xplore or Semantic Scholar had returned, the ones that
+passed the test of words were screened in full; the others were only counted, apart from four seeded
+random samples of 60 each, of which 2, 1, 0 and 0 records bore on the claim
 (\cref{insecure-code:method}).
 The records the table counts as unclassified are those that were counted
 but not screened.

@@ -139,8 +139,9 @@ Three related ideas matter quickly:
 - `AGENTS.md` is a more general cross-agent instructions file used by many
   tools
 
-Claude Code reads `CLAUDE.md`, not `AGENTS.md`, directly. If a project already
-uses `AGENTS.md`, the usual bridge is to create a `CLAUDE.md` that imports it.
+By default, Claude Code [reads `AGENTS.md` only when there is no `CLAUDE.md`](https://code.claude.com/docs/en/memory#agents-md)
+in the folder you start it in or above it. If a project has both, let the
+`CLAUDE.md` import `AGENTS.md`, so that Claude Code reads both.
 
 See also:
 

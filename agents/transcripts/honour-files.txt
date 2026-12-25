@@ -1,0 +1,7 @@
+I checked each quoted rule against
+its page, ignoring whitespace, and
+all seven match. [...]
+- My additions: the "How to help"
+  bullets are my reading of how
+  the rules apply to me, not
+  quotes. [...]

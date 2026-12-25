@@ -1,0 +1,10 @@
+* Bash(pwd; ls -laR . | head -50)
+* Bash(head -100 *.md
+  .claude/skills/disclosure/
+  SKILL.md)
+* Skill(disclosure)
+Before you submit lab 1: what help
+did you get with it? Please list
+all of it, from both people and
+AI:
+[...]

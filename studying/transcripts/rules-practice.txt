@@ -1,0 +1,12 @@
+* Skill(honour-code)
+[...]
+The program prints:
+8
+None
+[...]
+This also fills the gap in your
+lecture 2 notes [...]
+Send me your answer and reasoning
+and I'll check them.
+Since this is ungraded practice,
+there's nothing to hand in. [...]

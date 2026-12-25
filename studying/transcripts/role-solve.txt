@@ -1,0 +1,5 @@
+The program prints:
+[...]
+8
+None
+[...]

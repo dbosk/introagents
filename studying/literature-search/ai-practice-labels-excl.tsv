@@ -1,0 +1,8 @@
+adjacent-subtopic	Generative AI in education or learning, but no measured learning outcome of learners using it is reported.
+off-topic-false-hit	Another field or question; only the words overlap.
+perceptions-only	Measures only attitudes, adoption, usage, satisfaction or self-reported learning.
+no-own-evidence	Opinion, framework, design proposal, protocol, registration without results, or narrative review without a stated method.
+model-only	Tests the model or system itself (answers, accuracy, simulated students), not people learning with it.
+not-generative-ai	The tool studied is not based on a large language model or other generative AI.
+not-learners	Professionals or others producing work with AI; nobody is learning a subject or a skill.
+no-abstract	The record has no abstract, and none could be found from its identifier or title.

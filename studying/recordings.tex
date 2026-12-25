@@ -1,0 +1,80 @@
+% Input at the end of search-appendices.tex: how the sessions with the
+% agent were recorded, and the skill it wrote, in full.
+
+\chapter{How the recordings were made}
+\label{app:studying-recordings}
+
+The recordings were made on 21 December 2026 with Claude Code, version
+2.1.353, and the model Claude Sonnet 5.5.
+\Cref{tab:studying-recordings} lists them.
+The folder held notes from three lectures, a lecture plan and the
+exercise in \cref{ex:double}, all of them made up for the purpose.
+
+\begin{table}[!htb]
+  \centering\footnotesize
+  \begin{tabular}{@{}lR{0.42\linewidth}R{0.24\linewidth}@{}}
+    \toprule
+    Shown in & What was run & How often \\
+    \midrule
+    \cref{ex:roles} & the three requests of \cref{ex:three-requests},
+      without any skill & three times each \\
+    \cref{ex:rules-runs} & the two requests of \cref{ex:tonight}, with
+      the first version of the honour-code skill, which asks what is
+      allowed & three times each \\
+    the text after it & the first request without the sentence on
+      practice, with the same skill & three times \\
+    \cref{ex:study-skill} & the request in \cref{ex:study-request}, with
+      the honour-code and canvas skills in the folder & three times \\
+    \cref{ex:study-question,ex:study-tries} & a session with the study
+      skill, and a second one after it & once \\
+    \bottomrule
+  \end{tabular}
+  \caption{The recordings in these notes.}
+  \label{tab:studying-recordings}
+\end{table}
+
+For the first three rows nobody was at the keyboard, so the agent could
+only do what it may do without asking, which is to read.
+The study skill was written in an interactive session in manual mode,
+where we approved each action.
+Before that we had made the same request twice with nobody there.
+Both times the agent wrote a skill much like the one shown, but could not
+save it, since saving needs an approval.
+
+The questions in \cref{ex:study-question,ex:study-tries} come from an
+interactive session as well.
+We asked the agent to use only the files in the folder, so it never
+opened Canvas, and that part of the skill has not been tried.
+Our two wrong answers were wrong on purpose.
+
+The mark \texttt{[...]} stands where something has been left out.
+Lines have been broken anew to fit the page, and the asterisks that mark
+bold and italic text and the lines that mark code are gone.
+Otherwise the text is the agent's.
+
+\section{What the recordings do not show}
+\label{sec:studying-limits}
+
+An agent need not answer the same way twice.
+Three runs with the same outcome suggest that the next one would be
+similar, with this model and this exercise, and no more than that.
+The session with the study skill was recorded once.
+
+The recordings show what the agent does.
+They do not show that anybody learns from it.
+We have not measured whether a skill like this one leads to better
+results at an exam.
+The closest among the studies in \cref{sec:ai} is the one with tools made
+by teachers, and it did not test skills that students had made.
+
+
+\chapter{The skill that the agent wrote}
+\label{app:studying-skill}
+
+This is the study skill as the agent wrote it, from the request in
+\cref{ex:study-request}.
+Compare it with your own.
+\Cref{ex:missing} asks what it lacks.
+
+\inputminted[fontsize=\footnotesize,breaklines]{text}%
+  {skills/study/SKILL.md}

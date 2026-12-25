@@ -76,12 +76,14 @@ files for subprojects.
 `AGENTS.md` is cross-agent. `CLAUDE.md` is Claude Code's own always-loaded
 instructions file.
 
-Claude Code reads `CLAUDE.md`, not `AGENTS.md`, directly. That means the
-nearest-wins rule above is the `AGENTS.md` convention, not a general rule for
-every Claude-specific file.
+By default, Claude Code [reads `AGENTS.md` only when there is no `CLAUDE.md`](https://code.claude.com/docs/en/memory#agents-md)
+in the folder you start it in or above it. This needs version 2.1.277 or
+later. If there is a `CLAUDE.md`, it reads that one instead. The nearest-wins
+rule above is the `AGENTS.md` convention, not a general rule for every
+Claude-specific file.
 
-If a repository already uses `AGENTS.md`, the usual Claude Code pattern is to
-create a `CLAUDE.md` that imports it:
+If a repository uses `AGENTS.md` and you also want instructions for Claude
+Code only, create a `CLAUDE.md` that imports it:
 
 ```markdown
 @AGENTS.md

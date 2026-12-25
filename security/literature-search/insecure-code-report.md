@@ -4,6 +4,32 @@
 (an LLM classifier plus the agent's own reading); no decision has been
 reviewed by the author. Sources cited here were all opened in this session.
 
+**Update, 2026-12-24.** The report below is that of 27 November. Since then
+the nine failed arXiv searches were run again and DBLP was searched with all
+18 queries (23 December), 345 records were screened, and 1,117 copies were
+joined. Now 308 of 22,315 distinct records bear on the claim (240 supporting,
+68 qualifying). What changes:
+
+- A replication of Perry et al. exists [Guedes2026PromptGuide]: 53
+  participants, less secure code with an assistant after adjustment (odds
+  ratio 0.49, p = .020; unadjusted p = .051), no higher confidence; 1.1 %
+  insecure submissions with a guide to asking for security, 16.8 % without
+  the guide, 10.7 % without AI.
+- 44 professionals with and without Copilot: no significant effect on secure
+  use of security interfaces [Mousavi2026SecurityAPI].
+- Newer releases do not steadily invent fewer package names
+  [Yang2026NewerSame].
+
+- Whether AI-written code is worse than human code is contested, not "about the
+  same": worse in Python and Java in the largest paired comparison
+  [Improta2026Difference], per line in changes by coding agents
+  [Baumann2026SWEchat] and on 10,000 questions from Stack Overflow
+  [Toran2026QAEval]; similar or better in others.
+- Two more comparisons found less secure code with an assistant, both weakly
+  reported [Muzammil2026GenAI, Aribe2026Vibe].
+
+The chapter (`insecure-code-chapter.tex`) has the current text and counts.
+
 Research question: *Do people who program with an LLM-based coding assistant
 produce less secure code, and are they more confident in its security, than
 people without one?*
@@ -133,6 +159,9 @@ Suggested slide wording (every line backed above):
   known-item query (session `insecure-code-zerotest`: "coding agents" AND
   vulnerabilities AND "code bases" returned Sun2026Propagate), but S4, of
   which C5 is a subset, returned 882, so the zero is not credible.
+  (Corrected 23 December: that a broader query has hits proves nothing. But
+  C5 itself, asked again at arXiv's API, returned 834, four times the same,
+  so the zero was false: a passing failure, scholar #921.)
 - **Known studies that had to come back**: Perry2023Users, Sandoval2023LostC,
   Pearce2022Asleep, Spracklen2025Package: all returned by several queries
   and databases.
@@ -178,8 +207,8 @@ Suggested slide wording (every line backed above):
     (anthropic/claude-sonnet-5-5) in batches of 100, with the research
     context and the exclusion criteria; 258 kept as supporting, 66 as
     qualifying (324 bearing, 12.3 %).
-  - 3,008 records placed only in answers not ordered by relevance (WoS,
-    Scopus) are outside tier 1.
+  - 3,008 records placed only in answers not ordered by relevance (IEEE,
+    Semantic Scholar) are outside tier 1.
   - Agent reading: every qualifying row (abstract read), the titles of all
     low-confidence keeps, the kept-adjacent rows; 4 keeps overturned
     (a survey, a breaking-changes study, an interview thesis, a memory-file
@@ -346,5 +375,5 @@ automated access)
   the Siddiq2026Agentic quote split at a page break with "..."; the
   ZareAssal2026Copilot PDF imported into scholar's cache; author names
   aligned with Crossref (Yardim; the PRISMA-S Group added).
-- The failed IEEE Xplore cells can only be redone after 01:00 CET:
-  `insecure-code-queries-ieee.sh` runs them; they were not run.
+- The failed IEEE Xplore and Semantic Scholar cells were redone:
+  `insecure-code-queries-rest.sh` ran them on 24 December 2026.

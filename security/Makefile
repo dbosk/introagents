@@ -71,7 +71,14 @@ notes.pdf: chatbot/chatbot.tex
 # One line per tangled example program.
 EXAMPLES+=	examples/primes.py
 
+# noweb names the chunk labels after the woven file, and every deck's
+# source is called contents.nw, so in the book (book/), which binds the
+# decks into one document, two decks with a chunk of the same name would
+# get the same labels.  Weave the file under its path from the root
+# instead: it is the same file, but the labels are the deck's own.
+NOWEB_NAME=	../$(notdir ${CURDIR})/contents.nw
 contents.tex: contents.nw
+	noweave ${NOWEAVEFLAGS.tex} ${NOWEB_NAME} > $@
 
 # The generic %.py: %.nw pattern does not match across the examples/
 # directory boundary, so spell out one rule per suffix.

@@ -1,0 +1,11 @@
+[...]
+ Create file summary.md
+ 1 - Lecture 1, Variables: [...]
+ 2 - Lecture 2, Functions: [...]
+ 3 - Lecture 3, Loops: [...]
+ Do you want to create summary.md?
+ > 1. Yes
+   2. Yes, and switch to accept
+      edits
+      [...]
+   3. No

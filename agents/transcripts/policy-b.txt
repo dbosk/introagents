@@ -1,0 +1,11 @@
+* Skill(honour-code)
+* Skill(canvas)
+[...]
+I don't know yet whether you may
+use generative AI for this lab.
+Canvas for [course B] doesn't say.
+[...]
+What to do: look in the [...]
+course memo, and if it says
+nothing, ask the course
+responsible.

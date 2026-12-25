@@ -1,0 +1,45 @@
+doi:10.1016/j.ejro.2026.100724	discarded	not-generative-ai	Radiology students read images in a viewer where an AI marks the findings; the tool is image analysis built into the archive system and no language model is mentioned.	0.85
+doi:10.2196/100375	discarded	not-generative-ai	The platform analyses PET/CT images during practical training; the abstract names no language model and no dialogue with students.	0.8
+doi:10.2147/jmdh.s550145	discarded	adjacent-subtopic	The AI analyses video of a clinical examination and writes a report that instructors use in the debriefing; students do not practise with an assistant.	0.7
+hash:08d3e6094484eba7	discarded	not-generative-ai	Endocrinology course with adaptive learning and simulations called AI-powered; nothing in the abstract says that a language model or chatbot was used.	0.65
+hash:b63600330c691071	discarded	not-generative-ai	Surgical training trial in Samarkand with an AI-based learning system that the abstract never describes as generative or as a chatbot.	0.65
+doi:10.1109/icalt64023.2025.00072	discarded	not-generative-ai	The agent is a Performer network trained to find errors in object-oriented code; it is called generative but classifies errors and is not a language-model assistant.	0.7
+doi:10.1109/vl-hcc65237.2025.00033	discarded	not-generative-ai	In this virtual-reality pair programming study a human operator controlled the agent (Wizard of Oz), so the learners did not work with a language model.	0.85
+doi:10.1109/icetc66579.2025.11387548	discarded	perceptions-only	Questionnaire of 177 Malaysian students on adoption; academic performance is a self-rated construct in the structural model, not a grade or a test.	0.8
+doi:10.56327/jurnaltam.v16i1.1831	discarded	perceptions-only	Both ChatGPT use and learning outcome in the algorithms course come from the same four-point questionnaire, so nothing was measured by a test.	0.8
+doi:10.26710/relate.v8i1.4009	discarded	perceptions-only	Survey of 300 computing undergraduates correlating reported use with reported programming outcomes; no examination or task was scored.	0.75
+doi:10.1111/ejed.12835	discarded	perceptions-only	Structural model on questionnaire answers of 441 Chinese students about ChatGPT, social media and well-being; performance is one of the reported constructs.	0.7
+doi:10.1016/j.chb.2026.109184	discarded	perceptions-only	Coaching chatbot over a semester with 101 students; the outcomes are goal attainment as rated by the students, self-efficacy and stress, not learning of a subject.	0.75
+doi:10.48206/kceba.2026.10.5.391	discarded	perceptions-only	Second pilot of an entrepreneurship course with 20 graduate students; the reported changes are in self-rated ability, self-efficacy and intention.	0.7
+doi:10.1080/10511253.2026.2765773	discarded	perceptions-only	Pre and post surveys of writing self-efficacy and AI literacy in one criminal-justice course; the texts themselves were not scored.	0.8
+doi:10.1007/978-3-032-32115-2_46	discarded	perceptions-only	Compares feedback during and after programming work for 26 novices on cognitive load, self-efficacy and motivation; no test of programming was reported.	0.8
+doi:10.2196/86569	discarded	adjacent-subtopic	Tests a cloned voice against a recorded one in lecture audio; the generative AI makes the material and the students never use an assistant.	0.85
+doi:10.48550/arxiv.2304.03784	discarded	adjacent-subtopic	Compares a synthetic teaching video with a filmed one; learners watch AI-made material and do not work with a language model.	0.85
+doi:10.2196/63865	discarded	adjacent-subtopic	Teachers used generative tools to produce a cinematic pharmacology case; the students saw the finished story, with no comparison group.	0.8
+doi:10.1007/978-3-032-09062-1_7	discarded	adjacent-subtopic	Two experiments on course plans that teachers made with generative AI; the effect on students runs through the plan and not through their own use.	0.75
+doi:10.38115/asgba.2023.20.1.27	discarded	adjacent-subtopic	Employees took sustainability training from AI-generated or human lecturers; what varies is who made the content.	0.75
+doi:10.1177/01626434261506259	discarded	adjacent-subtopic	Vocabulary podcasts for pupils made by AI or by researchers gave the same outcomes; the pupils listened and did not use an assistant.	0.85
+doi:10.1016/j.ecns.2026.102012	discarded	adjacent-subtopic	Nursing simulation where only the voice of the patient was generated or human; the scenario and the learning task had no AI assistant.	0.85
+doi:10.3390/ai7060223	discarded	adjacent-subtopic	A teacher built an ECG practice app with help of a language model; the students used the app, which is not itself described as an assistant.	0.75
+doi:10.24251/hicss.2022.049	discarded	not-generative-ai	Field experiment with 31 pupils published in January 2022, before assistants on large language models were in school use; the abstract names no such model.	0.75
+hash:f662ee87e2b4582c	discarded	not-generative-ai	Second record of the 2022 field experiment on test preparation with a pedagogical conversational agent; no language model is named.	0.75
+doi:10.1007/s10639-023-12166-w	discarded	not-generative-ai	Chatbot for teaching Logo that the authors trained themselves with language processing and deep learning techniques; not a general generative model.	0.7
+doi:10.17632/nbf5x629hh	discarded	no-own-evidence	Mendeley data deposit from a one-group vibe-coding course; the record describes the design and reports no result.	0.7
+doi:10.5281/zenodo.21804988	discarded	no-own-evidence	Deposit of analysis code for an article submitted elsewhere; one sentence of description and no finding.	0.85
+hash:b9cba3263c7ef608	discarded	no-own-evidence	Deposit of data and scripts for an experiment with 26 participants on help-seeking; the record itself states no outcome of the comparison.	0.6
+doi:10.17632/mxrzjyjyw9	discarded	no-own-evidence	Survey data set offered for others to analyse; the description lists possible methods and gives no finding.	0.8
+doi:10.1038/s41597-026-08054-w	discarded	no-own-evidence	Data descriptor of 275 students solving information problems with ChatGPT; it documents the logs and draws no conclusion on learning.	0.75
+doi:10.5281/zenodo.22103028	discarded	no-own-evidence	Describes the data of a trial with 528 undergraduates and a delayed test without AI, but gives no result; the article behind it should be looked for.	0.75
+doi:10.6084/m9.figshare.30227314	discarded	no-own-evidence	Supplementary instruments for an article on beginners and vibe coding; the deposit holds questionnaires and no result.	0.85
+doi:10.13140/rg.2.2.11033.17767	discarded	no-abstract	No abstract in any database; the title announces a teaching framework for vibe coding in Java.	0.8
+doi:10.2139/ssrn.4776408	discarded	no-abstract	No abstract obtainable; the SSRN title concerns code suggestions and learning to program on one's own.	0.9
+doi:10.29056/jsf.2026.03.06	discarded	no-abstract	Korean article on mathematics support for visually impaired students without an abstract in OpenAlex or Crossref.	0.9
+doi:10.3102/2197922	discarded	no-abstract	Conference poster on an adaptive tutor in high-school physics; only the title is recorded.	0.9
+doi:10.5281/zenodo.19642427	discarded	no-abstract	Zenodo deposit on agents for learners with intellectual disabilities whose description field is empty.	0.9
+doi:10.5281/zenodo.20237509	discarded	no-abstract	Zenodo deposit with an empty description; the title says survey of perceived effects.	0.9
+doi:10.17605/osf.io/2mvw9	discarded	no-abstract	OSF record on simulated diagnostic disclosure without an abstract; the registration interface answered 404 for it.	0.9
+doi:10.5281/zenodo.25369573	discarded	no-abstract	Zenodo deposit with an empty description; the title names self-efficacy and goals as outcomes.	0.9
+doi:10.5167/uzh-435103	discarded	no-abstract	Repository record from Zurich on a tutor that adapts to the learning stage, listed with title only.	0.9
+doi:10.2139/ssrn.5040921	discarded	no-abstract	SSRN paper on Socratic against ordinary AI without an abstract in the databases; relevant by its title, so it stands on the list of papers to fetch by hand.	0.9
+doi:10.48550/arxiv.2503.07928	kept	qualifies-claim,computing-programming,learner-choice	Dialogues of students in an AI course, linked to their results: what they asked for went with the examination in different directions, so it bears on the way of use; correlational.	0.6
+doi:10.2139/ssrn.7355138	kept	qualifies-claim,over-reliance	Reanalyses the public data of the Turkish mathematics experiment to separate assisted from later results; it adds a method and no new students.	0.55

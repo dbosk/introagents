@@ -85,6 +85,8 @@ Across this section, students should be able to:
 - [Learn a reusable verification workflow](verification.html)
 - [Learn what skills are](skills.html)
 - [Learn what `AGENTS.md` is for](agents-md.html)
+- [Workshop: getting started with agents and skills](../agents/)
+- [Workshop: studying effectively with agents](../studying/)
 - [Get started with the Python package `llm`](llm.html)
 - [Which tool should I use?](which-tool.html)
 - [Which model should I use?](which-model.html)

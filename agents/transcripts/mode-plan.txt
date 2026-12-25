@@ -1,0 +1,11 @@
+[...]
+ plan.md lists five lectures, but
+ only 1-3 (Variables, Functions,
+ Loops) have notes files. What
+ should summary.md do with 4
+ (Recursion) and 5 (Files)?
+ > 1. Only 1-3 (Recommended)
+      [...]
+   2. All five, 4-5 marked
+      [...]
+   3. Type something else

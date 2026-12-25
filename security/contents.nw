@@ -1080,23 +1080,26 @@ All of these studies were made with the AI of their year, and
 \begin{frame}<presentation>
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
+    \setlength{\tabcolsep}{3pt}%
+    \setlength{\abovecaptionskip}{2pt}%
+    \begin{tabular}{@{}P{0.27\linewidth}lP{0.2\linewidth}P{0.25\linewidth}@{}}
       \toprule
       Study & Data from & AI used & Newest then \\
       \midrule
       \whenrowsearly
       \bottomrule
     \end{tabular}
-    \caption{The four oldest studies: when they collected their data,
-      which AI their participants used, as far as each study says, and
-      the newest model its maker then had.}
+    \caption{The four oldest studies, their AI, and the newest model
+      then.}
   \end{table}
 \end{frame}
 
 \begin{frame}<presentation>
   \begin{table}
     \centering\footnotesize
-    \begin{tabular}{@{}P{0.25\linewidth}lP{0.19\linewidth}P{0.2\linewidth}@{}}
+    \setlength{\tabcolsep}{3pt}%
+    \setlength{\abovecaptionskip}{2pt}%
+    \begin{tabular}{@{}P{0.27\linewidth}lP{0.2\linewidth}P{0.25\linewidth}@{}}
       \toprule
       Study & Data from & AI used & Newest then \\
       \midrule
@@ -2264,6 +2267,15 @@ The finding is about the defences tested so far: a few newer ones claim
 to withstand attackers who adapt, and nobody but their authors has
 tested them yet.
 
+Newer models resist better, as Haiku~5.5 did with the shop's rule in the first
+round.
+In a public competition in 2026 with 272\,000 attempts against 13 leading
+models, between 0.5 and 8.5\% of the attempts succeeded, depending on the
+model, but every model was
+broken\autocite{Dziemian2026Competition}.
+The newest models of today were not among them and may do better.
+But an attacker can try many times, and a small chance is still a chance.
+
 \Cref{ex:stopped-design} is what OWASP's 2026 edition calls a defence
 that is architectural.
 It does not stop the attacker's text from reaching the model; it limits
@@ -2505,12 +2517,13 @@ asks who checks.
   \begin{example}[Code written by AI]\label{ex:code}
     What studies of AI-written code have found:
     \begin{itemize}
-      \item AI coding tools often write code with security flaws: in
-        studies, between a quarter and two fifths of the
-        programs\autocite{Pearce2022Asleep,Fu2025Weaknesses}.
-      \item So do people: compared directly, AI-written code was about
-        as vulnerable as code written by
-        developers\autocite{Belozerov2026Repair}.
+      \item AI coding tools often write code with security flaws: in 2021,
+        about two fifths of the programs in a test where security
+        mattered\autocite{Pearce2022Asleep}.
+      \item So do people. Who does it more often is disputed: people in one
+        study\autocite{CaballeroIgnacio2026Trends}, the AI in
+        another, but not in every
+        language\autocite{Improta2026Difference}.
     \end{itemize}
   \end{example}
 \end{frame}
@@ -2524,17 +2537,40 @@ Copilot found 27\% of its Python suggestions vulnerable, down from
 GitHub, 29.5\% of the Python snippets and 24.2\% of the JavaScript
 snippets attributed to AI tools had a security
 weakness\autocite{Fu2025Weaknesses}.
-The share depends on the tasks and the model, so none of these numbers
-is \emph{the} rate.
-The second point is that these numbers do not show AI to write worse
-code than people do.
-Where the two have been compared directly, a study of code taken from
-developers' real use of ChatGPT found that \enquote{LLM-generated code
-is about as likely to contain vulnerabilities as developer-written
-code}\autocite{Belozerov2026Repair}, and one that compared ChatGPT's
-answers with answers that people had posted to the same questions
-found 20\% fewer vulnerabilities in ChatGPT's\autocite{Hamer2024Copy}.
-The point is not that the AI is worse than a programmer.
+The share depends on the tasks, on the model and on how one counts, so
+none of these numbers is \emph{the} rate; where whole collections of
+short functions were scanned, a flaw was reported in 6 to 20\% of those
+written by AI\autocite{Improta2026Difference}.
+The second point is that people write such code too, and studies
+disagree on who does it more often.
+A study of code taken from developers' real use of ChatGPT found that
+\enquote{LLM-generated code is about as likely to contain vulnerabilities
+as developer-written code}\autocite{Belozerov2026Repair}, and one that
+compared ChatGPT's answers with answers that people had posted to the same
+questions found 20\% fewer vulnerabilities in
+ChatGPT's\autocite{Hamer2024Copy}.
+A newer study of the second kind, with far more questions, found the
+opposite\autocite{Toran2026QAEval}.
+Of files that people have put on GitHub, more of the human ones than of
+those attributed to AI had a weakness in
+Python\autocite{CaballeroIgnacio2026Trends}.
+But in the largest comparison of code for the same tasks, 787\,562 pairs
+of functions, more of the AI's than of the human ones had a possible flaw
+in Python and Java, though not clearly so in C, with models that are by
+now old\autocite{Improta2026Difference}.
+The same researchers tried a newer one, Claude Opus~4.8 of May 2026, on 600
+tasks that had been chosen because older models did badly on them.
+It made about as many mistakes as people, but had a possible security flaw
+in 30.2\% of the tasks and people in 22.7\%; the difference was clear only
+in Python\autocite{Improta2026Difference}.
+On 500 ordinary tasks in Python, on the other hand, a scanner found nothing
+in the same model's code\autocite{Beknazarov2026NotAll}.
+And in the projects of developers who shared their work with coding
+agents, code written almost wholly by the agent brought in 0.47 possible
+flaws per 1\,000 lines, code written by people alone 0.12, though the two
+may have been used for different kinds of
+work\autocite{Baumann2026SWEchat}.
+The point is not who is worse.
 It is that neither can be trusted unchecked, and that the AI writes
 far more code than anyone reads.
 Agents that work by themselves fare no better: in one study of 186
@@ -2558,15 +2594,16 @@ worked and were secure\autocite{Zhao2026VibeCoding}.
     \begin{itemize}
       \item Saying which security is needed helped more than choosing
         among the newest models; a general reminder helped
-        less\autocite{Sethi2026SOC2,Androcec2026SecPrompts400,Kadam2026BeyondTests}.
+        less\autocite{Sethi2026SOC2,Androcec2026SecPrompts400,%
+        Kadam2026BeyondTests}.
     \end{itemize}
   \end{example}
 \end{frame}
 
 The models that were newest at the time of the lecture
-(\cref{ex:code-newest}) have been measured only in 2026, mostly in small studies, most of them
-not yet through peer review, and in posts by companies that sell
-security tools (\cref{insecure-code-newer:chapter}).
+(\cref{ex:code-newest}) have been measured only in 2026, mostly in small
+studies, most of them not yet through peer review, and in posts by
+companies that sell security tools (\cref{insecure-code-newer:chapter}).
 How much of their code is vulnerable depends on the model, but more on
 the task and the prompt.
 On 450 tasks for coding agents built from real vulnerabilities,
@@ -2583,59 +2620,121 @@ had asked for\autocite{Nascimento2026WebAgents}; and stating the
 security that was needed, in one sentence or in a list of requirements,
 changed the result more than the choice among the newest models, whereas
 a generic instruction about quality helped less or not at
-all\autocite{Sethi2026SOC2,Annadurai2026Skill,Androcec2026SecPrompts400,Li2026TalkCode,Kadam2026BeyondTests}.
+all\autocite{Sethi2026SOC2,Annadurai2026Skill,Androcec2026SecPrompts400,%
+Li2026TalkCode,Kadam2026BeyondTests}.
 Five coding agents, among them Claude Code with Opus~5 and~5.5 and Codex
 with GPT-6 Astra, wrote secure code 25 to 49\% less often when the code
 already in the project was insecure\autocite{Sun2026Propagate}.
 The makers of the models do not report this at all: the system cards of
 Opus~5.5, Fable~5.2 and GPT-6.2 measure how well the models find and
 exploit vulnerabilities, not how secure the code is that they
-write\autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,OpenAI2026GPT62Card}.
+write\autocite{Anthropic2026Opus55Card,Anthropic2026Fable52Card,%
+OpenAI2026GPT62Card}.
 Over the generations before them, a comparison of 32 models, which has
-not yet been through peer review, found that \enquote{\textins*{n}ewer models do
-become safer in absolute terms, although no family closes the
-gap}\autocite{SantosdeMoura2026Newer}, the gap being that between code
-that works and code that is also secure.
+not yet been through peer review, found that
+\enquote{\textins*{n}ewer models do become safer in absolute terms,
+although no family closes the gap}\autocite{SantosdeMoura2026Newer}, the
+gap being that between code that works and code that is also secure.
 Better is not the same as safer, either: an earlier comparison found
 that \enquote{\textins*{m}odels that are more capable at coding tend to be more
 prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
 
 \begin{frame}
-  \begin{example}[With AI, or without?]\label{ex:code-with}
-    Do people write less secure code \emph{with} AI than without?
+  \begin{example}[Is code less secure with AI?]\label{ex:code-with}
+    People with and without AI, so far only with older models:
     \begin{itemize}
       \item One well-known study said yes, and they trusted it
         more\autocite{Perry2023Users}.
-      \item The largest study so far found no significant
-        difference\autocite{Jost2026Gemini}.
-      \item Smaller ones found little or
-        none\autocite{Sandoval2023LostC,Asare2024UserCentered}.
+      \item A repetition in 2026 said yes again, less clearly, and they
+        were no surer of their code\autocite{Guedes2026PromptGuide}.
+      \item The largest and one of professionals: no clear
+        difference\autocite{Jost2026Gemini,Mousavi2026SecurityAPI}.
     \end{itemize}
   \end{example}
 \end{frame}
 
+\begin{frame}
+  \begin{example}[With AI, and asking for security]\label{ex:code-guide}
+    In the repetition, how were the programs graded?
+    \begin{center}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & Insecure & Fully secure \\
+        \midrule
+        Without AI & 11\% & 63\% \\
+        With AI & 17\% & 46\% \\
+        With AI and a guide to asking for security & 1\% & 77\% \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    The rest were partly secure or could not be graded.
+    The same AI in both groups with AI; 53 people, most of them
+    students\autocite{Guedes2026PromptGuide}.
+  \end{example}
+\end{frame}
+
 That people write less secure code with an AI assistant, the question
-of \cref{ex:code-with}, is the claim most often repeated, and the
-weakest.
+of \cref{ex:code-with}, is not settled.
 In one experiment with 47 participants, most of them university
 students, those who had an AI assistant wrote less secure code and were
 more likely to believe that their code was
 secure\autocite{Perry2023Users}.
+In 2026 the experiment was repeated with a newer model and 53
+participants, again mostly students; the report has not yet been through
+peer review.
+The model, gpt-4o-mini, was not the newest: another study from that spring
+used GPT-5.4-mini\autocite{Churilov2026Range}.
+Those with the assistant wrote less secure code this time too, though
+the difference was clear only after an adjustment for how used they were
+to AI and how long they took.
+They were no surer of their code than the others, but how sure they were
+no longer had anything to do with how secure the code
+was\autocite{Guedes2026PromptGuide}.
 The largest comparison so far, of 159 freelance developers who worked
 without AI or with Google's Gemini, did \enquote{not observe significant
 differences} in how secure their software was; what did make a
 difference there was programming experience, which \enquote{cannot be
 fully substituted by Gemini}\autocite{Jost2026Gemini}.
+Nor did 44 professional developers, who solved one task with GitHub
+Copilot and one without, handle security significantly better or worse
+with it: none of their solutions was fully secure, with or without
+Copilot, and many did not notice\autocite{Mousavi2026SecurityAPI}.
 Smaller experiments found little or no difference, or more secure code
 with the assistant on a harder
 task\autocite{Sandoval2023LostC,Asare2024UserCentered,%
 ZareShahneh2025Copilot}.
+Two others found more flaws with AI, but report too little to be
+judged\autocite{Muzammil2026GenAI,Aribe2026Vibe}.
 On confidence, a study of 100 users of AI tools found that their
 confidence followed how secure their code really was, although they
 could not tell secure suggestions from insecure
 ones\autocite{Khalid2026Trust}.
-The participants in these studies were mostly students, and the models
-were older than today's.
+The participants in these studies were mostly students and freelancers,
+and the models were older than today's: where a study with a group
+without AI names its model, the newest is
+GPT-4.1\autocite{ZareShahneh2025Copilot}.
+Newer models write safer code in several
+tests\autocite{SantosdeMoura2026Newer,Veracode2026Fall}, though not safe code
+(\cref{ex:code-newest}), so the answer may be another with them.
+We found no study that has tried.
+
+What the person asks for may matter more than whether they use AI, and
+people do not ask by themselves: of 14 professional developers who were
+watched as they worked with AI, at most two mentioned security in their
+first prompts\autocite{Bappy2026Preventive}.
+The repeated experiment had a third group, with the same assistant and a
+guide to asking it for security (\cref{ex:code-guide}), and that group
+wrote the most secure code of the three.
+They mentioned security in 62\% of their prompts, against 3\% in the
+group without the guide.
+(The shares of fully secure programs in \cref{ex:code-guide} are our
+averages over the five tasks.)
+The study cannot tell whether the guide did it, or the reminder on the
+screen, or being told that they were getting advice on
+security\autocite{Guedes2026PromptGuide}.
+Asking is no guarantee either: when Copilot was asked to review the
+professionals' solutions for security, it repaired some flaws and missed
+others\autocite{Mousavi2026SecurityAPI}.
 
 The bot of \cref{sec:product} is a program of this kind.
 An agent wrote it, unsupervised: the lecturer specified what the bot
@@ -2675,10 +2774,14 @@ That is what a master's degree in computer science is about.
   Relevant learning objectives:
   \cref{SecLOCheck,SecLOAgents}.
 
-  \Cref{ex:code,ex:code-with,ex:packages} are told, not experienced:
-  the studies
-  are reported with who took part and which models they used, and the
-  one finding that is contested is presented as contested.
+  \Cref{ex:code,ex:code-with,ex:code-guide,ex:packages} are told, not
+  experienced: the studies are reported with who took part and which
+  models they used, and the findings that are contested are presented as
+  contested.
+  \Cref{ex:code-guide} contrasts how the same assistant is asked: what
+  varies is the asking (a guide, and a reminder of it on the screen),
+  while the AI, the tasks and the kind of people stay the same.
+  Ask for guesses at the last row before showing the slide.
   \Cref{ex:packages} is optional.
   It is placed here, after the students have been the attacker, so that
   \enquote{less secure} has a meaning for them: they know what somebody
@@ -2706,6 +2809,13 @@ That such names are then registered by attackers has so far rarely been
 observed: in one study, which has not yet been through peer review,
 about one invented name in a hundred had been registered within six
 months\autocite{Churilov2026Range}.
+Newer models have not solved it: on questions chosen to provoke invented
+names, a newer release did better than the one before it about as often as
+it did worse\autocite{Yang2026NewerSame}.
+In the changes that coding agents submit they seem rare: in one study of
+71\,677 pull requests to popular projects on GitHub, 0.13\% of the added
+packages that could be looked up did not exist\autocite{Khan2026Dependency}.
+That does not count names that the agents invented and corrected on the way.
 
 \subsection{What you can do}
 

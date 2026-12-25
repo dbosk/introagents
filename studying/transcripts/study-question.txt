@@ -1,0 +1,7 @@
+[...]
+Question 1: What does this program print, and why?
+  def add_one(n):
+      return n + 1
+      print("done")
+  result = add_one(2)
+  print(result)

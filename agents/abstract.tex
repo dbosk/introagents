@@ -1,0 +1,51 @@
+% The abstract of the notes: overview, learning objectives, prerequisites.
+
+\emph{Overview}
+These notes start from a folder of the reader's own course material and
+an AI agent that runs in the terminal.
+They show what the agent can do with the folder that a chat in the
+browser cannot, and what that means for what the reader lets it read.
+They then open the same folder in VS Code or VSCodium, to show that the
+agent's instructions and skills come along because they are files.
+The rest of the notes is about skills, and about having the agent write
+them.
+Three skills are built: a small one that reminds the reader to disclose
+the help they had, one that works by the KTH EECS Code of Honour, and one
+that gets course information out of Canvas.
+The last two are then put together, so that the agent looks up what the
+course at hand says about generative AI.
+The notes stop where the companion notes, \emph{Studying effectively with
+agents}, begin: which ways of studying with an agent the evidence
+supports.
+
+\emph{Learning objectives}
+After this workshop, the student should be able to:
+% The master list in students/index.md: AgentLOTerminal serves outcomes 4
+% (terminal agents versus browser chat), 5 (planning separated from
+% editing) and 14 (privacy risks and mitigations); AgentLOEditor and
+% AgentLOSkill serve 8 (persistent instructions versus memory) and 9
+% (AGENTS.md and skills); AgentLOTest serves 12 (verify model output).
+\begin{restatable}{lo}{AgentLOTerminal}\label{AgentLOTerminal}%
+  run an AI agent in the terminal on a folder of their own files, and
+  explain what it does there that a chat in the browser does not.
+\end{restatable}
+\begin{restatable}{lo}{AgentLOEditor}\label{AgentLOEditor}%
+  use the same agent from VS Code or VSCodium, and explain why the same
+  instruction files and skills apply there.
+\end{restatable}
+\begin{restatable}{lo}{AgentLOSkill}\label{AgentLOSkill}%
+  have an agent write a skill from a source they give it, and explain
+  when the agent uses the skill compared with an instruction file such
+  as \texttt{AGENTS.md}.
+\end{restatable}
+\begin{restatable}{lo}{AgentLOTest}\label{AgentLOTest}%
+  test a skill with requests that should use it and requests that should
+  not, and check what it produces against its source.
+\end{restatable}
+
+\emph{Prerequisites}
+The student should have used a chatbot such as ChatGPT, Copilot or
+Claude, and should have access to a language model through one of the
+routes in the student guide's page on model access.
+The workshop assumes a laptop with a terminal, and no earlier
+programming.
