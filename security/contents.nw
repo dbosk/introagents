@@ -2641,7 +2641,7 @@ prone to insecure code suggestions}\autocite{Bhatt2023CyberSecEval}.
 
 \begin{frame}
   \begin{example}[Is code less secure with AI?]\label{ex:code-with}
-    So far tested only with models older than today's:
+    People with and without AI, so far only with older models:
     \begin{itemize}
       \item One well-known study said yes, and they trusted it
         more\autocite{Perry2023Users}.
